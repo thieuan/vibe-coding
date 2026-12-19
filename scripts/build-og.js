@@ -12,14 +12,17 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const vm = require('vm');
 const { spawn, execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'og');
 const TEMPLATE = path.join(ROOT, 'assets/og-deck.html');
+const HOME_TEMPLATE = path.join(ROOT, 'assets/og-image.html');
 const EXTRA = ['ui-ux-cheatsheet'];
 const PORT = 9339;
+const HAS_SIPS = process.platform === 'darwin';
 
 function loadDecks() {
   const ctx = { window: {} };
@@ -29,6 +32,10 @@ function loadDecks() {
 
 const CHROME = [
   process.env.CHROME,
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome',
   '/usr/bin/chromium',
@@ -78,16 +85,13 @@ async function main() {
     }
     if (!target) throw new Error('Không thể kết nối tới Chrome DevTools.');
     const { send, close } = await connect(target.webSocketDebuggerUrl);
-    await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 2, mobile: false });
+    await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: HAS_SIPS ? 2 : 1, mobile: false });
 
-    for (const id of ids) {
-      if (!all.includes(id)) { console.warn(`Bỏ qua: không rõ deck ${id}`); continue; }
-      const search = `?id=${encodeURIComponent(id)}`;
-      await send('Page.navigate', { url: `file://${TEMPLATE}${search}` });
-      // Đợi tài liệu mới tải xong, chờ font load xong → thêm một frame nữa
+    const capture = async (targetUrl, searchCheck, outFile) => {
+      await send('Page.navigate', { url: targetUrl });
       for (let ready = false; !ready; await sleep(50)) {
         const { result } = await send('Runtime.evaluate', {
-          expression: `location.search === ${JSON.stringify(search)} && document.readyState === 'complete'`,
+          expression: `${searchCheck} && document.readyState === 'complete'`,
         }).catch(() => ({ result: {} }));
         ready = result.value === true;
       }
@@ -96,10 +100,26 @@ async function main() {
         awaitPromise: true,
       });
       const { data } = await send('Page.captureScreenshot', { format: 'png' });
-      const big = path.join(tmp, `${id}@2x.png`);
-      fs.writeFileSync(big, Buffer.from(data, 'base64'));
-      execFileSync('sips', ['-z', '630', '1200', big, '--out', path.join(OUT, `${id}.png`)], { stdio: 'ignore' });
+      const buf = Buffer.from(data, 'base64');
+      if (HAS_SIPS) {
+        const big = path.join(tmp, `${path.basename(outFile, '.png')}@2x.png`);
+        fs.writeFileSync(big, buf);
+        execFileSync('sips', ['-z', '630', '1200', big, '--out', outFile], { stdio: 'ignore' });
+      } else {
+        fs.writeFileSync(outFile, buf);
+      }
+    };
+
+    const templateUrl = pathToFileURL(TEMPLATE).href;
+    for (const id of ids) {
+      if (!all.includes(id)) { console.warn(`Bỏ qua: không rõ deck ${id}`); continue; }
+      const search = `?id=${encodeURIComponent(id)}`;
+      await capture(`${templateUrl}${search}`, `location.search === ${JSON.stringify(search)}`, path.join(OUT, `${id}.png`));
       console.log(`og/${id}.png`);
+    }
+    if (!process.argv.slice(2).length && fs.existsSync(HOME_TEMPLATE)) {
+      await capture(pathToFileURL(HOME_TEMPLATE).href, `location.pathname.endsWith('og-image.html')`, path.join(ROOT, 'og-image.png'));
+      console.log('og-image.png');
     }
     close();
   } finally {
