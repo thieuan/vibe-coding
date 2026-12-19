@@ -1,0 +1,35 @@
+Tài liệu hướng dẫn bảo trì Mô-đun vận chuyển chân không XV-700 (Tài liệu thực hành giả lập)
+================================================================
+Tài liệu này là hướng dẫn giả lập được biên soạn cho mục đích thực hành workshop.
+
+Chương 1. Tổng quan
+XV-700 là mô-đun robot chân không đảm nhiệm vận chuyển wafer giữa load lock và buồng xử lý (process chamber).
+Cấu hình: Tay robot (RA-2), 4 van khe (slot valve), cảm biến áp suất chân không PG-1/PG-2, bộ căn chỉnh (AL-9).
+
+Chương 2. Kiểm tra hàng ngày (Mỗi ngày)
+- Kiểm tra độ trôi tọa độ dạy (teaching) của tay robot (trong phạm vi ±0.15 mm)
+- So sánh giá trị hiển thị PG-1/PG-2: nếu sai lệch vượt quá 5%, yêu cầu hiệu chuẩn cảm biến
+- [Cảnh báo] Tuyệt đối không mở cửa quan sát (viewport) trước khi xác nhận buồng đã ở áp suất khí quyển
+
+Chương 3. Kiểm tra hàng tuần (Thứ Hai hàng tuần)
+- Kiểm tra trực quan vòng đệm O-ring của van khe, nếu bám hạt bụi (particle) thì lau bằng IPA
+- Kiểm tra độ căng dây đai tay robot (độ võng trong phạm vi 3 mm)
+- Hiệu chuẩn cảm biến bộ căn chỉnh (sử dụng wafer chuẩn)
+
+Chương 4. Kiểm tra hàng tháng
+| Hạng mục | Chu kỳ | Tiêu chuẩn |
+|---|---|---|
+| Bôi mỡ tay robot | Hàng tháng | Chỉ sử dụng mỡ chỉ định G-77 |
+| Bộ đếm chu kỳ đóng mở van khe | Hàng tháng | Lập kế hoạch thay thế nếu vượt quá 800.000 lần |
+| Kiểm tra rò rỉ chân không | Hàng tháng | 5×10^-9 Torr·L/s trở xuống |
+| Độ mòn máng cáp (cable carrier) | Hàng tháng | Thay thế ngay nếu phát hiện vết nứt |
+
+[Cảnh báo] Việc bôi mỡ bắt buộc phải thực hiện sau khi ngắt nguồn robot (LOTO).
+[Cảnh báo] Nếu sử dụng mỡ khác ngoài G-77, độ chân không có thể bị suy giảm do thoát khí (outgassing).
+
+Chương 5. Xử lý sự cố
+- PG-2 không phản hồi: Cắm lại đầu nối cáp → Nếu tái diễn thì thay cảm biến (mã linh kiện PG2-K402)
+- Lỗi chuyển giao wafer (handoff): Kiểm tra lại tọa độ dạy → Kiểm tra nhiễm bẩn cảm biến bộ căn chỉnh
+- Van khe phản hồi chậm: Kiểm tra áp suất cấp khí nén (0.5 MPa) → Kiểm tra van điện từ (solenoid valve)
+[Cảnh báo] Thao tác thủ công tay robot (jog) trong môi trường chân không có thể gây vỡ wafer và va chạm tay máy,
+      do đó bắt buộc phải kiểm tra đường đi ở chế độ mô phỏng trước khi thực hiện.

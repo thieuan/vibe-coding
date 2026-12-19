@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Context — Bàn làm việc của AI Agent | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Context window của AI Agent là một bàn làm việc có giới hạn. Thứ gì lấp đầy không gian hình chữ nhật đó và vì sao cần dùng tiết kiệm — bài thuyết trình quản lý Context dành cho người dùng Vibe Coding." />
+  <meta name="keywords" content="Context, context window, AI Agent, Vibe Coding, quản lý context, context engineering, CLAUDE.md, Subagent" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/context/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Context — Bàn làm việc của AI Agent" />
+  <meta property="og:description" content="Context window của AI Agent là một bàn làm việc có giới hạn. Bài thuyết trình trực quan hóa thứ gì lấp đầy không gian đó và vì sao cần dùng tiết kiệm." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/context/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/context.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Context — Bàn làm việc của AI Agent" />
+  <meta name="twitter:description" content="Context window là một bàn làm việc có giới hạn. Thứ gì lấp đầy nó và vì sao phải dùng tiết kiệm." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/context.png?v=3" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Context — Bàn làm việc của AI Agent",
+    "headline": "Context — Bàn làm việc của AI Agent | Hội thảo Vibe Coding",
+    "description": "Context window của AI Agent là một bàn làm việc có giới hạn. Bài thuyết trình trực quan hóa quản lý Context: thứ gì lấp đầy không gian đó và vì sao cần dùng tiết kiệm.",
+    "url": "https://vibe-coding.euiyun.com/context/",
+    "image": "https://vibe-coding.euiyun.com/og/context.png?v=3",
+    "inLanguage": "vi",
+    "datePublished": "2026-07",
+    "dateModified": "2026-11",
+    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "isPartOf": "https://vibe-coding.euiyun.com/",
+    "keywords": "Context, context window, context engineering, AI Agent, Vibe Coding, CLAUDE.md, Subagent, MCP, Agent Skills"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- Tái sử dụng nguyên vẹn reset CSS + font inline + thư viện reveal.js từ index.html gốc -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    /* nền gradient mesh — cùng tông bầu không khí với bộ slide gốc */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    /* HARD RULE: every text descendant defaults to pure white. */
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* đổ bóng trên background-clip:text sẽ làm mờ đục gradient */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small, .reveal p.small, .reveal li.small { font-size: 1.18rem; }
+    .tiny, .reveal p.tiny, .reveal li.tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    /* ngăn chip bị kéo giãn theo chiều ngang trong flex container */
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* chữ gradient — gradient tĩnh (loại bỏ animation lặp vô hạn) */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 70%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    /* card — glassmorphism */
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+    }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* code / chat block */
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Auto-sequential reveal — ngắn và mượt (ease-out 320ms, cách nhau 80ms) ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow.fade-up,
+    section.present .autoshow.fade-left,
+    section.present .autoshow.fade-right { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.fade-in    { animation: asFadeIn .32s ease-out forwards; }
+    section.present .autoshow.zoom-in    { animation: asZoomIn .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes asFadeUp    { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes asZoomIn    { from { opacity:0; transform: scale(.97); } to { opacity:1; transform:none; } }
+    .autoshow:nth-child(2) { animation-delay: .08s; }
+    .autoshow:nth-child(3) { animation-delay: .16s; }
+    .autoshow:nth-child(4) { animation-delay: .24s; }
+    .autoshow:nth-child(n+5) { animation-delay: .32s; }
+
+    /* ========= Hướng dẫn theo bước — chỉ ở trang có fragment. JS sẽ điền "n/tổng" ========= */
+    .head-row { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.5rem; }
+    .head-row > .chip { margin-bottom: 0; }
+    .step-hint {
+      display: inline-flex; align-items: center; gap: .45em;
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 700;
+      color: #CFC4FF !important; padding: .28em .85em; border-radius: 999px;
+      border: 1px dashed rgba(155,130,255,0.6); background: rgba(20,22,44,0.6);
+      white-space: nowrap; transition: color .25s ease-out, border-color .25s ease-out;
+    }
+    .step-hint kbd { font-family: inherit; font-size: .95em; padding: 0 .4em; border-radius: 5px; border: 1px solid rgba(155,130,255,0.6); background: #201A3D; color: #E6D9FF; }
+    .reveal a.dl-link { font-size: 1.05rem; font-weight: 700; text-align: center; }
+    .step-hint.done { color: #A9FFF0 !important; border-style: solid; border-color: rgba(43,234,208,0.6); }
+
+    /* ==================================================================
+       ctx-box — thành phần cốt lõi để trực quan hóa cửa sổ context
+       Kích thước px cố định (an toàn vì Reveal.js tự scale toàn bộ canvas 1280x800),
+       dùng column-reverse để thứ tự DOM = xếp chồng từ dưới lên trên.
+       ================================================================== */
+    .ctx-wrap { display: flex; gap: 2.4rem; align-items: center; justify-content: center; }
+    .ctx-box {
+      position: relative; margin: 0; flex: 0 0 auto;
+      width: 250px; height: 500px;
+      display: flex; flex-direction: column-reverse;
+      border: 2px solid rgba(155,130,255,0.55);
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 49px, rgba(255,255,255,0.05) 49px 50px),
+        rgba(14,18,32,0.65);
+      box-shadow: 0 0 34px rgba(155,130,255,0.14), inset 0 0 24px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    .ctx-seg {
+      flex: 0 0 auto; height: var(--h, 0%);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 700;
+      white-space: nowrap;
+      border-top: 2px solid rgba(6,8,15,0.7);
+      transition: height .4s cubic-bezier(.2,.7,.3,1);
+    }
+    .ctx-lab { padding: 0 8px; text-shadow: none !important; }
+    .seg-sys   { background: linear-gradient(90deg, rgba(155,130,255,.92), rgba(155,130,255,.68)); color: #0A0620 !important; }
+    .seg-mem   { background: rgba(255,212,107,.88); color: #241A00 !important; }
+    .seg-conv  { background: rgba(43,234,208,.82); color: #00261F !important; }
+    .seg-tool  { background: rgba(255,122,149,.85); color: #2B000B !important; }
+    .seg-plan  { background: repeating-linear-gradient(45deg, rgba(155,130,255,.55) 0 8px, rgba(155,130,255,.22) 8px 16px); color: #E6D9FF !important; }
+    .seg-ghost {
+      background: repeating-linear-gradient(45deg, rgba(255,122,149,.30) 0 8px, rgba(255,122,149,.10) 8px 16px);
+      color: #FFC9D3 !important; text-decoration: line-through; opacity: .8;
+    }
+    .seg-danger { background: linear-gradient(90deg, rgba(255,77,94,.92), rgba(255,77,94,.6)); color: #FFF !important; }
+    .ctx-freelabel {
+      position: absolute; top: 12px; left: 0; right: 0; text-align: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 1.05rem;
+      color: #E6D9FF; opacity: .9; pointer-events: none;
+    }
+    .ctx-freelabel .sub { display: block; font-size: .78rem; color: #9BA6C0; margin-top: 3px; }
+    .ctx-counter.warn { color: #FFE08A; }
+    .ctx-counter.crit { color: #FF8A96; }
+    /* chú thích dưới hộp — đặt làm phần tử anh em bên ngoài hộp để không bị cắt bởi overflow:hidden của figure */
+    .ctx-caption {
+      text-align: center; font-size: 1.02rem; font-weight: 800;
+      color: #E6D9FF !important; white-space: nowrap; margin: .6rem 0 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* vạch giới hạn auto-compact 80% */
+    .ctx-limit {
+      position: absolute; left: 0; right: 0; bottom: 80%; height: 0;
+      border-top: 2px dashed rgba(255,212,107,.75);
+      z-index: 2; pointer-events: none;
+    }
+    .ctx-limit::after {
+      content: attr(data-label);
+      position: absolute; right: 6px; top: -1.45em;
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 700;
+      color: #FFE08A;
+    }
+    /* variants */
+    .ctx-box.slim { width: 205px; height: 440px; }
+    .ctx-box.mini { width: 120px; height: 240px; border-radius: 10px; }
+    .ctx-box.mini .ctx-freelabel { font-size: .8rem; top: 7px; }
+    .ctx-box.mini .ctx-seg { font-size: .6rem; }
+    .ctx-box.danger-box { border-color: var(--danger); box-shadow: 0 0 36px rgba(255,77,94,0.35), inset 0 0 24px rgba(0,0,0,0.5); }
+    /* animation khi vào trang: các phân đoạn tăng dần chiều cao khi mở slide */
+    @keyframes segFill { from { height: 0; } to { height: var(--h, 0%); } }
+    section.present .ctx-anim .ctx-seg {
+      animation: segFill .4s cubic-bezier(.2,.7,.3,1) forwards;
+      height: 0; transition: none;
+    }
+    section.present .ctx-anim .ctx-seg:nth-child(3) { animation-delay: .08s; }
+    section.present .ctx-anim .ctx-seg:nth-child(4) { animation-delay: .16s; }
+    section.present .ctx-anim .ctx-seg:nth-child(5) { animation-delay: .24s; }
+    section.present .ctx-anim .ctx-seg:nth-child(n+6) { animation-delay: .32s; }
+    /* legend */
+    .ctx-legend { display: flex; flex-direction: column; gap: .65rem; font-size: 1.06rem; }
+    .lg-row { display: flex; align-items: center; gap: .6rem; color: #E6D9FF !important; }
+    .lg-row b { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #FFFFFF; padding-left: 1rem; }
+    .sw { width: 16px; height: 16px; border-radius: 4px; flex: 0 0 auto; }
+    .sw-sys  { background: var(--accent); }
+    .sw-mem  { background: var(--accent-4); }
+    .sw-conv { background: var(--accent-2); }
+    .sw-tool { background: var(--accent-3); }
+    .sw-plan { background: repeating-linear-gradient(45deg, rgba(155,130,255,.7) 0 5px, rgba(155,130,255,.25) 5px 10px); }
+    .sw-free { background: rgba(14,18,32,0.9); border: 1px dashed rgba(155,130,255,.5); }
+
+    /* ========= Dòng thời gian mô phỏng (S8) ========= */
+    .sim-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; margin: 0; padding: 0; }
+    .sim-list > li { margin: 0; }
+    .sim-line {
+      display: flex; align-items: center; gap: .8rem;
+      padding: .55rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,0.3);
+      background: rgba(230,236,249,0.05);
+      font-size: 1.14rem !important;
+    }
+    .sim-line .tok { margin-left: auto; font-weight: 800; font-size: 1.05rem; white-space: nowrap; padding-left: .8rem; }
+
+    /* ========= Tiện ích danh sách ========= */
+    .list-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
+    .list-clean li { font-size: 1.22rem !important; line-height: 1.5; }
+
+    /* ========= Bậc thang ưu tiên (S5) ========= */
+    .ladder { display: flex; flex-direction: column; gap: .45rem; }
+    .ladder .rung {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .55rem 1.2rem; border-radius: 10px;
+      border: 1px solid rgba(155,130,255,0.35);
+      background: rgba(40,30,80,0.28);
+      font-size: 1.18rem; font-weight: 700;
+    }
+    .ladder .rung .no {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1rem;
+      color: #B5A1FF !important; width: 1.4em; flex: 0 0 auto;
+    }
+    .ladder .rung .w {
+      margin-left: auto; font-family: 'JetBrains Mono', monospace;
+      font-size: .85rem; color: #9BA6C0 !important; white-space: nowrap;
+    }
+    .ladder .rung:nth-child(1) { border-color: rgba(155,130,255,.85); background: rgba(124,92,255,.30); }
+    .ladder .rung:nth-child(2) { background: rgba(124,92,255,.22); }
+    .ladder .rung:nth-child(3) { background: rgba(124,92,255,.15); }
+    .ladder .rung:nth-child(4) { background: rgba(43,234,208,.14); border-color: rgba(43,234,208,.5); }
+    .ladder .rung:nth-child(5) { background: rgba(40,30,80,.22); }
+    .ladder .rung:nth-child(6) { background: rgba(40,30,80,.16); }
+    .ladder .rung:nth-child(7) { background: rgba(40,30,80,.10); opacity: .8; }
+    .ladder-arrow { text-align: center; color: #8A93B2 !important; font-size: 1rem; margin: -0.2rem 0; }
+
+    /* ========= Vòng lặp Agent (S7) ========= */
+    .loop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }
+    .loop-step {
+      display: flex; flex-direction: column; gap: .25rem; align-items: flex-start;
+      padding: .7rem .9rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,0.4);
+      background: rgba(230,236,249,0.06);
+    }
+    .loop-step .no { font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800; color: #B5A1FF !important; }
+    .loop-step .nm2 { font-size: 1.12rem; font-weight: 800; }
+    .loop-step.hot { border-color: rgba(255,122,149,.65); background: rgba(255,122,149,.10); }
+    .loop-step.hot .no { color: #FF94AC !important; }
+
+    /* ========= Bảng vấn đề (S9) ========= */
+    .prob-list { display: flex; flex-direction: column; gap: .55rem; }
+    .prob-item {
+      display: flex; align-items: baseline; gap: 1.1rem;
+      padding: .65rem 1.2rem; border-radius: 12px;
+      border: 1px solid rgba(255,122,149,0.35);
+      background: rgba(80,25,45,0.25);
+    }
+    .prob-item .pname { font-weight: 800; font-size: 1.28rem; white-space: nowrap; min-width: 9.5em; }
+    .prob-item .pdesc { font-size: 1.12rem; color: #E8ECF5 !important; }
+
+    /* ========= Công thức hiệu năng (S11) ========= */
+    .formula { display: flex; align-items: center; justify-content: center; gap: 1.1rem; flex-wrap: wrap; margin: 1rem 0; }
+    .fx-box {
+      display: flex; flex-direction: column; align-items: center; gap: .3rem;
+      background: rgba(20,22,44,.55);
+      border: 1px solid rgba(155,130,255,.35); border-radius: 16px;
+      padding: .85rem 1.3rem;
+    }
+    .fx-box .fx-name { font-size: 1.22rem; font-weight: 800; }
+    .fx-box .fx-val { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: #fff; }
+    .fx-box.dim .fx-val { color: #FF8A96; }
+    .fx-box.hero { border-color: rgba(43,234,208,.7); box-shadow: 0 0 30px rgba(43,234,208,.2); }
+    .fx-op { font-size: 2.2rem; font-weight: 800; color: var(--fg-soft) !important; }
+
+    /* ========= Cặp hộp mini before/after (slide mẫu thực chiến CH4) ========= */
+    .mini-pair { display: flex; align-items: center; gap: 1rem; justify-content: center; }
+    .mini-pair .arr { font-size: 2rem; font-weight: 800; color: #8A93B2 !important; }
+
+    /* ========= Quỹ đạo: thế giới bên ngoài chiếc hộp (S19) ========= */
+    .orbit-col { display: flex; flex-direction: column; gap: 1rem; }
+    .orbit-node {
+      display: flex; flex-direction: column; gap: .2rem;
+      padding: .75rem 1.1rem; border-radius: 14px;
+      border: 1px solid rgba(43,234,208,0.5);
+      background: rgba(15,50,55,0.45);
+      min-width: 15.5em;
+    }
+    .orbit-node .on-name { font-weight: 800; font-size: 1.18rem; color: #A9FFF0 !important; }
+    .orbit-node .on-desc { font-size: .98rem; color: #D6DCEC !important; }
+    .orbit-arrows { display: flex; flex-direction: column; gap: 2.2rem; font-size: 1.9rem; color: #5BFFE0 !important; font-weight: 800; }
+
+    /* ========= Cô lập Subagent (S18) ========= */
+    .iso-wrap { display: flex; align-items: center; justify-content: center; gap: 1.4rem; }
+    .iso-side { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .iso-note { font-size: .92rem; color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; }
+    .iso-arrow { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+    .iso-arrow .a { font-size: 2rem; font-weight: 800; color: #5BFFE0 !important; }
+    .iso-arrow .t { font-size: .85rem; font-family: 'JetBrains Mono', monospace; color: #A9FFF0 !important; white-space: nowrap; }
+
+    /* ========= Đường cong chất lượng SVG (S10) ========= */
+    .reveal section svg text {
+      paint-order: stroke fill;
+      stroke: #06080F;
+      stroke-width: 1.2px;
+      stroke-linejoin: round;
+    }
+
+    /* ========= Liên kết tham khảo cuối slide ========= */
+    .slide-refs {
+      position: absolute; left: 56px; bottom: 12px; z-index: 3;
+      display: flex; gap: 1.1rem; align-items: center; flex-wrap: nowrap; overflow: hidden;
+      max-width: 40%;
+      -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent);
+      font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+      opacity: .8;
+    }
+    .slide-refs .rl { color: #9BA6C0 !important; font-weight: 800; letter-spacing: .12em; }
+    .slide-refs a {
+      color: #8FF5E2 !important; text-decoration: none !important;
+      border-bottom: 1px dotted rgba(91,255,224,.45); white-space: nowrap;
+    }
+    .slide-refs a:hover { color: #5BFFE0 !important; border-bottom-color: #5BFFE0; }
+
+    /* ========= Sơ đồ Harness ========= */
+    .harness-box {
+      position: relative; border: 2px dashed rgba(255,212,107,.65); border-radius: 20px;
+      padding: 2rem 1.5rem 1.3rem; background: rgba(70,56,23,.14);
+      display: flex; flex-direction: column; gap: 1rem; align-items: center;
+    }
+    .harness-tag {
+      position: absolute; top: -0.95em; left: 20px;
+      background: #463817; border: 1px solid rgba(255,212,107,.85);
+      color: #FFEFC2 !important; border-radius: 999px; padding: .22em .9em;
+      font-family: 'JetBrains Mono', monospace; font-size: .88rem; font-weight: 800;
+      white-space: nowrap;
+    }
+    .model-orb {
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      padding: 1.1rem 1.4rem; border-radius: 18px; text-align: center;
+      border: 2px solid rgba(155,130,255,.8); background: rgba(124,92,255,.18);
+      font-size: 2rem;
+    }
+    .model-orb span { font-size: .95rem; font-weight: 800; line-height: 1.35; }
+
+    /* ========= Slide tài liệu tham khảo ========= */
+    .ref-col h3 { font-size: 1.3rem; }
+    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
+    .ref-col li a { font-weight: 700; }
+    .ref-col li .rd { display: block; font-size: .88rem; color: #9BA6C0 !important; }
+
+    /* ========= Cảnh đèn chiếu Spotlight (S2) ========= */
+    .spot-stage {
+      position: relative; height: 500px; margin-top: .2rem;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(155,130,255,0.22);
+      background:
+        radial-gradient(ellipse 44% 78% at 50% 50%, rgba(124,92,255,0.13), transparent 70%),
+        radial-gradient(ellipse 90% 120% at 50% 50%, rgba(6,8,15,0.2), rgba(3,4,9,0.96) 78%),
+        #04050B;
+    }
+    .spot-ghost {
+      position: absolute; display: flex; flex-direction: column; align-items: center; gap: .1rem;
+      font-size: 1.14rem; font-weight: 700; color: #6E7690 !important;
+      opacity: .55; filter: grayscale(.65);
+      text-shadow: none !important;
+    }
+    .spot-ghost .gx {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem;
+      color: #565E78 !important; letter-spacing: .1em;
+    }
+    .spot-box {
+      position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%);
+      width: 350px; min-height: 320px; padding: 3.2rem 1.1rem 1.1rem;
+      display: flex; flex-direction: column; align-items: center; gap: .55rem;
+      border: 2px solid rgba(155,130,255,0.75); border-radius: 16px;
+      background: rgba(14,18,32,0.78);
+      box-shadow: 0 0 64px rgba(155,130,255,0.26), inset 0 0 30px rgba(0,0,0,0.55);
+      transition: box-shadow .35s ease-out, border-color .35s ease-out;
+    }
+    .spot-box .spot-boxlabel {
+      position: absolute; top: .85rem; left: 0; right: 0; text-align: center;
+      font-size: .92rem; font-weight: 800; letter-spacing: .14em;
+      color: #E6D9FF !important;
+    }
+    /* Khi nguyên liệu tốt đi vào, chiếc hộp phát sáng trong trẻo */
+    .spot-box:has(.spot-chip.good.visible) {
+      border-color: rgba(43,234,208,0.85);
+      box-shadow: 0 0 90px rgba(43,234,208,0.34), inset 0 0 30px rgba(0,0,0,0.5);
+    }
+    /* Khi nhiễu lẫn vào, chiếc hộp trở nên vẩn đục */
+    .spot-box:has(.spot-chip.junk.visible) {
+      border-color: rgba(255,122,149,0.8);
+      box-shadow: 0 0 74px rgba(255,122,149,0.3), inset 0 0 40px rgba(60,10,25,0.7);
+    }
+    .spot-box::after {
+      content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+      background:
+        repeating-linear-gradient(-35deg, rgba(255,122,149,0.09) 0 14px, transparent 14px 30px),
+        radial-gradient(ellipse at 50% 80%, rgba(120,30,55,0.4), transparent 70%);
+      opacity: 0; transition: opacity .35s ease-out;
+    }
+    .spot-box:has(.spot-chip.junk.visible)::after { opacity: 1; }
+    .spot-chip {
+      display: inline-flex; align-items: center; gap: .35em;
+      padding: .34em .85em; border-radius: 9px; white-space: nowrap;
+      font-size: 1.04rem; font-weight: 800; border: 1px solid;
+      text-shadow: none !important;
+    }
+    .spot-chip.good { background: rgba(13,61,56,0.94); border-color: rgba(43,234,208,0.8); color: #C5FFF5 !important; }
+    .spot-chip.junk { background: rgba(74,26,38,0.94); border-color: rgba(255,122,149,0.75); color: #FFD0DA !important; }
+    /* fragment tùy chỉnh: bay từ bóng tối bên ngoài vào trong hộp */
+    .reveal .fragment.custom.spot-fly {
+      opacity: 0; visibility: hidden;
+      transform: translate(calc(var(--fx, 0px) * .12), calc(var(--fy, 0px) * .12));
+      transition: opacity .3s ease-out, transform .35s cubic-bezier(.2,.7,.3,1), visibility .3s;
+    }
+    .reveal .fragment.custom.spot-fly.visible {
+      opacity: 1; visibility: visible; transform: none;
+    }
+    /* Vì spot-boxlabel là phần tử con đầu tiên nên chip bắt đầu từ thứ 2 — good: 2·3·4, junk: 5·6·7 */
+    .spot-chip.spot-fly:nth-child(3), .spot-chip.spot-fly:nth-child(6) { transition-delay: .06s; }
+    .spot-chip.spot-fly:nth-child(4), .spot-chip.spot-fly:nth-child(7) { transition-delay: .12s; }
+    .spot-cap {
+      position: absolute; left: 0; right: 0; bottom: 1.05rem; text-align: center;
+      font-size: 1.3rem; font-weight: 800; margin: 0;
+    }
+    .spot-hint { color: #8A93B2 !important; font-family: 'JetBrains Mono', monospace; font-size: 1rem; }
+    .spot-stage:has(.spot-chip.good.visible) .spot-hint { opacity: 0; transition: opacity .25s ease-out; }
+    .spot-stage:has(.spot-chip.junk.visible) .cap-good { opacity: 0; transition: opacity .25s ease-out; }
+    .spot-cap.fragment { transition: opacity .3s ease-out .15s; }
+
+    /* ========= Vòng lặp Agent hình tròn (S7) ========= */
+    .loopc { position: relative; width: 430px; height: 430px; flex: 0 0 auto; }
+    .loopc svg.loopc-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .loopc-node {
+      position: absolute; transform: translate(-50%, -50%);
+      display: flex; flex-direction: column; align-items: center; gap: .1rem;
+      padding: .5rem .95rem; border-radius: 12px; text-align: center;
+      border: 1px solid rgba(190,200,224,0.45);
+      background: rgba(10,13,26,0.92);
+      font-size: 1.02rem; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 10px 26px -12px rgba(0,0,0,0.7);
+    }
+    .loopc-node .lno {
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 800;
+      color: #B5A1FF !important; letter-spacing: .1em;
+    }
+    .loopc-node.hot { border-color: rgba(255,122,149,0.7); background: rgba(58,16,30,0.94); }
+    .loopc-node.hot .lno { color: #FF94AC !important; }
+    .loopc-center {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font-family: 'JetBrains Mono', monospace; font-size: .95rem; font-weight: 800;
+      color: #E6D9FF !important; white-space: nowrap;
+      padding: .45em 1em; border-radius: 999px;
+      background: rgba(12,16,30,0.9); border: 1px solid rgba(155,130,255,0.55);
+      box-shadow: 0 0 24px rgba(124,92,255,0.35);
+    }
+
+    /* ========= Một dòng bị chôn vùi (S9) ========= */
+    .bury-strip {
+      display: flex; flex-direction: column; gap: .42rem; justify-content: center;
+      padding: 1rem 1.2rem; border-radius: 16px;
+      border: 1px solid rgba(155,130,255,0.35);
+      background: rgba(10,13,26,0.75);
+      min-height: 430px;
+    }
+    .bury-strip .nb {
+      display: block; height: 11px; border-radius: 6px;
+      width: var(--w, 70%);
+      background: rgba(230,236,249,0.14);
+    }
+    .bury-grp { display: flex; flex-direction: column; gap: .42rem; }
+    /* nhóm nhiễu: khi xuất hiện sẽ giãn ra trên/dưới và đẩy dòng cốt lõi chìm đi */
+    .reveal .fragment.custom.bury-in { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s cubic-bezier(.2,.7,.3,1), opacity .3s ease-out; }
+    .reveal .fragment.custom.bury-in.visible { max-height: 140px; opacity: 1; }
+    .bury-key {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .5rem .9rem; border-radius: 10px; white-space: nowrap;
+      border: 1px solid rgba(255,212,107,0.85);
+      background: rgba(70,56,23,0.55);
+      font-size: 1.08rem; font-weight: 800; color: #FFEFC2 !important;
+      box-shadow: 0 0 22px rgba(255,212,107,0.22);
+      transition: opacity .35s ease-out, filter .35s ease-out, box-shadow .35s ease-out;
+    }
+    .bury-strip:has(.bg1.visible) .bury-key { opacity: .72; box-shadow: 0 0 12px rgba(255,212,107,0.12); }
+    .bury-strip:has(.bg2.visible) .bury-key { opacity: .5; }
+    .bury-strip:has(.bury-tag.visible) .bury-key { opacity: .3; filter: blur(0.5px); box-shadow: none; }
+    .bury-tag {
+      align-self: center; margin-top: .1rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
+      color: #FF94AC !important;
+    }
+    .prob-chip {
+      display: flex; align-items: center; gap: .8rem;
+      padding: .6rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(255,122,149,0.4);
+      background: rgba(80,25,45,0.28);
+      font-size: 1.22rem; font-weight: 800; white-space: nowrap;
+    }
+
+    /* ========= Cảnh phân loại (S12) ========= */
+    .triage { display: flex; align-items: stretch; justify-content: center; gap: 1.6rem; }
+    .tri-col { display: flex; flex-direction: column; align-items: center; gap: .55rem; }
+    .tri-col .tri-title {
+      font-family: 'JetBrains Mono', monospace; font-size: .95rem; font-weight: 800;
+      letter-spacing: .1em; color: #9BA6C0 !important; margin: 0;
+    }
+    .tri-queue { justify-content: center; min-width: 21em; }
+    .tri-item {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .5rem 1rem; border-radius: 11px; white-space: nowrap;
+      border: 1px solid rgba(190,200,224,0.4);
+      background: rgba(230,236,249,0.07);
+      font-size: 1.12rem; font-weight: 800;
+      transition: opacity .3s ease-out, transform .35s cubic-bezier(.2,.7,.3,1);
+    }
+    /* mục trong hàng đợi: khi được phân loại sẽ bay sang trái (hộp) hoặc phải (thùng rác) rồi mờ dần */
+    .reveal .fragment.custom.tri-leave.visible.to-box   { opacity: .18; transform: translateX(-40px); }
+    .reveal .fragment.custom.tri-leave.visible.to-trash { opacity: .18; transform: translateX(40px); text-decoration: line-through; }
+    .tri-land {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .34em .85em; border-radius: 9px; white-space: nowrap;
+      font-size: .98rem; font-weight: 800; border: 1px solid;
+      text-shadow: none !important;
+    }
+    .tri-land.ok  { background: rgba(13,61,56,0.9); border-color: rgba(43,234,208,0.75); color: #C5FFF5 !important; }
+    .tri-land.no  { background: rgba(74,26,38,0.85); border-color: rgba(255,122,149,0.6); color: #FFB9C7 !important; text-decoration: line-through; opacity: .85; }
+    .tri-bin { font-size: 3.4rem; line-height: 1; filter: drop-shadow(0 0 18px rgba(255,122,149,0.3)); }
+
+    /* ========= Minh họa Harness (S4b) ========= */
+    .hx-arrow {
+      font-size: 1.9rem; font-weight: 800; color: #5E6680 !important;
+      transition: color .3s ease-out, text-shadow .3s ease-out;
+    }
+    section:has(.hx2.visible) .hx-arrow {
+      color: #5BFFE0 !important; text-shadow: 0 0 18px rgba(43,234,208,0.8);
+    }
+
+    /* ========= Thanh ngân sách (S6) ========= */
+    .budget-bar {
+      display: flex; height: 40px; border-radius: 11px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.28); width: 100%;
+      font-family: 'JetBrains Mono', monospace; font-size: .95rem; font-weight: 800;
+    }
+    .budget-bar .bseg { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .budget-bar .b-fixed { flex: 0 0 13.5%; background: linear-gradient(90deg, rgba(155,130,255,.92), rgba(155,130,255,.7)); color: #0A0620 !important; }
+    .budget-bar .b-work  { flex: 1; background: rgba(43,234,208,0.2); border-left: 2px dashed rgba(43,234,208,0.7); color: #A9FFF0 !important; }
+
+    /* ========= Vẽ đường cong chất lượng (S10) ========= */
+    .curve-draw { stroke-dasharray: 620; stroke-dashoffset: 620; }
+    section.present .curve-draw { animation: curveDraw .8s ease-out .2s forwards; }
+    @keyframes curveDraw { to { stroke-dashoffset: 0; } }
+
+    /* ========= Giải phẫu SKILL.md (S24) =========
+       Toàn bộ tệp hiển thị ngay từ đầu; khi chuyển bước, từng khối
+       được tô sáng để thể hiện trạng thái "đã nạp vào context". */
+    .skmd { display: flex; flex-direction: column; gap: .8rem; }
+    .skmd pre.code { font-size: .98rem; line-height: 1.5; }
+    .sk-front {
+      border-color: rgba(43,234,208,0.85) !important;
+      box-shadow: 0 0 26px rgba(43,234,208,0.22);
+    }
+    .sk-tag {
+      align-self: flex-start;
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800;
+      color: #A9FFF0 !important; padding: .15em .6em;
+      border: 1px solid rgba(43,234,208,0.5); border-radius: 999px;
+      background: rgba(13,61,56,0.6);
+      transition: color .3s ease-out, border-color .3s ease-out, background .3s ease-out;
+    }
+    .sk-tag.dim { color: #9BA6C0 !important; border-color: rgba(190,200,224,0.4); background: rgba(230,236,249,0.06); }
+    .sk-blk {
+      position: relative; display: flex; flex-direction: column; gap: .4rem;
+      transition: opacity .3s ease-out, filter .3s ease-out;
+    }
+    .sk-blk.b-body, .sk-blk.b-sub { opacity: .35; filter: saturate(.4); }
+    .sk-blk::after {
+      content: "→ đã nạp vào context"; position: absolute; top: -0.95em; right: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: .78rem; font-weight: 800;
+      color: #FFEFC2; padding: .12em .6em; border-radius: 999px;
+      background: #463817; border: 1px solid rgba(255,212,107,0.85);
+      opacity: 0; transition: opacity .3s ease-out, transform .3s ease-out;
+      transform: translateY(4px);
+    }
+    .sk-blk.b-front::after {
+      content: "✓ luôn nằm trong context"; opacity: 1; transform: none;
+      color: #C5FFF5; background: #0D3D38; border-color: rgba(43,234,208,0.85);
+    }
+    section:has(.pd2.visible) .sk-blk.b-body,
+    section:has(.pd3.visible) .sk-blk.b-sub { opacity: 1; filter: none; }
+    section:has(.pd2.visible) .sk-blk.b-body::after,
+    section:has(.pd3.visible) .sk-blk.b-sub::after { opacity: 1; transform: none; }
+    section:has(.pd2.visible) .sk-blk.b-body pre.code,
+    section:has(.pd3.visible) .sk-blk.b-sub pre.code {
+      border-color: rgba(255,212,107,0.8);
+      box-shadow: 0 0 22px rgba(255,212,107,0.18);
+    }
+    section:has(.pd2.visible) .sk-blk.b-body .sk-tag,
+    section:has(.pd3.visible) .sk-blk.b-sub .sk-tag {
+      color: #FFEFC2 !important; border-color: rgba(255,212,107,0.7); background: rgba(70,56,23,0.6);
+    }
+
+    /* ========= MCP vs CLI+Skill (S25) ========= */
+    .vs-num {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800;
+      font-size: 1.5rem; text-align: center; white-space: nowrap;
+    }
+
+    /* ========= Hiệu suất token theo ngôn ngữ (S3) — tô màu từng mảnh như tokenizer ========= */
+    .tokcmp {
+      display: flex; flex-direction: column; gap: .55rem;
+      margin: 1.1rem auto 0; max-width: 900px; text-align: left;
+      padding: .95rem 1.3rem; border-radius: 14px;
+      border: 1px solid rgba(155,130,255,0.35);
+      background: rgba(10,13,26,0.6);
+    }
+    .tok-row { display: flex; align-items: center; gap: .9rem; }
+    .tok-lang {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .9rem;
+      color: #B5A1FF !important; width: 2.2em; flex: 0 0 auto;
+    }
+    .tok-str { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; display: flex; flex-wrap: wrap; row-gap: .2rem; }
+    .tok-str .tk { padding: .08em .06em; border-radius: 4px; white-space: pre; text-shadow: none !important; }
+    .tok-str .tk:nth-child(odd)  { background: rgba(124,92,255,0.34); }
+    .tok-str .tk:nth-child(even) { background: rgba(43,234,208,0.30); }
+    .tok-n { margin-left: auto; padding-left: 1rem; font-family: 'JetBrains Mono', monospace; font-weight: 800; white-space: nowrap; }
+
+    /* ========= fallbacks: overview / print / reduced-motion =========
+       Cả .autoshow và .ctx-seg đều gắn hiển thị với animation nên
+       buộc hiển thị trạng thái hoàn chỉnh ở cả ba chế độ. */
+    .reveal.overview .autoshow {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    .reveal.overview .ctx-seg {
+      animation: none !important;
+      transition: none !important;
+      height: var(--h, 0%) !important;
+    }
+    .reveal.overview .slides section {
+      display: block !important;
+      cursor: pointer;
+      outline: 1px solid rgba(181, 161, 255, 0.28);
+      outline-offset: -1px;
+      border-radius: 6px;
+    }
+    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
+    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
+    @media print {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .ctx-seg {
+        animation: none !important;
+        transition: none !important;
+        height: var(--h, 0%) !important;
+      }
+      /* Hiển thị trạng thái hoàn chỉnh cho cả fragment tùy chỉnh */
+      .reveal .fragment.custom {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        max-height: none !important;
+      }
+      .reveal .fragment.custom.tri-leave { opacity: 0 !important; }
+      .sk-blk { opacity: 1 !important; filter: none !important; }
+      .sk-blk::after { opacity: 1 !important; transform: none !important; }
+      .curve-draw { stroke-dashoffset: 0 !important; animation: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .ctx-seg {
+        animation: none !important;
+        transition: none !important;
+        height: var(--h, 0%) !important;
+      }
+      .reveal .fragment { transition: none !important; }
+      .reveal .fragment.custom.spot-fly,
+      .reveal .fragment.custom.bury-in,
+      .reveal .fragment.custom.tri-leave,
+      .sk-blk, .sk-blk::after, .sk-tag,
+      .tri-item, .bury-key, .spot-box, .spot-box::after, .step-hint { transition: none !important; }
+      .curve-draw { stroke-dashoffset: 0; animation: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng được tạo bằng cách đọc thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <div class="chip">SEMINAR · 2026.11 · CONTEXT</div>
+            <h1 style="font-size:4.6rem;">
+              <span class="grad">Context</span> —<br/>
+              Bàn làm việc của<br/>AI Agent
+            </h1>
+            <p style="font-size:1.55rem; margin-top:1.2rem; max-width:560px;">
+              Những gì AI Agent biết chỉ là <em>thứ nằm trong chiếc hộp này</em>.<br/>
+              <span class="muted small">Đặt gì lên bàn và dọn gì đi sẽ quyết định kết quả.</span>
+            </p>
+            <p class="tiny muted" style="margin-top:2rem;">
+              <a href="../intro/">← Vibe Coding là gì?</a> &nbsp;·&nbsp; <a href="../../">Xem toàn bộ chuỗi bài</a>
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <figure class="ctx-box" aria-label="Cửa sổ context đang trống">
+              <div class="ctx-freelabel"><span class="mono">1M tokens</span><span class="sub">CONTEXT WINDOW</span></div>
+            </figure>
+            <p class="ctx-caption">Bàn làm việc của Agent</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Bắt đầu bằng cách chỉ vào chiếc hộp trống — hôm nay chỉ cần nhớ đúng hình chữ nhật này.
+        Đặt câu hỏi: "Bạn đã bao giờ gặp tình huống AI quên điều vừa nói trước đó, hoặc lại lôi ra cách làm đã bỏ chưa?" Ghi nhận một ví dụ từ người giơ tay để nhắc lại ở phần sau.
+        Trang tiếp theo: Thông tin nằm ngoài chiếc hộp sẽ trông như thế nào trong mắt AI?
+      </aside>
+    </section>
+
+    <!-- ============= Tóm tắt 3 phút (chỉ dành cho chế độ cốt lõi — assets/core.js) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Kết luận trước — chỉ cần nhớ 3 dòng này</h2>
+      <p class="tldr-lede">Những gì AI Agent biết chỉ là thứ đang nằm trong "chiếc hộp (context window)". Dù chiếc hộp đã lớn tới 1M, càng chất đầy thì mọi thứ càng mờ đi.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Hộp có lớn hơn, thì trước khi tràn nó đã mờ đi trước</strong><span class="sub">Hộp 1M hiếm khi bị tràn, nhưng ý chính sẽ bị chôn vùi trong nhiễu. Hãy kiểm tra bằng <code>/context</code>, và làm xong một việc thì dọn trống hộp (<code>/compact</code> · <code>/clear</code>).</span></div></li>
+        <li><span class="n">2</span><div><strong>Đưa vào: mục tiêu·tiêu chí hoàn thành·vị trí chính xác; bỏ ra: toàn bộ log dài</strong><span class="sub">Với log, chỉ cần lỗi cuối cùng + một dòng ngữ cảnh là đủ. Một phiên làm việc chỉ cho một nhiệm vụ.</span></div></li>
+        <li><span class="n">3</span><div><strong>Quyết định cần giữ lâu hãy lưu ra tệp — hộp sẽ bị xóa, tệp còn ở lại</strong><span class="sub">Ghi lại vào NOTES.md · PLAN.md để sau khi nén hay xóa trắng vẫn tiếp tục được. Giao các việc tìm kiếm nặng cho Subagent.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng thử ngay</div>
+          <pre>Hãy tóm tắt những gì đã quyết định, việc còn lại và hướng đã bỏ vào NOTES.md.
+Sau đó tự kiểm tra xem chỉ đọc tệp này có đủ để tiếp tục ở một phiên mới không.</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Khi nào nên mở lại bộ slide này</div>
+          <ul>
+            <li>Khi hội thoại càng dài, AI càng hay quên điều đã nói trước đó</li>
+            <li>Khi AI cứ lặp lại cách làm mà bạn đã loại bỏ</li>
+            <li>Khi token và hạn mức sử dụng hao hụt nhanh hơn dự kiến</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 1 · Bản chất của chiếc hộp</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>AI không thể nhìn thấy bên <span class="accent3">ngoài</span> chiếc hộp này</h2>
+        <div class="spot-stage" aria-label="Cảnh chỉ có hộp context phát sáng giữa bóng tối">
+          <div class="spot-ghost g1" style="left:7%; top:13%;"><span>🗂 Phiên trước</span><span class="gx">✕ Không thấy</span></div>
+          <div class="spot-ghost g2" style="left:10%; top:66%;"><span>📁 Tệp chưa đọc</span><span class="gx">✕ Không thấy</span></div>
+          <div class="spot-ghost g3" style="left:76%; top:12%;"><span>💭 Ý định của bạn</span><span class="gx">✕ Không thấy</span></div>
+          <div class="spot-ghost g4" style="left:74%; top:64%;"><span>🌐 Wiki công ty</span><span class="gx">✕ Không thấy</span></div>
+          <div class="spot-box">
+            <div class="spot-boxlabel">CONTEXT WINDOW</div>
+            <span class="spot-chip good fragment custom spot-fly" data-fragment-index="0" style="--fx:-460px; --fy:-130px;">📐 Tài liệu thiết kế</span>
+            <span class="spot-chip good fragment custom spot-fly" data-fragment-index="0" style="--fx:490px; --fy:-170px;">💻 Code hiện tại</span>
+            <span class="spot-chip good fragment custom spot-fly" data-fragment-index="0" style="--fx:-430px; --fy:150px;">🧨 Error log</span>
+            <span class="spot-chip junk fragment custom spot-fly" data-fragment-index="1" style="--fx:480px; --fy:170px; --fr:12deg;">🗞 Tài liệu cũ</span>
+            <span class="spot-chip junk fragment custom spot-fly" data-fragment-index="1" style="--fx:-470px; --fy:190px; --fr:-10deg;">💬 Hội thoại lạc đề</span>
+            <span class="spot-chip junk fragment custom spot-fly" data-fragment-index="1" style="--fx:440px; --fy:-150px; --fr:8deg;">📜 Log trùng lặp</span>
+          </div>
+          <p class="spot-cap spot-hint">Những thứ ngoài chiếc hộp đều vô hình với AI</p>
+          <p class="spot-cap cap-good fragment" data-fragment-index="0"><span class="accent2">✅ Chỉ đưa thứ cần thiết vào — AI làm việc thông minh</span></p>
+          <p class="spot-cap fragment" data-fragment-index="1"><span class="accent3">❌ Lẫn nhiễu vào — mô hình tốt cũng bối rối</span></p>
+        </div>
+        <p class="center" style="font-size:1.4rem; margin:.8rem 0 0;">Thông tin không có trong hộp = <strong class="accent4">không tồn tại trên đời</strong></p>
+        <aside class="notes">
+          [→ lần 1] Tài liệu thiết kế, code hiện tại, error log đi vào hộp — lúc này Agent làm việc rất thông minh.
+          [→ lần 2] Tài liệu cũ, hội thoại lạc đề, log trùng lặp lẫn vào làm hộp vẩn đục — mô hình tốt đến mấy cũng lúng túng.
+          Những dòng chữ mờ xung quanh (phiên trước, tệp chưa đọc, ý định của bạn, wiki công ty) chừng nào chưa vào hộp thì với mô hình đều không tồn tại.
+          Câu chốt: "Trước khi trau chuốt Prompt thật đẹp, việc quan trọng hơn là quyết định sẽ đặt gì vào trong hộp."
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Effective context engineering</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 3. Ngân sách cố định ============= -->
+    <section>
+      <div class="vfill center">
+        <div class="chip">CH 1 · Bản chất của chiếc hộp</div>
+        <h2>Kích thước hộp là 1M token — lớn nhưng có giới hạn cố định</h2>
+        <div class="big grad" style="margin:.3rem 0 .3rem;">1M</div>
+        <p style="margin:0 0 .9rem;"><strong class="accent2">Token</strong> = mảnh nhỏ mà AI tách ra để đọc văn bản <span class="muted small">(1K = 1 nghìn · 1M = 1 triệu)</span></p>
+        <div class="grid-3" style="text-align:left;">
+          <div class="card autoshow zoom-in">
+            <h3>📖 Cỡ vài cuốn sách</h3>
+            <p>Đủ chứa trọn vẹn nhiều cuốn sách dày — tính theo các mô hình Claude mới nhất</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>📄 Hàng chục nghìn dòng code</h3>
+            <p>Đủ chứa gần như toàn bộ một dự án quy mô vừa</p>
+          </div>
+          <div class="card bad autoshow zoom-in">
+            <h3>⚠️ Chưa tràn đã mờ</h3>
+            <p>Vấn đề không phải kích thước mà là <strong>lượng chất đống</strong> — nhét vừa không có nghĩa là AI đọc rõ hết</p>
+          </div>
+        </div>
+        <div class="tokcmp autoshow fade-up">
+          <div class="tok-row">
+            <span class="tok-lang">EN</span>
+            <span class="tok-str"><span class="tk">Fix</span><span class="tk"> the</span><span class="tk"> login</span><span class="tk"> bug</span><span class="tk"> and</span><span class="tk"> run</span><span class="tk"> the</span><span class="tk"> tests</span><span class="tk">.</span></span>
+            <b class="tok-n accent2">9 tok</b>
+          </div>
+          <div class="tok-row">
+            <span class="tok-lang">VI</span>
+            <span class="tok-str"><span class="tk">Sửa</span><span class="tk"> lỗi</span><span class="tk"> đăng</span><span class="tk"> nhập</span><span class="tk"> và</span><span class="tk"> chạy</span><span class="tk"> các</span><span class="tk"> bài</span><span class="tk"> kiểm</span><span class="tk"> thử</span><span class="tk">.</span></span>
+            <b class="tok-n accent3">~18 tok</b>
+          </div>
+          <p class="small" style="margin:.25rem 0 0;">Cùng một nghĩa nhưng <strong class="accent3">tiếng Việt tốn gấp khoảng 1,5–2 lần</strong> số token so với tiếng Anh — nên <strong>dung lượng cảm nhận</strong> cũng giảm tương ứng.</p>
+        </div>
+        <p class="tiny muted" style="margin-top:.9rem;">※ Các con số trong bộ slide này là <em>ước lượng</em> để dễ hình dung. Tùy mô hình, công cụ và gói cước mà khác nhau — hãy dùng <code>/context</code> để xem trực tiếp hộp của bạn.</p>
+        <aside class="notes">
+          Chốt rõ khái niệm token và đơn vị K, M ở đây vì mọi con số phía sau đều dùng đơn vị này. Trong ví dụ bên dưới, mỗi mảnh tô màu là một token.
+          Tokenizer được huấn luyện chủ yếu trên văn bản tiếng Anh nên hiệu suất theo ngôn ngữ chênh lệch khá lớn.
+          Cùng một câu nhưng tiếng Việt (hay tiếng Hàn) tốn khoảng 1,5–2 lần token so với tiếng Anh, một số chữ viết khác (tiếng Myanmar, Armenia...) còn chênh tới 10 lần (Yennie Jun, 2023).
+          Vì vậy cùng hộp 1M nhưng nếu chủ yếu là tài liệu tiếng Việt thì dung lượng sử dụng thực tế sẽ nhỏ hơn.
+          Kích thước hộp tùy thuộc mô hình và gói (có trường hợp là 200K). Rất nên để khán giả gõ thử /context ngay.
+          Nếu có người hỏi: hướng dẫn chung dài được nạp mọi phiên nếu viết bằng tiếng Anh sẽ tiết kiệm token hơn, nhưng ưu tiên hàng đầu vẫn là ngôn ngữ mà đội ngũ dễ đọc và dễ sửa.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Claude Code Docs · Cửa sổ Context</a>
+          <a href="https://www.artfish.ai/p/all-languages-are-not-created-tokenized" target="_blank" rel="noopener">Yennie Jun · Chênh lệch token giữa các ngôn ngữ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 4. Giải phẫu chiếc hộp ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 1 · Bản chất của chiếc hộp</div>
+        <h2>Thứ chiếm nhiều chỗ nhất trong hộp là <span class="accent3">tệp &amp; kết quả công cụ</span></h2>
+        <div class="row" style="align-items:center; gap:2.6rem; margin-top:.4rem;">
+          <figure class="ctx-box ctx-anim" aria-label="Các thành phần cấu tạo Context">
+            <div class="ctx-freelabel"><span class="ctx-counter mono">92K</span><span class="mono"> / 1M</span></div>
+            <div class="ctx-seg seg-sys"  style="--h:2.4%"></div>
+            <div class="ctx-seg seg-mem"  style="--h:.4%"></div>
+            <div class="ctx-seg seg-conv" style="--h:2%"></div>
+            <div class="ctx-seg seg-tool" style="--h:3.6%"></div>
+            <div class="ctx-seg seg-plan" style="--h:.8%"></div>
+          </figure>
+          <div class="ctx-legend" style="flex:1; max-width:640px;">
+            <div class="tiny muted">Phóng to riêng phần 92K đang tích lũy</div>
+            <div class="budget-bar" role="img" aria-label="Cấu phần của 92K đã tích lũy: hệ thống và công cụ 24K, chỉ dẫn 4K, hội thoại 20K, tệp và kết quả công cụ 36K, kế hoạch trung gian 8K" style="margin:0 0 .5rem;">
+              <div class="bseg seg-sys" style="flex:24 0 0;">24K</div>
+              <div class="bseg seg-mem" style="flex:4 0 0;"></div>
+              <div class="bseg seg-conv" style="flex:20 0 0;">20K</div>
+              <div class="bseg seg-tool" style="flex:36 0 0;">Tệp · kết quả công cụ 36K</div>
+              <div class="bseg seg-plan" style="flex:8 0 0;"></div>
+            </div>
+            <div class="lg-row"><i class="sw sw-sys"></i>Chỉ dẫn hệ thống · định nghĩa công cụ <span class="tiny mono">(Claude Code tự động nạp)</span><b class="mono">~24K</b></div>
+            <div class="lg-row"><i class="sw sw-mem"></i>Chỉ dẫn dự án · bộ nhớ <span class="tiny mono">(CLAUDE.md, v.v.)</span><b class="mono">~4K</b></div>
+            <div class="lg-row"><i class="sw sw-conv"></i>Yêu cầu của bạn + lịch sử hội thoại<b class="mono">~20K</b></div>
+            <div class="lg-row"><i class="sw sw-tool"></i>Tìm kiếm · tệp · kết quả công cụ <span class="tiny mono">(code · log · test)</span><b class="mono">~36K</b></div>
+            <div class="lg-row"><i class="sw sw-plan"></i>Kế hoạch trung gian của Agent <span class="tiny mono">(việc cần làm · nhận định)</span><b class="mono">~8K</b></div>
+            <div class="lg-row"><i class="sw sw-free"></i>Không gian còn trống<b class="mono">~908K</b></div>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.3rem; font-size:1.3rem;">
+          Ở <strong>mỗi lượt</strong>, Agent đều <strong>đọc lại toàn bộ chiếc hộp này</strong> rồi mới quyết định bước tiếp theo.
+        </div>
+        <aside class="notes">
+          Cấu tạo bên trong hộp từ dưới lên: chỉ dẫn hệ thống & định nghĩa công cụ (do công cụ như Claude Code tự đưa vào), chỉ dẫn dự án, yêu cầu & hội thoại, tệp & kết quả công cụ, kế hoạch trung gian, không gian trống.
+          Ví dụ ảnh chụp giữa phiên làm việc 92K/1M — khối lớn nhất là tệp & kết quả công cụ (36K). Trong hộp 1M nó vẫn chỉ là một lớp mỏng nhưng Agent phải đọc lại toàn bộ ở mỗi lượt.
+          Hộp bên trái là toàn bộ 1M, thanh bên phải phóng to riêng 92K đã dùng. Chỉ cần nhấn mạnh rằng phần màu hồng là rộng nhất.
+          Tiếp theo: Vậy trước khi bắt đầu trò chuyện, hộp có trống hoàn toàn không? CH 2 sẽ lấp đầy từ con số 0.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Claude Code Docs · Mô phỏng cửa sổ Context</a>
+          <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Effective context engineering</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 4b. Bản chất của 'System' = Harness ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 1 · Bản chất của chiếc hộp</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Ô 'System' do <span class="grad">Harness</span> điền vào</h2>
+        <div class="grid-2" style="align-items:center; margin-top:.4rem;">
+          <div class="stack" style="gap:.75rem;">
+            <div class="harness-box autoshow zoom-in">
+              <span class="harness-tag">VD: Claude Code = Harness</span>
+              <div class="row" style="gap:1.2rem; align-items:center; justify-content:center;">
+                <div class="model-orb">🧠<span>Mô hình<br/>Claude</span></div>
+                <span class="hx-arrow">⇄</span>
+                <figure class="ctx-box mini" id="harnessBox" data-ctx-start='{"sys":"0%","conv":"0%","tool":"0%","plan":"0%"}' aria-label="Cửa sổ context do Harness quản lý">
+                  <div class="ctx-freelabel"><span class="mono">context</span></div>
+                  <div class="ctx-seg seg-sys" style="--h:24%"><span class="ctx-lab">System</span></div>
+                  <div class="ctx-seg seg-conv" style="--h:1.5%"></div>
+                  <div class="ctx-seg seg-tool" style="--h:4%"></div>
+                  <div class="ctx-seg seg-plan" style="--h:8%"></div>
+                </figure>
+              </div>
+              <p class="tiny" style="margin:0; color:#E6D9FF !important;">Khi cài 'Claude Code' — thứ bạn cài chính là <strong>chương trình bao bọc</strong> lấy mô hình Claude</p>
+            </div>
+            <div class="row autoshow fade-up" style="gap:.5rem; flex-wrap:wrap; justify-content:center; align-items:center;">
+              <span class="tiny mono muted">Cùng cấu trúc ▸</span>
+              <span class="pill">Codex × GPT</span>
+              <span class="pill">Antigravity CLI × Gemini</span>
+              <span class="pill">opencode × Mô hình tự chọn</span>
+            </div>
+          </div>
+          <div class="stack" style="gap:.7rem;">
+            <p class="autoshow fade-up" style="font-size:1.26rem;">Thứ ta cài đặt không phải mô hình, mà là chương trình bao bọc mô hình gọi là <strong class="accent4">Harness</strong>. Ba việc Harness làm:</p>
+            <ul class="sim-list">
+              <li class="sim-line fragment hx1" data-ctx-target="#harnessBox" data-ctx='{"sys":"24%"}'><span>🖊 <strong>Tự động nạp</strong> System Prompt · định nghĩa công cụ</span><span class="tok mono accent">Nạp</span></li>
+              <li class="sim-line fragment hx2" data-ctx-target="#harnessBox" data-ctx='{"tool":"14%","conv":"5%"}'><span>🔧 <strong>Thực thi</strong> công cụ mô hình yêu cầu và thêm kết quả vào</span><span class="tok mono accent3">Chạy</span></li>
+              <li class="sim-line fragment hx3" data-ctx-target="#harnessBox" data-ctx='{"tool":"4%","conv":"1.5%","plan":"8%"}'><span>🗜 Khi hộp đầy sẽ <strong>tự động nén</strong> — thay bằng bản tóm tắt</span><span class="tok mono accent2">Nén</span></li>
+            </ul>
+            <p class="fragment" style="font-size:1.26rem; margin-top:.3rem;">Cùng mô hình + khác Harness = <strong class="accent2">Agent khác hẳn</strong></p>
+          </div>
+        </div>
+        <aside class="notes">
+          Giải thích bằng một ví dụ cụ thể: 'Claude Code' mà bạn cài không phải bản thân mô hình Claude, mà là chương trình (Harness) bao bọc Claude và quản lý hộp context.
+          Cùng cấu trúc đó: Codex bọc GPT, Antigravity CLI (kế nhiệm Gemini CLI 2026.05) bọc Gemini, opencode bọc mô hình người dùng chọn.
+          Phần màu tím (System) ở trang trước chính là phần Harness tự động điền vào mỗi phiên.
+          Vai trò của Harness với Context: (1) tự nạp System Prompt và định nghĩa công cụ vào hộp, (2) thực thi thật các công cụ mà mô hình gọi rồi đưa kết quả vào hộp,
+          (3) quản lý context như tự động nén khi đầy, nạp CLAUDE.md.
+          (Mở rộng nếu có câu hỏi: ngoài Context, Harness còn đảm nhận xác nhận quyền và sandbox an toàn.)
+          Cùng một mô hình nhưng khác Harness sẽ làm việc khác nhau — đó là lý do Claude Code, Codex, Antigravity CLI và opencode mang lại trải nghiệm khác nhau.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">Claude Code Docs · How Claude Code works</a>
+          <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Effective context engineering</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 5. Thứ bậc ưu tiên ============= -->
+    <section data-depth="extra" style="--fit: 1.16">
+      <div class="vfill">
+        <div class="chip">CH 1 · Bản chất của chiếc hộp</div>
+        <h2>Thông tin có <span class="grad">thứ tự ưu tiên</span>, còn thông tin cũ sẽ gây nhiễu loạn</h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <div class="ladder">
+            <div class="rung autoshow fade-left"><span class="no">1</span>Quy tắc hệ thống<span class="w">Tiêu chuẩn tuyệt đối</span></div>
+            <div class="rung autoshow fade-left"><span class="no">2</span>Quy tắc nhà phát triển · công cụ · bảo mật<span class="w">Ràng buộc mạnh</span></div>
+            <div class="rung autoshow fade-left"><span class="no">3</span>Chỉ dẫn dự án<span class="w">CLAUDE.md, v.v.</span></div>
+            <div class="rung autoshow fade-left"><span class="no">4</span>Yêu cầu của người dùng<span class="w">Việc cần làm ngay</span></div>
+            <div class="rung autoshow fade-left"><span class="no">5</span>Tệp · tài liệu liên quan công việc hiện tại<span class="w">Căn cứ</span></div>
+            <div class="rung autoshow fade-left"><span class="no">6</span>Kết quả chạy · log<span class="w">Bằng chứng</span></div>
+            <div class="rung autoshow fade-left"><span class="no">7</span>Tóm tắt hội thoại trước đó<span class="w">Bối cảnh</span></div>
+          </div>
+          <div class="stack" style="gap:1rem;">
+            <div class="card autoshow fade-right">
+              <h3>Nếu xung đột thì sao?</h3>
+              <p><span class="pill amber">Chỉ dẫn</span> "Không sửa code nếu không có test"</p>
+              <p><span class="pill pink">Yêu cầu</span> "Cứ sửa nhanh giúp tôi đi"</p>
+              <p style="margin-top:.8rem;">→ Thường chỉ dẫn sẽ thắng: Agent sẽ <strong class="accent2">"sửa xong và chạy cả test"</strong>.</p>
+            </div>
+            <div class="card bad autoshow fade-right">
+              <h3>Khi thông tin cũ vẫn còn nằm lại</h3>
+              <p><span class="mono">Quyết định cũ:</span> xuất ra Excel · <span class="mono">Quyết định mới:</span> xuất ra trang web</p>
+              <p>Nếu cả hai cùng nằm trong hộp, Agent sẽ <strong class="accent3">phân vân không biết theo bên nào.</strong></p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Thông tin trong hộp có thứ tự ưu tiên: quy tắc hệ thống > quy tắc nhà phát triển & bảo mật > chỉ dẫn dự án > yêu cầu người dùng > tệp liên quan > log thực thi > tóm tắt cũ.
+          Khi chỉ dẫn và yêu cầu xung đột, Agent tốt sẽ tuân theo chỉ dẫn cấp cao hơn — "không sửa nếu thiếu test" thắng "cứ sửa nhanh đi".
+          Vấn đề xảy ra khi hai thông tin ngang trọng lượng mâu thuẫn nhau. Nếu quyết định đã hủy vẫn còn trong hộp, mô hình sẽ dao động — nên dọn thông tin cũ rất quan trọng.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 6. Chiếm sẵn 27K ngay từ đầu ============= -->
+    <section>
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 2 · Chiếc hộp đầy lên như thế nào</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Chưa kịp chào câu đầu đã chiếm sẵn <span class="accent">27K</span></h2>
+        <div class="grid-2" style="margin-top:.4rem;">
+          <div style="display:flex; justify-content:center;">
+            <figure class="ctx-box" id="startBox" data-ctx-start='{"sys":"0%","mem":"0%"}' data-tokens-start="0" aria-label="Context tại thời điểm bắt đầu phiên">
+              <div class="ctx-freelabel"><span class="ctx-counter mono" data-count="27">27</span><span class="mono">K / 1M</span><span class="sub">Ngay khi mở phiên</span></div>
+              <div class="ctx-seg seg-sys" style="--h:2.4%"></div>
+              <div class="ctx-seg seg-mem" style="--h:.3%"></div>
+            </figure>
+          </div>
+          <div class="stack" style="gap:.8rem;">
+            <ul class="sim-list">
+              <li class="sim-line"><span>🔌 Bắt đầu phiên — hộp đang trống</span><span class="tok mono muted">0K</span></li>
+              <li class="sim-line fragment" data-ctx-target="#startBox" data-ctx='{"sys":".3%"}' data-ctx-tokens="3"><span>🖊 Nạp System Prompt</span><span class="tok mono accent">+3K</span></li>
+              <li class="sim-line fragment" data-ctx-target="#startBox" data-ctx='{"sys":"2.4%"}' data-ctx-tokens="24"><span>🧰 Hàng chục định nghĩa công cụ — tên·mô tả·cách dùng</span><span class="tok mono accent">+21K</span></li>
+              <li class="sim-line fragment" data-ctx-target="#startBox" data-ctx='{"mem":".3%"}' data-ctx-tokens="27"><span>📝 CLAUDE.md · bộ nhớ — <strong>tự động nạp mỗi phiên</strong></span><span class="tok mono accent4">+3K</span></li>
+            </ul>
+            <div class="fragment">
+              <div class="budget-bar" role="img" aria-label="27K thường trực trong 1M — chỉ khoảng 3% hộp">
+                <div class="bseg b-fixed" style="flex-basis:3%;"></div>
+                <div class="bseg b-work">◀ Thường trực 27K — chỉ 3% của 1M. Tưởng nhỏ nhưng</div>
+              </div>
+              <p style="font-size:1.28rem; margin:.7rem 0 0;">Mỗi chữ ở đây là <strong class="accent4">chi phí thường trực</strong> bị đọc lại <em>mỗi lượt</em> — càng dài càng chậm, càng tốn, và ý chính càng dễ bị chìm.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          [→ ba lần] Khoảng 3K System Prompt + khoảng 21K định nghĩa công cụ + khoảng 3K CLAUDE.md & bộ nhớ được tự động đưa vào ngay khi mở phiên (ước lượng).
+          Mọi chữ đặt trong vùng này đều là chi phí thường trực bị đọc lại mỗi lượt nên chỉ dẫn dự án phải ngắn gọn.
+          Trong hộp 1M, 27K chỉ là 3% nên dễ thấy "còn rộng lắm". Nhưng chi phí thường trực không ăn vào không gian mà ăn vào tốc độ, chi phí và sự tập trung của từng lượt — CLAUDE.md càng dài, quy tắc quan trọng thật sự càng bị chôn vùi.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Claude Code Docs · Những gì được nạp khi mở phiên</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 7. Vòng lặp Agent ============= -->
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 2 · Chiếc hộp đầy lên như thế nào</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Mỗi vòng lặp, Agent lại <span class="grad">để kết quả vào trong hộp</span></h2>
+        <div class="row" style="align-items:center; justify-content:center; gap:2rem; margin-top:.4rem;">
+          <div class="loopc" aria-label="Vòng lặp Agent: hiểu mục tiêu, kiểm tra thông tin cần thiết, gọi công cụ, thêm kết quả vào hộp, kiểm chứng và tóm tắt lặp lại tuần hoàn">
+            <svg class="loopc-ring" viewBox="0 0 430 430" aria-hidden="true">
+              <circle cx="215" cy="215" r="158" fill="none" stroke="rgba(155,130,255,0.4)" stroke-width="2.5" stroke-dasharray="7 9"/>
+              <path id="loopcPath" d="M 215 57 A 158 158 0 1 1 214.99 57" fill="none" stroke="none"/>
+            </svg>
+            <div class="loopc-node" style="left:215px; top:57px;"><span class="lno">STEP 1</span>🎯 Hiểu mục tiêu</div>
+            <div class="loopc-node" style="left:365px; top:166px;"><span class="lno">STEP 2</span>🔍 Xác định thông tin cần</div>
+            <div class="loopc-node hot" style="left:308px; top:343px;"><span class="lno">STEP 3</span>🔧 Gọi công cụ</div>
+            <div class="loopc-node hot" style="left:122px; top:343px;"><span class="lno">STEP 4</span>📥 Thêm kết quả vào hộp</div>
+            <div class="loopc-node" style="left:65px; top:166px;"><span class="lno">STEP 5</span>✅ Kiểm chứng · tóm tắt ↺</div>
+            <div class="loopc-center">AGENT LOOP ↺</div>
+          </div>
+          <div class="stack" style="gap:.9rem; flex:1; max-width:620px;">
+            <p class="tiny muted" style="margin:0;">Việc đã làm → Thứ còn lại trong hộp</p>
+            <ul class="sim-list">
+              <li class="sim-line fragment"><span>↺ Vòng 1 — Đọc tệp liên quan</span><span class="tok accent3">Nội dung tệp</span></li>
+              <li class="sim-line fragment"><span>↺ Vòng 2 — Chạy test</span><span class="tok accent3">Log thực thi</span></li>
+              <li class="sim-line fragment"><span>↺ Vòng 3 — Sửa và kiểm tra lại</span><span class="tok accent2">Nội dung sửa · kết quả xác nhận</span></li>
+            </ul>
+            <p class="fragment" style="font-size:1.28rem; margin:0;">Agent không đọc sẵn mọi tệp, mà chỉ <strong class="accent2">lấy đúng thứ cần vào đúng lúc</strong>. Bù lại, thứ đã lấy vào sẽ ở lại trong hộp.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Agent không đọc hết mọi tệp ngay từ đầu. Hiểu mục tiêu → xác định thông tin cần → gọi công cụ → thêm kết quả vào Context (điểm làm hộp đầy lên) → kiểm chứng & tóm tắt rồi quay lại đầu.
+          [→ ba lần] Chỉ nhìn xem mỗi vòng để lại thứ gì trong hộp. [→ thêm một lần] Nhấn mạnh rằng thứ đã lấy vào không tự biến mất.
+          Thực tế nó tích lũy bao nhiêu sẽ xem bằng con số ở trang sau khi sửa một lỗi cụ thể.
+          Một môi trường tốt không phải là "nhồi sẵn mọi tài liệu", mà là môi trường giúp Agent gọi đúng tài liệu cần thiết vào đúng thời điểm.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 8. Mô phỏng ============= -->
+    <section style="--fit: 1.06">
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 2 · Chiếc hộp đầy lên như thế nào</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Phiên sửa 1 lỗi — tích lũy 166K nhưng <span class="accent3">cốt lõi chỉ vài dòng</span></h2>
+        <div class="row" style="align-items:center; gap:2.4rem; margin-top:.4rem;">
+          <ul class="sim-list" style="flex:1;">
+            <li class="sim-line"><span>💬 Bắt đầu phiên — System + công cụ + CLAUDE.md</span><span class="tok mono accent">27K</span></li>
+            <li class="sim-line fragment" data-ctx-target="#simBox" data-ctx='{"conv":".4%"}' data-ctx-tokens="31"><span>🙋 "Sửa lỗi đăng nhập giúp tôi" + lập kế hoạch</span><span class="tok mono accent2">+4K</span></li>
+            <li class="sim-line fragment" data-ctx-target="#simBox" data-ctx='{"tool":"3.5%"}' data-ctx-tokens="66"><span>📂 Đọc auth.py · login_service.py · test_auth.py</span><span class="tok mono accent3">+35K</span></li>
+            <li class="sim-line fragment" data-ctx-target="#simBox" data-ctx='{"conv":"1%","tool":"4.7%"}' data-ctx-tokens="84"><span>✏️ Phán đoán nguyên nhân · sửa code · xuất diff</span><span class="tok mono accent3">+18K</span></li>
+            <li class="sim-line fragment" data-ctx-target="#simBox" data-ctx='{"tool":"8.7%"}' data-ctx-tokens="124"><span>🧪 Chạy test — nguyên cả log dài lê thê</span><span class="tok mono accent3">+40K</span></li>
+            <li class="sim-line fragment" data-ctx-target="#simBox" data-ctx='{"conv":"4%","plan":"1.2%"}' data-ctx-tokens="166"><span>🔁 Sửa đi sửa lại ×6 lượt + nhận định trung gian</span><span class="tok mono accent2">+42K</span></li>
+            <li class="fragment" style="list-style:none;"><div class="quote" style="font-size:1.3rem;">Hộp mới dùng có <strong class="accent2">17%</strong> — nhưng trong 166K đó, thứ đang cần chỉ là <strong class="danger">vài dòng</strong>.<br/><span class="small">Đáng lo hơn việc tràn hộp là nỗi lo <strong>bị chôn vùi</strong>.</span></div></li>
+          </ul>
+          <figure class="ctx-box" id="simBox" aria-label="Context đầy dần lên trong quá trình làm việc"
+                  data-ctx-start='{"conv":"0%","tool":"0%","plan":"0%"}' data-tokens-start="27">
+            <div class="ctx-freelabel"><span class="ctx-counter mono" data-count="166">166</span><span class="mono">K / 1M</span></div>
+            <div class="ctx-seg seg-sys"  style="--h:2.4%"></div>
+            <div class="ctx-seg seg-mem"  style="--h:.3%"></div>
+            <div class="ctx-seg seg-conv" style="--h:4%"></div>
+            <div class="ctx-seg seg-tool" style="--h:8.7%"><span class="ctx-lab">Tệp · Log</span></div>
+            <div class="ctx-seg seg-plan" style="--h:1.2%"></div>
+            <div class="ctx-limit" data-label="auto-compact ~80%"></div>
+          </figure>
+        </div>
+        <aside class="notes">
+          Các con số là ví dụ để hình dung. [→ năm lần + kết luận] Một phiên sửa 1 lỗi rất bình thường: bắt đầu 27K → đọc 3 tệp +35K → sửa & diff +18K → nguyên log test +40K → trao đổi sửa lại 6 lượt +42K = 166K. Nếu là hộp 200K thì đã 83% sát ngưỡng, còn hộp 1M thì mới 17% nên chưa tràn. Chính vì vậy càng nguy hiểm — nó tích tụ âm thầm không cảnh báo, trong khi chất lượng giảm dần (trang sau).
+          Thứ ngốn nhiều nhất là log test dài dòng và các lượt sửa đi sửa lại.
+          Tại thời điểm này trong hộp trộn lẫn "thông tin vẫn cần" và "thông tin đã xong việc" (tìm kiếm ban đầu, thử nghiệm thất bại, log test đã pass) — dẫn sang vấn đề ở trang sau.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 9. 5 vấn đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 2 · Chiếc hộp đầy lên như thế nào</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Càng kéo dài, <span class="accent3">một dòng cốt lõi càng dễ bị chôn vùi</span></h2>
+        <div class="grid-2" style="margin-top:.4rem; align-items:center;">
+          <div class="bury-strip" aria-label="Cảnh một dòng cốt lõi dần bị chôn vùi trong nhiễu khi context dài ra">
+            <span class="nb" style="--w:82%"></span>
+            <span class="nb" style="--w:63%"></span>
+            <div class="bury-grp bg1 fragment custom bury-in" data-fragment-index="0">
+              <span class="nb" style="--w:91%"></span>
+              <span class="nb" style="--w:74%"></span>
+              <span class="nb" style="--w:86%"></span>
+              <span class="nb" style="--w:58%"></span>
+            </div>
+            <div class="bury-key">🔑 "Thời hạn token phải tính theo chuẩn UTC"</div>
+            <div class="bury-grp bg2 fragment custom bury-in" data-fragment-index="1">
+              <span class="nb" style="--w:88%"></span>
+              <span class="nb" style="--w:69%"></span>
+              <span class="nb" style="--w:94%"></span>
+              <span class="nb" style="--w:52%"></span>
+            </div>
+            <div class="bury-grp bg3 fragment custom bury-in" data-fragment-index="2">
+              <span class="nb" style="--w:77%"></span>
+              <span class="nb" style="--w:90%"></span>
+              <span class="nb" style="--w:61%"></span>
+            </div>
+            <span class="nb" style="--w:70%"></span>
+            <div class="bury-tag fragment" data-fragment-index="3">↑ Ý chính kẹt ở giữa là thứ bị bỏ sót đầu tiên (lost in the middle)</div>
+          </div>
+          <div class="stack" style="gap:.6rem;">
+            <div class="prob-chip fragment" data-fragment-index="0">🎯 Bị nhiễu kéo mất sự tập trung</div>
+            <div class="prob-chip fragment" data-fragment-index="1">🧟 Làm lại theo quyết định đã bỏ<span class="tiny muted">— Excel hay trang web?</span></div>
+            <div class="prob-chip fragment" data-fragment-index="2">💸 Chậm hơn và tốn kém hơn</div>
+            <div class="prob-chip fragment" data-fragment-index="3">📉 Phán đoán trở nên mờ nhạt</div>
+            <div class="prob-chip fragment" data-fragment-index="4">🔁 Đọc đi đọc lại cùng một tệp</div>
+            <div class="quote fragment" data-fragment-index="4" style="margin-top:.5rem; font-size:1.24rem;">
+              Không phải càng nhiều càng tốt, mà là <strong class="accent2">chỉ giữ thứ cần lúc này.</strong>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          5 vấn đề nảy sinh khi Context ngày càng dài:
+          (1) Phân tán sự chú ý — bị kéo về phía thông tin cũ hoặc log phụ thay vì yêu cầu quan trọng.
+          (2) Bám theo tiền đề cũ — tiếp tục tham chiếu quyết định đã đổi, hướng đã hủy.
+          (3) Tăng chi phí — nhiều token khiến phản hồi chậm hơn và tốn tiền hơn.
+          (4) Giảm độ chính xác — thông tin rìa nhiều hơn tệp cốt lõi làm phán đoán thiếu sắc bén.
+          (5) Lãng phí gọi công cụ — dò tìm lại thứ đã biết và đọc lặp cùng một tệp.
+          Cách dẫn: mỗi lần nhấn →, các thanh nhiễu màu xám bên trái chất thêm và dòng cốt lõi màu vàng mờ dần đi. Bên phải từng vấn đề lần lượt hiện ra.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Chroma · Context Rot</a>
+          <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu et al. · Lost in the Middle</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 10. Khi đầy hộp ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 2 · Chiếc hộp đầy lên như thế nào</div>
+        <h2>Chất lượng đã giảm <span class="accent3">rất lâu trước khi</span> hộp đầy</h2>
+        <div class="row" style="align-items:center; gap:2.6rem; margin-top:.4rem;">
+          <div style="flex:1 1 0;">
+            <svg class="autoshow fade-up" viewBox="0 0 420 150" style="width:100%;" role="img" aria-label="Biểu đồ khái niệm cho thấy chất lượng phản hồi giảm dần khi mức dùng context tăng lên">
+              <line x1="30" y1="10" x2="30" y2="120" stroke="#8A93B2" stroke-width="1.5"/>
+              <line x1="30" y1="120" x2="405" y2="120" stroke="#8A93B2" stroke-width="1.5"/>
+              <path class="curve-draw" d="M 30 25 C 140 27, 200 32, 260 55 S 370 108, 400 115" fill="none" stroke="#FF7A95" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="235" y1="20" x2="235" y2="120" stroke="#FFD46B" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="240" y="32" font-size="12" fill="#FFE08A" font-family="JetBrains Mono">Rất lâu trước vạch giới hạn</text>
+              <text x="36" y="20" font-size="12" fill="#E6D9FF" font-family="JetBrains Mono">Chất lượng phản hồi</text>
+              <text x="285" y="138" font-size="12" fill="#E6D9FF" font-family="JetBrains Mono">Mức dùng context →</text>
+            </svg>
+            <p class="tiny muted center" style="margin:.3rem 0 0;">Đây là hình minh họa khái niệm, không phải số liệu đo đạc.</p>
+          </div>
+          <div class="stack" style="gap:1rem; flex:1 1 0;">
+            <div class="card bad autoshow fade-up">
+              <h3>① Trước hết — chất lượng bị mờ đi</h3>
+              <p><strong class="accent3">Context rot</strong> (mục rữa ngữ cảnh). Dù còn chỗ trống, AI vẫn bỏ sót thông tin nằm ở giữa. Với hộp 1M, bạn sẽ gặp hiện tượng này trước khi gặp nén tự động.</p>
+            </div>
+            <div class="card autoshow fade-up">
+              <h3>② Đi tới tận cùng — tự động nén</h3>
+              <p>Hội thoại cũ bị <em>thay bằng bản tóm tắt</em>, khiến quyết định chi tiết, lý do và ngoại lệ biến mất.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Hộp 1M nếu chạm vạch giới hạn cũng sẽ tự động nén và thay hội thoại cũ bằng bản tóm tắt. Nhưng với 1M, phải dồn nhiều công việc cả ngày vào một phiên mới chạm vạch đó — trước lúc ấy chất lượng đã tụt từ lâu.
+          Tóm tắt là nén có mất mát nên quyết định chi tiết, lý do, ngoại lệ sẽ biến mất — đến lúc nói "nãy tôi dặn rồi mà" cũng vô ích.
+          Và ngay cả trước khi đầy, chất lượng đã xấu đi (context rot): bỏ sót thông tin ở giữa (lost in the middle), chỉ dẫn cũ bị lấn át bởi nhiễu mới nhất.
+          Nhắc khán giả rằng đường cong là hình khái niệm chứ không phải số đo. Tiếp theo: xem việc quản lý hộp làm thay đổi kết quả lớn đến mức nào.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Chroma · Context Rot</a>
+          <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu et al. · Lost in the Middle</a>
+          <a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">Claude Code Docs · Điều gì xảy ra khi đầy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 10b. Bản chất của nén (Compaction) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 2 · Chiếc hộp đầy lên như thế nào</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Nén không phải file zip mà là <span class="grad">"tóm tắt rồi thay thế"</span></h2>
+        <p class="small muted" style="margin:.1rem 0 .7rem;">Thay toàn bộ lịch sử gốc bằng <strong class="accent4">bản tóm tắt</strong> do LLM viết — khác với zip ở chỗ <strong class="accent3">không thể khôi phục</strong>.</p>
+        <aside class="notes">
+          Nén tệp (zip, jpg) dùng thuật toán tính toán và zip khôi phục được 100%.
+          Compaction là bảo LLM "hãy tóm tắt những gì đã diễn ra", rồi dùng chính bản tóm tắt đó thay thế toàn bộ lịch sử gốc.
+          Giữ lại gì là do mô hình tóm tắt tự đoán, vì vậy bạn có thể chỉ định rõ thứ cần giữ bằng lệnh kiểu /compact "giữ lại chi tiết sửa lỗi auth".
+        </aside>
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <p class="tiny mono muted" style="margin:0 0 .35rem;">BEFORE — Lịch sử gốc <span class="accent3">141K</span></p>
+            <pre class="code bad" style="font-size:.95rem;">🙋 "Sửa lỗi đăng nhập giúp tôi"
+🤖 Đọc auth.py — trọn 812 dòng          <span class="nm">36K</span>
+🧪 Log pytest 3.200 dòng · 2 lỗi fail    <span class="nm">40K</span>
+🤖 Nguyên nhân: tính exp theo <span class="st">giờ địa phương</span>
+   nên lệch 1 giờ so với server UTC
+🙋 "<span class="st">Đừng đụng vào logic refresh token</span>"
+🤖 Diff chỉnh sửa · chạy lại test pass …</pre>
+          </div>
+          <div class="fragment">
+            <p class="tiny mono muted" style="margin:0 0 .35rem;">AFTER — Bản tóm tắt mô hình viết mới <span class="accent2">6K</span></p>
+            <pre class="code good" style="font-size:.95rem;">"Đã sửa lỗi đăng nhập.
+Nguyên nhân là lỗi tính thời hạn token,
+đã sửa auth.py và test đã vượt qua."</pre>
+            <div class="row fragment" style="gap:.5rem; flex-wrap:wrap; margin-top:.7rem;">
+              <span class="tiny mono muted" style="width:100%;">Những thứ biến mất khỏi bản tóm tắt ↓</span>
+              <span class="pill pink" style="text-decoration:line-through;">UTC vs giờ địa phương — nguyên nhân cụ thể</span>
+              <span class="pill pink" style="text-decoration:line-through;">Ràng buộc "cấm đụng refresh token"</span>
+              <span class="pill pink" style="text-decoration:line-through;">Nguyên văn code · log</span>
+            </div>
+          </div>
+        </div>
+        <div class="quote fragment" style="margin-top:.9rem; font-size:1.22rem;">
+          Bản tóm tắt <strong class="accent3">không thể khôi phục</strong>, và giữ lại gì chỉ là <em>phán đoán</em> của mô hình tóm tắt.<br/>
+          <span class="small">Vì vậy bạn có thể chỉ định rõ bằng <span class="mono">/compact "chú trọng giữ lại phần sửa lỗi auth"</span>.</span>
+        </div>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/context-window#what-survives-compaction" target="_blank" rel="noopener">Claude Code Docs · Thứ còn lại sau khi nén</a>
+          <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Compaction</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 11. Công thức hiệu năng ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Đưa gì vào, bỏ gì ra</div>
+        <h2>Hiệu năng là phép nhân — chỉ cần <span class="accent3">Context</span> thấp là toàn bộ sụp đổ</h2>
+        <div class="formula">
+          <div class="fx-box autoshow zoom-in"><span class="fx-name">Năng lực mô hình</span><span class="fx-val">0.95</span></div>
+          <span class="fx-op">×</span>
+          <div class="fx-box dim autoshow zoom-in"><span class="fx-name">Chất lượng Context</span><span class="fx-val">0.30</span></div>
+          <span class="fx-op">×</span>
+          <div class="fx-box autoshow zoom-in"><span class="fx-name">Chất lượng công cụ</span><span class="fx-val">0.90</span></div>
+          <span class="fx-op">×</span>
+          <div class="fx-box autoshow zoom-in"><span class="fx-name">Vòng kiểm chứng</span><span class="fx-val">0.85</span></div>
+          <span class="fx-op">=</span>
+          <div class="fx-box hero autoshow zoom-in"><span class="fx-name">Hiệu năng thực tế</span><span class="fx-val accent3">0.22</span></div>
+        </div>
+        <p class="autoshow fade-up center" style="font-size:1.28rem; margin:.4rem 0 1rem;">Chiếc hộp bừa bộn thì <strong class="accent3">mô hình giỏi đến mấy cũng làm lạc hướng.</strong> <span class="tiny muted">(Con số chỉ mang tính ví von)</span></p>
+        <div class="grid-2">
+          <pre class="code bad autoshow fade-up"><span class="cm"># ❌ Yêu cầu gây bất lợi cho Agent</span>
+"Sửa cái này giúp tôi. <span class="nm">Theo cách đã nói trước đó</span>."
+
+<span class="cm"># Nếu 'cách trước đó' đã bị đẩy khỏi hộp,
+# Agent hoàn toàn không biết đó là gì</span></pre>
+          <pre class="code good autoshow fade-up"><span class="cm"># ✅ Yêu cầu nêu rõ Context cốt lõi</span>
+"Sửa lỗi này giúp tôi. Nhưng <span class="st">không thêm biến toàn cục</span>,
+hãy xử lý bên trong <span class="nm">auth_service.py</span>.
+Sửa xong hãy chạy <span class="nm">test_auth.py</span> để xác nhận."</pre>
+        </div>
+        <aside class="notes">
+          Hiệu năng của Agent là phép nhân chứ không phải phép cộng — mô hình, công cụ, kiểm chứng có tốt mấy mà riêng chất lượng Context chỉ 0.3 thì hiệu năng cảm nhận tụt xuống mức 0.2.
+          Các con số chỉ để tạo trực giác chứ không phải số đo thực tế.
+          Ví dụ bên dưới: nói "theo cách đã nói trước đó" sẽ vô nghĩa nếu thông tin đó đã bị trôi khỏi hộp. Đưa thẳng ràng buộc, tệp đích và cách kiểm chứng vào yêu cầu luôn an toàn hơn.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 12. Đưa vào vs Bỏ ra ============= -->
+    <section style="--fit: 1.12">
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 3 · Đưa gì vào, bỏ gì ra</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Đưa vào <span class="accent2">mục tiêu·ràng buộc·phần cuối lỗi</span>, phần còn lại dọn đi</h2>
+        <div class="triage" style="margin-top:.5rem;">
+          <div class="tri-col" style="flex:0 0 auto;">
+            <p class="tri-title">✅ Vào hộp</p>
+            <figure class="ctx-box mini" id="triBox" data-ctx-start='{"conv":"0%","tool":"0%"}' aria-label="Context chỉ nạp những thứ cần thiết">
+              <div class="ctx-freelabel"><span class="mono">context</span></div>
+              <div class="ctx-seg seg-sys" style="--h:12%"></div>
+              <div class="ctx-seg seg-mem" style="--h:1.5%"></div>
+              <div class="ctx-seg seg-conv" style="--h:6%"></div>
+              <div class="ctx-seg seg-tool" style="--h:4%"></div>
+            </figure>
+            <span class="tri-land ok fragment" data-fragment-index="0" data-ctx-target="#triBox" data-ctx='{"conv":"3%"}'>🎯 Mục tiêu · tiêu chí xong</span>
+            <span class="tri-land ok fragment" data-fragment-index="2" data-ctx-target="#triBox" data-ctx='{"conv":"6%"}'>🚧 Ràng buộc · điều cấm</span>
+            <span class="tri-land ok fragment" data-fragment-index="4" data-ctx-target="#triBox" data-ctx='{"tool":"4%"}'>🧨 20 dòng cuối error log</span>
+          </div>
+          <div class="tri-col tri-queue">
+            <p class="tri-title">Nguyên liệu của tác vụ này</p>
+            <span class="tri-item fragment custom tri-leave to-box" data-fragment-index="0">🎯 Mục tiêu — "Tăng tốc, giữ nguyên hành vi"</span>
+            <span class="tri-item fragment custom tri-leave to-trash" data-fragment-index="1">📜 Toàn bộ 30.000 dòng build log</span>
+            <span class="tri-item fragment custom tri-leave to-box" data-fragment-index="2">🚧 Ràng buộc — "Cấm sửa tệp gốc"</span>
+            <span class="tri-item fragment custom tri-leave to-trash" data-fragment-index="3">🗞 Yêu cầu v1 đã hủy</span>
+            <span class="tri-item fragment custom tri-leave to-box" data-fragment-index="4">🧨 Phần cuối của error log gần nhất</span>
+            <span class="tri-item fragment custom tri-leave to-trash" data-fragment-index="5">🗂 Chồng tài liệu "tham khảo" · trọn bộ quy định nội bộ</span>
+          </div>
+          <div class="tri-col" style="flex:0 0 auto;">
+            <p class="tri-title">❌ Dọn bỏ</p>
+            <div class="tri-bin">🗑</div>
+            <span class="tri-land no fragment" data-fragment-index="1">📜 Toàn bộ log — chỉ cần phần cuối</span>
+            <span class="tri-land no fragment" data-fragment-index="3">🗞 Yêu cầu đã hủy</span>
+            <span class="tri-land no fragment" data-fragment-index="5">🗂 Chồng tài liệu tham khảo</span>
+          </div>
+        </div>
+        <div class="quote fragment" data-fragment-index="5" style="margin-top:.9rem; font-size:1.26rem;">
+          Không phải tất cả, mà <strong class="accent2">chỉ thứ cần cho phán đoán lần này.</strong>
+        </div>
+        <aside class="notes">
+          Cách dẫn: mỗi lần nhấn →, một món nguyên liệu ở giữa sẽ được phân vào bên trái (hộp) hoặc bên phải (dọn bỏ). Nên hỏi khán giả "cái này đi đâu?" trước khi bấm chuyển.
+          Thứ nên đưa vào hộp: mục tiêu & tiêu chí hoàn thành hiện tại, ràng buộc bắt buộc, tệp/module liên quan, error log gần nhất, cách đã thử, phần không được sửa, cách chạy test.
+          Thứ làm bẩn hộp: toàn bộ log quá dài và thông báo lỗi trùng lặp, trọn bộ tệp không liên quan, thảo luận thiết kế cũ và yêu cầu đã hủy, tài liệu quá dày dán nhãn "tham khảo", toàn văn quy định công ty không liên quan tác vụ hiện tại.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 13. Mẫu thực chiến 1 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 4 · Mẫu thực chiến ①</div>
+        <h2>Chỉ rõ mục tiêu·tiêu chí·vị trí để <span class="grad">giảm công tìm kiếm</span></h2>
+        <div class="grid-2" style="margin-top:.5rem;">
+          <pre class="code bad autoshow fade-up"><span class="cm"># ❌ Ví dụ chưa tốt</span>
+"Tổng hợp giúp tôi nhật ký kiểm tra."
+
+<span class="cm"># Agent phải tự đi tìm tệp nào, tổng hợp kiểu gì
+# → tốn 20~60K token chỉ để dò tìm</span></pre>
+          <pre class="code good autoshow fade-up"><span class="cm"># ✅ Ví dụ tốt (tệp giả định)</span>
+"Từ <span class="nm">data/inspection_log.csv</span>, hãy tạo <span class="st">bảng số lần kiểm tra theo thiết bị</span>
+rồi lưu vào <span class="nm">report/inspection_summary.csv</span>. <span class="kw">Không sửa tệp gốc.</span>
+Kiểm tra xem tổng số lần có khớp số dòng tệp gốc không."</pre>
+        </div>
+        <div class="row" style="margin-top:1.2rem; gap:2.4rem; align-items:center;">
+          <div class="mini-pair">
+            <figure class="ctx-box mini" aria-label="Mức tiêu thụ context của yêu cầu mơ hồ">
+              <div class="ctx-freelabel"><span class="mono">Đi dò tìm</span></div>
+              <div class="ctx-seg seg-sys" style="--h:14%"></div>
+              <div class="ctx-seg seg-conv" style="--h:18%"></div>
+              <div class="ctx-seg seg-tool" style="--h:40%"></div>
+            </figure>
+            <span class="arr">vs</span>
+            <figure class="ctx-box mini" aria-label="Mức tiêu thụ context của yêu cầu rõ ràng">
+              <div class="ctx-freelabel"><span class="mono accent2">Làm ngay</span></div>
+              <div class="ctx-seg seg-sys" style="--h:14%"></div>
+              <div class="ctx-seg seg-conv" style="--h:8%"></div>
+              <div class="ctx-seg seg-tool" style="--h:9%"></div>
+            </figure>
+          </div>
+          <p style="font-size:1.32rem; flex:1;">Cho biết <strong class="accent2">mục tiêu · tiêu chí hoàn thành · vị trí tệp</strong> sẽ giảm mạnh thời gian đi dò tìm.<br/><span class="muted small">Hình chiếc hộp là minh họa khái niệm cho sự khác biệt.</span><br/><a class="tiny" href="../prompt/">→ Cách gọt giũa câu yêu cầu: Cách giao việc cho AI — Prompt Engineering</a></p>
+        </div>
+        <aside class="notes">
+          Chỉ nói "tổng hợp giúp tôi" thì không biết tệp nào hay tổng hợp theo dạng nào, nên Agent phải đi dò tìm trước.
+          Hỏi khán giả: trong ví dụ tốt, mục tiêu, tiêu chí hoàn thành và vị trí nằm ở đâu? (bảng số lần kiểm tra theo thiết bị · tổng khớp số dòng tệp gốc · đường dẫn tệp) "Không sửa tệp gốc" là ràng buộc.
+          Khi sửa code cũng vậy: biết đường dẫn tệp và tên hàm đến đâu thì ghi rõ đến đó. Tiếp theo: khi báo lỗi thì chỉ cần đưa những gì?
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 14. Mẫu thực chiến 2 ============= -->
+    <section style="--fit: 1.1">
+      <div class="vfill">
+        <div class="chip">CH 4 · Mẫu thực chiến ②</div>
+        <h2>Đừng dán nguyên cả log, chỉ đưa <span class="grad">lỗi cuối + 1 dòng ngữ cảnh</span></h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:start;">
+          <pre class="code bad autoshow fade-up"><span class="cm"># ❌ Ví dụ chưa tốt</span>
+Dán trọn bộ <span class="nm">30.000 dòng</span> build log
+
+<span class="cm"># Hàng trăm nghìn token lập tức bị lấp đầy bởi nhiễu
+# Một dòng quan trọng thật sự lại bị chôn ở giữa</span></pre>
+          <pre class="code good autoshow fade-up"><span class="cm"># ✅ Ví dụ tốt</span>
+"Lỗi cuối cùng như sau:
+<span class="st">ImportError: cannot import name 'X'
+  from 'module_y'</span>
+
+Lỗi xảy ra ngay sau khi đổi tên hàm
+trong <span class="nm">module_y.py</span>."</pre>
+        </div>
+        <div class="row" style="margin-top:1.2rem; gap:2.4rem; align-items:center;">
+          <div class="mini-pair">
+            <figure class="ctx-box mini" aria-label="Khi đưa toàn bộ log vào">
+              <div class="ctx-freelabel"><span class="mono">Cả log</span></div>
+              <div class="ctx-seg seg-sys" style="--h:14%"></div>
+              <div class="ctx-seg seg-conv" style="--h:7%"></div>
+              <div class="ctx-seg seg-tool" style="--h:40%"></div>
+            </figure>
+            <span class="arr">→</span>
+            <figure class="ctx-box mini" aria-label="Khi chỉ đưa phần cốt lõi vào">
+              <div class="ctx-freelabel"><span class="mono accent2">Cốt lõi</span></div>
+              <div class="ctx-seg seg-sys" style="--h:14%"></div>
+              <div class="ctx-seg seg-conv" style="--h:7%"></div>
+              <div class="ctx-seg seg-tool" style="--h:4%"></div>
+            </figure>
+          </div>
+          <p style="font-size:1.32rem; flex:1;">Thứ cần để phán đoán chỉ là <strong class="accent2">lỗi cuối cùng + một dòng "sau khi thay đổi gì"</strong>. Toàn bộ log cứ để trong tệp để AI tự đọc nếu cần.<br/><a class="tiny" href="../debugging/">→ Khi cùng một lỗi lặp đi lặp lại: Càng sửa càng rối — Debug cùng AI</a></p>
+        </div>
+        <aside class="notes">
+          Dán trọn 30.000 dòng log sẽ lập tức lấp hàng trăm nghìn token (20–30% hộp 1M) bằng nhiễu, còn dòng lỗi quan trọng thật sự bị chôn ở giữa (lost in the middle).
+          Thứ cần cho phán đoán chỉ là thông báo lỗi cuối cùng và một dòng ngữ cảnh "xảy ra từ khi nào / sau khi đổi gì".
+          Thói quen tốt: với log, chỉ gửi kết quả tail hoặc grep lỗi; toàn bộ log để ở tệp cho Agent tự đọc khi cần.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 15. Mẫu thực chiến 3 — Chỉ nói nguyên lý chi phí thường trú (cách viết ở agent-skills) ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 4 · Mẫu thực chiến ③</div>
+        <h2>Đưa chỉ dẫn lặp lại vào tệp — nhưng đó là <span class="accent4">chi phí đọc lại mỗi lượt</span></h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:center;">
+          <div class="stack" style="gap:.85rem;">
+            <p class="autoshow fade-up" style="font-size:1.3rem;">Đặt các quy tắc vẫn phải giải thích mỗi lần vào <span class="mono">CLAUDE.md</span> thì Agent sẽ bắt đầu <strong class="accent2">cùng một tiêu chuẩn ở mọi phiên</strong>.</p>
+            <p class="autoshow fade-up" style="font-size:1.3rem;">Đổi lại, tệp này <strong class="accent4">tự động đi vào hộp ở mỗi phiên</strong> — từng dòng một đều được đọc lại ở mỗi lượt.</p>
+            <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+              <h3 style="font-size:1.25rem;">Vì vậy chỉ cần giữ hai nguyên tắc</h3>
+              <p>① <strong>Chỉ giữ điều luôn đúng, thật ngắn</strong> — cấu trúc thư mục · điều cấm · cách kiểm tra</p>
+              <p>② <strong>Quy trình dài thỉnh thoảng mới dùng thì tách thành Skill</strong> — bình thường chỉ thường trú tên (CH 5)</p>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:.7rem;">
+            <div class="mini-pair">
+              <figure class="ctx-box mini" aria-label="Context khi CLAUDE.md dài thường trú">
+                <div class="ctx-freelabel"><span class="mono accent3">Chỉ dẫn dài</span></div>
+                <div class="ctx-seg seg-sys" style="--h:12%"></div>
+                <div class="ctx-seg seg-mem" style="--h:22%"><span class="ctx-lab">Chỉ dẫn</span></div>
+              </figure>
+              <span class="arr">→</span>
+              <figure class="ctx-box mini" aria-label="Context khi CLAUDE.md ngắn thường trú">
+                <div class="ctx-freelabel"><span class="mono accent2">Chỉ dẫn ngắn</span></div>
+                <div class="ctx-seg seg-sys" style="--h:12%"></div>
+                <div class="ctx-seg seg-mem" style="--h:3%"></div>
+              </figure>
+            </div>
+            <p class="tiny muted center" style="margin:0;">Ô vàng = chỉ dẫn bị đọc lại mỗi lượt</p>
+            <a class="dl-link autoshow fade-up" href="../agent-skills/">Viết gì và viết thế nào → Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills</a>
+          </div>
+        </div>
+        <aside class="notes">
+          Trong deck này chỉ nói nguyên lý: tệp chỉ dẫn lặp lại (CLAUDE.md, nếu không có thì AGENTS.md) là chi phí thường trú tự động đi vào hộp ở mỗi phiên.
+          Càng dài thì mỗi lượt càng chậm và tốn kém, còn quy tắc quan trọng thật sự lại bị chôn vùi → "chỉ giữ điều luôn đúng, thật ngắn". Quy trình dài ít dùng tách sang Skill thì bình thường chỉ thường trú mỗi tên.
+          Cách viết và ví dụ thực tế lấy deck agent-skills làm bản chuẩn — ở đây không giải thích dài dòng mà dẫn link sang.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code Docs · CLAUDE.md và bộ nhớ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 15b. Mẫu thực chiến 4: Lưu trí nhớ vào tệp ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 4 · Mẫu thực chiến ④</div>
+        <h2>Quyết định thì <span class="grad">ghi ra tệp</span> — hộp bị xóa, tệp vẫn còn</h2>
+        <p class="small muted" style="margin:.1rem 0 .7rem;">Hộp là bảng trắng, tệp là <strong class="accent2">cuốn sổ tay</strong>.</p>
+        <aside class="notes">
+          Nén (tóm tắt) và /clear sẽ xóa trí nhớ trong hộp, nhưng tệp vẫn còn nguyên để đọc lại bất cứ lúc nào.
+          Quyết định chỉ nói bằng lời có thể bị rơi mất khi tự động nén sau 30 lượt — quyết định ghi ra tệp vẫn khôi phục nguyên vẹn sau khi làm mới.
+          PLAN.md·NOTES.md·MEMORY.md đều chung một nguyên lý: trí nhớ chịu được nén nằm ở tệp ngoài hộp.
+        </aside>
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card bad autoshow fade-up">
+            <h3>💬 Trí nhớ chỉ nói bằng lời</h3>
+            <p><span class="pill pink">Hội thoại</span> "Số tiền thống nhất dùng đơn vị nghìn đồng nhé"</p>
+            <p style="margin-top:.5rem;">→ Lâu sau tự động nén → bị sót khỏi bản tóm tắt →<br/><strong class="accent3">Agent lại viết theo đơn vị đồng</strong></p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>📝 Trí nhớ ghi ra tệp</h3>
+            <pre class="code tiny" style="font-size:.88rem; padding:.7rem;">"Hãy ghi lại quy tắc và lý do vừa chốt
+vào <span class="nm">docs/decisions.md</span>"
+<span class="cm">──── /clear · Phiên mới hôm sau ────</span>
+"Đọc <span class="nm">docs/decisions.md</span> rồi làm tiếp nhé"</pre>
+            <p style="margin-top:.5rem;">Sau khi nén · làm mới vẫn <strong class="accent2">khôi phục nguyên vẹn</strong></p>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:.9rem;">
+          <div class="card autoshow zoom-in"><h3>📋 PLAN.md</h3><p>Checklist cho việc dài. Cập nhật sau mỗi bước sẽ lưu lại được "đã làm tới đâu"</p></div>
+          <div class="card autoshow zoom-in"><h3>📓 NOTES.md</h3><p>Kết quả khảo sát · phát hiện giữa chừng · hướng đã bỏ. Phiên sau kế thừa nguyên vẹn</p></div>
+          <div class="card autoshow zoom-in"><h3>🗃 Bộ nhớ tự động</h3><p>Tệp ghi nhớ do công cụ tự ghi lại — như auto memory của Claude Code</p></div>
+        </div>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Structured note-taking</a>
+          <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Claude Code Docs · Auto memory</a>
+          <a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" target="_blank" rel="noopener">Manus · Hệ thống tệp = Context tối thượng</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 16. Mẫu thực chiến 5 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 4 · Mẫu thực chiến ⑤</div>
+        <h2>Xong một việc thì <span class="grad">làm trống</span> — làm tiếp thì /compact</h2>
+        <div class="grid-3" style="margin-top:.5rem; align-items:start;">
+          <div class="card autoshow zoom-in">
+            <h3>📝 Tóm tắt giữa chừng</h3>
+            <pre class="code tiny" style="font-size:.85rem; padding:.8rem;">Những gì đã chốt đến hiện tại:
+- Logic xác thực ở auth_service.py
+- Không sửa schema DB
+- Nguyên nhân: lỗi tính hạn token
+Bước tiếp theo: chạy test_auth_expiry</pre>
+            <p style="margin-top:.6rem;">Bản tóm tắt do mình chủ động yêu cầu <strong class="accent2">chính xác hơn tự động nén</strong></p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3><span class="mono">/compact</span></h3>
+            <div class="mini-pair" style="margin:.4rem 0;">
+              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono">Toàn bộ hội thoại</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-conv" style="--h:41%"></div><div class="ctx-seg seg-tool" style="--h:30%"></div></figure>
+              <span class="arr">→</span>
+              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono accent2">Bản tóm tắt</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-plan" style="--h:21%"></div></figure>
+            </div>
+            <p>Khi làm tiếp cùng một việc — thay hội thoại bằng <strong>bản tóm tắt</strong></p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3><span class="mono">/clear</span> · Phiên mới</h3>
+            <div class="mini-pair" style="margin:.4rem 0;">
+              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono">Toàn bộ hội thoại</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-conv" style="--h:41%"></div><div class="ctx-seg seg-tool" style="--h:30%"></div></figure>
+              <span class="arr">→</span>
+              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono accent2">~3%</span></div><div class="ctx-seg seg-sys" style="--h:3%"></div></figure>
+            </div>
+            <p>Khi bắt đầu việc mới — <strong class="accent2">1 việc = 1 phiên</strong></p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.3rem;">
+          Nếu không có lý do để làm tiếp thì <strong>làm trống luôn có lợi hơn</strong>. Quyết định cần giữ thì ghi ra tệp trước.
+        </div>
+        <aside class="notes">
+          Ba lối ra cho một phiên đã dài: (1) Tóm tắt giữa chừng — gom "những gì đã chốt đến hiện tại" thành vài dòng đưa vào hội thoại sẽ hữu ích hơn lịch sử dài lê thê.
+          (2) /compact — khi cần làm tiếp cùng một việc. Hội thoại được thay bằng bản tóm tắt.
+          (3) /clear·phiên mới — khi công việc đã tạm xong. 1 việc = 1 phiên là nguyên tắc cơ bản; nếu không có lý do để tiếp tục thì làm trống là có lợi nhất. Trước khi làm trống, kiểm tra đã chuyển các quyết định cần giữ ra tệp chưa (slide trước).
+          Hình chiếc hộp là minh họa khái niệm cho sự khác biệt kích thước.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Claude Code Docs · Giảm chi phí bằng Context</a>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 17. Mẫu thực chiến 6: Bản chất của việc hủy bỏ tường minh ============= -->
+    <section>
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 4 · Mẫu thực chiến ⑥</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>"Bỏ cái đó đi" <span class="accent3">không phải cục tẩy</span> mà là viết đè thêm</h2>
+        <div class="row" style="align-items:center; gap:2.6rem; margin-top:.5rem;">
+          <div style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center;">
+            <figure class="ctx-box slim" id="dropBox" data-ctx-start='{"conv":"0%"}' aria-label="Context vẫn còn quyết định cũ sau khi tuyên bố hủy bỏ">
+              <div class="ctx-freelabel"><span class="mono">Lịch sử hội thoại</span></div>
+              <div class="ctx-seg seg-sys" style="--h:14%"><span class="ctx-lab">System · Công cụ</span></div>
+              <div class="ctx-seg seg-ghost" style="--h:11%"><span class="ctx-lab">Xuất kết quả ra Excel (cũ)</span></div>
+              <div class="ctx-seg seg-tool" style="--h:14%"></div>
+              <div class="ctx-seg seg-conv" style="--h:9%"><span class="ctx-lab">Hủy Excel · làm trang web</span></div>
+            </figure>
+            <p class="ctx-caption">Câu cũ <span class="danger">vẫn còn nguyên</span></p>
+          </div>
+          <div class="stack" style="gap:.8rem; flex:1;">
+            <p class="autoshow fade-up" style="font-size:1.26rem;">Lịch sử hội thoại <strong>chỉ nối thêm vào sau</strong> — dù bạn nói "bỏ đi", câu cũ vẫn nằm nguyên trong hộp.</p>
+            <pre class="code good fragment" data-ctx-target="#dropBox" data-ctx='{"conv":"9%"}'><span class="cm"># ✅ Lý do vẫn nên nói — chỉ dẫn rõ ràng và mới hơn sẽ thắng</span>
+"<span class="st">Hủy việc xuất kết quả ra Excel</span> nhé,
+từ giờ hãy làm theo chuẩn <span class="nm">trang web (HTML)</span>."
+<span class="cm"># Mẹo là ghi cả thứ cần bỏ lẫn tiêu chuẩn mới trong cùng một câu</span></pre>
+            <div class="card fragment" style="padding:1rem 1.3rem;">
+              <h3 style="font-size:1.22rem;">Muốn dọn sạch thật sự khỏi hộp</h3>
+              <p style="font-size:1.08rem;">① Lưu quyết định còn hiệu lực vào tệp rồi <span class="mono">/clear</span> · phiên mới<br/>② <span class="mono">/compact "bỏ phần thảo luận về cách làm Excel"</span> — loại khỏi bản tóm tắt</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Lịch sử hội thoại là append-only — dù nói "bỏ cách đó đi", câu cũ không bị xóa mà lời tuyên bố hủy bỏ chỉ được nối thêm vào phía sau.
+          Dù vậy tuyên bố vẫn có tác dụng: vì chỉ dẫn ở vị trí mới hơn và tường minh hơn sẽ thắng. Mẹo là nêu rõ cả phần cần bỏ lẫn tiêu chuẩn mới trong cùng một câu.
+          [→ Hai lần] ① Lý do vẫn nên nói ② Cách dọn sạch thật sự.
+          Muốn dọn sạch thật sự thì /clear (sau khi chuyển quyết định ra tệp) hoặc /compact có chỉ dẫn giữ lại gì. (Nếu có lập trình viên hỏi: ở tầng API còn có tính năng context editing tự động xóa kết quả công cụ cũ.)
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://platform.claude.com/docs/en/build-with-claude/context-editing" target="_blank" rel="noopener">Claude Platform Docs · Context editing</a>
+          <a href="https://claude.com/blog/context-management" target="_blank" rel="noopener">Anthropic · Managing context</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 18. Mẫu thực chiến 7 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 4 · Mẫu thực chiến ⑦</div>
+        <h2>Việc dò tìm nặng hãy kết thúc trong <span class="grad">hộp của Subagent</span></h2>
+        <div class="iso-wrap" style="margin-top:.6rem;">
+          <div class="iso-side">
+            <figure class="ctx-box mini" aria-label="Context của Subagent dò tìm">
+              <div class="ctx-freelabel"><span class="mono">Tài liệu đã tìm</span></div>
+              <div class="ctx-seg seg-sys" style="--h:14%"></div>
+              <div class="ctx-seg seg-tool" style="--h:63%"></div>
+              <div class="ctx-seg seg-plan" style="--h:8%"></div>
+            </figure>
+            <span class="iso-note">Agent dò tìm</span>
+            <span class="iso-note">Dùng xong là bỏ ♻️</span>
+          </div>
+          <div class="iso-arrow"><span class="a">→</span><span class="t">Chỉ kết luận +2K</span></div>
+          <div class="iso-side">
+            <figure class="ctx-box slim" aria-label="Context của Agent chính luôn giữ gọn nhẹ">
+              <div class="ctx-freelabel"><span class="mono accent2">Agent chính gọn nhẹ</span></div>
+              <div class="ctx-seg seg-sys" style="--h:12%"><span class="ctx-lab">System · Công cụ</span></div>
+              <div class="ctx-seg seg-mem" style="--h:1.5%"></div>
+              <div class="ctx-seg seg-conv" style="--h:5%"></div>
+              <div class="ctx-seg seg-tool" style="--h:3.5%"></div>
+            </figure>
+            <span class="iso-note" style="color:#A9FFF0 !important;">Agent chính</span>
+          </div>
+          <div class="iso-arrow"><span class="a">←</span><span class="t">Chỉ tóm tắt +1.5K</span></div>
+          <div class="iso-side">
+            <figure class="ctx-box mini" aria-label="Context của Subagent chạy test">
+              <div class="ctx-freelabel"><span class="mono">Log dài</span></div>
+              <div class="ctx-seg seg-sys" style="--h:14%"></div>
+              <div class="ctx-seg seg-tool" style="--h:58%"></div>
+              <div class="ctx-seg seg-plan" style="--h:6%"></div>
+            </figure>
+            <span class="iso-note">Agent kiểm thử</span>
+            <span class="iso-note">Dùng xong là bỏ ♻️</span>
+          </div>
+        </div>
+        <div class="stack" style="margin-top:1.1rem; gap:.6rem;">
+          <p class="autoshow fade-up" style="font-size:1.28rem;">Subagent làm việc trong <strong class="accent2">chiếc hộp mới của riêng nó</strong>. Đọc hàng chục tệp hay log test dài lê thê đều kết thúc bên trong đó, hộp chính chỉ nhận lại <strong>vài K kết luận</strong>.</p>
+          <p class="autoshow fade-up muted" style="font-size:1.18rem;">Giống như chỉ trình lên trưởng nhóm một trang báo cáo khảo sát.
+            <a href="../orchestration/" style="margin-left:.5em;">→ Subagent & Orchestration</a></p>
+        </div>
+        <aside class="notes">
+          Subagent nhận một chiếc hộp mới của riêng mình (context window) để làm việc. Mọi phần tiêu tốn lộn xộn như dò tìm hàng chục tệp hay log test dài dòng đều kết thúc trong hộp đó,
+          còn hộp chính chỉ nhận về vài K kết luận. Hộp của Subagent dùng xong sẽ bỏ đi toàn bộ.
+          Cùng nguyên lý với việc cô lập biến cục bộ trong hàm và chỉ nhận giá trị trả về — đặc biệt hiệu quả với các tác vụ dò tìm lớn hoặc điều tra song song.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Claude Code Docs · Subagents</a>
+          <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic · Multi-agent research system</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 19. Thế giới bên ngoài hộp ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 5 · Bức tranh lớn hơn</div>
+        <h2>Memory · RAG · Skill · MCP chỉ vào hộp <span class="grad">khi cần thiết</span></h2>
+        <div class="row" style="justify-content:center; gap:1.6rem; margin-top:.6rem; align-items:center;">
+          <div class="orbit-col">
+            <div class="orbit-node autoshow fade-left"><span class="on-name">🧠 Memory</span><span class="on-desc">Trí nhớ dài hạn về người dùng · dự án</span></div>
+            <div class="orbit-node autoshow fade-left"><span class="on-name">🔎 RAG</span><span class="on-desc">Tìm đúng phần cần từ tài liệu bên ngoài</span></div>
+            <div class="orbit-node autoshow fade-left"><span class="on-name">🧰 Skill</span><span class="on-desc">Đóng gói quy trình lặp lại · cách dùng công cụ</span></div>
+            <div class="orbit-node autoshow fade-left"><span class="on-name">🔌 MCP</span><span class="on-desc">Kết nối công cụ · dữ liệu ngoài theo chuẩn</span></div>
+          </div>
+          <div class="orbit-arrows"><span>→</span><span>→</span><span>→</span><span>→</span></div>
+          <figure class="ctx-box slim" style="flex:0 0 auto;" aria-label="Context chỉ đưa những gì cần thiết vào">
+            <div class="ctx-freelabel"><span class="mono">context window</span><span class="sub">Thứ mô hình đang nhìn trực tiếp</span></div>
+            <div class="ctx-seg seg-sys" style="--h:14%"></div>
+            <div class="ctx-seg seg-mem" style="--h:5%"></div>
+            <div class="ctx-seg seg-conv" style="--h:10%"></div>
+            <div class="ctx-seg seg-tool" style="--h:12%"></div>
+          </figure>
+          <div class="orbit-arrows"><span>←</span><span>←</span></div>
+          <div class="orbit-col">
+            <div class="orbit-node autoshow fade-right"><span class="on-name">🔧 Tool result</span><span class="on-desc">Kết quả đọc tệp · tìm web · chạy Terminal</span></div>
+            <div class="orbit-node autoshow fade-right"><span class="on-name">🗜 Summary</span><span class="on-desc">Bản nén của hội thoại dài · trạng thái việc</span></div>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.1rem; font-size:1.3rem;">
+          Memory · RAG · Skill · MCP vốn nằm <strong>ngoài</strong> hộp, phải <strong class="accent2">được đưa vào trong hộp khi cần</strong> thì mới dùng được cho phán đoán thực tế.<br/>
+          <span class="small muted">Tài liệu có nhiều đến đâu mà không được tìm thấy để đưa vào thì cũng như không có. <a href="../knowledge/">→ Cách dạy kiến thức cho LLM</a></span>
+        </div>
+        <aside class="notes">
+          Memory·RAG·Skill·MCP đều là "kho lưu trữ ngoài hộp", chung một nguyên lý: chỉ đưa phần cần thiết vào trong hộp đúng lúc cần.
+          Thứ mô hình thật sự dùng để phán đoán chỉ là những gì đang nằm trong hộp lúc này. Dù kết nối 10.000 trang tài liệu, thứ tồn tại cũng chỉ là 3 đoạn được tìm thấy và đưa vào.
+          Ở chế độ đầy đủ, ba slide tiếp theo sẽ xem kỹ MCP và Skill dưới góc độ chi phí Context.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Effective context engineering</a>
+          <a href="https://code.claude.com/docs/en/features-overview" target="_blank" rel="noopener">Claude Code Docs · Tổng quan tính năng mở rộng</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 19b. MCP ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 5 · Bức tranh lớn hơn</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Càng cắm nhiều MCP server, hộp càng đầy <span class="accent3">trước cả khi trò chuyện</span></h2>
+        <p class="small muted" style="margin:.1rem 0 .7rem;"><strong>MCP</strong> (Model Context Protocol) — chuẩn mở để cắm công cụ ngoài (GitHub · Slack · DB nội bộ…) vào harness. Ở đây chỉ xem <strong>chi phí hộp</strong>. Cách kết nối thực tế xem ở <a href="../automation/">→ Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</a></p>
+        <div class="row" style="align-items:center; gap:2.4rem;">
+          <ul class="sim-list" style="flex:1;">
+            <li class="sim-line"><span>🔧 Trạng thái mặc định — System Prompt + công cụ mặc định</span><span class="tok mono accent">24K</span></li>
+            <li class="sim-line fragment" data-ctx-target="#mcpBox" data-ctx='{"sys":"4.2%"}' data-ctx-tokens="42"><span>🔀 + GitHub server — tên · mô tả · tham số của 35 công cụ</span><span class="tok mono accent3">+18K</span></li>
+            <li class="sim-line fragment" data-ctx-target="#mcpBox" data-ctx='{"sys":"5.4%"}' data-ctx-tokens="54"><span>💬 + Slack server — 11 công cụ</span><span class="tok mono accent3">+12K</span></li>
+            <li class="sim-line fragment" data-ctx-target="#mcpBox" data-ctx='{"sys":"7.2%"}' data-ctx-tokens="72"><span>📋 + Jira · DB nội bộ server …</span><span class="tok mono accent3">+18K</span></li>
+            <li class="fragment" style="list-style:none;"><div class="quote" style="font-size:1.18rem;">Chưa kịp chào câu đầu đã <strong class="danger">72K</strong> — toàn bộ <em>hướng dẫn sử dụng</em> của công cụ cũng vào hộp.<br/><span class="small">Có hàng chục công cụ na ná nhau sẽ dễ chọn nhầm và bị đọc lại mỗi lượt gây chậm. <strong>Server không dùng thì rút ra.</strong> Harness mới còn chỉ nạp sẵn tên công cụ, khi cần mới tải phần hướng dẫn.</span></div></li>
+          </ul>
+          <figure class="ctx-box slim" id="mcpBox" data-ctx-start='{"sys":"2.4%"}' data-tokens-start="24" aria-label="Vùng System phình to theo số lượng MCP server gắn thêm">
+            <div class="ctx-freelabel"><span class="ctx-counter mono" data-count="72">72</span><span class="mono">K / 1M</span><span class="sub">Trước khi bắt đầu</span></div>
+            <div class="ctx-seg seg-sys" style="--h:7.2%"><span class="ctx-lab">Định nghĩa công cụ</span></div>
+          </figure>
+        </div>
+        <aside class="notes">
+          MCP là chuẩn mở kết nối công cụ và nguồn dữ liệu ngoài vào harness ("USB-C của công cụ AI").
+          Nhưng ngay khi gắn server, toàn bộ định nghĩa công cụ của server đó (tên·mô tả·schema tham số) đều thường trú trong vùng System — chỉ gắn GitHub+Slack+Jira đã mất 72K trước câu chào đầu. Ở hộp 1M thì là 7% nên chưa hẳn hết chỗ, nhưng khi có hàng chục công cụ giống nhau sẽ làm việc chọn công cụ chệch choạc và tăng chi phí/độ trễ mỗi lượt.
+          Cách xử lý: không dùng server nào thì tháo ra; các harness mới dùng Tool Search chỉ nạp tên sẵn và tải schema chi tiết khi cần.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a>
+          <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Anthropic · Công bố MCP</a>
+          <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code Docs · MCP</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 19c. Agent Skill ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="head-row"><div class="chip">CH 5 · Bức tranh lớn hơn</div><span class="step-hint" aria-live="polite">Nhấn phím <kbd>→</kbd> từng bước</span></div>
+        <h2>Skill bình thường chỉ giữ <span class="grad">tên</span>, khi cần mới mở nội dung</h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <div class="skmd autoshow fade-up">
+            <p class="tiny mono muted" style="margin:0; white-space:nowrap;">Toàn bộ SKILL.md — Skill deploy-check</p>
+            <div class="sk-blk b-front">
+              <pre class="code sk-front"><span class="cm">---</span>
+<span class="kw">name:</span> <span class="st">deploy-check</span>
+<span class="kw">description:</span> <span class="st">Quy trình kiểm tra trước khi deploy.
+  Dùng khi có yêu cầu deploy · release</span>
+<span class="cm">---</span></pre>
+              <span class="sk-tag">YAML frontmatter — chỉ phần này luôn thường trú · ~50 tok</span>
+            </div>
+            <div class="sk-blk b-body">
+              <pre class="code"><span class="cm"># Quy trình (nội dung chính — dài bao nhiêu cũng OK)</span>
+1. Chạy toàn bộ test · kiểm tra coverage
+2. Cập nhật CHANGELOG · gắn tag phiên bản
+3. Deploy staging → chạy smoke test
+   … (500 dòng)</pre>
+              <span class="sk-tag dim">Nội dung chính · ~2K — chỉ tải đúng lúc phát hiện việc liên quan</span>
+            </div>
+            <div class="sk-blk b-sub">
+              <pre class="code">├─ reference.md   <span class="cm">← Quy tắc chi tiết 37K</span>
+└─ scripts/check.sh <span class="cm">← Chỉ chạy, code nằm ngoài hộp</span></pre>
+              <span class="sk-tag dim">Tệp đính kèm · +α — chỉ khi đi tới đúng bước đó</span>
+            </div>
+          </div>
+          <div class="stack" style="gap:.7rem;">
+            <p class="tiny mono muted" style="margin:0;">Tiết lộ từng bước (progressive disclosure)</p>
+            <div class="ladder">
+              <div class="rung"><span class="no">1</span>Bình thường: chỉ thường trú <strong>phần đầu</strong> của mọi Skill<span class="w">~50 tok/Skill</span></div>
+              <div class="rung fragment pd2" data-fragment-index="0"><span class="no">2</span>Phát hiện việc liên quan → chỉ tải nội dung SKILL.md đó<span class="w">~2K</span></div>
+              <div class="rung fragment pd3" data-fragment-index="1"><span class="no">3</span>Chỉ khi cần mới đọc tệp phụ · chạy script<span class="w">+α</span></div>
+            </div>
+            <div class="quote fragment" data-fragment-index="2" style="font-size:1.18rem;">
+              Không bắt học thuộc cả cuốn sổ tay,<br/><strong class="accent2">chỉ cầm mục lục rồi cần chương nào mới mở chương đó.</strong>
+            </div>
+            <p class="fragment" data-fragment-index="2" style="font-size:1.18rem; margin:0;">Nội dung có dài thì <strong class="accent2">chi phí thường ngày vẫn chỉ vài dòng đầu</strong>. <a href="../agent-skills/">→ Cách tạo Skill</a></p>
+          </div>
+        </div>
+        <aside class="notes">
+          Skill hoạt động theo cơ chế mở dần 3 tầng: (1) Lúc khởi động chỉ có YAML frontmatter (name+description) của mọi Skill thường trú trong System Prompt — khoảng vài chục đến 100 token mỗi Skill.
+          (2) Khi phát hiện tác vụ liên quan mới tải phần thân SKILL.md của Skill đó (khuyến nghị dưới 5K token).
+          (3) Các tệp phụ như reference.md chỉ đọc khi tới bước cần dùng, còn script thì chỉ chạy nên mã nguồn không đi vào Context.
+          Vì vậy thư mục Skill có lớn đến đâu thì chi phí thường trú bình thường vẫn chỉ là vài dòng frontmatter. Đây là điểm khác biệt quyết định so với CLAUDE.md (thường trú toàn bộ).
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Anthropic · Agent Skills</a>
+          <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code Docs · Skills</a>
+          <a href="https://agentskills.io" target="_blank" rel="noopener">agentskills.io</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 19d. Cùng một công cụ, hai cách kết nối ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">CH 5 · Bức tranh lớn hơn</div>
+        <h2>Cùng một việc GitHub nhưng <span class="grad">cách kết nối</span> khác nhau sẽ tốn chi phí thường trú khác nhau</h2>
+        <p class="small muted" style="margin:.1rem 0 .7rem;">Đề bài: "Kiểm tra các PR đang mở và để lại bình luận review" — MCP server vs Công cụ dòng lệnh (CLI) + Skill</p>
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🔌 Gắn thẳng MCP server</h3>
+            <div class="row" style="gap:1.1rem; align-items:center;">
+              <figure class="ctx-box mini" aria-label="Context khi định nghĩa công cụ MCP thường trú">
+                <div class="ctx-freelabel"><span class="mono accent3">~18K</span><span class="sub">Thường trú</span></div>
+                <div class="ctx-seg seg-sys" style="--h:9%"><span class="ctx-lab">Định nghĩa công cụ</span></div>
+              </figure>
+              <div class="stack" style="gap:.5rem; flex:1;">
+                <p>Tên · mô tả · schema của 35 công cụ được <strong>tải ở mọi phiên</strong> — kể cả ngày hôm đó không dùng</p>
+                <p class="small" style="color:#C9D0E2 !important;">Kết quả gọi (JSON) cũng đi qua hộp mỗi lần</p>
+              </div>
+            </div>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>⌨️ Công cụ CLI + Skill</h3>
+            <div class="row" style="gap:1.1rem; align-items:center;">
+              <figure class="ctx-box mini" aria-label="Context chỉ thường trú frontmatter">
+                <div class="ctx-freelabel"><span class="mono accent2">~50 tok</span><span class="sub">Thường trú</span></div>
+                <div class="ctx-seg seg-mem" style="--h:0.8%"></div>
+              </figure>
+              <div class="stack" style="gap:.5rem; flex:1;">
+                <p>Thường trú chỉ có <strong class="accent2">vài dòng đầu (frontmatter)</strong></p>
+                <p class="small" style="color:#C9D0E2 !important;">Khi cần: tải SKILL.md ~2K → chạy <span class="mono">gh pr list</span>. Mô hình vốn đã quen cách dùng <span class="mono">git · gh</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="center autoshow fade-up" style="font-size:1.3rem; margin:.8rem 0 0;">Chi phí thường trú vào ngày không dùng: <strong class="accent3">khoảng 18K</strong> vs <strong class="accent2">khoảng 0.05K</strong></p>
+        <div class="card autoshow fade-up" style="margin-top:.7rem; padding:.95rem 1.4rem;">
+          <h3 style="font-size:1.2rem;">⚖️ Tuy nhiên, cũng có nhiều trường hợp MCP là lựa chọn đúng</h3>
+          <p style="font-size:1.06rem;">🔐 Dịch vụ từ xa cần đăng nhập (OAuth) &nbsp;·&nbsp; 🚫 Môi trường không chạy được dòng lệnh (như web chat) &nbsp;·&nbsp; 👥 Cần phân quyền nhiều người · nhật ký kiểm toán</p>
+          <p style="font-size:1.06rem; margin-top:.4rem;">Tiêu chí chỉ có một: <strong class="accent2">không để công cụ ít dùng thường trú trong hộp.</strong> <a href="../automation/">→ Thiết lập kết nối xem ở deck automation</a></p>
+        </div>
+        <aside class="notes">
+          Ngay cả với cùng một tác vụ GitHub: gắn thẳng MCP sẽ tải định nghĩa của hàng chục công cụ (tên·mô tả·JSON schema) vào vùng System ở mọi phiên — GitHub MCP chính thức nổi tiếng là chiếm tới vài chục nghìn token.
+          Mẫu CLI+Skill để phần chức năng ở CLI (như gh) và ghi cách dùng vào Skill. Bình thường chỉ thường trú vài dòng frontmatter, khi cần mới đọc thân SKILL.md (~2K) để chạy CLI. Mô hình đã quen sẵn với các mẫu CLI như git·gh nhờ dữ liệu huấn luyện khổng lồ.
+          Tuy vậy không phải lúc nào CLI+Skill cũng thắng: (1) Dịch vụ từ xa + OAuth — để kết nối an toàn mà không dán thông tin xác thực thì MCP gần như là chuẩn duy nhất. (2) Trong môi trường không có shell hay chạy code (web chat, một số sandbox) thì không dùng được CLI. (3) Ở sản phẩm cần đại diện nhiều người dùng · cô lập tenant · audit log thì giao thức có cấu trúc của MCP phù hợp hơn. Nếu giao diện đơn giản và là môi trường phát triển cục bộ thì CLI+Skill thường lợi thế hơn.
+          Phía MCP cũng đang ứng phó: Tool Search (chỉ nạp tên công cụ và tải schema khi tìm kiếm), kết hợp chạy code để bọc công cụ thành API code giúp giảm 150K→2K (−98.7%, blog chính thức của Anthropic).
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://simonwillison.net/2025/Oct/16/claude-skills/" target="_blank" rel="noopener">Simon Willison · Skills, maybe bigger than MCP</a>
+          <a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener">Anthropic · Code execution with MCP</a>
+          <a href="https://www.descope.com/blog/post/mcp-vs-cli" target="_blank" rel="noopener">Descope · MCP vs CLI</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 20. Môi trường nội bộ doanh nghiệp ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 5 · Bức tranh lớn hơn</div>
+        <h2>Đưa vào hộp = <span class="accent3">gửi lên cho mô hình</span></h2>
+        <p class="small muted" style="margin:.2rem 0 .8rem;">Tên khách hàng · tỷ lệ đạt (yield) · tên thiết bị · địa chỉ nội bộ có thể bị lẫn trong log hoặc tệp và vô tình đi ra ngoài.</p>
+        <div class="grid-2" style="align-items:start; gap:2rem;">
+          <div class="stack" style="gap:.8rem;">
+            <pre class="code bad autoshow fade-up"><span class="cm"># ❌ Dán nguyên bản gốc vào công cụ bên ngoài</span>
+"Ở thiết bị X thuộc dự án Pixel ABC,
+yield của wafer Y tụt xuống còn <span class="nm">72.3%</span>…"</pre>
+            <pre class="code good autoshow fade-up"><span class="cm"># ✅ Câu hỏi đã lược bỏ thông tin nhạy cảm</span>
+"Trong pipeline phân tích dữ liệu sản xuất,
+khi chỉ số chất lượng của một lô tụt đột ngột,
+nên tổ chức <span class="st">cấu trúc Python</span> để phân tích nguyên nhân như thế nào?"</pre>
+          </div>
+          <div class="card autoshow fade-up" style="padding:1.3rem 1.5rem;">
+            <h3>🔒 Cam kết bảo mật — Chung toàn bộ series</h3>
+            <p style="font-size:1.08rem;">① Bí mật công ty · dữ liệu thật <strong>chỉ dùng trên công cụ được nội bộ phê duyệt</strong> — còn phân vân thì không đưa vào.</p>
+            <p style="font-size:1.08rem;">② Không để API key · mật khẩu trong code · hội thoại · Commit — nếu đã lộ thì không chỉ xóa mà phải <strong>cấp lại (revoke/rotate)</strong>.</p>
+            <p style="font-size:1.08rem;">③ <strong>Chính sách công ty luôn ưu tiên hơn tài liệu này</strong>.</p>
+            <p class="small" style="margin-top:.8rem; color:#C9D0E2 !important;">Thêm một điểm trong deck này: trước khi dán nguyên log hay tệp, hãy <strong class="accent4">lướt qua xem có gì bị lẫn bên trong không</strong>.</p>
+            <p class="tiny" style="margin-top:.6rem;"><a href="../security/">→ AI trong môi trường doanh nghiệp — Bảo mật & Quản trị</a></p>
+          </div>
+        </div>
+        <aside class="notes">
+          Đặt gì vào hộp chính là đặt câu hỏi gì sẽ gửi về phía mô hình. Đặc biệt trong log và tệp cấu hình rất dễ lẫn tên khách hàng, yield, tên thiết bị, URL nội bộ.
+          Với công cụ bên ngoài, hãy đưa câu hỏi đã khái quát hóa và lược bỏ thông tin nhạy cảm (ví dụ bên trái).
+          3 cam kết bảo mật là nội dung chung của cả series — chi tiết xem ở deck security.
+          Tiếp theo: thực hành ngay những gì đã học trên phiên đang mở.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 20b. Tự tay thực hành ============= -->
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="chip">Thực hành</div>
+        <h2>Chỉ với một trang NOTES.md để <span class="grad">làm tiếp ở phiên mới</span></h2>
+        <p class="small muted" style="margin:.1rem 0 .8rem;">Nếu chưa có phiên đang dùng, hãy làm một tác vụ ngắn trong thư mục luyện tập rồi bắt đầu.</p>
+        <ul class="sim-list">
+          <li class="sim-line"><span><strong>1 · Xem</strong> — Tìm ô lớn nhất trong <span class="mono">/context</span></span></li>
+          <li class="sim-line"><span><strong>2 · Chuyển</strong> — "Hãy tổng hợp những gì đã chốt, việc còn lại và hướng đã bỏ vào <span class="mono">NOTES.md</span>."</span></li>
+          <li class="sim-line"><span><strong>3 · Làm trống</strong> — Mở <span class="mono">NOTES.md</span> điền bổ sung phần thiếu rồi chạy <span class="mono">/clear</span></span></li>
+          <li class="sim-line"><span><strong>4 · Làm tiếp</strong> — "Đọc <span class="mono">NOTES.md</span> rồi nêu lại các quyết định đến giờ và việc tiếp theo cần làm."</span></li>
+        </ul>
+        <div class="grid-2" style="margin-top:1rem;">
+          <div class="card good">
+            <h3>Làm được như vậy là thành công</h3>
+            <p>Sau khi làm trống, AI vẫn nói đúng các quyết định của bạn và việc tiếp theo.</p>
+          </div>
+          <div class="card">
+            <h3>Nếu thấy bị sót ý nào</h3>
+            <p>Ghi bổ sung nội dung đó vào <span class="mono">NOTES.md</span> rồi chạy lại bước 4.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Mỗi người tự làm thử. Ở bước 1 hỏi "ô lớn nhất của mọi người là gì?" để so sánh với cấu trúc đã xem ở phần trước.
+          Nhấn mạnh: trước khi /clear nhất định phải mở NOTES.md ra kiểm tra. Quyết định nào không có trong tệp thì phiên mới sẽ không biết.
+          Nếu đang ở phiên công việc khó làm trống ngay thì thực hành trong thư mục luyện tập. Tiếp theo: tổng kết bài hôm nay trong 4 câu.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 21. Tài liệu tham khảo ============= -->
+    <section data-depth="extra" style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip">REFERENCES</div>
+        <h2>Xem sâu hơn</h2>
+        <div class="grid-3" style="align-items:stretch; margin-top:.4rem;">
+          <div class="card ref-col autoshow fade-up">
+            <h3>📚 Tài liệu chính thức</h3>
+            <ul>
+              <li><a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Explore the context window</a><span class="rd">Claude Code Docs — Mô phỏng tương tác quá trình hộp đầy dần</span></li>
+              <li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a><span class="rd">CLAUDE.md · auto memory</span></li>
+              <li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a><span class="rd">Trang chính thức MCP · Đặc tả và hướng dẫn</span></li>
+              <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing" target="_blank" rel="noopener">Context editing · Memory tool</a><span class="rd">Claude Platform Docs — Quản lý Context ở mức API</span></li>
+            </ul>
+          </div>
+          <div class="card ref-col autoshow fade-up">
+            <h3>🛠 Blog kỹ thuật</h3>
+            <ul>
+              <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a><span class="rd">Anthropic — Khung xương của bài trình bày này</span></li>
+              <li><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Equipping agents with Agent Skills</a><span class="rd">Anthropic — progressive disclosure</span></li>
+              <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a><span class="rd">Anthropic — Cô lập Context của Subagent</span></li>
+              <li><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" target="_blank" rel="noopener">Context Engineering: Lessons from Manus</a><span class="rd">Manus — "Hệ thống tệp là Context tối thượng"</span></li>
+            </ul>
+          </div>
+          <div class="card ref-col autoshow fade-up">
+            <h3>🔬 Nghiên cứu · Quy chuẩn</h3>
+            <ul>
+              <li><a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Context Rot</a><span class="rd">Chroma, 2025 — Đầu vào càng dài hiệu năng càng dao động</span></li>
+              <li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle</a><span class="rd">Liu et al., TACL 2024 — Hay bỏ sót thông tin ở đoạn giữa</span></li>
+              <li><a href="https://agents.md" target="_blank" rel="noopener">AGENTS.md</a><span class="rd">Quy chuẩn chung cho tệp chỉ dẫn Agent</span></li>
+              <li><a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Claude Code best practices</a><span class="rd">Anthropic — Mẹo thực chiến Agentic Coding</span></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">
+          Khi trình bày không cần đọc chi tiết mà chỉ báo có sẵn đường dẫn. Nếu chỉ chọn một mục để mở thì mở "Explore the context window" cho mọi người tự bấm xem quá trình hộp đầy lên.
+          Tiếp theo: khép lại với 4 câu.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 22. Kết thúc ============= -->
+    <section style="--fit: 1.16">
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <div class="chip">CLOSING</div>
+            <h2 style="font-size:2.6rem;">Người dùng giỏi<br/><span class="grad">thiết kế chiếc hộp</span></h2>
+            <ol style="font-size:1.3rem; line-height:1.7; padding-left:1.3em; margin:.8rem 0;">
+              <li class="autoshow fade-up">Ngoài hộp là thứ <strong>không tồn tại</strong> với AI</li>
+              <li class="autoshow fade-up">Hộp sẽ <strong>mờ đi trước khi kịp tràn</strong></li>
+              <li class="autoshow fade-up">Mỗi lần đọc tệp · log · công cụ đều có <strong>giá bằng token</strong></li>
+              <li class="autoshow fade-up"><strong class="accent4">Xong một việc</strong> — quyết định ghi ra tệp, còn hộp thì làm trống</li>
+            </ol>
+            <div class="quote autoshow fade-up" style="font-size:1.32rem;">
+              Không phải <em>đòi hỏi</em> câu trả lời hay,<br/>
+              mà là <strong class="accent2">tạo ra môi trường làm việc để AI phán đoán tốt.</strong>
+            </div>
+            <p class="tiny muted" style="margin-top:1.2rem; line-height:1.9;">
+              Tiếp theo — <a href="../knowledge/">Cách dạy kiến thức cho LLM</a> · <a href="../agent-skills/">CLAUDE.md · Agent Skills</a> · <a href="../orchestration/">Subagent</a> · <a href="../debugging/">Debug cùng AI</a>
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:.8rem;">
+            <figure class="ctx-box ctx-anim" aria-label="Hộp Context — hình ảnh luôn ghi nhớ trong đầu">
+              <div class="ctx-freelabel"><span class="mono">Hãy nhớ hình chữ nhật này</span></div>
+              <div class="ctx-seg seg-sys"  style="--h:12%"><span class="ctx-lab">System · Công cụ</span></div>
+              <div class="ctx-seg seg-mem"  style="--h:2%"></div>
+              <div class="ctx-seg seg-conv" style="--h:10%"><span class="ctx-lab">Yêu cầu · Hội thoại</span></div>
+              <div class="ctx-seg seg-tool" style="--h:14%"><span class="ctx-lab">Tệp · Kết quả</span></div>
+              <div class="ctx-seg seg-plan" style="--h:4%"></div>
+            </figure>
+            <p class="tiny muted center" style="margin:0;">Đặt gì lên và dọn gì đi trong không gian hữu hạn —<br/>quyết định đó định hình chất lượng sử dụng Agent.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Chỉ cần nhớ 4 điều: (1) Ngoài hộp là không tồn tại — thông tin cần thiết phải đưa vào hộp.
+          (2) Hộp đã lớn tới 1M nhưng càng chất nhiều càng mờ đi (context rot) — lo bị chôn vùi trước khi lo bị tràn. (3) Mọi hành động như đọc tệp·log·qua lại nhiều lượt đều có giá bằng token.
+          (4) Xong một việc thì chuyển quyết định cần giữ ra tệp rồi làm trống hộp (/clear·/compact). Việc dò tìm nặng thì cô lập bằng Subagent.
+          Giới thiệu deck tiếp theo: muốn AI tìm tài liệu tốt hơn xem knowledge, cách viết chỉ dẫn lặp lại xem agent-skills, chạy song song·cô lập xem orchestration, gặp lỗi lặp đi lặp lại xem debugging.
+          Thông điệp kết: Không phải đòi hỏi câu trả lời hay, mà là tạo ra môi trường làm việc (chiếc hộp) để có được phán đoán tốt.
+        </aside>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chỉ xem phần cốt lõi: thu gọn các slide data-depth="extra" + tóm tắt 3 phút (trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: mục lục · trang chủ series · giao diện · toàn màn hình (trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== Động cơ fragment ctx-box =====
+  // Thuộc tính --h / data-count inline trong markup là "trạng thái cuối" (để khi in/PDF không có JS
+  // vẫn hiện hình hoàn chỉnh). JS khởi tạo theo data-ctx-start rồi tính lại trạng thái từ toàn bộ
+  // các fragment đang hiển thị trên màn hình — luôn nhất quán cả khi lùi lại hay mở deep link.
+  (function () {
+    const boxes = Array.from(document.querySelectorAll('.ctx-box[data-ctx-start]'));
+    if (!boxes.length || typeof Reveal === 'undefined') return;
+
+    const base = new Map();
+    boxes.forEach((box) => {
+      base.set(box, {
+        start: JSON.parse(box.dataset.ctxStart || '{}'),
+        tokensStart: Number(box.dataset.tokensStart || 0),
+      });
+    });
+
+    const rafs = new Map();
+    function setCounter(box, target, instant) {
+      const el = box.querySelector('.ctx-counter');
+      if (!el) return;
+      el.classList.toggle('warn', target >= 500 && target < 800);
+      el.classList.toggle('crit', target >= 800);
+      const cur = Number(el.textContent) || 0;
+      if (instant || reducedMotion || cur === target) {
+        cancelAnimationFrame(rafs.get(el));
+        el.textContent = String(target);
+        return;
+      }
+      cancelAnimationFrame(rafs.get(el));
+      const t0 = performance.now();
+      const dur = 650;
+      (function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(cur + (target - cur) * eased));
+        if (p < 1) rafs.set(el, requestAnimationFrame(step));
+      })(t0);
+    }
+
+    function apply(box, instant) {
+      const s = base.get(box);
+      const segs = Object.assign({}, s.start);
+      let tokens = s.tokensStart;
+      const section = box.closest('section');
+      section.querySelectorAll('.fragment.visible[data-ctx-target]').forEach((f) => {
+        if (section.querySelector(f.dataset.ctxTarget) !== box) return;
+        Object.assign(segs, JSON.parse(f.dataset.ctx || '{}'));
+        if (f.dataset.ctxTokens) tokens = Number(f.dataset.ctxTokens);
+      });
+      Object.entries(segs).forEach(([k, v]) => {
+        const el = box.querySelector('.seg-' + k);
+        if (el) el.style.setProperty('--h', v);
+      });
+      setCounter(box, tokens, instant);
+    }
+
+    const applyAll = (instant) => boxes.forEach((b) => apply(b, instant === true));
+    Reveal.on('ready', () => applyAll(true));
+    Reveal.on('slidechanged', () => applyAll(true));
+    Reveal.on('fragmentshown', (e) => { if (e.fragment.dataset.ctxTarget) applyAll(); });
+    Reveal.on('fragmenthidden', (e) => { if (e.fragment.dataset.ctxTarget) applyAll(); });
+  })();
+
+  // ===== Hướng dẫn từng bước — "Nhấn phím → từng bước · n/tổng" ở slide có fragment =====
+  (function () {
+    const hints = Array.from(document.querySelectorAll('.step-hint'));
+    if (!hints.length) return;
+    const KEY = '<kbd>→</kbd>';
+    function update() {
+      hints.forEach((h) => {
+        const sec = h.closest('section');
+        const all = new Set(Array.from(sec.querySelectorAll('.fragment')).map((f) => f.dataset.fragmentIndex));
+        const shown = new Set(Array.from(sec.querySelectorAll('.fragment.visible')).map((f) => f.dataset.fragmentIndex));
+        const n = all.size, k = shown.size;
+        const done = n > 0 && k >= n;
+        h.classList.toggle('done', done);
+        h.innerHTML = done
+          ? '✓ Đã xem hết · ' + KEY + ' Slide tiếp'
+          : 'Nhấn phím ' + KEY + ' từng bước · ' + k + '/' + n;
+      });
+    }
+    Reveal.on('ready', update);
+    Reveal.on('slidechanged', update);
+    Reveal.on('fragmentshown', update);
+    Reveal.on('fragmenthidden', update);
+  })();
+</script>
+
+
+<!-- Nền tảng trình bày hợp nhất: hỏi đáp · emoji · đồng bộ slide do một tệp assets/qa.js dùng chung cho mọi deck đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

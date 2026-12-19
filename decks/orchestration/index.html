@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subagent &amp; Orchestration — Làm việc theo nhóm, không đơn độc | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Khi một AI Agent đơn lẻ quá tải với tác vụ lớn: cách chia việc thành đội ngũ Subagent. Từ nguyên lý cô lập Context đến 4 mô hình Orchestration (phân vai, fan-out song song, pipeline, hội đồng chấm điểm), tự động hóa headless·CI, cạm bẫy và tiêu chí lựa chọn." />
+  <meta name="keywords" content="Subagent, Orchestration, multi-agent, đa agent, AI Agent, Vibe Coding, agent song song, Claude Code, headless, GitHub Actions, git worktree" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/orchestration/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Subagent &amp; Orchestration — Làm việc theo nhóm, không đơn độc" />
+  <meta property="og:description" content="Khi một Agent trở nên quá tải, cách xây dựng đội ngũ: nguyên lý cô lập Context, 4 mô hình Orchestration, tự động hóa và các cạm bẫy được trình bày trực quan." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/orchestration/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/orchestration.png?v=4" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Subagent &amp; Orchestration — Làm việc theo nhóm, không đơn độc" />
+  <meta name="twitter:description" content="Ủy quyền · Cô lập · Báo cáo — Cách áp dụng lời giải của tổ chức con người vào đội ngũ AI Agent. 4 mô hình và tiêu chí lựa chọn." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/orchestration.png?v=4" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Subagent & Orchestration — Làm việc theo nhóm, không đơn độc",
+    "headline": "Subagent & Orchestration — Làm việc theo nhóm, không đơn độc | Hội thảo Vibe Coding",
+    "description": "Cách chia tác vụ lớn quá sức với một AI Agent thành đội ngũ Subagent. Nguyên lý cô lập Context, 4 mô hình Orchestration (phân vai, fan-out song song, pipeline, hội đồng chấm điểm), tự động hóa headless·CI, cạm bẫy và tiêu chí lựa chọn.",
+    "url": "https://vibe-coding.euiyun.com/orchestration/",
+    "image": "https://vibe-coding.euiyun.com/og/orchestration.png?v=4",
+    "inLanguage": "vi",
+    "datePublished": "2026-07",
+    "dateModified": "2026-11",
+    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "isPartOf": "https://vibe-coding.euiyun.com/",
+    "keywords": "Subagent, Orchestration, multi-agent, cô lập Context, fan-out, Pipeline, hội đồng chấm điểm, headless, GitHub Actions, git worktree"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- CSS dùng chung (design token, nền, component) kế thừa trực tiếp từ deck context -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    /* gradient mesh background — giữ cùng phong cách với deck gốc */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    /* HARD RULE: every text descendant defaults to pure white. */
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* đổ bóng trên background-clip:text sẽ làm mờ dải gradient */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small { font-size: 1.18rem; }
+    .tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    /* ngăn chip bị kéo giãn theo chiều ngang trong flex container */
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* animated gradient text */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
+      background-size: 100% 100% !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    /* card — glassmorphism */
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+      transition: border-color .2s ease-out;
+    }
+    .card:hover { border-color: rgba(155,130,255,0.9); }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* code / chat block */
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Auto-sequential reveal — giữ cùng quy ước với bản gốc ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.fade-in    { animation-name: asFadeIn; }
+    section.present .autoshow.fade-left  { animation-name: asFadeLeft; }
+    section.present .autoshow.fade-right { animation-name: asFadeRight; }
+    @keyframes asFadeUp    { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-12px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeRight { from { opacity:0; transform: translateX(12px); } to { opacity:1; transform:none; } }
+    /* độ trễ ngắn chỉ để hỗ trợ thứ tự giải thích — tối đa 0.4 giây */
+    section.present .autoshow:nth-child(2) { animation-delay: .06s; }
+    section.present .autoshow:nth-child(3) { animation-delay: .12s; }
+    section.present .autoshow:nth-child(4) { animation-delay: .18s; }
+    section.present .autoshow:nth-child(5) { animation-delay: .24s; }
+    section.present .autoshow:nth-child(6) { animation-delay: .3s; }
+    section.present .autoshow:nth-child(n+7) { animation-delay: .36s; }
+
+    /* ==================================================================
+       ctx-box — trực quan hóa cửa sổ Context kế thừa từ hội thảo Context.
+       Trong deck này chỉ dùng biến thể mini/slim để giữ mạch cho phần "cô lập".
+       ================================================================== */
+    .ctx-box {
+      position: relative; margin: 0; flex: 0 0 auto;
+      width: 250px; height: 500px;
+      display: flex; flex-direction: column-reverse;
+      border: 2px solid rgba(155,130,255,0.55);
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 49px, rgba(255,255,255,0.05) 49px 50px),
+        rgba(14,18,32,0.65);
+      box-shadow: 0 0 34px rgba(155,130,255,0.14), inset 0 0 24px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    .ctx-seg {
+      flex: 0 0 auto; height: var(--h, 0%);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 700;
+      white-space: nowrap;
+      border-top: 2px solid rgba(6,8,15,0.7);
+      transition: height .8s cubic-bezier(.25,.8,.3,1);
+    }
+    .ctx-lab { padding: 0 8px; text-shadow: none !important; }
+    .seg-sys   { background: linear-gradient(90deg, rgba(155,130,255,.92), rgba(155,130,255,.68)); color: #0A0620 !important; }
+    .seg-mem   { background: rgba(255,212,107,.88); color: #241A00 !important; }
+    .seg-conv  { background: rgba(43,234,208,.82); color: #00261F !important; }
+    .seg-tool  { background: rgba(255,122,149,.85); color: #2B000B !important; }
+    .seg-plan  { background: repeating-linear-gradient(45deg, rgba(155,130,255,.55) 0 8px, rgba(155,130,255,.22) 8px 16px); color: #E6D9FF !important; }
+    .seg-danger { background: linear-gradient(90deg, rgba(255,77,94,.92), rgba(255,77,94,.6)); color: #FFF !important; }
+    .ctx-freelabel {
+      position: absolute; top: 12px; left: 0; right: 0; text-align: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 1.05rem;
+      color: #E6D9FF; opacity: .9; pointer-events: none;
+    }
+    .ctx-freelabel .sub { display: block; font-size: .78rem; color: #9BA6C0; margin-top: 3px; }
+    .ctx-caption {
+      text-align: center; font-size: 1.02rem; font-weight: 800;
+      color: #E6D9FF !important; white-space: nowrap; margin: .6rem 0 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .ctx-box.slim { width: 205px; height: 440px; }
+    .ctx-box.mini { width: 120px; height: 240px; border-radius: 10px; }
+    .ctx-box.mini .ctx-freelabel { font-size: .8rem; top: 7px; }
+    .ctx-box.mini .ctx-seg { font-size: .6rem; }
+    .ctx-box.danger-box { border-color: var(--danger); box-shadow: 0 0 34px rgba(255,77,94,0.35), inset 0 0 24px rgba(0,0,0,0.5); }
+    /* entry animation: các phân đoạn tăng dần khi vào slide */
+    @keyframes segFill { from { height: 0; } to { height: var(--h, 0%); } }
+    section.present .ctx-anim .ctx-seg {
+      animation: segFill .4s cubic-bezier(.2,.7,.3,1) forwards;
+      height: 0; transition: none;
+    }
+    section.present .ctx-anim .ctx-seg:nth-child(2) { animation-delay: .06s; }
+    section.present .ctx-anim .ctx-seg:nth-child(3) { animation-delay: .12s; }
+    section.present .ctx-anim .ctx-seg:nth-child(4) { animation-delay: .18s; }
+    section.present .ctx-anim .ctx-seg:nth-child(5) { animation-delay: .24s; }
+    section.present .ctx-anim .ctx-seg:nth-child(6) { animation-delay: .3s; }
+
+    /* ========= Danh sách dòng thời gian mô phỏng ========= */
+    .sim-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; margin: 0; padding: 0; }
+    .sim-list > li { margin: 0; }
+    .sim-line {
+      display: flex; align-items: center; gap: .8rem;
+      padding: .55rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,0.3);
+      background: rgba(230,236,249,0.05);
+      font-size: 1.14rem !important;
+    }
+    .sim-line .tok { margin-left: auto; font-weight: 800; font-size: 1.05rem; white-space: nowrap; padding-left: .8rem; }
+
+    /* ========= Tiện ích danh sách ========= */
+    .list-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
+    .list-clean li { font-size: 1.22rem !important; line-height: 1.5; }
+
+    /* ========= Danh sách vấn đề ========= */
+    .prob-list { display: flex; flex-direction: column; gap: .55rem; }
+    .prob-item {
+      display: flex; align-items: baseline; gap: 1.1rem;
+      padding: .65rem 1.2rem; border-radius: 12px;
+      border: 1px solid rgba(255,122,149,0.35);
+      background: rgba(80,25,45,0.25);
+    }
+    .prob-item .pname { font-weight: 800; font-size: 1.28rem; white-space: nowrap; min-width: 9.5em; }
+    .prob-item .pdesc { font-size: 1.12rem; color: #E8ECF5 !important; }
+
+    /* ========= Khối mô hình (nút giám khảo, v.v.) ========= */
+    .model-orb {
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      padding: 1.1rem 1.4rem; border-radius: 18px; text-align: center;
+      border: 2px solid rgba(155,130,255,.8); background: rgba(124,92,255,.18);
+      font-size: 2rem;
+    }
+    .model-orb span { font-size: .95rem; font-weight: 800; line-height: 1.35; }
+
+    /* ========= Liên kết tham khảo cuối slide ========= */
+    .slide-refs {
+      position: absolute; left: 56px; bottom: 12px; z-index: 3;
+      display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap;
+      max-width: calc(50% - 120px);
+      font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+      opacity: .8;
+    }
+    .slide-refs .rl { color: #9BA6C0 !important; font-weight: 800; letter-spacing: .12em; }
+    .slide-refs a {
+      color: #8FF5E2 !important; text-decoration: none !important;
+      border-bottom: 1px dotted rgba(91,255,224,.45); white-space: nowrap;
+    }
+    .slide-refs a:hover { color: #5BFFE0 !important; border-bottom-color: #5BFFE0; }
+
+    /* ========= Slide tài liệu tham khảo ========= */
+    .ref-col h3 { font-size: 1.3rem; }
+    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
+    .ref-col li a { font-weight: 700; }
+    .ref-col li .rd { display: block; font-size: .88rem; color: #9BA6C0 !important; }
+
+    /* ========= Bố cục cô lập Subagent (kế thừa từ deck context) ========= */
+    .iso-wrap { display: flex; align-items: center; justify-content: center; gap: 1.4rem; }
+    .iso-side { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .iso-note { font-size: .92rem; color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; }
+    .iso-arrow { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+    .iso-arrow .a { font-size: 2rem; font-weight: 800; color: #5BFFE0 !important; }
+    .iso-arrow .t { font-size: .85rem; font-family: 'JetBrains Mono', monospace; color: #A9FFF0 !important; white-space: nowrap; }
+
+    /* ==================================================================
+       ▼▼ 4+1 component đặc trưng của deck này ▼▼
+       org (sơ đồ tổ chức) · lanes (làn fan-out) · sched (lịch trình pipeline)
+       · jp (hội đồng chấm điểm) · fq (lưu đồ quyết định)
+       Kích thước px cố định — an toàn vì Reveal.js scale toàn bộ canvas 1280x800.
+       ================================================================== */
+
+    /* ========= org — Sơ đồ tổ chức Agent cha-con ========= */
+    .org { display: flex; flex-direction: column; align-items: center; }
+    .org-node {
+      display: flex; flex-direction: column; align-items: center; gap: .18rem;
+      padding: .7rem 1.15rem; border-radius: 14px; text-align: center;
+      border: 1px solid rgba(190,200,224,0.45); background: rgba(10,13,26,0.92);
+      font-size: 1.05rem; font-weight: 800;
+      box-shadow: 0 12px 28px -14px rgba(0,0,0,0.7);
+    }
+    .org-node .org-ico { font-size: 1.9rem; line-height: 1; }
+    .org-node .org-sub {
+      font-size: .74rem; font-weight: 700; color: #9BA6C0 !important;
+      font-family: 'JetBrains Mono', monospace; letter-spacing: .04em;
+    }
+    .org-node.boss {
+      border-color: rgba(155,130,255,.85); background: rgba(124,92,255,.18);
+      box-shadow: 0 0 30px rgba(124,92,255,.3);
+    }
+    .org-stem { width: 2px; height: 20px; background: rgba(155,130,255,.55); flex: 0 0 auto; }
+    .org-bar  { height: 2px; background: rgba(155,130,255,.55); flex: 0 0 auto; }
+    .org-kids { display: flex; gap: 20px; align-items: stretch; }
+    .org-kid  { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; }
+    .org-kid > .org-node { width: 100%; box-sizing: border-box; }
+    /* Nhãn luồng trao đổi giữa cha và con */
+    .org-flow {
+      display: flex; gap: 1.8rem; align-items: center; padding: .2rem 0;
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800;
+      white-space: nowrap;
+    }
+    /* Thanh đo Context mini bên trong nút con — "chiếc hộp mới tinh" */
+    .org-ctx {
+      margin-top: .34rem; width: 92px; height: 9px; border-radius: 5px;
+      border: 1px solid rgba(43,234,208,.6); background: rgba(14,18,32,.9);
+      position: relative; overflow: hidden;
+    }
+    .org-ctx::after {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+      width: var(--fill, 10%); background: rgba(43,234,208,.75);
+    }
+    .org-ctx.full { border-color: rgba(255,122,149,.6); }
+    .org-ctx.full::after { background: rgba(255,122,149,.8); }
+    .org-ctx-lab {
+      font-size: .66rem; font-family: 'JetBrains Mono', monospace;
+      color: #A9FFF0 !important; letter-spacing: .04em;
+    }
+
+    /* ========= lanes — Các làn fan-out song song ========= */
+    .lanes {
+      display: flex; flex-direction: column; gap: .45rem;
+      padding: .9rem 1.2rem; border-radius: 16px;
+      border: 1px solid rgba(155,130,255,0.3); background: rgba(10,13,26,0.6);
+    }
+    .lanes-title {
+      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
+      margin: 0 0 .15rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .lanes-title .lc { margin-left: auto; white-space: nowrap; }
+    .lane { display: flex; align-items: center; gap: .8rem; }
+    .lane-name {
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 800;
+      color: #B5A1FF !important; width: 7em; flex: 0 0 auto; white-space: nowrap;
+    }
+    .lane-track {
+      position: relative; flex: 1; height: 30px; border-radius: 8px;
+      background: rgba(230,236,249,.05); border: 1px solid rgba(190,200,224,.16);
+      overflow: hidden;
+    }
+    .lane-blk {
+      position: absolute; top: 3px; bottom: 3px; left: var(--x, 0%); width: var(--w, 19%);
+      border-radius: 6px; background: rgba(43,234,208,.68);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 800;
+      color: #00261F !important; text-shadow: none !important; white-space: nowrap;
+    }
+    .lane-blk.p { background: rgba(155,130,255,.72); color: #0A0620 !important; }
+    .lane-blk.y { background: rgba(255,212,107,.82); color: #241A00 !important; }
+    section.present .lanes-anim .lane-blk {
+      animation: laneGrow .4s cubic-bezier(.2,.7,.3,1) both;
+      animation-delay: var(--d, 0s);
+    }
+    @keyframes laneGrow { from { width: 0; } to { width: var(--w, 19%); } }
+
+    /* ========= sched — Lịch trình băng chuyền Pipeline ========= */
+    .sched-wrap {
+      padding: .85rem 1.1rem; border-radius: 16px;
+      border: 1px solid rgba(155,130,255,0.3); background: rgba(10,13,26,0.6);
+    }
+    .sched-title {
+      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
+      margin: 0 0 .5rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .sched-title .lc { margin-left: auto; white-space: nowrap; }
+    .sched { display: grid; grid-template-columns: 4.6em repeat(9, 1fr); gap: 4px; align-items: center; }
+    .sched .sc-name {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800;
+      color: #9BA6C0 !important; white-space: nowrap;
+    }
+    .sched .sc { height: 24px; border-radius: 6px; background: rgba(230,236,249,.05); border: 1px dashed rgba(190,200,224,.14); box-sizing: border-box; }
+    .sched .sc.f1 { background: rgba(155,130,255,.75); border: none; }
+    .sched .sc.f2 { background: rgba(43,234,208,.7); border: none; }
+    .sched .sc.f3 { background: rgba(255,212,107,.82); border: none; }
+    .sched-legend {
+      display: flex; gap: 1.2rem; margin-top: .55rem; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 700;
+      color: #C9D0E2 !important;
+    }
+    .sched-legend .sw { width: 13px; height: 13px; border-radius: 4px; display: inline-block; flex: 0 0 auto; }
+    .sched-legend .sw.f1 { background: rgba(155,130,255,.75); }
+    .sched-legend .sw.f2 { background: rgba(43,234,208,.7); }
+    .sched-legend .sw.f3 { background: rgba(255,212,107,.82); }
+
+    /* ========= jp — Hội đồng chấm điểm ========= */
+    .jp { display: flex; align-items: center; justify-content: center; gap: .9rem; }
+    .jp-col { display: flex; flex-direction: column; gap: .55rem; }
+    .jp-try {
+      display: flex; align-items: center; gap: .7rem;
+      padding: .58rem 1rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,.4); background: rgba(230,236,249,.06);
+      font-size: 1.02rem; font-weight: 800; white-space: nowrap;
+    }
+    .jp-try .jp-score {
+      margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 800;
+      font-size: .92rem; padding: .1em .55em; border-radius: 8px; text-shadow: none !important;
+    }
+    .jp-score.hi  { background: rgba(43,234,208,.2); color: #A9FFF0 !important; border: 1px solid rgba(43,234,208,.7); }
+    .jp-score.mid { background: rgba(255,212,107,.16); color: #FFE08A !important; border: 1px solid rgba(255,212,107,.6); }
+    .jp-score.lo  { background: rgba(255,122,149,.15); color: #FF94AC !important; border: 1px solid rgba(255,122,149,.55); }
+    .jp-arrow { font-size: 1.7rem; font-weight: 800; color: #8A93B2 !important; flex: 0 0 auto; }
+    .jp-side {
+      display: flex; flex-direction: column; gap: .2rem; align-items: center; text-align: center;
+      padding: .8rem 1.1rem; border-radius: 14px; font-weight: 800; font-size: 1.02rem;
+      border: 1px solid rgba(190,200,224,.4); background: rgba(10,13,26,.9);
+      white-space: nowrap;
+    }
+    .jp-side .jp-ico { font-size: 1.8rem; line-height: 1; }
+    .jp-side.final { border-color: rgba(43,234,208,.7); background: rgba(13,61,56,.5); box-shadow: 0 0 26px rgba(43,234,208,.18); }
+
+    /* ========= pf — Hình dáng 4 mô hình (SVG) ========= */
+    .pf { display: block; width: 100%; height: auto; margin: 0 0 .7rem; }
+    .pf text { font: 700 15px 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+    .pf text.s { font-size: 13.5px; font-weight: 600; fill: #C9D0E2; }
+    .pf rect { fill: rgba(230,236,249,.07); stroke: rgba(190,200,224,.5); }
+    .pf rect.v { fill: rgba(124,92,255,.22); stroke: rgba(155,130,255,.85); }
+    .pf rect.g { fill: rgba(13,61,56,.6); stroke: rgba(43,234,208,.75); }
+    .pf rect.y { fill: rgba(70,56,23,.5); stroke: rgba(255,212,107,.7); }
+    .pf path { fill: none; stroke: #8A93B2; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    /* ========= relay — Truyền tin qua file ghi chú · Luồng kích hoạt ========= */
+    .relay { display: flex; align-items: center; gap: .7rem; }
+    .relay .org-node { flex: 1; padding: .6rem .5rem; }
+    .relay .org-node .d { font-size: .92rem; font-weight: 600; line-height: 1.4; color: #C9D0E2 !important; }
+    .relay .jp-arrow { font-size: 1.4rem; }
+    /* ========= do — Các bước thực hành ========= */
+    .do-step { display: grid; grid-template-columns: 2.1rem 1fr; gap: .2rem .7rem; align-items: center; }
+    .do-step .n {
+      width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 800; background: #0D3D38; border: 1px solid rgba(43,234,208,.8); color: #C5FFF5 !important;
+    }
+    .do-step b { font-size: 1.1rem; }
+    .do-step pre.code { grid-column: 2; font-size: .95rem; line-height: 1.5; padding: .6rem .9rem; }
+    .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+    .reveal .checks li { font-size: 1.1rem; line-height: 1.45; padding-left: 1.6em; text-indent: -1.6em; }
+    .checks li::before { content: "☐"; display: inline-block; width: 1.6em; text-indent: 0; color: #5BFFE0; }
+    /* ========= fq — Lưu đồ quyết định ========= */
+    .fq { display: flex; flex-direction: column; align-items: center; gap: .18rem; }
+    .fq-row { display: flex; align-items: center; gap: .8rem; }
+    .fq-q {
+      padding: .5rem 1.15rem; border-radius: 12px; white-space: nowrap;
+      border: 1px solid rgba(255,212,107,.6); background: rgba(70,56,23,.3);
+      font-size: 1.12rem; font-weight: 800;
+    }
+    .fq-yes {
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800;
+      color: #A9FFF0 !important; white-space: nowrap;
+    }
+    .fq-res {
+      padding: .48rem 1rem; border-radius: 12px; white-space: nowrap;
+      font-size: 1.04rem; font-weight: 800;
+      border: 1px solid rgba(43,234,208,.6); background: rgba(13,61,56,.5);
+    }
+    .fq-res.solo { border-color: rgba(155,130,255,.7); background: rgba(124,92,255,.2); }
+    .fq-down {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800;
+      color: #8A93B2 !important; padding: .05rem 0;
+    }
+
+    /* ========= Bảng (Tóm tắt một trang) ========= */
+    table.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1.06rem; }
+    .tbl th {
+      text-align: left; font-family: 'JetBrains Mono', monospace; font-size: .85rem;
+      letter-spacing: .08em; color: #B5A1FF !important;
+      padding: .4rem .9rem; border-bottom: 2px solid rgba(155,130,255,.5);
+      white-space: nowrap;
+    }
+    .tbl td { padding: .58rem .9rem; border-bottom: 1px solid rgba(190,200,224,.18); vertical-align: top; line-height: 1.5; }
+    .tbl td:first-child { font-weight: 800; white-space: nowrap; }
+    .tbl tr.hl td { background: rgba(124,92,255,.12); }
+    .tbl td.say { font-size: .98rem; color: #E8ECF5 !important; }
+
+    /* ========= fallbacks: overview / print / reduced-motion =========
+       Mọi phần tử có khả năng hiển thị phụ thuộc animation — ép về trạng thái hoàn chỉnh ở cả 3 chế độ */
+    .reveal.overview .autoshow {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    .reveal.overview .ctx-seg,
+    .reveal.overview .lane-blk {
+      animation: none !important;
+      transition: none !important;
+    }
+    .reveal.overview .ctx-seg { height: var(--h, 0%) !important; }
+    .reveal.overview .lane-blk { width: var(--w, 19%) !important; }
+    .reveal.overview .slides section {
+      display: block !important;
+      cursor: pointer;
+      outline: 1px solid rgba(181, 161, 255, 0.28);
+      outline-offset: -1px;
+      border-radius: 6px;
+    }
+    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
+    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
+    @media print {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .ctx-seg {
+        animation: none !important;
+        transition: none !important;
+        height: var(--h, 0%) !important;
+      }
+      .reveal .lane-blk { animation: none !important; width: var(--w, 19%) !important; }
+      .reveal .fragment.custom {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        max-height: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .ctx-seg {
+        animation: none !important;
+        transition: none !important;
+        height: var(--h, 0%) !important;
+      }
+      .reveal .lane-blk { animation: none !important; width: var(--w, 19%) !important; }
+      .reveal .fragment { transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng được tạo bằng cách đọc thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <div class="chip">SEMINAR · 2026.11 · 02 Đi sâu hơn · ORCHESTRATION</div>
+            <h1 style="font-size:4.3rem;">
+              <span class="grad">Subagent</span> &amp;<br/>Orchestration 🤖
+            </h1>
+            <p style="font-size:1.55rem; margin-top:1.2rem; max-width:560px;">
+              Không đơn độc, mà <em>theo nhóm.</em><br/>
+              <span class="muted small">Khi công việc quá sức với một cá nhân — cách chia nhỏ, giao phó và nhận báo cáo</span>
+            </p>
+            <p class="tiny muted" style="margin-top:2rem;">
+              <a href="../context/">← Nên xem trước: Context — Bàn làm việc của AI Agent</a>
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:.9rem;">
+            <div class="org" aria-label="Sơ đồ tổ chức gồm Orchestrator và ba Subagent">
+              <div class="org-node boss" style="min-width:230px;">
+                <span class="org-ico">🤖</span>Orchestrator
+                <span class="org-sub">Phiên của tôi — chỉ điều phối</span>
+              </div>
+              <div class="org-stem"></div>
+              <div class="org-bar" style="width:328px;"></div>
+              <div class="org-kids">
+                <div class="org-kid" style="width:154px;">
+                  <div class="org-stem" style="height:16px;"></div>
+                  <div class="org-node"><span class="org-ico">🔍</span>Khảo sát
+                    <span class="org-ctx" style="--fill:12%;"></span><span class="org-ctx-lab">Hộp mới</span>
+                  </div>
+                </div>
+                <div class="org-kid" style="width:154px;">
+                  <div class="org-stem" style="height:16px;"></div>
+                  <div class="org-node"><span class="org-ico">🛠</span>Triển khai
+                    <span class="org-ctx" style="--fill:12%;"></span><span class="org-ctx-lab">Hộp mới</span>
+                  </div>
+                </div>
+                <div class="org-kid" style="width:154px;">
+                  <div class="org-stem" style="height:16px;"></div>
+                  <div class="org-node"><span class="org-ico">🧐</span>Review
+                    <span class="org-ctx" style="--fill:12%;"></span><span class="org-ctx-lab">Hộp mới</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="ctx-caption">Sơ đồ tổ chức của Agent</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Phần tiếp nối của hội thảo Context. Hôm nay ta sẽ mở rộng một slide "Subagent = Cô lập Context" từ bộ slide đó thành trọn vẹn một giờ chia sẻ.
+        Đây không phải câu chuyện lập trình, mà là câu chuyện thiết kế tổ chức. Hãy trấn an người nghe ngay từ đầu rằng chỉ cần từng có kinh nghiệm chia việc trong nhóm là đủ để hiểu.
+      </aside>
+    </section>
+
+    <!-- ============= 2. Mở đầu: Giới hạn của một cá nhân ============= -->
+    <!-- ============= Tóm tắt 3 phút (chỉ hiện ở chế độ cốt lõi — assets/core.js) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Đi thẳng vào kết luận — chỉ cần nhớ 3 dòng này</h2>
+      <p class="tldr-lede">Giao hết mọi thứ cho một Agent duy nhất sẽ khiến chiếc hộp đầy lên và thông tin bị nhiễu. Hãy chia việc, ủy quyền và nhận báo cáo như một tổ chức con người.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Cốt lõi của ủy quyền là cô lập Context — để Subagent gánh phần đọc nặng</strong><span class="sub">Agent con đọc 10.000 dòng rồi chỉ trả về 30 dòng tóm tắt. Chiếc hộp của Agent cha luôn sạch sẽ.</span></div></li>
+        <li><span class="n">2</span><div><strong>Prompt ủy quyền là phiếu giao việc — Mục tiêu · Tiêu chí hoàn thành · Định dạng trả về</strong><span class="sub">Subagent không thể hỏi lại giữa chừng. Hãy viết đầy đủ ngay từ lần đầu.</span></div></li>
+        <li><span class="n">3</span><div><strong>Việc nhỏ, tuần tự thì làm một mình là tốt nhất — lập nhóm luôn tốn chi phí</strong><span class="sub">Làm song song phải tách file riêng, tiến độ ghi vào file như PLAN.md. Lượng token sẽ tăng gấp nhiều lần.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng ngay bây giờ</div>
+          <pre>Hãy dùng Subagent để khảo sát toàn bộ thư mục ○○. Bối cảnh: dùng để quyết định ○○.
+Mục tiêu: Tìm các file có xuất hiện ○○.
+Tiêu chí hoàn thành: Mỗi file tìm được phải trích dẫn một dòng nguyên văn.
+Định dạng trả về: Bảng — Tên file | Một dòng nguyên văn, tối đa 15 hàng. Không sửa file.</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Khi nào nên mở lại bộ slide này</div>
+          <ul>
+            <li>Khi một phiên làm việc quá lớn khiến AI bị lạc hướng</li>
+            <li>Khi muốn chạy đồng thời nhiều tác vụ độc lập với nhau</li>
+            <li>Khi cần xử lý hàng chục tài liệu hoặc file cùng lúc</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 1 · Giới hạn của một cá nhân</div>
+        <h2>Giao <span class="grad">toàn bộ</span> một việc dài cho một người, cuối cùng họ sẽ quên mục tiêu</h2>
+        <div class="row" style="align-items:center; gap:2.4rem; margin-top:.4rem;">
+          <div class="stack" style="flex:1; gap:.8rem;">
+            <ul class="sim-list">
+              <li class="sim-line"><span>😊 Tuần 1 — "Vâng, tôi đã nắm rõ toàn bộ yêu cầu"</span><span class="tok mono accent2">Thuận lợi</span></li>
+              <li class="sim-line fragment"><span>🗂 Tuần 4 — Ghi chú, biên bản họp, bản nháp chất đầy trong đầu</span><span class="tok mono accent4">Quá tải</span></li>
+              <li class="sim-line fragment"><span>🌀 Tuần 7 — Bản v1 đã hủy bắt đầu lẫn lộn với bản v3 mới nhất</span><span class="tok mono accent3">Nhiễu loạn</span></li>
+              <li class="sim-line fragment"><span>🫠 Tuần 9 — "Khoan đã, mục tiêu ban đầu là gì nhỉ?"</span><span class="tok mono danger">Lạc hướng</span></li>
+            </ul>
+            <div class="quote fragment" style="font-size:1.26rem;">
+              Giao một tác vụ dài cho một Agent duy nhất cũng xảy ra <strong>điều tương tự</strong>.<br/>
+              <span class="small muted">Khi trí nhớ làm việc (cửa sổ Context, trong deck này gọi là <strong>chiếc hộp</strong>) bị đầy, mọi thứ sẽ mờ đi. Nguyên lý xem tại → <a href="../context/">Context — Bàn làm việc của AI Agent</a></span>
+            </div>
+          </div>
+          <div style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center;">
+            <figure class="ctx-box slim ctx-anim danger-box" aria-label="Cửa sổ Context đã đầy ở cuối một phiên làm việc dài">
+              <div class="ctx-freelabel"><span class="mono danger">Đầy 90%</span></div>
+              <div class="ctx-seg seg-sys"  style="--h:12%"><span class="ctx-lab">System · Công cụ</span></div>
+              <div class="ctx-seg seg-mem"  style="--h:2%"></div>
+              <div class="ctx-seg seg-conv" style="--h:30%"><span class="ctx-lab">Hội thoại dài</span></div>
+              <div class="ctx-seg seg-tool" style="--h:40%"><span class="ctx-lab">File · Log · Bản nháp cũ</span></div>
+              <div class="ctx-seg seg-danger" style="--h:6%"></div>
+            </figure>
+            <p class="ctx-caption danger">Đầu óc ở tuần thứ 9</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Bấm phím mũi tên để hiện từng dòng. Phép ví von nhân viên mới giỏi giang: vấn đề không nằm ở năng lực mà ở trí nhớ làm việc. Đến tuần 9, họ không hề lười đi mà chỉ bị bản cũ và bản mới trộn lẫn với nhau.
+          Agent cũng vậy. Lời giải đã được tổ chức con người tìm ra từ lâu — chia nhỏ (phân công), tóm tắt để giao (ủy quyền), và chỉ nhận kết luận (báo cáo). Đó chính là nội dung chương tiếp theo.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="../context/">Cùng series · Context — Bàn làm việc của AI Agent</a>
+          <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Effective context engineering</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 5. CH2 Nguyên lý: Ủy quyền → Cô lập → Báo cáo ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 2 · Nguyên lý của Subagent</div>
+        <h2>Subagent làm việc theo ba nhịp — <span class="grad">Ủy quyền → Cô lập → Báo cáo</span></h2>
+        <div class="row" style="align-items:center; gap:2.6rem; margin-top:.4rem;">
+          <div class="org" style="flex:0 0 auto;" aria-label="Cấu trúc Agent cha ủy quyền nhiệm vụ cho Agent con và nhận lại bản tóm tắt">
+            <div class="org-node boss" style="min-width:250px;">
+              <span class="org-ico">🤖</span>Agent cha
+              <span class="org-sub">Giữ hội thoại dài · Kế hoạch tổng</span>
+            </div>
+            <div class="org-flow">
+              <span class="accent">📨 Tóm tắt nhiệm vụ ↓</span>
+              <span class="accent2">↑ Chỉ kết luận 📋</span>
+            </div>
+            <div class="org-bar" style="width:344px;"></div>
+            <div class="org-kids">
+              <div class="org-kid" style="width:162px;">
+                <div class="org-stem" style="height:14px;"></div>
+                <div class="org-node"><span class="org-ico">🔍</span>Agent con A
+                  <span class="org-ctx full" style="--fill:82%;"></span><span class="org-ctx-lab">Thử-sai giữ ở đây</span>
+                </div>
+              </div>
+              <div class="org-kid" style="width:162px;">
+                <div class="org-stem" style="height:14px;"></div>
+                <div class="org-node"><span class="org-ico">🧪</span>Agent con B
+                  <span class="org-ctx full" style="--fill:70%;"></span><span class="org-ctx-lab">Thử-sai giữ ở đây</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stack" style="flex:1; gap:.7rem;">
+            <ul class="sim-list">
+              <li class="sim-line fragment"><span>① 📨 Agent cha <strong>tóm tắt nhiệm vụ</strong> rồi ủy quyền — một phiếu giao việc thay vì cả cuộc trò chuyện</span></li>
+              <li class="sim-line fragment"><span>② 🧼 Agent con làm việc trong <strong class="accent2">Context sạch của riêng mình</strong> — không biết lịch sử dài dòng của cha</span></li>
+              <li class="sim-line fragment"><span>③ 📋 Thứ quay về chỉ là <strong>bản tóm tắt</strong> — 10.000 dòng Agent con đã đọc không tràn ngược về cha</span></li>
+            </ul>
+            <p class="fragment" style="font-size:1.26rem; margin:0;">Chiếc hộp của Agent cha luôn <strong class="accent2">gọn nhẹ với kế hoạch và kết luận</strong> — giống hệt cấu trúc phân công·ủy quyền·báo cáo trong công ty.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Đây là khung xương của bài hôm nay. Bấm mũi tên để đi từng nhịp: Ủy quyền (phiếu giao việc cô đọng) → Cô lập (trí nhớ làm việc mới của riêng con) → Báo cáo (chỉ trả về tóm tắt rồi hộp của con được bỏ đi).
+          Giống như trưởng nhóm không cần đọc hết nháp thử-sai của nhân viên. Điểm khác với trực giác là Agent con không biết cuộc trò chuyện của cha — vì thế "phiếu giao việc" ở slide tiếp theo rất quan trọng.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Claude Code Docs · Subagents</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 6. CH2 Cốt lõi: Cô lập Context (extra) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">CH 2 · Nguyên lý của Subagent</div>
+        <h2>10.000 dòng Agent con đọc sẽ dừng lại ở <span class="grad">hộp của con</span></h2>
+        <div class="row" style="align-items:center; gap:2.2rem; margin-top:.5rem;">
+          <div class="iso-wrap" style="flex:0 0 auto;">
+            <div class="iso-side">
+              <figure class="ctx-box mini" aria-label="Context của Agent con đầy sau khi đọc 10.000 dòng file">
+                <div class="ctx-freelabel"><span class="mono">85%</span></div>
+                <div class="ctx-seg seg-sys" style="--h:14%"></div>
+                <div class="ctx-seg seg-tool" style="--h:63%"></div>
+                <div class="ctx-seg seg-plan" style="--h:8%"></div>
+              </figure>
+              <span class="iso-note">Con: đọc 10.000 dòng</span>
+              <span class="iso-note">Dùng xong bỏ đi ♻️</span>
+            </div>
+            <div class="iso-arrow"><span class="a">→</span><span class="t">Tóm tắt 30 dòng +2K</span></div>
+            <div class="iso-side">
+              <figure class="ctx-box slim" aria-label="Context của Agent cha vẫn được giữ gọn nhẹ">
+                <div class="ctx-freelabel"><span class="mono accent2">24%</span><span class="sub">Cha vẫn nhẹ nhàng</span></div>
+                <div class="ctx-seg seg-sys" style="--h:12%"><span class="ctx-lab">System · Công cụ</span></div>
+                <div class="ctx-seg seg-mem" style="--h:1.5%"></div>
+                <div class="ctx-seg seg-conv" style="--h:6%"></div>
+                <div class="ctx-seg seg-tool" style="--h:4.5%"></div>
+              </figure>
+              <span class="iso-note" style="color:#A9FFF0 !important;">Agent cha</span>
+            </div>
+          </div>
+          <div class="stack" style="flex:1; gap:.8rem;">
+            <p class="autoshow fade-up" style="font-size:1.3rem;"><strong>10.000 dòng</strong> Agent con đã đọc biến mất cùng nó; Agent cha chỉ giữ lại <strong class="accent2">30 dòng kết luận</strong>.</p>
+            <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+              <h3 style="font-size:1.28rem;">🧮 Cùng nguyên lý với tách hàm (Function)</h3>
+              <p><span class="pill">Biến cục bộ</span> = Khảo sát·thử-sai của con &nbsp; <span class="pill green">Giá trị trả về</span> = Báo cáo tóm tắt &nbsp; <span class="pill amber">Bên gọi hàm</span> = Cha</p>
+            </div>
+            <p class="autoshow fade-up small muted" style="margin:0;">Đây gọi là <strong>cô lập Context</strong> — lý do lớn nhất để dùng Subagent.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Kinh tế học của sự cô lập: nhốt toàn bộ lượng token hỗn độn từ việc đọc nhiều và thử-sai vào trong hộp của con, để cha chỉ nhận kết luận đã tinh lọc.
+          Phép ví von tách hàm (biến cục bộ / giá trị trả về / bên gọi) kế thừa từ hội thảo Context — hãy chỉ rõ mối liên kết này cho người nghe.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Claude Code Docs · Subagents</a>
+          <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic · Multi-agent research system</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 7. CH2 Prompt ủy quyền = Phiếu giao việc ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 2 · Nguyên lý của Subagent</div>
+        <h2>Ủy quyền như <span class="grad">phiếu giao việc</span> — Mục tiêu · Tiêu chí · Định dạng</h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:start;">
+          <pre class="code bad autoshow fade-up"><span class="cm"># ❌ Nếu ủy quyền kiểu này</span>
+"Xem giúp tôi thư mục báo cáo tuần"
+
+<span class="cm"># Agent con không biết cuộc hội thoại của cha —
+# Xem cái gì? Để làm gì? Đến mức nào?
+# Đã thế giữa chừng nó còn không thể hỏi lại</span></pre>
+          <pre class="code good autoshow fade-up"><span class="cm"># ✅ Phiếu giao việc rõ ràng</span>
+"Khảo sát 150 báo cáo tuần trong <span class="nm">reports/</span>.
+Bối cảnh: Dùng để chốt chu kỳ kiểm tra tháng sau
+<span class="kw">Mục tiêu:</span> Tìm các loại cảnh báo lặp lại trên thiết bị EQ-07
+<span class="kw">Tiêu chí hoàn thành:</span> Mỗi cảnh báo kèm 1 dòng trích dẫn nguyên văn
+<span class="kw">Định dạng trả về:</span> Bảng — <span class="st">Ngày | Loại cảnh báo | Tên file</span>, tối đa 20 hàng"</pre>
+        </div>
+        <div class="row" style="margin-top:1rem; gap:.7rem; flex-wrap:wrap; align-items:center;">
+          <span class="pill">🎯 Mục tiêu</span>
+          <span class="pill green">✅ Tiêu chí hoàn thành</span>
+          <span class="pill amber">📦 Định dạng trả về</span>
+          <p class="small" style="flex:1; margin:0; min-width:24em;">Viết theo 3 yếu tố (Mục tiêu·Bối cảnh·Ràng buộc) từ <a href="../prompt/">Cách giao việc cho AI — Prompt Engineering</a>, nhưng nhớ thêm <strong class="accent4">Tiêu chí hoàn thành và Định dạng trả về</strong>.<br/>Cùng biểu mẫu thì việc tổng hợp mới nhẹ nhàng.</p>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem; font-size:1.24rem;">
+          Agent con <strong>không thể hỏi lại giữa lúc làm</strong> — hãy gói cả bối cảnh vào phiếu giao việc ngay từ đầu.
+        </div>
+        <aside class="notes">
+          Phiếu giao việc chính là toàn bộ thế giới mà Agent con biết. Cần ghi rõ Mục tiêu (làm gì và để làm gì), Tiêu chí hoàn thành (làm đến đâu thì xong), Định dạng trả về (báo cáo theo khuôn nào) để nó không đi lạc.
+          Yếu tố "Bối cảnh" từ hội thảo Prompt chính là dòng "Bối cảnh" ở ví dụ bên phải. Hãy cho xem bên trái trước, hỏi người nghe "cần ghi thêm gì?" rồi mới giải thích bên phải.
+          Ví dụ cố tình chọn khảo sát tài liệu thay vì code — vì công việc ngoài lập trình cũng áp dụng y hệt. Lý do định dạng trả về quan trọng sẽ quay lại ở phần "chi phí tổng hợp".
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="../prompt/">Cùng series · Cách giao việc cho AI — Prompt Engineering</a>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 8. CH2 Thực chiến: Nói bằng lời hoặc lưu vai trò thành file ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 2 · Nguyên lý của Subagent</div>
+        <h2>Nói bằng lời là đủ, còn vai trò hay dùng thì <span class="grad">lưu thành file</span></h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:start;">
+          <div class="stack" style="gap:.8rem;">
+            <div class="card autoshow fade-up">
+              <h3>🗣 Nói bằng lời — đa số chỉ cần vậy</h3>
+              <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;">"Hãy chia cho Subagent khảo sát giúp tôi"
+"Các phần độc lập thì chạy song song nhé"
+"Phần review giao cho một Agent riêng làm"</pre>
+              <p style="margin-top:.6rem;">Chỉ cần một câu như vậy, Agent sẽ <strong class="accent2">tự động gọi Agent con</strong>.</p>
+            </div>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>📁 Subagent tùy chỉnh — Lưu vai trò vào file</h3>
+            <pre class="code" style="font-size:.92rem; padding:.8rem 1rem;"><span class="nm">.claude/agents/reviewer.md</span>
+<span class="cm">---</span>
+<span class="kw">name:</span> <span class="st">reviewer</span>
+<span class="kw">description:</span> <span class="st">Chuyên gia review code.
+  Dùng khi kiểm tra PR·diff</span>
+<span class="kw">tools:</span> <span class="st">Read, Grep</span>
+<span class="cm">---</span>
+Bạn là một senior reviewer kỹ tính. …</pre>
+            <p style="margin-top:.6rem;">Ghi sẵn tên, chuyên môn và <strong>công cụ được phép dùng</strong> để khi cần lại gọi đúng vai trò đó. <span class="small muted">Reviewer chỉ cần quyền đọc.</span></p>
+          </div>
+        </div>
+        <aside class="notes">
+          Cửa ngõ cho người không chuyên lập trình: chỉ cần nói "chia cho Subagent làm". Claude Code sẽ dùng công cụ Agent bên trong để tạo Agent con. Ở các phiên bản mới, Agent con có thể chạy nền và theo dõi tiến độ qua /tasks.
+          Nâng thêm một bậc: lưu vai trò thành file .claude/agents/*.md — description quy định khi nào được gọi, tools giới hạn công cụ được dùng (như không cấp quyền ghi cho reviewer). Nguyên lý lưu chỉ dẫn lặp lại thành file giống với hội thảo Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Claude Code Docs · Subagents</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 9. CH2 Cái giá phải trả ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 2 · Nguyên lý của Subagent</div>
+        <h2>Ủy quyền luôn có <span class="accent3">chi phí</span> — với việc nhỏ thì chỉ thiệt hơn</h2>
+        <div class="prob-list" style="margin-top:.5rem;">
+          <div class="prob-item autoshow fade-up">
+            <span class="pname">🧳 Phí truyền bối cảnh</span>
+            <span class="pdesc">Agent con không biết cuộc trò chuyện của cha — mọi bối cảnh cần thiết phải <strong>viết lại</strong> trong phiếu giao việc</span>
+          </div>
+          <div class="prob-item autoshow fade-up">
+            <span class="pname">🔁 Thời gian qua lại</span>
+            <span class="pdesc">Mở hộp mới, đọc lại cùng một file, chờ báo cáo — nếu việc chỉ tốn 5 phút thì phần này còn lâu hơn</span>
+          </div>
+          <div class="prob-item autoshow fade-up">
+            <span class="pname">🗜 Hao hụt khi tóm tắt</span>
+            <span class="pdesc">Thứ trả về chỉ là tóm tắt — cha <strong>không trực tiếp xem</strong> chi tiết gốc. Với quyết định quan trọng, hãy yêu cầu kèm dẫn chứng trong định dạng trả về</span>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.1rem;">
+          Chỉ ủy quyền khi <strong class="accent2">lợi ích của cô lập lớn hơn chi phí</strong>.<br/>
+          <span class="small muted">"Khi nào không nên giao?" sẽ có trong lưu đồ quyết định ở phần sau.</span>
+        </div>
+        <aside class="notes">
+          Ba loại chi phí khi ủy quyền: truyền lại bối cảnh (con không biết hội thoại cũ), thời gian qua lại (khởi tạo hộp mới, đọc trùng file), hao hụt khi tóm tắt (cha không thấy nguyên văn).
+          Cần có slide này thì phần "khi nào làm một mình tốt hơn" ở cuối mới thuyết phục. Nêu rõ ngay từ đầu rằng đây không phải viên đạn bạc.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic · Multi-agent research system</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= CH3 Tổng quan mô hình — So sánh qua hình dạng ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 3 · Mô hình Orchestration</div>
+        <h2>Chỉ cần <span class="grad">4 mô hình</span> là đủ để tổ chức nhóm</h2>
+        <div class="grid-2" style="margin-top:.3rem; gap:1rem; align-items:stretch;">
+          <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+            <h3 style="margin-bottom:.7rem;">① 🎭 Phân vai theo bước</h3>
+            <svg class="pf" viewBox="0 0 480 112" role="img" aria-label="Một công việc lần lượt đi qua các Agent Khảo sát, Lập kế hoạch, Triển khai và Review">
+              <rect class="v" x="1" y="34" width="84" height="44" rx="10"/><text x="43" y="56">Khảo sát</text>
+              <rect class="v" x="132" y="34" width="84" height="44" rx="10"/><text x="174" y="56">Kế hoạch</text>
+              <rect class="v" x="263" y="34" width="84" height="44" rx="10"/><text x="305" y="56">Triển khai</text>
+              <rect class="v" x="394" y="34" width="84" height="44" rx="10"/><text x="436" y="56">Review</text>
+              <path d="M91 56H125M119 50l6 6-6 6M222 56H256M250 50l6 6-6 6M353 56H387M381 50l6 6-6 6"/>
+              <text class="s" x="240" y="98">Một việc đi qua từng Agent khác nhau ở mỗi bước</text>
+            </svg>
+            <p><strong>Khi cần đọc nhiều và các bước tách bạch.</strong> Người sau chỉ đọc báo cáo của bước trước.</p>
+          </div>
+          <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+            <h3 style="margin-bottom:.7rem;">② 🍴 Fan-out song song</h3>
+            <svg class="pf" viewBox="0 0 480 112" role="img" aria-label="Ba Agent xử lý đồng thời ba phần khác nhau rồi gộp kết quả">
+              <rect x="1" y="26" width="104" height="44" rx="10"/><text x="53" y="48">Chia nhỏ</text>
+              <rect class="g" x="180" y="1" width="120" height="28" rx="8"/><text x="240" y="15">Báo cáo 1</text>
+              <rect class="g" x="180" y="34" width="120" height="28" rx="8"/><text x="240" y="48">Báo cáo 2</text>
+              <rect class="g" x="180" y="67" width="120" height="28" rx="8"/><text x="240" y="81">Báo cáo 3</text>
+              <rect x="374" y="26" width="104" height="44" rx="10"/><text x="426" y="48">Tổng hợp</text>
+              <path d="M111 48H140M140 48V15H173M140 48V81H173M140 48H173M306 15H336V48M306 81H336V48M306 48H367M361 42l6 6-6 6"/>
+              <text class="s" x="426" y="98">Các phần khác nhau</text>
+            </svg>
+            <p><strong>Khi có nhiều việc độc lập với nhau.</strong> Tóm tắt 10 báo cáo · So sánh 3 phương án</p>
+          </div>
+          <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+            <h3 style="margin-bottom:.7rem;">③ 🏭 Pipeline</h3>
+            <svg class="pf" viewBox="0 0 480 112" role="img" aria-label="Ba tài liệu đi qua các bước Trích xuất, Dịch, Kiểm duyệt lệch nhau từng nhịp trên lịch trình">
+              <text class="s" x="30" y="15">Tài liệu A</text><text class="s" x="30" y="48">Tài liệu B</text><text class="s" x="30" y="81">Tài liệu C</text>
+              <rect class="v" x="70" y="1" width="76" height="28" rx="8"/><text x="108" y="15">Trích</text>
+              <rect class="g" x="152" y="1" width="76" height="28" rx="8"/><text x="190" y="15">Dịch</text>
+              <rect class="y" x="234" y="1" width="76" height="28" rx="8"/><text x="272" y="15">Duyệt</text>
+              <rect class="v" x="152" y="34" width="76" height="28" rx="8"/><text x="190" y="48">Trích</text>
+              <rect class="g" x="234" y="34" width="76" height="28" rx="8"/><text x="272" y="48">Dịch</text>
+              <rect class="y" x="316" y="34" width="76" height="28" rx="8"/><text x="354" y="48">Duyệt</text>
+              <rect class="v" x="234" y="67" width="76" height="28" rx="8"/><text x="272" y="81">Trích</text>
+              <rect class="g" x="316" y="67" width="76" height="28" rx="8"/><text x="354" y="81">Dịch</text>
+              <rect class="y" x="398" y="67" width="76" height="28" rx="8"/><text x="436" y="81">Duyệt</text>
+              <text class="s" x="446" y="15">Thời gian →</text>
+            </svg>
+            <p><strong>Khi có nhiều mục và quy trình cố định.</strong> Tài liệu nào xong thì chuyển ngay sang bước kế.</p>
+          </div>
+          <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+            <h3 style="margin-bottom:.7rem;">④ ⚖️ Hội đồng chấm điểm</h3>
+            <svg class="pf" viewBox="0 0 480 112" role="img" aria-label="Ba Agent giải độc lập cùng một bài toán rồi Agent giám khảo chấm điểm">
+              <rect x="1" y="26" width="104" height="44" rx="10"/><text x="53" y="48">Cùng đề bài</text>
+              <rect class="y" x="180" y="1" width="120" height="28" rx="8"/><text x="240" y="15">Phương án 1</text>
+              <rect class="y" x="180" y="34" width="120" height="28" rx="8"/><text x="240" y="48">Phương án 2</text>
+              <rect class="y" x="180" y="67" width="120" height="28" rx="8"/><text x="240" y="81">Phương án 3</text>
+              <rect class="v" x="374" y="26" width="104" height="44" rx="10"/><text x="426" y="48">Giám khảo</text>
+              <path d="M111 48H140M140 48V15H173M140 48V81H173M140 48H173M306 15H336V48M306 81H336V48M306 48H367M361 42l6 6-6 6"/>
+              <text class="s" x="426" y="98">Chấm · Tổng hợp</text>
+            </svg>
+            <p><strong>Khi có nhiều lời giải như thiết kế hay văn bản.</strong> Các bên giải riêng mà không nhìn bài nhau.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Hãy chỉ vào hình dáng thay vì đọc chữ: ① là một đường thẳng, ② là tách nhánh rồi gộp, ③ là bậc thang, ④ là tách nhánh rồi chấm điểm.
+          Nhất định phải phân biệt ② và ④ vì hình khá giống nhau: ② chia các phần khác nhau cho mỗi người, còn ④ cùng giải một đề bài. Cũng cần phân biệt ① (một việc) với ③ (nhiều mục chạy nối tiếp).
+          Hỏi người nghe: "Trong công việc của bạn, việc nào có hình dáng giống ②?" rồi chuyển sang slide tiếp theo. (Chi tiết về Pipeline và Hội đồng chấm điểm có trong chế độ xem đầy đủ)
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 11. CH3 ① Phân vai theo bước ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 3 · Mô hình ① Phân vai theo bước</div>
+        <h2>① Phân vai — Mỗi bước dùng một <span class="grad">đôi mắt mới</span></h2>
+        <div class="org" style="margin-top:.5rem;" aria-label="Luồng 4 bước Khảo sát, Lập kế hoạch, Triển khai và Review do các Agent khác nhau phụ trách">
+          <div class="org-kids" style="gap:0; align-items:center;">
+            <div class="org-node" style="width:220px;"><span class="org-ico">🔍</span>Khảo sát
+              <span class="org-sub">Lục tài liệu, chỉ xuất báo cáo</span>
+              <span class="org-ctx full" style="--fill:80%;"></span><span class="org-ctx-lab">Rác dữ liệu để lại đây</span>
+            </div>
+            <span style="font-size:1.7rem; font-weight:800; color:#8A93B2 !important; padding:0 .7rem;">→</span>
+            <div class="org-node" style="width:220px;"><span class="org-ico">📐</span>Lập kế hoạch
+              <span class="org-sub">Thiết kế chỉ từ báo cáo</span>
+              <span class="org-ctx" style="--fill:18%;"></span><span class="org-ctx-lab">Hộp mới</span>
+            </div>
+            <span style="font-size:1.7rem; font-weight:800; color:#8A93B2 !important; padding:0 .7rem;">→</span>
+            <div class="org-node" style="width:220px;"><span class="org-ico">🛠</span>Triển khai
+              <span class="org-sub">Làm theo kế hoạch, ít nhiễu</span>
+              <span class="org-ctx" style="--fill:35%;"></span><span class="org-ctx-lab">Hộp mới</span>
+            </div>
+            <span style="font-size:1.7rem; font-weight:800; color:#8A93B2 !important; padding:0 .7rem;">→</span>
+            <div class="org-node" style="width:220px;"><span class="org-ico">🧐</span>Review
+              <span class="org-sub">Nhìn thành phẩm bằng mắt người ngoài</span>
+              <span class="org-ctx" style="--fill:22%;"></span><span class="org-ctx-lab">Hộp mới</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack" style="margin-top:1.1rem; gap:.6rem;">
+          <p class="fragment" style="font-size:1.28rem; margin:0;">Hàng chục file bước Khảo sát đọc được sẽ ở lại trong hộp của nó — bước Lập kế hoạch <strong class="accent2">chỉ nhìn vào bản báo cáo gọn gàng</strong>.</p>
+          <p class="fragment" style="font-size:1.28rem; margin:0;">Người review không biết tâm lý của người làm. <span class="muted small">Thứ tự tay làm lúc nào trông cũng có lý — cả con người lẫn Agent đều vậy.</span></p>
+        </div>
+        <aside class="notes">
+          Điểm cốt lõi của phân vai (Khảo sát → Lập kế hoạch → Triển khai → Review) là "mỗi bước một đôi mắt mới". Không lập kế hoạch trên đống dữ liệu nhiễu của khảo sát, và sự tự biện minh của người triển khai không len lỏi vào khâu review.
+          Kỹ thuật "review bằng đôi mắt khác" trong hội thảo Cách tin tưởng code AI viết — Kiểm chứng &amp; Testing chính là mô hình này. Không chỉ lập trình, viết báo cáo cũng tách được thành: tìm tài liệu → lập dàn ý → viết nháp → kiểm duyệt. Cách bàn giao giữa các bước bằng file sẽ học ở CH 4.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 12. CH3 ② Fan-out song song ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 3 · Mô hình ② Fan-out song song</div>
+        <h2>② Fan-out song song — Việc độc lập thì chạy <span class="grad">cùng lúc</span></h2>
+        <div class="stack" style="gap:.7rem; margin-top:.4rem;">
+          <div class="lanes lanes-anim" aria-label="Dòng thời gian một Agent xử lý tuần tự 5 file">
+            <p class="lanes-title"><span class="accent3">❌ Làm một mình tuần tự</span> — 5 file × 10 phút<span class="lc accent3">🕐 50 phút</span></p>
+            <div class="lane">
+              <span class="lane-name">1 Agent</span>
+              <div class="lane-track">
+                <span class="lane-blk"   style="--x:0%;  --w:19%; --d:0s;">File ①</span>
+                <span class="lane-blk p" style="--x:20%; --w:19%; --d:.15s;">File ②</span>
+                <span class="lane-blk"   style="--x:40%; --w:19%; --d:.3s;">File ③</span>
+                <span class="lane-blk p" style="--x:60%; --w:19%; --d:.45s;">File ④</span>
+                <span class="lane-blk"   style="--x:80%; --w:19%; --d:.6s;">File ⑤</span>
+              </div>
+            </div>
+          </div>
+          <div class="lanes lanes-anim fragment" aria-label="Dòng thời gian 5 Agent mỗi bên nhận một file xử lý đồng thời">
+            <p class="lanes-title"><span class="accent2">✅ Fan-out — 5 Agent cùng lúc</span><span class="lc accent2">🕐 10 phút + tổng hợp</span></p>
+            <div class="lane"><span class="lane-name">Agent A</span><div class="lane-track"><span class="lane-blk" style="--x:0%; --w:19%;">File ①</span></div></div>
+            <div class="lane"><span class="lane-name">Agent B</span><div class="lane-track"><span class="lane-blk" style="--x:0%; --w:19%;">File ②</span></div></div>
+            <div class="lane"><span class="lane-name">Agent C</span><div class="lane-track"><span class="lane-blk" style="--x:0%; --w:19%;">File ③</span></div></div>
+            <div class="lane"><span class="lane-name">Agent D</span><div class="lane-track"><span class="lane-blk" style="--x:0%; --w:19%;">File ④</span></div></div>
+            <div class="lane"><span class="lane-name">Agent E</span><div class="lane-track"><span class="lane-blk" style="--x:0%; --w:19%;">File ⑤</span></div></div>
+          </div>
+          <div class="row fragment" style="gap:.6rem; flex-wrap:wrap; align-items:center;">
+            <span class="pill green">Điều kiện: Độc lập</span>
+            <span class="pill pink">Cấm đụng cùng file</span>
+            <p class="small" style="flex:1; margin:0; min-width:20em;">Ví dụ: Tóm tắt 10 báo cáo · Khảo sát so sánh 3 ứng viên · Chuyển đổi từng file. <span class="muted">Thời gian chờ giảm nhưng lượng token tiêu thụ không giảm.</span></p>
+          </div>
+        </div>
+        <aside class="notes">
+          Bấm phím mũi tên để hiện sơ đồ phía dưới. Lợi ích của fan-out là giảm thời gian chờ — còn tổng khối lượng xử lý (token) thậm chí có thể tăng.
+          Điều kiện: các phần phải độc lập nhau — không chờ kết quả của nhau và không cùng sửa một file. Hệ thống nghiên cứu đa agent của Anthropic là ví dụ tiêu biểu cho fan-out trong khảo sát.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic · Multi-agent research system</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 13. CH3 ③ Pipeline ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Mô hình ③ Pipeline</div>
+        <h2>③ Pipeline — <span class="grad">Xong mục nào</span> chuyển ngay sang bước kế</h2>
+        <p class="small muted" style="margin:.1rem 0 .6rem;">Bài toán: Xử lý nhiều tài liệu theo chuỗi <strong>Trích xuất → Dịch → Kiểm duyệt</strong> (mỗi bước 1 Agent phụ trách)</p>
+        <div class="grid-2" style="align-items:start; gap:1.6rem;">
+          <div class="sched-wrap" aria-label="Cách gom mẻ: chỉ bắt đầu dịch sau khi trích xuất xong tất cả tài liệu">
+            <p class="sched-title"><span class="accent3">❌ Gom đủ mới chuyển — Xong hết mới đi tiếp</span><span class="lc accent3">9 nhịp</span></p>
+            <div class="sched">
+              <span class="sc-name">Tài liệu A</span><span class="sc f1"></span><span class="sc"></span><span class="sc"></span><span class="sc f2"></span><span class="sc"></span><span class="sc"></span><span class="sc f3"></span><span class="sc"></span><span class="sc"></span>
+              <span class="sc-name">Tài liệu B</span><span class="sc"></span><span class="sc f1"></span><span class="sc"></span><span class="sc"></span><span class="sc f2"></span><span class="sc"></span><span class="sc"></span><span class="sc f3"></span><span class="sc"></span>
+              <span class="sc-name">Tài liệu C</span><span class="sc"></span><span class="sc"></span><span class="sc f1"></span><span class="sc"></span><span class="sc"></span><span class="sc f2"></span><span class="sc"></span><span class="sc"></span><span class="sc f3"></span>
+            </div>
+            <div class="sched-legend"><span class="sw f1"></span>Trích xuất<span class="sw f2"></span>Dịch<span class="sw f3"></span>Kiểm duyệt<span style="margin-left:auto;">Thời gian →</span></div>
+          </div>
+          <div class="sched-wrap fragment" aria-label="Cách Pipeline: tài liệu nào xong chuyển ngay sang bước kế tiếp">
+            <p class="sched-title"><span class="accent2">✅ Pipeline — Xong tới đâu đẩy tới đó</span><span class="lc accent2">5 nhịp</span></p>
+            <div class="sched">
+              <span class="sc-name">Tài liệu A</span><span class="sc f1"></span><span class="sc f2"></span><span class="sc f3"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span>
+              <span class="sc-name">Tài liệu B</span><span class="sc"></span><span class="sc f1"></span><span class="sc f2"></span><span class="sc f3"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span>
+              <span class="sc-name">Tài liệu C</span><span class="sc"></span><span class="sc"></span><span class="sc f1"></span><span class="sc f2"></span><span class="sc f3"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span>
+            </div>
+            <div class="sched-legend"><span class="sw f1"></span>Trích xuất<span class="sw f2"></span>Dịch<span class="sw f3"></span>Kiểm duyệt<span style="margin-left:auto;">Thời gian →</span></div>
+          </div>
+        </div>
+        <div class="quote fragment" style="margin-top:1rem; font-size:1.26rem;">
+          Trong lúc Tài liệu A đang được kiểm duyệt thì Tài liệu C đang trích xuất — <strong class="accent2">không chờ gom đủ cả mẻ</strong> giúp dây chuyền không bị rảnh.<br/>
+          <span class="small muted">Giống hệt dây chuyền sản xuất. Rất hiệu quả khi nhiều mục và các bước cố định.</span>
+        </div>
+        <aside class="notes">
+          Khi bỏ rào chắn (bắt buộc cả bước trước xong hết mới qua bước sau), mục nào xong sẽ trôi sang bước kế ngay. Trong hình, 9 nhịp rút xuống còn 5 nhịp.
+          Đây là mô hình dễ hình dung nhất với khán giả làm trong môi trường sản xuất — ví von với hiệu suất dây chuyền là hiểu ngay.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 14. CH3 ④ Hội đồng chấm điểm ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">CH 3 · Mô hình ④ Hội đồng chấm điểm</div>
+        <h2>④ Hội đồng chấm điểm — Giải riêng nhiều lần rồi <span class="grad">chấm điểm</span></h2>
+        <div class="jp" style="margin-top:.6rem;" aria-label="Ba Agent giải độc lập cùng một bài toán và Agent giám khảo chấm điểm để ra phương án cuối">
+          <div class="jp-side"><span class="jp-ico">🧩</span>Đề bài<br/><span class="small muted">Chiến lược thay thế<br/>công cụ tổng hợp cũ</span></div>
+          <span class="jp-arrow">→</span>
+          <div class="jp-col">
+            <div class="jp-try fragment" data-fragment-index="0">🅰 Viết lại toàn bộ <span class="jp-score lo fragment" data-fragment-index="1">62đ</span></div>
+            <div class="jp-try fragment" data-fragment-index="0">🅱 Thay dần từng phần <span class="jp-score hi fragment" data-fragment-index="1">88đ</span></div>
+            <div class="jp-try fragment" data-fragment-index="0">🅲 Lớp Adapter <span class="jp-score mid fragment" data-fragment-index="1">79đ</span></div>
+          </div>
+          <span class="jp-arrow fragment" data-fragment-index="1">→</span>
+          <div class="model-orb fragment" data-fragment-index="1" style="font-size:1.8rem;">⚖️<span>Agent giám khảo<br/>Chấm theo tiêu chí</span></div>
+          <span class="jp-arrow fragment" data-fragment-index="2">→</span>
+          <div class="jp-side final fragment" data-fragment-index="2"><span class="jp-ico">🏆</span>Chốt: Nền tảng 🅱<br/><span class="small muted">+ ý tưởng Adapter của 🅲</span></div>
+        </div>
+        <div class="stack" style="margin-top:1.1rem; gap:.55rem;">
+          <p class="fragment" style="font-size:1.24rem; margin:0;" data-fragment-index="0">🙈 Các lần thử <strong>không thấy bài của nhau</strong> — tính độc lập tạo ra sự đa dạng.</p>
+          <p class="fragment" style="font-size:1.24rem; margin:0;" data-fragment-index="3">🥊 Tiến thêm một bước: <strong class="accent3">cho 🅰 phản biện 🅱</strong> — khách quan hơn nhiều so với tự chấm điểm.</p>
+          <p class="fragment small muted" style="margin:0;" data-fragment-index="3">Chỉ dùng cho bài toán nhiều lời giải như thiết kế, văn bản, chiến lược. Chi phí nhân theo số lần thử.</p>
+        </div>
+        <aside class="notes">
+          Hội đồng chấm điểm: cho N Agent giải độc lập cùng một bài toán (không nhìn đáp án của nhau), rồi một Agent giám khảo riêng chấm điểm và tổng hợp theo bộ tiêu chí.
+          Biến thể là kiểm chứng đối kháng — cho các bên phản biện chéo để loại bỏ thiên vị tự khen mình.
+          Sẽ lãng phí với bài toán chỉ có một đáp án (như sửa lỗi biên dịch), nhưng tăng rõ rệt chất lượng với bài toán không gian lời giải rộng. Chi phí ×N.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic · Multi-agent research system</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 15. CH4 Công cụ điều phối ①: Trạng thái đặt ngoài chiếc hộp ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 4 · Công cụ điều phối thực chiến</div>
+        <h2>Tiến độ công việc ghi vào <span class="grad">file</span>, không để trong hội thoại</h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>📋 Danh sách việc (TODO) — Bảng tiến độ</h3>
+            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;"><span class="st">[x]</span> 1. Báo cáo tuần 1~50 — Xong <span class="cm">(notes/part1.md)</span>
+<span class="nm">[&gt;]</span> 2. Báo cáo 51~100 — Agent B đang làm
+[ ] 3. Báo cáo 101~150
+[ ] 4. Tổng hợp kết quả — sau khi xong 1~3</pre>
+            <p style="margin-top:.6rem;">Ai làm đến đâu vẫn <strong class="accent2">còn nguyên dù mở hội thoại mới</strong>.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>📝 File kế hoạch · Ghi chú — Bảng tin chung</h3>
+            <div class="relay" style="margin-bottom:.8rem;" aria-label="Luồng Agent con A ghi vào NOTES.md và Agent con B đọc lại">
+              <span class="org-node">Agent con A<span class="d">Ghi lại phát hiện</span></span><span class="jp-arrow">→</span>
+              <span class="org-node" style="border-color:rgba(255,212,107,.7);"><span class="mono">NOTES.md</span><span class="d">Lưu thành file</span></span><span class="jp-arrow">→</span>
+              <span class="org-node">Agent con B<span class="d">Đọc rồi bắt đầu</span></span>
+            </div>
+            <p>Ghi thiết kế và quyết định vào <span class="mono accent4">PLAN.md</span>, ghi phát hiện trung gian vào <span class="mono accent4">NOTES.md</span> — các Agent con <strong>đọc chung một file</strong> để phối hợp nhịp nhàng.</p>
+            <p class="small muted" style="margin-top:.6rem;">Tiết kiệm hơn nhiều so với việc Agent cha phải truyền đạt lại từng lời.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.28rem;">
+          Hội thoại sẽ trôi đi, còn file thì ở lại — <strong>càng làm theo nhóm càng đúng như vậy.</strong>
+        </div>
+        <aside class="notes">
+          Hai trang bị cơ bản của Orchestrator: danh sách việc (quản lý tiến độ) và file chia sẻ trạng thái (PLAN.md · NOTES.md).
+          Đặt trạng thái trong file thay vì Context giúp trụ vững qua mọi đợt nén Context, đổi phiên hay đổi Agent.
+          Bên trái là ví dụ chia 150 báo cáo tuần ở slide phiếu giao việc thành 3 phần. Hãy kết nối với nguyên tắc "Lưu trí nhớ vào file" từ hội thảo Context — mở rộng nó thành bảng tin chung cho nhiều Agent.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Structured note-taking</a>
+          <a href="../context/">Cùng series · Context — Bàn làm việc của AI Agent</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 16. CH4 Công cụ điều phối ②: worktree + cổng kiểm chứng (extra) ============= -->
+    <section id="worktree" data-depth="extra">
+      <div class="vfill">
+        <div class="chip">CH 4 · Công cụ điều phối thực chiến</div>
+        <h2>Làm song song thì <span class="grad">tách thư mục</span>, giữa các bước đặt trạm kiểm tra</h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🌳 git worktree — Mỗi Agent một thư mục làm việc</h3>
+            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;">$ git worktree add ../feat-login  feature/login
+$ git worktree add ../feat-search feature/search
+<span class="cm"># Cùng repository, thư mục làm việc tách biệt (khi branch đã có sẵn)</span></pre>
+            <p style="margin-top:.6rem;">Mỗi Agent một bản sao riêng — lúc làm <strong class="accent2">không ghi đè lên nhau</strong>. Nếu sửa cùng một chỗ vẫn có thể xung đột khi gộp, nên cũng cần chia file rõ ràng.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🛂 Cổng kiểm chứng — Trạm kiểm soát giữa các bước</h3>
+            <p>Cài sẵn bước kiểm tra giữa các chặng Pipeline — <strong>chạy test · linter · Agent review.</strong> Tiêu chí đạt ghi rõ trong danh sách việc.</p>
+            <p style="margin-top:.6rem;">Cách kiểm tra áp dụng nguyên nấc thang trong <a href="../verification/">Cách tin tưởng code AI viết — Kiểm chứng &amp; Testing</a>.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.26rem;">
+          Hai tai nạn của làm song song — <strong>ghi đè khi đang làm</strong> và <strong>lan truyền kết quả lỗi</strong> — đều được chặn bởi hai cơ chế này.
+        </div>
+        <aside class="notes">
+          worktree: tạo thư mục làm việc độc lập cho từng branch để tránh ghi đè lẫn nhau trong lúc chạy song song. Nếu vẫn sửa cùng một dòng thì lúc merge sẽ xung đột, vì thế cần chia file từ đầu và xong nhánh nào gộp nhánh đó.
+          Cổng kiểm chứng: không đẩy thẳng đầu ra của Agent con sang bước sau mà phải qua test, lint, hoặc Agent review. Đây là lõi độ tin cậy của Orchestration.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">git-scm.com · git worktree</a>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 20. CH6 Cạm bẫy ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 5 · Khi nào nên làm theo nhóm</div>
+        <h2>Bốn lý do khiến nhóm thất bại — hãy chặn <span class="accent3">trước khi chia việc</span></h2>
+        <table class="tbl autoshow fade-up" style="margin-top:.5rem; font-size:1.14rem;">
+          <thead><tr><th>Thất bại</th><th>Biểu hiện thực tế</th><th>Trước khi chia việc</th></tr></thead>
+          <tbody>
+            <tr><td>🔬 Chia quá vụn</td><td>Chia việc 10 phút thành 5 mảnh khiến chi phí ủy quyền lớn hơn lợi ích. Giống tổ chức họp lâu hơn làm.</td><td class="accent2" style="white-space:nowrap;">Cân nhắc xem có đáng tách không</td></tr>
+            <tr><td>🧵 Chi phí tổng hợp</td><td>Đọc và gộp 5 bản báo cáo lại cũng tốn công sức.</td><td class="accent2" style="white-space:nowrap;">Thống nhất định dạng trả về trong phiếu</td></tr>
+            <tr><td>💥 Xung đột cùng file</td><td>Hai Agent con cùng sửa một file thì công sức một bên sẽ bị đè mất.</td><td class="accent2" style="white-space:nowrap;">Chia theo từng file riêng biệt</td></tr>
+            <tr><td>💸 Tăng lượng token</td><td>Đa Agent tốn token gấp <strong class="accent3">khoảng 15 lần</strong> chat thường (theo đo đạc của Anthropic). Giảm thời gian nhưng tăng chi phí.</td><td class="accent2" style="white-space:nowrap;">Chạy thử trên phạm vi nhỏ trước</td></tr>
+          </tbody>
+        </table>
+        <aside class="notes">
+          Đọc hai cột bên trái trước rồi hỏi "Vậy trước khi bắt đầu ta nên chuẩn bị gì?" sau đó mới chỉ sang cột bên phải. Chi phí ủy quyền ở CH 2 là chi phí cho một lần giao, còn ở đây là vấn đề phát sinh khi chia cho nhiều bên.
+          Con số 15 lần lấy từ đo đạc trong bài blog chính thức về hệ thống nghiên cứu đa agent của Anthropic (so với chat thông thường). Hiệu năng tăng bao nhiêu thì token cũng tăng theo. Với xung đột cùng file, hãy liên kết với slide worktree trước đó (trong chế độ xem đầy đủ).
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic · Multi-agent research system</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 21. CH6 Lưu đồ quyết định ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 5 · Khi nào nên làm theo nhóm</div>
+        <h2>Làm theo nhóm hay một mình — chọn bằng <span class="grad">4 câu hỏi</span></h2>
+        <div class="fq" style="margin-top:.5rem;" aria-label="Lưu đồ quyết định chọn làm một mình hay một trong bốn mô hình theo tính chất công việc">
+          <div class="fq-row autoshow fade-up">
+            <span class="fq-q">Việc nhỏ, tuần tự, các bước trước sau ràng buộc chặt?</span>
+            <span class="fq-yes">—Có→</span>
+            <span class="fq-res solo">🧑‍💻 Giao một mình — đa số việc hằng ngày</span>
+          </div>
+          <div class="fq-down autoshow fade-in">Không ↓</div>
+          <div class="fq-row autoshow fade-up">
+            <span class="fq-q">Có tách gọn thành các phần độc lập được không?</span>
+            <span class="fq-yes">—Có→</span>
+            <span class="fq-res">🍴 Fan-out &nbsp;·&nbsp; Có thêm nhiều bước thì 🏭 Pipeline</span>
+          </div>
+          <div class="fq-down autoshow fade-in">Không ↓</div>
+          <div class="fq-row autoshow fade-up">
+            <span class="fq-q">Cần đọc rất nhiều nhưng kết luận lại ngắn?</span>
+            <span class="fq-yes">—Có→</span>
+            <span class="fq-res">🎭 Phân vai — chỉ cần cô lập khâu khảo sát đã thắng một nửa</span>
+          </div>
+          <div class="fq-down autoshow fade-in">Không ↓</div>
+          <div class="fq-row autoshow fade-up">
+            <span class="fq-q">Có nhiều lời giải và chất lượng là yếu tố quyết định?</span>
+            <span class="fq-yes">—Có→</span>
+            <span class="fq-res">⚖️ Hội đồng chấm điểm — chi phí nhân theo số lần thử</span>
+          </div>
+          <div class="fq-down autoshow fade-in">Không ↓</div>
+          <div class="fq-res solo autoshow fade-up">🧑‍💻 Một mình + kiểm tra kết quả — vậy là đủ</div>
+        </div>
+        <p class="center small muted autoshow fade-up" style="margin-top:.9rem;">Còn phân vân thì <strong>làm một mình là mặc định</strong> — chỉ gọi đội khi thấy rõ điểm nghẽn.</p>
+        <aside class="notes">
+          Thứ tự phán đoán: (1) Nhỏ, tuần tự, phụ thuộc ngữ cảnh thì chắc chắn giao một mình — chi phí ủy quyền lớn hơn lợi ích. (2) Tách được thành phần độc lập thì dùng fan-out hoặc Pipeline.
+          (3) Đọc nặng + kết luận ngắn thì dùng Phân vai (cô lập khâu khảo sát). (4) Không gian lời giải rộng thì dùng Hội đồng chấm điểm. Không rơi vào nhánh nào thì giao một mình + kiểm chứng.
+          Thông điệp của slide này: "Đội nhóm không phải mặc định, mà là đơn thuốc khi cần."
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= Thực hành: Chia việc và đối chiếu ============= -->
+    <section style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip">🖐 Thực hành · 15 phút · Dữ liệu giả lập</div>
+        <h2>Chia 12 ghi chú cho nhóm rồi <span class="grad">đối chiếu đáp án</span></h2>
+        <div class="grid-2" style="grid-template-columns:1.5fr 1fr; gap:1.6rem; align-items:start; margin-top:.2rem;">
+          <div class="stack" style="gap:.7rem;">
+            <div class="do-step"><span class="n">1</span><b>Tạo dữ liệu luyện tập có sẵn đáp án</b>
+              <pre class="code">Hãy tạo giả 12 ghi chú kiểm tra thiết bị trong thư mục memo.
+Chỉ ghi cảnh báo rung động vào đúng 3 file, và lưu tên 3 file đó
+vào file answer.md nằm ngoài thư mục memo.</pre></div>
+            <div class="do-step"><span class="n">2</span><b>Mở hội thoại mới và giao bằng phiếu giao việc</b>
+              <pre class="code">Hãy chia 12 ghi chú trong thư mục memo cho 3 Subagent khảo sát.
+<span class="kw">Mục tiêu:</span> Tìm các ghi chú có nhắc đến cảnh báo rung động
+<span class="kw">Tiêu chí hoàn thành:</span> Mỗi ghi chú tìm được phải trích dẫn 1 dòng nguyên văn
+<span class="kw">Định dạng trả về:</span> Bảng — Tên file | Một dòng nguyên văn
+Không đọc answer.md và không chỉnh sửa file.</pre></div>
+            <div class="do-step"><span class="n">3</span><b>Đối chiếu với đáp án</b>
+              <pre class="code">So sánh kết quả với answer.md rồi cho biết file nào bị sót và file nào nhận nhầm.</pre></div>
+          </div>
+          <div class="stack" style="gap:1rem;">
+            <div class="card good" style="padding:1.2rem 1.4rem;">
+              <h3>✅ Tiêu chí hoàn thành</h3>
+              <ul class="checks">
+                <li>Mọi dòng trong bảng đều có trích dẫn nguyên văn</li>
+                <li>Tìm đủ cả 3 ghi chú và không nhận nhầm file nào</li>
+                <li>Tự mở file gốc kiểm tra lại ít nhất 1 dòng</li>
+              </ul>
+            </div>
+            <div class="card" style="padding:1.2rem 1.4rem;">
+              <h3>🔁 Thử giao một mình để so sánh</h3>
+              <p>Mở hội thoại mới, bỏ cụm "chia cho 3 Subagent" rồi yêu cầu lại. Với việc nhỏ cỡ này, làm một mình có thể còn nhanh hơn.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Điểm mấu chốt ở bước 1 là tạo sẵn đáp án. Phải có dữ liệu biết trước đáp án thì chỉ nhìn tóm tắt mới kiểm chứng được đúng sai.
+          Bước 2 bắt buộc phải làm ở hội thoại mới, vì ở hội thoại cũ Agent cha đã biết sẵn đáp án. Không dùng dữ liệu thật của công ty.
+          Làm xong hãy hỏi "Chia ra có nhanh hơn không?". Con số 12 cố tình để nhỏ: nếu làm một mình nhanh hơn thì học viên vừa tự kiểm chứng nguyên tắc "làm một mình là mặc định" ở slide trước. Slide kế tiếp sẽ tổng kết cách ra lệnh trên một trang.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 22. Tóm tắt 1 trang (+ mẫu câu ủy quyền dùng ngay) ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">📸 Tóm tắt 1 trang — Chụp lại mang về</div>
+        <h2>4 mô hình — <span class="grad">Khi nào dùng, nói thế nào</span></h2>
+        <table class="tbl" style="margin-top:.5rem;">
+          <thead>
+            <tr><th>Mô hình</th><th>Khi nào dùng</th><th>Hãy nói như thế này</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>🎭 Phân vai</td><td>Cần đọc nhiều nhưng kết luận ngắn</td><td class="say">"Trước tiên dùng Subagent khảo sát và chỉ trả về <strong>báo cáo</strong>. Dựa vào đó lập kế hoạch rồi mới tiến hành."</td></tr>
+            <tr><td>🍴 Fan-out song song</td><td>Nhiều việc độc lập với nhau</td><td class="say">"Chia 10 báo cáo này cho các Subagent tóm tắt <strong>đồng thời</strong>. Đảm bảo không hai bên nào đụng cùng một file."</td></tr>
+            <tr><td>🏭 Pipeline</td><td>Nhiều mục, các bước cố định</td><td class="say">"Xử lý từng tài liệu theo thứ tự trích xuất → dịch → kiểm duyệt, <strong>xong cái nào</strong> chuyển sang bước kế ngay."</td></tr>
+            <tr><td>⚖️ Hội đồng chấm điểm</td><td>Nhiều lời giải, chất lượng là chính</td><td class="say">"Thử giải độc lập <strong>3 lần riêng biệt</strong> theo các hướng khác nhau, rồi so sánh·chấm điểm để đề xuất phương án tốt nhất."</td></tr>
+            <tr class="hl"><td>🧑‍💻 Đa số việc còn lại</td><td>Nhỏ và tuần tự, ràng buộc chặt</td><td class="say">Cứ giao một mình rồi <strong>kiểm tra kết quả</strong> — đó là cách nhanh nhất.</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted center" style="margin-top:.9rem;">Trong phiếu giao việc luôn có — <span class="accent">🎯 Mục tiêu</span> · <span class="accent2">✅ Tiêu chí hoàn thành</span> · <span class="accent4">📦 Định dạng trả về</span></p>
+        <aside class="notes">
+          Trang tóm tắt để chụp ảnh mang về. Cột bên phải có thể chép nguyên văn để dùng ngay. Điểm cốt lõi không phải tên mô hình mà là các điều kiện trong câu lệnh — "chỉ trả về báo cáo", "không đụng cùng một file", "xong cái nào chuyển ngay", "riêng biệt".
+          Nhấn mạnh rằng hàng cuối cùng (đa số việc còn lại = làm một mình) thực ra mới là hàng quan trọng nhất.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 23. Kết thúc ============= -->
+    <section style="--fit: 1.2">
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <div class="chip">CLOSING</div>
+            <h2 style="font-size:2.6rem;">Ba câu <span class="grad">cần nhớ</span></h2>
+            <ol style="font-size:1.28rem; line-height:1.7; padding-left:1.3em; margin:.8rem 0;">
+              <li class="autoshow fade-up">Đơn vị của ủy quyền là <strong>Context</strong> — để mọi thử-sai của Agent con khép lại trong hộp của nó.</li>
+              <li class="autoshow fade-up">Phiếu giao việc gồm <strong class="accent2">Mục tiêu · Tiêu chí hoàn thành · Định dạng trả về</strong> — viết với giả định thứ quay về chỉ là tóm tắt.</li>
+              <li class="autoshow fade-up">Lập nhóm không hề miễn phí — việc nhỏ, tuần tự và ràng buộc ngữ cảnh thì <strong class="accent4">cứ giao một mình</strong>.</li>
+            </ol>
+            <div class="quote autoshow fade-up" style="font-size:1.3rem;">
+              Orchestration không phải kỹ thuật lập trình mà là <strong class="accent2">thiết kế tổ chức</strong> —<br/>
+              và bạn đã từng làm việc trong tổ chức rồi.
+            </div>
+            <p class="tiny muted" style="margin-top:1.3rem;">
+              Tiếp theo → <a href="../verification/">Cách tin tưởng code AI viết — Kiểm chứng &amp; Testing</a> &nbsp;·&nbsp; <a href="../automation/">Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</a> &nbsp;·&nbsp; <a href="../context/">Context — Bàn làm việc của AI Agent</a>
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:.9rem;">
+            <div class="org" aria-label="Sơ đồ tổ chức Orchestrator và Subagent — hình ảnh cần ghi nhớ">
+              <div class="org-node boss" style="min-width:230px;">
+                <span class="org-ico">🤖</span>Orchestrator
+                <span class="org-sub">Lập kế hoạch · Ủy quyền · Tổng hợp</span>
+              </div>
+              <div class="org-flow">
+                <span class="accent">📨 Phiếu giao việc ↓</span>
+                <span class="accent2">↑ Tóm tắt 📋</span>
+              </div>
+              <div class="org-bar" style="width:328px;"></div>
+              <div class="org-kids">
+                <div class="org-kid" style="width:154px;">
+                  <div class="org-stem" style="height:14px;"></div>
+                  <div class="org-node"><span class="org-ico">🔍</span>Khảo sát
+                    <span class="org-ctx full" style="--fill:80%;"></span><span class="org-ctx-lab">Thử-sai được cô lập</span>
+                  </div>
+                </div>
+                <div class="org-kid" style="width:154px;">
+                  <div class="org-stem" style="height:14px;"></div>
+                  <div class="org-node"><span class="org-ico">🛠</span>Triển khai
+                    <span class="org-ctx" style="--fill:40%;"></span><span class="org-ctx-lab">Hộp mới</span>
+                  </div>
+                </div>
+                <div class="org-kid" style="width:154px;">
+                  <div class="org-stem" style="height:14px;"></div>
+                  <div class="org-node"><span class="org-ico">🧐</span>Review
+                    <span class="org-ctx" style="--fill:25%;"></span><span class="org-ctx-lab">Đôi mắt mới</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="tiny muted center" style="margin:0;">Mời đặt câu hỏi ngay bây giờ, hoặc gửi qua widget Q&amp;A.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Tóm lại ba câu: (1) Đơn vị ủy quyền là Context — bản chất là cô lập. (2) Phiếu giao việc có Mục tiêu·Tiêu chí·Định dạng — trên tiền đề chỉ nhận lại tóm tắt.
+          (3) Nhóm không miễn phí — làm một mình là mặc định. Kết: Orchestration là thiết kế tổ chức, và khán giả đã sẵn có trực giác đó.
+          Bước tiếp theo: cách tin tưởng kết quả Agent con mang về xem ở verification, chạy theo lịch và chia sẻ nhóm xem ở automation.
+          Phần chính kết thúc tại đây. Phụ lục phía sau nói về cách giao quy mô lớn hơn hoặc tự động kích hoạt, chỉ mở khi còn thời gian hoặc có câu hỏi.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 19b. CH5 Bản đồ ủy quyền (2026.11, extra) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">Phụ lục · Ủy quyền ở quy mô lớn hơn</div>
+        <h2>Ủy quyền xa đến đâu — chọn theo <span class="grad">ai nắm kế hoạch</span></h2>
+        <table class="tbl" style="margin-top:.5rem;">
+          <thead>
+            <tr><th>Cách thức</th><th>Bên nắm kế hoạch</th><th>Quy mô</th><th>Cách bắt đầu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>🧬 Subagent</td><td>Claude theo từng lượt</td><td>Vài tác vụ một lúc</td><td>"Chia cho Subagent làm" · Xem tiến độ bằng <span class="mono">/tasks</span></td></tr>
+            <tr><td>🗂 Agent View</td><td><strong>Chính mình</strong> — giao các việc độc lập rồi kiểm tra</td><td>Nhiều phiên chạy</td><td><span class="mono">claude agents</span> — theo dõi phiên nền trên một màn hình</td></tr>
+            <tr class="hl"><td>📜 Workflow</td><td><strong>Script</strong> — Claude viết ra và có thể chạy lại</td><td>Vài chục~vài trăm</td><td>"Làm bằng <em>workflow</em> giúp tôi" · Quan sát bằng <span class="mono">/workflows</span></td></tr>
+            <tr><td>☁️ Tác vụ hẹn giờ trên Cloud</td><td>Lịch chạy — dù máy tính cá nhân đã tắt</td><td>Theo giờ định sẵn</td><td><span class="mono">/schedule</span> "Mỗi sáng 9 giờ hãy …"</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.24rem;">
+          Nguyên lý vẫn y nguyên — chỉ khác <strong class="accent2">giao xa đến đâu và lâu đến mức nào</strong>.<br/>
+          <span class="small muted">Tạo tác vụ hẹn giờ → <a href="../automation/">Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</a> &nbsp;·&nbsp; Xem nhiều Agent trên một màn hình Terminal → <a href="../herdr/">herdr — Điều khiển nhiều Agent cùng lúc</a></span>
+        </div>
+        <aside class="notes">
+          Bốn cách giao nhiều việc cùng lúc trong Claude Code, khác nhau ở việc ai nắm kế hoạch. (Tên tính năng và câu lệnh có thể thay đổi theo phiên bản nên hãy kiểm tra tài liệu chính thức trước khi thuyết trình)
+          Subagent: trong một phiên, Claude tự quyết định gọi Agent con và nhận tóm tắt. Theo dõi tiến độ bằng /tasks.
+          Agent View (claude agents, bản research preview): thả nhiều tác vụ độc lập chạy nền thành các phiên riêng, chỉ mở xem phiên nào cần can thiệp. Mỗi phiên tự chuyển sang worktree riêng trước khi sửa để tránh đụng file.
+          Workflow: chuyển kế hoạch sang script — xem slide tiếp theo. Tác vụ hẹn giờ trên Cloud (/schedule, routines): chạy phiên trên cloud theo giờ cố định, đóng laptop vẫn chạy.
+          Agent Teams (trưởng nhóm điều phối các phiên thành viên) vẫn là tính năng thử nghiệm nên mặc định tắt — chỉ nhắc nếu có người hỏi.
+          Lưu ý môi trường doanh nghiệp: tác vụ hẹn giờ trên cloud sẽ đưa code lên VM đám mây — cần kiểm tra câu hỏi "đường đi dữ liệu" từ hội thảo Bảo mật trước.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/agents" target="_blank" rel="noopener">Claude Code Docs · Run agents in parallel</a>
+          <a href="https://code.claude.com/docs/en/agent-view" target="_blank" rel="noopener">Agent view</a>
+          <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">Cloud scheduled tasks</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 19c. CH5 Workflow (extra) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">Phụ lục · Ủy quyền ở quy mô lớn hơn</div>
+        <h2>Đóng gói mô hình thành <span class="grad">script</span> để chạy hàng trăm việc — Workflow</h2>
+        <div class="grid-2" style="margin-top:.4rem; align-items:start;">
+          <div>
+            <p class="tiny mono muted" style="margin:0 0 .3rem;">💬 Khi yêu cầu bằng lời</p>
+            <pre class="code autoshow fade-up" style="margin:0;"><span class="st">"Dùng workflow kiểm tra toàn bộ script đo đạc
+ dưới thư mục src/ xem có lỗi đơn vị đo không,
+ các lỗi tìm thấy thì kiểm tra chéo nhau rồi báo cáo"</span></pre>
+            <p class="tiny mono muted" style="margin:.8rem 0 .3rem;">📜 Script Claude tự viết (tóm lược)</p>
+            <pre class="code autoshow fade-up" style="margin:0;"><span class="kw">const</span> files = <span class="kw">await</span> agent(<span class="st">'Liệt kê file cần kiểm tra'</span>)
+<span class="kw">const</span> found = <span class="kw">await</span> pipeline(files.list, f =&gt;
+  agent(<span class="st">`Kiểm tra lỗi đơn vị ở ${f}`</span>))    <span class="cm">// 🍴 fan-out</span>
+<span class="kw">const</span> ok = <span class="kw">await</span> parallel(found.map(x =&gt; () =&gt;
+  agent(<span class="st">`Thử phản biện: ${x}`</span>)))         <span class="cm">// ⚖️ giám khảo</span></pre>
+          </div>
+          <div class="stack" style="gap:.75rem;">
+            <div class="card autoshow fade-left"><h3>🧠 Kế hoạch ra ngoài chiếc hộp</h3><p>Kết quả trung gian nằm trong script — hội thoại chính chỉ nhận <strong class="accent2">báo cáo cuối cùng</strong>.</p></div>
+            <div class="card autoshow fade-left"><h3>🔁 Có thể chạy lại nhiều lần</h3><p>Lần chạy tốt có thể lưu bằng phím <span class="mono">s</span> trong <span class="mono">/workflows</span> → lần sau chỉ cần gọi <span class="mono">/ten-cua-toi</span>. Nếu dừng giữa chừng, các Agent đã xong không phải chạy lại.</p></div>
+            <div class="card bad autoshow fade-left"><h3>💸 Chi phí nhân ×N</h3><p>Vượt 25 Agent hoặc 1,5 triệu token sẽ hiện cảnh báo. Hãy <strong>thử trên một thư mục nhỏ trước</strong> rồi mới mở rộng.</p></div>
+          </div>
+        </div>
+        <aside class="notes">
+          Dynamic workflow: Claude tự viết script JavaScript phù hợp với tác vụ rồi chạy nền. agent() là một Agent con, pipeline() chạy lần lượt từng mục trong danh sách, parallel() chạy đồng thời nhiều tác vụ — chính các mô hình fan-out, Pipeline và Hội đồng chấm điểm ở CH3 trở thành tên hàm.
+          Bắt đầu: yêu cầu trực tiếp "dùng workflow" trong Prompt hoặc dùng từ khóa ultracode. Có sẵn ví dụ tích hợp là /deep-research (khảo sát kiểm tra chéo nhiều nguồn) rất tiện để demo.
+          Khác biệt với Subagent: với Subagent, Claude tự quyết định theo từng lượt và kết quả quay vào Context chính. Với Workflow, script nắm vòng lặp, rẽ nhánh và kết quả trung gian; hội thoại chính chỉ nhận đáp án cuối. Vì vậy rất hợp cho di chuyển hàng trăm file hay rà soát toàn diện.
+          Cảnh báo chi phí: vượt 25 Agent hoặc ước tính 1,5 triệu token sẽ hiện cảnh báo Large workflow. Gói Pro cần bật trong /config và mức mặc định là medium (dưới 10 Agent, gói Pro là small · dưới 5 Agent). Tạo thói quen chạy thử mẫu nhỏ để ước lượng chi phí.
+          Tiêu chí lựa chọn ở đây vẫn thế — dùng Workflow cho việc nhỏ, tuần tự chỉ tổ tốn tiền.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Claude Code Docs · Dynamic workflows</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= Phụ lục: Kích hoạt theo lịch·sự kiện (headless + CI, bản chuẩn ở automation) ============= -->
+    <section id="auto-run" data-depth="extra">
+      <div class="vfill">
+        <div class="chip">Phụ lục · Ủy quyền ở quy mô lớn hơn</div>
+        <h2>Thay vì con người, <span class="grad">lịch chạy và sự kiện</span> cũng có thể đánh thức Agent</h2>
+        <div class="relay autoshow fade-up" style="margin-top:.4rem;" aria-label="Luồng lịch chạy hoặc sự kiện kích hoạt chế độ chạy headless và kiểm tra kết quả">
+          <span class="org-node">⏰ Kích hoạt<span class="d">Giờ hẹn · PR · Issue</span></span><span class="jp-arrow">→</span>
+          <span class="org-node boss">⌨️ Chạy headless<span class="d">Chạy một lần rồi xong, không cần khung chat</span></span><span class="jp-arrow">→</span>
+          <span class="org-node">📄 Đầu ra<span class="d">File · Bình luận · Nhãn</span></span><span class="jp-arrow">→</span>
+          <span class="org-node" style="border-color:rgba(255,212,107,.7);">🛂 Kiểm tra<span class="d">Test tự động và người duyệt</span></span>
+        </div>
+        <pre class="code autoshow fade-up" style="margin-top:.9rem;">$ claude -p <span class="st">"Phân tích các bài test bị lỗi đêm qua và lưu tóm tắt nguyên nhân vào report.md"</span></pre>
+        <table class="tbl autoshow fade-up" style="margin-top:.7rem;">
+          <thead><tr><th>Tác nhân kích hoạt (CI như GitHub Actions)</th><th>Việc Agent thực hiện</th></tr></thead>
+          <tbody>
+            <tr><td>🔍 Khi PR được mở</td><td>Để lại bình luận review. Người review tập trung vào quyết định lớn.</td></tr>
+            <tr><td>🏷 Khi có Issue mới</td><td>Đề xuất nhãn · độ ưu tiên · người phụ trách.</td></tr>
+            <tr><td>🌙 Hằng đêm</td><td>Kiểm tra thư viện phụ thuộc · cập nhật tài liệu · soạn nháp release notes.</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem; font-size:1.2rem; padding:1rem 1.4rem;">
+          Càng ít người trực tiếp giám sát, <strong>bước kiểm tra càng quan trọng.</strong>
+          <span class="small muted">Cách đặt lịch trên máy cá nhân, xem log và phân quyền → <a href="../automation/">Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</a></span>
+        </div>
+        <aside class="notes">
+          Slide này tóm tắt dành cho nhóm phát triển. Nếu khán giả không thuộc đội kỹ thuật có thể bỏ qua và giới thiệu sang bộ slide chính là automation để tự tạo lịch chạy.
+          Chế độ headless (cờ -p) chạy một Prompt rồi kết thúc. Đầu ra xuất thành file và stdout nên dễ ghép thành một bước trong script, thậm chí một script có thể gọi nhiều Agent headless.
+          Trong CI, các sự kiện PR, Issue hay lịch chạy sẽ kích hoạt Agent headless — đại diện tiêu biểu là claude-code-action. Luôn đi kèm cơ chế kiểm tra như không cho merge nếu chưa vượt qua test.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices (headless)</a>
+          <a href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener">GitHub · anthropics/claude-code-action</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 24. Tài liệu tham khảo ============= -->
+    <section data-depth="extra" style="--fit: 1.2">
+      <div class="vfill">
+        <div class="chip">REFERENCES</div>
+        <h2>Tìm hiểu sâu hơn</h2>
+        <div class="grid-3" style="align-items:stretch; margin-top:.4rem;">
+          <div class="card ref-col autoshow fade-up">
+            <h3>📚 Tài liệu chính thức · Công cụ</h3>
+            <ul>
+              <li><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a><span class="rd">Claude Code Docs — Định nghĩa Subagent tùy chỉnh &amp; phân quyền công cụ</span></li>
+              <li><a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Dynamic workflows</a><span class="rd">Claude Code Docs — Điều phối hàng chục~hàng trăm Agent bằng script</span></li>
+              <li><a href="https://code.claude.com/docs/en/agents" target="_blank" rel="noopener">Run agents in parallel</a><span class="rd">Claude Code Docs — So sánh Subagent · Agent View · Teams · Workflow</span></li>
+              <li><a href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener">claude-code-action</a><span class="rd">Chạy Agent trong GitHub Actions — Review PR · xử lý Issue</span></li>
+              <li><a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">git worktree</a><span class="rd">Thư mục làm việc song song — công cụ chuẩn để cô lập xung đột file</span></li>
+            </ul>
+          </div>
+          <div class="card ref-col autoshow fade-up">
+            <h3>🛠 Blog kỹ thuật</h3>
+            <ul>
+              <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a><span class="rd">Anthropic — Khung xương bài này · Nguồn của fan-out và con số 15× token</span></li>
+              <li><a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Claude Code best practices</a><span class="rd">Anthropic — Workflow · headless · làm việc song song với worktree</span></li>
+              <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering</a><span class="rd">Anthropic — Cơ sở lý thuyết cho cô lập Context và ghi chú có cấu trúc</span></li>
+            </ul>
+          </div>
+          <div class="card ref-col autoshow fade-up">
+            <h3>🎓 Các hội thảo cùng series</h3>
+            <ul>
+              <li><a href="../context/">Context — Bàn làm việc của AI Agent</a><span class="rd">Nguyên lý trí nhớ làm việc và cơ sở của cô lập Context</span></li>
+              <li><a href="../prompt/">Cách giao việc cho AI — Prompt Engineering</a><span class="rd">Cách viết phiếu giao việc — Khung 3 yếu tố</span></li>
+              <li><a href="../verification/">Cách tin tưởng code AI viết — Kiểm chứng &amp; Testing</a><span class="rd">Kiểm chứng kết quả do Agent con mang về</span></li>
+              <li><a href="../automation/">Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</a><span class="rd">Thực chiến đặt lịch chạy · kết nối · chia sẻ trong nhóm</span></li>
+              <li><a href="../herdr/">herdr — Điều khiển nhiều Agent cùng lúc</a><span class="rd">Theo dõi nhiều Agent song song trên một màn hình · thông báo chờ phản hồi</span></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">
+          Danh sách dành cho ai muốn đào sâu thêm. Bài viết về hệ thống nghiên cứu đa agent là nguồn gốc nội dung hôm nay;
+          trong cùng series, kiến thức nối tiếp sang context (nguyên lý), prompt (phiếu giao việc), verification (kiểm tra kết quả) và automation (chạy theo lịch).
+        </aside>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chế độ cốt lõi: ẩn các slide data-depth="extra" + thêm tóm tắt 3 phút (đặt trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: Mục lục · Trang chủ series · Giao diện · Toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+</script>
+
+
+<!-- Nền tảng thuyết trình hợp nhất: Q&A, cảm xúc và đồng bộ slide do một file assets/qa.js dùng chung đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

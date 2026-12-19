@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Nếu bạn vẫn phải tự chạy công cụ mỗi lần và chép dữ liệu bằng tay — cách nâng cấp công cụ làm bằng Vibe Coding lên từng nấc một. Một file → chia sẻ tĩnh → kết nối Connector (MCP)·CLI·API → chạy theo lịch (headless + trình lập lịch) → ứng dụng nhóm có server·DB. Khi nào cần từng bước, chi phí và rủi ro, cùng những điều cần kiểm tra trước trong nội bộ." />
+  <meta name="keywords" content="Vibe Coding, vibe coding, MCP, connector, chạy theo lịch, trình lập lịch, cron, Task Scheduler, headless, claude -p, tự động hóa, tự động hóa báo cáo tuần, dashboard nhóm, AI nội bộ" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/automation/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm" />
+  <meta property="og:description" content="Từ một file đến ứng dụng nhóm, chỉ leo từng nấc một — đọc bằng Connector (MCP), chạy bằng trình lập lịch, lưu kết quả dạng bản nháp để người xem xét." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/automation/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/automation.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm" />
+  <meta name="twitter:description" content="Từ một file đến ứng dụng nhóm — chiếc thang của kết nối, chạy theo lịch và chia sẻ nhóm." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/automation.png?v=2" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm",
+    "headline": "Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm | Hội thảo Vibe Coding",
+    "description": "Cách nâng cấp công cụ làm bằng Vibe Coding từng nấc từ một file đến kết nối Connector (MCP), chạy theo lịch và ứng dụng nhóm có server·DB, kèm chi phí và rủi ro ở mỗi bước.",
+    "url": "https://vibe-coding.euiyun.com/automation/",
+    "image": "https://vibe-coding.euiyun.com/og/automation.png?v=2",
+    "inLanguage": "vi",
+    "datePublished": "2026-11",
+    "dateModified": "2026-11",
+    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "isPartOf": "https://vibe-coding.euiyun.com/",
+    "keywords": "MCP, connector, chạy theo lịch, cron, Task Scheduler, headless, tự động hóa, dashboard nhóm, Vibe Coding"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    /* Nền lưới — trạng thái tĩnh (không có vòng lặp vô hạn trang trí) */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.18;
+      color: #FFFFFF !important;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li { text-shadow: 0 1px 2px rgba(0,0,0,0.75); }
+    .reveal .grad { text-shadow: none !important; }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.55rem; }
+    .reveal h3 { font-size: 1.7rem; }
+    .reveal p, .reveal li { font-size: 1.4rem; line-height: 1.55; }
+    .reveal section { word-break: keep-all; overflow-wrap: break-word; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #C9D2E4 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: normal; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .small, .reveal p.small { font-size: 1.18rem; }
+    .tiny, .reveal p.tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* Chữ gradient — tĩnh */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 60%, #8FF5E2 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .9rem; color: #FFFFFF !important; font-weight: 700; letter-spacing: 0.05em;
+      background: #2A2150; border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.1rem;
+    }
+
+    .pill {
+      display: inline-block; padding: 0.28em 0.8em; border-radius: 999px;
+      background: #2A2150; border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important; font-size: .9rem; font-weight: 700; white-space: nowrap;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 16px;
+      padding: 1.1rem 1.3rem;
+      box-shadow: 0 24px 48px -20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.10);
+    }
+    .card h3 { font-size: 1.32rem; margin: 0 0 .5rem 0; }
+    .card p, .card li { font-size: 1.16rem; line-height: 1.5; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: .45rem; }
+    .card ul { margin: 0; padding-left: 1.1em; }
+    .card li + li { margin-top: .25rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+    .card.warn { border-color: rgba(255,212,107,0.6); background: linear-gradient(160deg, rgba(70,56,23,0.5), rgba(40,32,18,0.45)); }
+
+    .quote {
+      font-size: 1.3rem; line-height: 1.5;
+      padding: .9rem 1.4rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+    }
+    .quote * { color: #FFFFFF; }
+
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: .85rem 1.1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; line-height: 1.55;
+      color: #FFFFFF; margin: 0;
+      white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .code .kw { color: #B5A1FF; font-weight: 700; }
+    .code .st { color: #5BFFE0; }
+    .code .cm { color: #9BA6C0; }
+    .code .nm { color: #FFE08A; }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+    .code-label {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800; letter-spacing: .08em;
+      color: #B5A1FF !important; margin: 0 0 .35rem;
+    }
+
+    /* Hiệu ứng xuất hiện — chỉ fade ngắn hỗ trợ thứ tự giải thích (300ms, ease-out) */
+    .autoshow { opacity: 0; }
+    section.present .autoshow { animation: asFadeUp .3s ease-out forwards; }
+    @keyframes asFadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+    .autoshow:nth-child(1) { animation-delay: .04s; }
+    .autoshow:nth-child(2) { animation-delay: .12s; }
+    .autoshow:nth-child(3) { animation-delay: .20s; }
+    .autoshow:nth-child(4) { animation-delay: .28s; }
+    .autoshow:nth-child(5) { animation-delay: .36s; }
+    .autoshow:nth-child(6) { animation-delay: .44s; }
+    .reveal .fragment { transition: opacity .3s ease-out, transform .3s ease-out; }
+
+    /* Bảng */
+    .tbl { width: 100%; border-collapse: collapse; }
+    .tbl th, .tbl td {
+      padding: .5rem .75rem; text-align: left; vertical-align: top;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 1.02rem; line-height: 1.42;
+    }
+    .tbl th { font-family: 'JetBrains Mono', monospace; font-size: .82rem; letter-spacing: .05em; color: #B5A1FF !important; font-weight: 800; }
+    .tbl td strong { white-space: nowrap; }
+    .tbl tr.hot td { background: rgba(43,234,208,0.06); }
+
+    /* ========= Chiếc thang ========= */
+    .lad { display: flex; flex-direction: column-reverse; gap: .45rem; }
+    .rung {
+      display: grid; grid-template-columns: 2.2rem 15.5rem 1fr 7.6rem 1fr;
+      align-items: center; gap: .9rem;
+      padding: .55rem 1rem; border-radius: 12px;
+      border: 1px solid rgba(155,130,255,0.38);
+      background: rgba(40,30,80,0.25);
+    }
+    .rung .no { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.1rem; color: #B5A1FF !important; }
+    .rung .nm { font-size: 1.16rem; font-weight: 800; line-height: 1.25; }
+    .rung .nm small { display: block; font-size: .82rem; font-weight: 600; color: #9BA6C0 !important; }
+    .rung .wh { font-size: .98rem; color: #E8ECF5 !important; line-height: 1.35; }
+    .rung .cost { font-family: 'JetBrains Mono', monospace; font-size: .95rem; letter-spacing: .12em; color: #FFE08A !important; white-space: nowrap; }
+    .rung .rk { font-size: .92rem; color: #FFC2CF !important; line-height: 1.35; }
+    .rung.head { background: none; border: none; padding-top: 0; padding-bottom: 0; }
+    .rung.head span { font-family: 'JetBrains Mono', monospace; font-size: .78rem; font-weight: 800; letter-spacing: .08em; color: #9BA6C0 !important; }
+    .rung.on { border-color: rgba(43,234,208,0.7); background: rgba(15,60,55,0.35); }
+    .rung.on .no { color: #5BFFE0 !important; }
+
+    /* Chỉ báo vị trí trên thang thu nhỏ */
+    .where { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: .5rem; }
+    .where i { width: 22px; height: 8px; border-radius: 3px; background: rgba(255,255,255,0.14); display: block; }
+    .where i.on { background: #2BEAD0; }
+
+    /* ========= Trung tâm MCP ========= */
+    .hub { display: grid; grid-template-columns: 1fr 9rem 1fr; align-items: center; gap: 0; }
+    .hub .host {
+      justify-self: end; text-align: center; padding: 1rem 1.3rem; border-radius: 16px;
+      border: 1.5px solid rgba(155,130,255,0.8); background: rgba(42,33,80,0.7); width: 15rem;
+    }
+    .hub .host b { display: block; font-size: 1.25rem; }
+    .hub .host span { font-size: .92rem; color: #C9D2E4 !important; }
+    .hub .bus { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .hub .bus::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: linear-gradient(90deg, #9B82FF, #2BEAD0); }
+    .hub .bus span {
+      position: relative; z-index: 1; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .95rem;
+      padding: .3rem .7rem; border-radius: 999px; background: #0D3D38; border: 1.5px solid #2BEAD0; color: #C5FFF5 !important;
+    }
+    .hub .srv { display: flex; flex-direction: column; gap: .4rem; border-left: 3px solid #2BEAD0; padding-left: 1rem; }
+    .hub .srv div {
+      padding: .42rem .9rem; border-radius: 10px; font-size: 1.02rem;
+      border: 1px solid rgba(43,234,208,0.45); background: rgba(15,60,55,0.35);
+    }
+    .hub .srv div small { color: #9BA6C0 !important; font-size: .82rem; margin-left: .4rem; }
+
+    /* ========= Luồng (Pipeline) ========= */
+    .flow { display: flex; align-items: stretch; gap: .5rem; }
+    .flow .st {
+      flex: 1; padding: .7rem .8rem; border-radius: 12px; text-align: center;
+      border: 1px solid rgba(190,200,224,0.35); background: rgba(230,236,249,0.05);
+    }
+    .flow .st b { display: block; font-size: 1.08rem; }
+    .flow .st span { display: block; font-size: .86rem; color: #C9D2E4 !important; margin-top: .2rem; line-height: 1.35; }
+    .flow .st.auto { border-color: rgba(155,130,255,0.55); }
+    .flow .st.gate { border: 1.5px solid rgba(255,212,107,0.85); background: rgba(70,56,23,0.45); }
+    .flow .ar { align-self: center; font-size: 1.3rem; color: #9BA6C0 !important; flex: 0 0 auto; }
+    .flow-cap { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800; letter-spacing: .06em; margin-top: .35rem; }
+
+    /* Danh sách kiểm tra */
+    .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+    .checks li { font-size: 1.1rem !important; line-height: 1.45; padding-left: 1.6em; position: relative; }
+    .checks li::before { content: "☐"; position: absolute; left: 0; color: #5BFFE0; }
+    .checks.done li::before { content: "✓"; font-weight: 800; }
+
+    /* Các bước thực hành */
+    .steps { display: flex; flex-direction: column; gap: .55rem; }
+    .step { display: grid; grid-template-columns: 2.2rem 1fr; gap: .7rem; align-items: start; }
+    .step .n {
+      width: 2.1rem; height: 2.1rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; background: #0D3D38; border: 1.5px solid #2BEAD0; color: #C5FFF5 !important;
+    }
+    .step h4 { font-size: 1.12rem; margin: .2rem 0 .3rem; text-shadow: none; }
+
+    /* Cam kết bảo mật */
+    .promise { display: flex; flex-direction: column; gap: .5rem; }
+    .promise div {
+      display: grid; grid-template-columns: 2rem 1fr; gap: .6rem; align-items: baseline;
+      padding: .55rem 1rem; border-radius: 12px; font-size: 1.12rem;
+      border: 1px solid rgba(255,212,107,0.5); background: rgba(70,56,23,0.3);
+    }
+    .promise b.n { font-family: 'JetBrains Mono', monospace; color: #FFE08A !important; }
+
+    /* Tài liệu tham khảo cuối slide */
+    .slide-refs {
+      position: absolute; left: 56px; bottom: 12px; z-index: 3;
+      display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap; max-width: 66%;
+      font-family: 'JetBrains Mono', monospace; font-size: .78rem; opacity: .85;
+    }
+    .slide-refs .rl { color: #9BA6C0 !important; font-weight: 800; letter-spacing: .12em; }
+    .slide-refs a { color: #8FF5E2 !important; text-decoration: none !important; border-bottom: 1px dotted rgba(91,255,224,.45); white-space: nowrap; }
+
+    .ref-col h3 { font-size: 1.2rem; }
+    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+    .ref-col li { font-size: 1rem !important; line-height: 1.4; }
+    .ref-col li a { font-weight: 700; }
+    .ref-col li .rd { display: block; font-size: .86rem; color: #9BA6C0 !important; }
+
+    /* Slide tiêu đề — log 17:00 thứ Sáu */
+    .runlog { font-size: 1rem; }
+    .runlog .ok { color: #5BFFE0; font-weight: 700; }
+    .runlog .wait { color: #FFE08A; font-weight: 700; }
+
+    /* fallbacks */
+    .reveal.overview .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+    @media print {
+      .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+      .reveal .fragment { transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng đọc từ thẻ <style> ở trên để tạo — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center; grid-template-columns: 1.05fr 1fr;">
+          <div>
+            <div class="chip">SEMINAR · 2026.11 · 03 Tự tay thực hành · AUTOMATION</div>
+            <h1 style="font-size:4rem;">Để công cụ<br/><span class="grad">tự chạy</span></h1>
+            <p style="font-size:1.5rem; margin-top:1rem;">Kết nối · Lịch chạy · Chia sẻ nhóm</p>
+            <p class="small muted" style="margin-top:.4rem;">Nếu mỗi lần bạn vẫn phải tự chạy tay và chép dữ liệu thủ công.</p>
+            <p class="tiny muted" style="margin-top:1.6rem;">
+              Bộ slide tự tay dựng lại những cảnh đã xem trong <a href="../use-cases/">← Vibe Coding làm được cả việc này</a>
+            </p>
+          </div>
+          <div class="stack" style="gap:.6rem;">
+            <p class="code-label">FRI 17:00 · Khi không có ai ở bàn làm việc</p>
+            <pre class="code runlog" aria-label="Ví dụ log chạy theo lịch"><span class="cm">[17:00:00]</span> Bắt đầu tác vụ theo lịch — Tóm tắt tuần
+<span class="cm">[17:00:04]</span> Đọc   data/*.csv  (3 file)
+<span class="cm">[17:01:12]</span> Ghi   reports/summary-11-20.md
+<span class="cm">[17:01:12]</span> <span class="ok">Hoàn tất</span> · Mã thoát 0
+<span class="cm">[17:01:13]</span> <span class="wait">Chờ xem xét</span> — Người bấm nút gửi</pre>
+            <p class="center tiny muted" style="margin:0;">Tự động chỉ <strong class="accent2">đến bản nháp</strong>. Nút gửi là do con người bấm.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Bộ slide cuối cùng của track 03 Tự tay thực hành. Trong bộ slide use-cases, ta đã xem "đọc email·Jira qua connector", "tự động chạy lúc 5 giờ chiều thứ Sáu hằng tuần", "dashboard nhiều người cùng nhập liệu" — hôm nay ta sẽ đi vào cách tạo ra chúng, và chỉ nên tự động hóa đến mức nào.
+        Log bên phải chính là bức tranh hoàn chỉnh của hôm nay: tự chạy đúng giờ đã định, lưu kết quả ra file, còn nút bấm cuối cùng là do con người thực hiện.
+      </aside>
+    </section>
+
+    <!-- ============= Tóm tắt 3 phút (Chỉ chế độ Cốt lõi) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Kết luận trước — Chỉ cần ba dòng này</h2>
+      <p class="tldr-lede">Con đường để công cụ "tự chạy" là một chiếc thang. Chỉ leo đến đúng nấc bạn cần.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Một file → Chia sẻ tĩnh → Kết nối → Lịch chạy → Ứng dụng nhóm, từng nấc một</strong><span class="sub">Càng lên cao, việc bảo trì và trách nhiệm càng lớn. Phần lớn chỉ cần dừng ở nấc 2 (chia sẻ qua link).</span></div></li>
+        <li><span class="n">2</span><div><strong>Kết nối bắt đầu từ phê duyệt nội bộ và quyền chỉ đọc</strong><span class="sub">MCP connector·CLI·API đều là các lối đi. Kết nối SaaS bên ngoài thường bị chặn trong mạng nội bộ.</span></div></li>
+        <li><span class="n">3</span><div><strong>Chạy theo lịch = "một dòng lệnh + trình lập lịch", kết quả là bản nháp</strong><span class="sub">Gửi hay chỉnh sửa chỉ thực hiện sau khi con người kiểm tra. Không có log và cảnh báo lỗi thì hệ thống sẽ hỏng âm thầm.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng thử ngay bây giờ</div>
+          <pre>Tôi muốn chạy tác vụ này không cần người vào lúc 17:00 thứ Sáu hằng tuần.
+Hãy cho tôi: 1) một dòng lệnh chạy không cần hội thoại, 2) lệnh đăng ký và hủy đăng ký trên trình lập lịch của hệ điều hành tôi đang dùng,
+3) cách ghi log thực thi và báo lỗi. Chỉ lưu kết quả ra file và đừng gửi đi đâu cả.</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Hãy mở lại bộ slide này khi</div>
+          <ul>
+            <li>Bạn lặp đi lặp lại cùng một việc vào cùng một giờ mỗi tuần bằng tay</li>
+            <li>Copy-paste từ email·Jira chiếm một nửa thời gian làm việc</li>
+            <li>Đồng nghiệp bắt đầu hỏi "Tôi cũng muốn nhập liệu vào đó"</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 2. Triệu chứng ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Triệu chứng · Khoảnh khắc cần bộ slide này</div>
+        <h2>Công cụ đã làm xong, nhưng <span class="accent3">người chạy vẫn là bạn</span></h2>
+        <div class="grid-3" style="margin-top:.6rem;">
+          <div class="card bad autoshow"><h3>📋 Chuyển dữ liệu bằng tay</h3><p>Gom số liệu và câu chữ từ email·nhắn tin·Jira rồi dán vào. Công cụ chỉ bắt đầu làm việc từ bước sau đó.</p><p style="margin-top:.7rem;"><strong class="accent2">→ CH 1 Kết nối</strong></p></div>
+          <div class="card bad autoshow"><h3>🖐️ Lần nào cũng tự chạy</h3><p>Thứ Sáu nào cũng mở script, bấm chạy, rồi copy kết quả. Bạn nghỉ phép là mọi thứ dừng lại.</p><p style="margin-top:.7rem;"><strong class="accent2">→ CH 2 Lịch chạy</strong></p></div>
+          <div class="card bad autoshow"><h3>📨 File chạy lòng vòng</h3><p>"Gửi lại giúp mình bản mới nhất nhé." Mỗi người trong nhóm đang xem một file khác nhau.</p><p style="margin-top:.7rem;"><strong class="accent2">→ CH 0 Chia sẻ link · CH 3 Ứng dụng nhóm</strong></p></div>
+        </div>
+        <div class="quote autoshow" style="margin-top:1.2rem;">
+          Câu hỏi của hôm nay chỉ có một — <strong class="accent2">Nên mở rộng công cụ này đến mức nào?</strong>
+        </div>
+        <aside class="notes">
+          Triệu chứng cần kê đơn: "Lần nào tôi cũng tự chạy và phải chuyển dữ liệu bằng tay". Ba thẻ tương ứng với ba tín hiệu cần: kết nối, chạy theo lịch, và chia sẻ (qua link hoặc ứng dụng nhóm).
+          Nên bắt đầu bằng việc hỏi khán giả: "Trong ba tình huống này, bạn đang ở tình huống nào?" Tùy câu trả lời mà chương cần tập trung hôm nay sẽ khác nhau. Chiếc thang ở slide tiếp theo là bản đồ trả lời cho câu hỏi "mở rộng đến đâu".
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 3. Chiếc thang ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 0 · Chiếc thang</div>
+        <h2>Từng nấc một, <span class="grad">chỉ leo khi thật sự cần</span></h2>
+        <div class="lad" style="margin-top:.3rem;">
+          <div class="rung autoshow" style="--i:1"><span class="no">1</span><span class="nm">📄 Một file<small>Nhấp đúp để mở</small></span><span class="wh">Dùng một mình, hoặc dùng một lần rồi thôi</span><span class="cost">●○○○○</span><span class="rk">Bản cũ bị gửi lòng vòng</span></div>
+          <div class="rung autoshow" style="--i:2"><span class="no">2</span><span class="nm">🌐 Chia sẻ tĩnh<small>Pages · Ổ đĩa dùng chung</small></span><span class="wh">Nhiều người <strong>chỉ xem</strong></span><span class="cost">●●○○○</span><span class="rk">Nhầm phạm vi công khai</span></div>
+          <div class="rung autoshow" style="--i:3"><span class="no">3</span><span class="nm">🔌 Kết nối<small>Connector · CLI · API</small></span><span class="wh">Đang phải chuyển dữ liệu bằng tay</span><span class="cost">●●●○○</span><span class="rk">Quản lý quyền·token, rò rỉ dữ liệu</span></div>
+          <div class="rung autoshow" style="--i:4"><span class="no">4</span><span class="nm">⏰ Lịch chạy<small>Chạy đúng giờ không cần người</small></span><span class="wh">Lặp lại cùng một việc vào cùng một giờ</span><span class="cost">●●●●○</span><span class="rk">Chạy sai lúc không ai nhìn</span></div>
+          <div class="rung autoshow" style="--i:5"><span class="no">5</span><span class="nm">🏢 Ứng dụng nhóm<small>Server · DB · Đăng nhập</small></span><span class="wh">Nhiều người <strong>nhập·lưu</strong> dữ liệu</span><span class="cost">●●●●●</span><span class="rk">Trách nhiệm bảo trì·backup·phân quyền</span></div>
+          <div class="rung head" style="--i:1"><span></span><span>Nấc</span><span>Khi nào cần</span><span>Chi phí</span><span>Rủi ro</span></div>
+        </div>
+        <p class="small muted" style="margin-top:.8rem;">Mỗi lần bước lên một nấc, câu hỏi <strong class="accent4">"Ai sẽ sửa khi hỏng?"</strong> lại nặng thêm. Nếu nấc dưới đã giải quyết được, hãy dừng lại ở đó.</p>
+        <aside class="notes">
+          Bản đồ cho toàn bộ bộ slide hôm nay. Đọc từ dưới lên trên. Các chấm chi phí chỉ mang tính tương đối chứ không phải con số cụ thể — thể hiện tổng gánh nặng về thời gian, quy trình xin phép và công sức bảo trì.
+          Thông điệp cốt lõi: càng lên cao càng ấn tượng, nhưng cũng càng nặng câu chuyện "ai sẽ trông coi công cụ đó lâu dài". Một tool bốc thăm trúng thưởng dùng một lần thì không cần đưa lên server.
+          Nấc 3, 4, 5 sẽ được đi sâu lần lượt ở các chương tiếp theo.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 4. Nấc 1–2 ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 0 · Chiếc thang nấc 1–2 <span class="where"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <h2>Phần lớn công cụ <span class="accent2">kết thúc ở nấc 2</span></h2>
+        <div class="grid-2" style="margin-top:.4rem;">
+          <div class="card autoshow">
+            <h3>📄 Nấc 1 — Một file</h3>
+            <ul>
+              <li>Gói cả thư viện vào một file HTML duy nhất thì không cần cài đặt gì</li>
+              <li>Gửi qua email·nhắn tin, người nhận chỉ cần nhấp đúp là chạy</li>
+              <li>Giới hạn: sửa xong phải gửi lại, dễ nhầm ai đang giữ bản mới nhất</li>
+            </ul>
+          </div>
+          <div class="card good autoshow">
+            <h3>🌐 Nấc 2 — Chia sẻ qua link</h3>
+            <ul>
+              <li>Đưa lên ổ đĩa dùng chung·hosting tĩnh nội bộ·GitHub Pages rồi gửi một đường link</li>
+              <li>Khi cập nhật, mọi người đều thấy cùng một bản mới nhất</li>
+              <li>Giới hạn: <strong>chỉ xem</strong> được. Giá trị người dùng nhập chỉ lưu trên trình duyệt của riêng họ</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote autoshow" style="margin-top:1rem; font-size:1.15rem;">
+          4 cách chia sẻ cho nhóm xem ở <a href="../workshop/">Workshop thực hành Vibe Coding · 4 cách bàn giao cho nhóm</a>, còn cách deploy lên Pages xem ở <a href="../github/">Git &amp; GitHub tối thiểu cho Vibe Coding</a>. Chỉ cần nhớ: Pages của repository công khai thì <strong class="accent3">ai cũng xem được</strong>.
+        </div>
+        <aside class="notes">
+          Nấc 1 và 2 đã có bộ slide gốc hướng dẫn chi tiết nên ở đây chỉ nhấn mạnh "khi nào cần bước lên nấc tiếp theo".
+          Giới hạn quyết định của nấc 2 là "chỉ xem". Dữ liệu nhập trên trang tĩnh chỉ nằm trong trình duyệt của từng người — đó chính là tín hiệu để đi lên nấc 5 (ứng dụng nhóm).
+          Nhất định phải nhắc lại: không được đưa dữ liệu nội bộ lên GitHub Pages công khai.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH1. Kết nối — Khái niệm MCP ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 1 · Kết nối <span class="where"><i></i><i></i><i class="on"></i><i></i><i></i></span></div>
+        <h2>MCP là cổng <span class="grad">USB-C</span> cho AI</h2>
+        <div class="hub autoshow" style="margin-top:.6rem;">
+          <div class="host"><b>🤖 Công cụ AI</b><span>Claude Code, v.v.<br/>Ứng dụng hỗ trợ MCP</span></div>
+          <div class="bus"><span>MCP</span></div>
+          <div class="srv">
+            <div>✉️ Email <small>Đọc hộp thư đến</small></div>
+            <div>💬 Nhắn tin <small>Đọc hội thoại kênh</small></div>
+            <div>📘 Confluence <small>Tìm kiếm tài liệu</small></div>
+            <div>🎫 Jira <small>Tra cứu ticket</small></div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:1rem;">
+          <p class="small autoshow" style="margin:0;">Vì là chuẩn chung nên <strong>phía AI lẫn phía hệ thống chỉ cần làm khớp một lần</strong>. Giảm hẳn việc phải viết code kết nối riêng cho từng hệ thống.</p>
+          <p class="small autoshow" style="margin:0;">Cắm connector vào là AI <strong class="accent2">tự đọc và lấy dữ liệu</strong>. Đổi lại, cắm càng nhiều thì phần mô tả công cụ càng chiếm chỗ trong không gian làm việc → <a href="../context/">Context — Bàn làm việc của AI Agent</a></p>
+        </div>
+        <aside class="notes">
+          MCP (Model Context Protocol): chuẩn mở nối ứng dụng AI với các hệ thống bên ngoài. Tài liệu chính thức cũng dùng ví von "cổng USB-C cho ứng dụng AI".
+          Giống USB-C dùng chung một chuẩn, khi phía hệ thống đã dựng một MCP server thì nhiều công cụ AI hỗ trợ MCP đều có thể gắn vào theo cùng một cách.
+          Góc nhìn chi phí token (cắm nhiều connector làm hẹp Context) được nói kỹ ở bộ slide context — ở đây chỉ cần nhớ "chỉ cắm thứ thật sự cần".
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">modelcontextprotocol.io</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= CH1. Các lối kết nối ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · Kết nối <span class="where"><i></i><i></i><i class="on"></i><i></i><i></i></span></div>
+        <h2>Không chỉ có MCP — hãy đi từ <span class="accent2">lối đơn giản nhất</span></h2>
+        <table class="tbl autoshow" style="margin-top:.4rem;">
+          <thead><tr><th>Cách làm</th><th>Hình dung thực tế</th><th>Phù hợp khi</th><th>Lưu ý</th></tr></thead>
+          <tbody>
+            <tr class="hot"><td><strong>📤 File xuất ra (Export)</strong></td><td>Tải CSV·Excel từ hệ thống về đặt trong thư mục</td><td>Mới bắt đầu · chưa có phê duyệt</td><td>Có thể không phải dữ liệu mới nhất</td></tr>
+            <tr><td><strong>🔌 MCP Connector</strong></td><td>Đăng ký connector trong công cụ AI rồi ra lệnh bằng lời</td><td>Cần đi qua lại nhiều hệ thống khi trao đổi</td><td>Cắm bao nhiêu tốn bấy nhiêu quyền và Context</td></tr>
+            <tr><td><strong>⌨️ CLI</strong></td><td>AI gõ hộ các công cụ dòng lệnh như <span class="mono">gh</span></td><td>Công cụ đã cài sẵn và bạn đã quen dùng</td><td>Giới hạn hẹp phạm vi lệnh được phép chạy</td></tr>
+            <tr><td><strong>🌐 API</strong></td><td>Script lấy token rồi gọi HTTP request</td><td>Chạy theo lịch · mỗi lần lấy đúng một nguồn cố định</td><td>Token đặt ở biến môi trường, không để trong code</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin-top:.9rem;">Lối nào bị chặn còn tùy từng công ty. Hãy hỏi AI: <strong>"Cho tôi 3 cách lấy dữ liệu này, xếp từ dễ nhất."</strong></p>
+        <aside class="notes">
+          Nhắc đến kết nối người ta hay nghĩ ngay đến MCP, nhưng thực tế có bốn lối đi. Dòng đầu tiên (file export) là an toàn nhất và dùng được ngay hôm nay không cần chờ phê duyệt — bài thực hành cũng dùng cách này.
+          CLI là cách để AI chạy thay các công cụ dòng lệnh có sẵn như gh của GitHub. API là cách dễ đoán trước nhất cho việc chạy theo lịch khi lần nào cũng lấy cùng một dữ liệu.
+          API token tuyệt đối không dán vào code hay khung chat mà đưa vào biến môi trường — quy tắc bảo mật số 2.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH1. Phê duyệt nội bộ ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · Kết nối <span class="where"><i></i><i></i><i class="on"></i><i></i><i></i></span></div>
+        <h2>Trong công ty, <span class="accent4">"Đã được duyệt chưa?"</span> đi trước "Chạy được không?"</h2>
+        <div class="grid-2" style="margin-top:.4rem; grid-template-columns: 1.1fr 1fr;">
+          <div class="card warn autoshow">
+            <h3>🚧 Tình huống thường gặp trong mạng nội bộ</h3>
+            <ul>
+              <li>MCP server hoặc địa chỉ API của SaaS bên ngoài bị <strong>tường lửa chặn</strong></li>
+              <li>Kết nối email·nhắn tin thuộc diện phải có <strong>bộ phận bảo mật phê duyệt</strong></li>
+              <li>Dùng token cá nhân để đọc dữ liệu của cả nhóm có thể vi phạm chính sách</li>
+            </ul>
+          </div>
+          <div class="card autoshow">
+            <h3>✅ Cần hỏi trước khi kết nối</h3>
+            <ul class="checks">
+              <li>Connector·công cụ này có nằm trong danh sách được duyệt không</li>
+              <li>Dữ liệu đọc được sẽ đi về đâu (nội bộ / ra ngoài)</li>
+              <li>Có thể cấp quyền <strong>chỉ đọc (read-only)</strong> không</li>
+              <li>Nếu bị chặn → dùng file xuất ra trước</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flow autoshow" style="margin-top:1rem;">
+          <div class="st"><b>① Chỉ đọc</b><span>Tra cứu·tìm kiếm</span></div><span class="ar">→</span>
+          <div class="st"><b>② Ghi vào thư mục của tôi</b><span>File bản nháp</span></div><span class="ar">→</span>
+          <div class="st gate"><b>③ Gửi·Chỉnh sửa</b><span>Chỉ sau khi người duyệt</span></div>
+        </div>
+        <aside class="notes">
+          Trong mạng nội bộ của các công ty bán dẫn, kết nối tới SaaS bên ngoài thường bị chặn. Cần kiểm tra xem đã được phê duyệt chưa trước khi hỏi kỹ thuật có làm được không.
+          Quyền cũng mở từng bước như hàng bên dưới: ban đầu chỉ đọc, quen rồi thì ghi bản nháp vào thư mục cá nhân; còn các thao tác "ghi có ảnh hưởng tới người khác" như gửi mail hay sửa ticket chỉ thực hiện sau khi con người kiểm tra.
+          Chi tiết về luồng dữ liệu và thiết kế phân quyền xem thêm ở bộ slide security.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH1. Prompt bản nháp báo cáo tuần ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · Kết nối — Ví dụ <span class="where"><i></i><i></i><i class="on"></i><i></i><i></i></span></div>
+        <h2>Bản nháp báo cáo tuần — <span class="accent2">Không viết câu nào thiếu nguồn</span></h2>
+        <div class="grid-2" style="margin-top:.3rem; grid-template-columns: 1.35fr 1fr;">
+          <pre class="code good autoshow">Hãy viết bản nháp báo cáo tuần này (11/16–11/20) cho nhóm của tôi.
+
+<span class="kw">Nơi đọc</span>: Các ticket có thay đổi tuần này trong dự án Jira PLAT,
+         và các tài liệu tuần này trong space biên bản họp Confluence.
+<span class="kw">Định dạng</span>: Thành tựu chính / Vấn đề·Rủi ro / Kế hoạch tuần tới,
+          mỗi mục một dòng.
+<span class="kw">Quy tắc</span>:
+- Gắn nguồn cho từng câu (mã ticket, tên tài liệu·ngày)
+- Nội dung nào không tìm thấy nguồn thì đừng viết, ghi "Cần xác nhận"
+- Số liệu chỉ lấy đúng từ văn bản gốc. Cấm suy đoán
+- Chỉ lưu kết quả vào drafts/weekly-1120.md.
+  Không gửi qua email hay nhắn tin</pre>
+          <div class="stack" style="gap:.6rem;">
+            <div class="card autoshow"><p><strong class="accent2">Thu hẹp nơi đọc</strong> — Phạm vi quá rộng sẽ bị lẫn ghi chép không liên quan.</p></div>
+            <div class="card autoshow"><p><strong class="accent2">Bắt buộc gắn nguồn</strong> — Trưởng nhóm kiểm tra lại từng dòng theo bản gốc được ngay.</p></div>
+            <div class="card autoshow"><p><strong class="accent2">Không biết thì để trống</strong> — Ngăn việc AI tự điền cho có vẻ hợp lý.</p></div>
+            <div class="card warn autoshow"><p><strong class="accent4">Chỉ lưu, không gửi</strong> — Quyết định vẫn thuộc về trưởng nhóm.</p></div>
+          </div>
+        </div>
+        <aside class="notes">
+          Đây là câu lệnh mở đầu thực tế của CASE 03 trong bộ slide use-cases, với giả định connector Jira·Confluence đã được phê duyệt. Mã dự án (PLAT) và ngày tháng chỉ là ví dụ — thay bằng thông tin nhóm bạn.
+          Trọng tâm là bốn điểm bên phải: thu hẹp phạm vi, bắt buộc trích nguồn, không biết thì ghi "Cần xác nhận", và chỉ lưu chứ không gửi. Có đủ bốn dòng này thì trưởng nhóm chỉ mất 15 phút để rà soát xong.
+          Nếu chưa có connector, bạn chỉ cần đổi cùng prompt đó thành "file CSV đã export và file biên bản họp trong thư mục này".
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH2. Chạy theo lịch = Lệnh + Thời điểm ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 2 · Lịch chạy <span class="where"><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+        <h2>Chạy theo lịch = <span class="grad">Một dòng lệnh không hội thoại</span> + Thời điểm</h2>
+        <div class="flow autoshow" style="margin-top:.6rem;">
+          <div class="st auto"><b>⏰ Trình lập lịch</b><span>Đánh thức lúc<br/>17:00 thứ Sáu hằng tuần</span></div><span class="ar">→</span>
+          <div class="st auto"><b>⌨️ Lệnh headless</b><span>Chạy một Prompt<br/>không cần cửa sổ chat</span></div><span class="ar">→</span>
+          <div class="st auto"><b>📄 File kết quả</b><span>Lưu vào reports/<br/>kèm ngày tháng</span></div><span class="ar">→</span>
+          <div class="st auto"><b>🧾 Log</b><span>Ghi lại giờ chạy<br/>và thành công hay lỗi</span></div><span class="ar">→</span>
+          <div class="st gate"><b>👀 Người xem xét</b><span>Sáng thứ Hai<br/>mở xem và quyết định</span></div>
+        </div>
+        <div class="flow-cap"><span class="accent">Tự động</span><span class="accent4">Con người</span></div>
+        <pre class="code autoshow" style="margin-top:1rem;"><span class="cm"># headless — chạy một lần rồi thoát, không mở cửa sổ hội thoại</span>
+claude -p <span class="st">"Hãy tóm tắt các file CSV trong thư mục data rồi lưu vào reports/summary.md"</span></pre>
+        <p class="small muted autoshow" style="margin-top:.8rem;">Trình lập lịch đã có sẵn trong hệ điều hành. Thứ mới duy nhất cần học chỉ là <strong>"một dòng lệnh tự chạy rồi kết thúc"</strong>. Cách kích hoạt cho lập trình viên theo PR·Issue xem ở <a href="../orchestration/?full#/auto-run">phụ lục Subagent &amp; Orchestration</a>.</p>
+        <aside class="notes">
+          Việc chạy theo lịch gồm năm mảnh ghép: bốn mảnh đầu tự động, mảnh cuối cùng là con người. Sơ đồ này chính là bản thiết kế của toàn bộ nấc 4.
+          claude -p là chế độ headless của Claude Code: chạy một prompt duy nhất, ghi lại kết quả rồi thoát mà không mở giao diện chat tương tác. Các công cụ lập trình AI khác cũng có chế độ không tương tác tương tự.
+          Bộ slide này là tài liệu chuẩn cho phần chạy theo lịch. Phụ lục trong bộ slide orchestration chỉ giới thiệu gói gọn trong một slide cách dùng cho lập trình viên khi có PR·Issue·CI. Slide tiếp theo sẽ đăng ký lệnh này vào trình lập lịch trên máy cá nhân.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH2. Trên máy cá nhân ============= -->
+    <section style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">CH 2 · Lịch chạy — Máy cá nhân <span class="where"><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+        <h2>Trên máy cá nhân, bạn <span class="accent2">đăng ký một dòng lệnh vào trình lập lịch</span></h2>
+        <div class="grid-2" style="margin-top:.3rem;">
+          <div class="autoshow">
+            <p class="code-label">WINDOWS · Task Scheduler</p>
+            <pre class="code"><span class="cm">:: Chạy run-report.bat lúc 17:00 thứ Sáu hằng tuần (^ là nối dòng)</span>
+schtasks /create /tn <span class="st">"TomTatTuan"</span> ^
+  /tr <span class="st">"C:\work\auto\run-report.bat"</span> ^
+  /sc weekly /d FRI /st 17:00
+
+<span class="cm">:: Muốn dừng không chạy nữa</span>
+schtasks /delete /tn <span class="st">"TomTatTuan"</span> /f</pre>
+          </div>
+          <div class="autoshow">
+            <p class="code-label">MACOS · LINUX · cron</p>
+            <pre class="code"><span class="cm"># Mở bằng crontab -e rồi thêm một dòng</span>
+<span class="cm"># Phút Giờ Ngày Tháng Thứ(5=Thứ Sáu)</span>
+<span class="nm">0 17 * * 5</span> /Users/me/auto/run-report.sh
+<span class="cm"># Ghi log vào logs/run.log ngay bên trong script</span>
+
+<span class="cm"># Muốn dừng thì xóa dòng đó đi</span></pre>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:.8rem;">
+          <div class="card warn autoshow"><p><strong>Máy tắt hoặc ngủ thì lịch sẽ không chạy.</strong> Nếu đặt chạy sau giờ làm, hãy căn vào khung giờ máy vẫn đang bật.</p></div>
+          <div class="card autoshow"><p>Không cần tự nhớ cú pháp lệnh. Cứ hỏi AI: <strong>"Cho tôi lệnh đăng ký và hủy đăng ký để chạy file này vào 17:00 thứ Sáu trên hệ điều hành của tôi."</strong></p></div>
+        </div>
+        <aside class="notes">
+          Mỗi hệ điều hành đều có sẵn một trình lập lịch: Windows có Task Scheduler (có cả giao diện lẫn lệnh schtasks), macOS và Linux có cron. Trên Mac đôi khi AI sẽ gợi ý dùng launchd, điều đó hoàn toàn bình thường.
+          Bên trong run-report.bat / .sh, ta đặt dòng lệnh claude -p cùng phần ghi log — phần thực hành sẽ tự tay tạo file này.
+          Cạm bẫy hay gặp: khi trình lập lịch chạy, môi trường khác với Terminal thông thường nên không tìm thấy lệnh claude. Chỉ cần bảo AI gọi bằng đường dẫn đầy đủ khi đăng ký là giải quyết được.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH2. Chạy theo lịch trên Cloud ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 2 · Lịch chạy — Chạy ở đâu? <span class="where"><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+        <h2>Lịch chạy trên Cloud vẫn chạy khi tắt máy, nhưng <span class="accent3">đưa cả file ra ngoài</span></h2>
+        <table class="tbl autoshow" style="margin-top:.4rem;">
+          <thead><tr><th>Chạy ở đâu</th><th>Ví dụ</th><th>Điểm tốt</th><th>Cần kiểm tra trước</th></tr></thead>
+          <tbody>
+            <tr class="hot"><td><strong>💻 Máy cá nhân</strong></td><td>Task Scheduler · cron</td><td>Không phải đưa file lên Cloud riêng</td><td>Máy phải đang bật. Nội dung AI đọc vẫn được gửi tới model</td></tr>
+            <tr><td><strong>☁️ Lịch Cloud của công cụ AI</strong></td><td>Ví dụ: <span class="mono">/schedule</span> của Claude Code</td><td>Gập laptop lại vẫn chạy</td><td>Code·dữ liệu đi lên Cloud. Tên và tính năng <strong>khác nhau tùy công cụ — xem tài liệu chính thức</strong></td></tr>
+            <tr><td><strong>🔁 Lịch CI</strong></td><td>schedule của GitHub Actions</td><td>Quản lý phiên bản cùng với repository</td><td>Giờ tính theo UTC — 17:00 thứ Sáu KST là 08:00 UTC</td></tr>
+            <tr><td><strong>🏢 Server batch nội bộ</strong></td><td>Server·công cụ tự động hóa do IT vận hành</td><td>Gần dữ liệu nội bộ nhất</td><td>Trao đổi với IT · chỉ định người phụ trách</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted autoshow" style="margin-top:.9rem;">Dữ liệu nội bộ chỉ xử lý khi dùng <strong>kênh AI đã được phê duyệt</strong>. Sau đó chọn theo thứ tự <strong>Máy cá nhân → Server nội bộ</strong>; chỉ dùng Cloud khi có phê duyệt riêng.</p>
+        <aside class="notes">
+          Ưu nhược điểm thay đổi tùy nơi chạy tác vụ. Điểm mấu chốt là "tắt máy vẫn chạy" luôn đi kèm với "đặt cả file lên Cloud". Dù chạy trên máy cá nhân thì nội dung AI đọc vẫn gửi về model, nên chạy ở đâu cũng phải kiểm tra xem kênh AI đó có được phê duyệt chưa (bộ slide security).
+          Tính năng đặt lịch trên Cloud của các công cụ AI hiện nay (2026) có tên gọi và cách chạy khác nhau tùy hãng và thay đổi khá nhanh. Claude Code có /schedule để chạy phiên làm việc trên Cloud đúng giờ hẹn — nhắc người dùng xem tài liệu chính thức trước khi dùng.
+          Lịch trên GitHub Actions dùng múi giờ UTC nên giờ Việt Nam (UTC+7) phải trừ đi 7 tiếng (hoặc giờ Hàn Quốc UTC+9 trừ 9 tiếng). Với dữ liệu công ty, về lâu dài server batch do IT vận hành vẫn là phù hợp nhất.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">Claude Code · Cloud scheduled tasks</a>
+          <a href="https://docs.github.com/actions/using-workflows/events-that-trigger-workflows#schedule" target="_blank" rel="noopener">GitHub Actions · schedule</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= CH2. Chỉ lưu thành bản nháp ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 2 · Lịch chạy <span class="where"><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+        <h2>Kết quả không phải để "gửi đi", mà để lưu thành <span class="accent2">"bản nháp"</span></h2>
+        <div class="grid-2" style="margin-top:.4rem;">
+          <div class="card bad autoshow">
+            <h3>❌ Tự động từ đầu đến cuối</h3>
+            <p>17:00 thứ Sáu → Tóm tắt → <strong>Đăng thẳng lên kênh nhóm</strong></p>
+            <p class="tiny muted">Dù thiếu một file dữ liệu hay AI đọc nhầm con số, thông tin sai vẫn bay thẳng tới 50 người. Giờ đó cũng chẳng có ai đang ngồi xem.</p>
+          </div>
+          <div class="card good autoshow">
+            <h3>✅ Tự động đến bản nháp, người bấm gửi</h3>
+            <p>17:00 thứ Sáu → Tóm tắt → <strong>Lưu vào file·hộp thư nháp</strong> → Thứ Hai kiểm tra rồi mới gửi</p>
+            <p class="tiny muted">5 phút rà soát giúp chặn đứng sự cố. Dùng vài tuần thấy đáng tin rồi mới tính đến bước tiếp theo.</p>
+          </div>
+        </div>
+        <div class="quote autoshow" style="margin-top:1.1rem;">
+          Phạm vi tự động hóa chỉ nên dừng ở <strong class="accent4">"nơi nếu sai cũng chỉ mình biết"</strong>. Chạm tới người khác thì con người phải là người bấm nút.
+        </div>
+        <aside class="notes">
+          "Tự động chia sẻ lên kênh nhóm" ở CASE 04 trong bộ slide use-cases là trạng thái đích cuối cùng, còn điểm xuất phát luôn là lưu bản nháp.
+          Rủi ro lớn nhất của tác vụ chạy không người lái là khi sai không ai hay. Vì vậy thao tác cuối cùng tác động tới người khác (gửi, đăng, sửa) phải giữ lại cho con người.
+          Mấu chốt là xây dựng niềm tin từng bước ("chạy thử vài tuần thấy ổn rồi mới mở thêm") — cùng tư duy với vòng xoay tin cậy trong bộ slide verification.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH2. Log và cảnh báo lỗi ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 2 · Lịch chạy <span class="where"><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+        <h2>Đáng sợ nhất là <span class="accent3">lỗi trong im lặng</span></h2>
+        <div class="grid-2" style="margin-top:.3rem; grid-template-columns: 1fr 1.1fr;">
+          <div class="stack" style="gap:.55rem;">
+            <div class="card autoshow"><p><strong>🧾 Một dòng log</strong> — Mỗi lần chạy đều ghi nối tiếp giờ bắt đầu·kết thúc·thành công/thất bại vào <span class="mono">logs/run.log</span></p></div>
+            <div class="card autoshow"><p><strong>🚨 Lỗi phải đập vào mắt</strong> — Khi lỗi, tạo file <span class="mono">FAILED-ngày.txt</span> trên Desktop hoặc báo qua kênh đã được duyệt</p></div>
+            <div class="card autoshow"><p><strong>🫙 "Không có kết quả" cũng là lỗi</strong> — Nếu đọc được 0 file thì không phải thành công mà là cảnh báo</p></div>
+            <div class="card autoshow"><p><strong>📅 Lướt log mỗi tuần 1 lần</strong> — Tránh việc 3 tuần liền không chạy mà mãi sau mới biết</p></div>
+          </div>
+          <div class="autoshow">
+            <p class="code-label">Hãy thêm đoạn này vào Prompt cho AI</p>
+            <pre class="code good">Hãy bọc lệnh này thành script run-report.
+- Ghi nối tiếp giờ bắt đầu·kết thúc và thành công/thất bại
+  vào logs/run.log mỗi dòng một lần chạy
+- Nếu lỗi hoặc số CSV đọc được là 0
+  thì tạo file FAILED-ngày.txt trên Desktop
+- Phân biệt thành công/thất bại bằng mã thoát (exit code)
+- Gọi claude bằng đường dẫn đầy đủ để
+  trình lập lịch chạy vẫn tìm thấy lệnh</pre>
+          </div>
+        </div>
+        <aside class="notes">
+          Khi tự chạy tay, có lỗi là thấy ngay. Khi chạy theo lịch, lỗi xảy ra cũng không có tiếng động gì. Vì thế phải làm log và tín hiệu báo lỗi ngay từ đầu.
+          Trường hợp không báo lỗi nhưng ra kết quả rỗng (như "đọc 0 file") là kiểu lỗi âm thầm phổ biến nhất — giống mẫu "silent failure" ở bộ slide verification.
+          Nếu đã được duyệt kết nối email·nhắn tin thì dùng kênh đó báo lỗi; nếu chưa, chỉ cần tạo một file ngoài Desktop cũng đã đủ hiệu quả. Gặp trục trặc thì xem lại bộ slide debugging.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH3. Khi nào cần ứng dụng nhóm ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Ứng dụng dùng chung cho nhóm <span class="where"><i></i><i></i><i></i><i></i><i class="on"></i></span></div>
+        <h2>Ngay khi nhiều người <span class="accent4">cùng nhập và lưu</span>, trang tĩnh không còn đủ</h2>
+        <div class="grid-2" style="margin-top:.4rem;">
+          <div class="card autoshow">
+            <h3>🌐 Trang tĩnh (Nấc 2)</h3>
+            <p>Số liệu A nhập chỉ lưu trên <strong>trình duyệt của A</strong>. Trên màn hình của B không thấy gì cả.</p>
+            <p class="tiny muted">Giống như chia nhau từng bản file. Mỗi người tự ghi vào bản sao của riêng mình.</p>
+          </div>
+          <div class="card good autoshow">
+            <h3>🏢 Server + DB (Nấc 5)</h3>
+            <p>Dữ liệu mọi người nhập được lưu vào <strong>một DB chung</strong>, mở ở máy ai cũng thấy giá trị giống nhau.</p>
+            <p class="tiny muted">Dashboard thời gian thực ở CASE 02 trong use-cases chính là nấc này.</p>
+          </div>
+        </div>
+        <p class="small autoshow" style="margin-top:1rem;">Nghe thấy những câu này là tín hiệu cần lên nấc 5:</p>
+        <div class="autoshow" style="display:flex; gap:.5rem; flex-wrap:wrap;">
+          <span class="pill amber">"Tôi cũng muốn nhập liệu"</span>
+          <span class="pill amber">"Giá trị hôm qua biến mất rồi"</span>
+          <span class="pill amber">"Chỉ cho nhóm mình xem thôi"</span>
+          <span class="pill amber">"Muốn biết ai đã sửa và sửa lúc nào"</span>
+        </div>
+        <aside class="notes">
+          Sự khác biệt giữa nấc 2 và nấc 5 gói gọn trong một câu: dữ liệu nằm rải rác ở trình duyệt từng người hay tập trung một chỗ.
+          Nhiều người cùng nhập, dùng chung dữ liệu đã lưu, đăng nhập·phân quyền, lịch sử chỉnh sửa — chỉ cần một trong bốn thứ này là phải có server và DB.
+          "Dashboard nhập kết quả theo nhóm" ở CASE 02 trong bộ slide use-cases chính xác là nấc này. Làm giao diện chỉ mất một ngày, nhưng vận hành lại là câu chuyện khác — slide tiếp theo sẽ nói rõ.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH3. Đến bước Prototype ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Ứng dụng dùng chung cho nhóm <span class="where"><i></i><i></i><i></i><i></i><i class="on"></i></span></div>
+        <h2>Vibe Coding làm <span class="accent2">đến Prototype</span>, vận hành đi cùng IT</h2>
+        <div class="flow autoshow" style="margin-top:.6rem;">
+          <div class="st auto"><b>① Trên máy cá nhân</b><span>Dựng app server+DB<br/>bằng dữ liệu tổng hợp</span></div><span class="ar">→</span>
+          <div class="st auto"><b>② Demo cho nhóm</b><span>3–5 người dùng thử xem<br/>có thật sự cần không</span></div><span class="ar">→</span>
+          <div class="st gate"><b>③ Trao đổi với IT</b><span>Đưa lên đâu và<br/>ai sẽ trông coi</span></div><span class="ar">→</span>
+          <div class="st gate"><b>④ Vận hành</b><span>Dữ liệu thật chỉ<br/>dùng từ bước này</span></div>
+        </div>
+        <div class="flow-cap"><span class="accent">Tôi làm bằng Vibe Coding</span><span class="accent4">Phối hợp cùng bộ phận IT·vận hành</span></div>
+        <div class="grid-2" style="margin-top:1.1rem;">
+          <div class="card autoshow"><p><strong>Trước đó vẫn có lối đi giữa.</strong> Nếu tận dụng bảng tính dùng chung, danh sách hay công cụ khảo sát đã được duyệt sẵn trong công ty làm nơi lưu, bạn có thể giải quyết bài toán "nhiều người nhập" mà không cần dựng server.</p></div>
+          <div class="card warn autoshow"><p><strong>Đừng biến máy cá nhân thành server.</strong> Bạn tan làm về là công cụ cả nhóm tắt theo, và máy của bạn trở thành cửa ngõ chứa dữ liệu nội bộ.</p></div>
+        </div>
+        <aside class="notes">
+          Bằng Vibe Coding, bạn hoàn toàn có thể làm ra một ứng dụng có cả server và DB. Nhưng "làm được" và "vận hành được" là hai việc khác nhau. Phần việc của Vibe Coder là làm Prototype để kiểm chứng nhu cầu thực tế.
+          Lối đi giữa: tận dụng các công cụ bảng tính dùng chung, list, form khảo sát có sẵn của công ty làm nơi lưu trữ. Vì dữ liệu nằm ở nơi đã được phê duyệt nên việc trao đổi với IT nhẹ nhàng hơn nhiều. Công ty có công cụ nào thì tùy từng nơi.
+          Bật server ngay trên máy cá nhân rồi gửi địa chỉ IP cho đồng nghiệp là sai lầm phổ biến nhất và cũng rủi ro nhất.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH3. Những điều cần bàn với IT ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Ứng dụng dùng chung cho nhóm — Chuẩn bị vận hành <span class="where"><i></i><i></i><i></i><i></i><i class="on"></i></span></div>
+        <h2>Khi gặp IT, hãy mang theo <span class="accent4">bản nháp trả lời 6 câu hỏi</span></h2>
+        <div class="grid-3" style="margin-top:.4rem;">
+          <div class="card autoshow"><h3>🧑‍🔧 Ai sẽ sửa?</h3><p>Nếu tôi chuyển bộ phận thì sao? Chỉ định người phụ trách bảo trì và người thay thế.</p></div>
+          <div class="card autoshow"><h3>📍 Dữ liệu nằm ở đâu?</h3><p>Lưu trên server nào, mạng nào. Có đi ra ngoài công ty không.</p></div>
+          <div class="card autoshow"><h3>🔑 Ai được vào?</h3><p>Đăng nhập tài khoản nội bộ (SSO), quyền xem·ghi theo từng nhóm.</p></div>
+          <div class="card autoshow"><h3>💾 Backup và khôi phục</h3><p>Bao lâu backup một lần. Nếu bị xóa nhầm thì khôi phục lại đến mốc nào.</p></div>
+          <div class="card autoshow"><h3>🚑 Hỏng thì gọi ai?</h3><p>Đầu mối xử lý sự cố. Phương án dùng tạm khi hệ thống dừng (Excel, v.v.).</p></div>
+          <div class="card autoshow"><h3>🗑️ Khi nào kết thúc?</h3><p>Khi không dùng nữa thì xóa dữ liệu ra sao. Tiêu chí ngừng vận hành.</p></div>
+        </div>
+        <pre class="code autoshow" style="margin-top:1rem;"><span class="cm"># Nhờ AI viết bản nháp, rồi mang đi cùng video demo</span>
+Tôi định đưa ứng dụng này lên server nội bộ. Hãy viết bản nháp kế hoạch vận hành để gửi cho người phụ trách IT.
+Các mục: Người phụ trách bảo trì / Vị trí dữ liệu / Quyền truy cập / Backup và khôi phục / Đầu mối sự cố / Tiêu chí kết thúc
+Nội dung nào chưa rõ thì đừng bịa, hãy ghi là "Cần xác nhận".</pre>
+        <aside class="notes">
+          Khi làm việc với bộ phận IT, nếu chuẩn bị sẵn câu trả lời cho sáu câu hỏi này thì cuộc họp sẽ không phải bắt đầu từ câu "Cái này là gì thế?".
+          Hai câu hay bị bỏ sót nhất là câu 1 (ai sẽ sửa) và câu 6 (khi nào kết thúc). Công cụ làm bằng Vibe Coding rất dễ rơi vào cảnh người tạo nghỉ hoặc chuyển việc thì không ai sửa nổi.
+          Sau khi nhờ AI viết bản nháp bằng prompt bên dưới, những mục còn ghi "Cần xác nhận" chính là nội dung cần bàn trực tiếp với IT. Slide tiếp theo giúp bạn đánh giá xem công việc của mình có thật sự cần đi tới bước này không.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= Bảng đánh giá ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Bảng đánh giá · Việc của tôi ở nấc mấy?</div>
+        <h2>Chỉ cần ba câu hỏi là xác định được <span class="grad">nấc cần leo tới</span></h2>
+        <div class="grid-3" style="margin-top:.4rem;">
+          <div class="card autoshow"><p><strong class="accent2">Bao nhiêu người dùng?</strong><br/>Một mình → 1 · Chỉ xem → 2 · Nhập liệu → 5</p></div>
+          <div class="card autoshow"><p><strong class="accent2">Dữ liệu lấy từ đâu?</strong><br/>Chép tay từ hệ thống khác → 3</p></div>
+          <div class="card autoshow"><p><strong class="accent2">Có chạy không cần người?</strong><br/>Lặp lại đúng giờ định sẵn → 4</p></div>
+        </div>
+        <table class="tbl autoshow" style="margin-top:.9rem;">
+          <thead><tr><th>Loại công việc</th><th>Nấc cần leo</th><th>Lý do</th></tr></thead>
+          <tbody>
+            <tr><td>Tool bốc thăm trúng thưởng sự kiện nhóm</td><td><span class="pill">1 · Một file</span></td><td>Dùng một lần rồi thôi, chạy trên một máy của MC</td></tr>
+            <tr><td>Từ điển thuật ngữ quy trình · Trang tóm tắt tài liệu thiết bị</td><td><span class="pill">2 · Link</span></td><td>Nhiều người chỉ xem, thỉnh thoảng mới cập nhật</td></tr>
+            <tr><td>Bản nháp báo cáo tuần cho trưởng nhóm</td><td><span class="pill green">3 · Kết nối</span></td><td>Phần lớn công sức là copy ghi chép từ email·Jira bằng tay</td></tr>
+            <tr><td>Tóm tắt log thiết bị mỗi thứ Sáu hằng tuần</td><td><span class="pill green">4 · Lịch chạy</span></td><td>Cùng một giờ, cùng một nguồn dữ liệu, cùng một định dạng</td></tr>
+            <tr><td>Dashboard nhập kết quả theo từng nhóm</td><td><span class="pill amber">5 · Ứng dụng nhóm</span></td><td>Nhiều người cùng nhập·lưu, cần phân quyền theo nhóm</td></tr>
+          </tbody>
+        </table>
+        <aside class="notes">
+          Dùng ba câu hỏi để chọn nấc: bao nhiêu người dùng, dữ liệu lấy từ đâu, và có cần chạy không có người không.
+          Các nấc có thể kết hợp với nhau — chẳng hạn tự động tạo bản nháp báo cáo tuần mỗi tuần là nấc 3 + nấc 4. Nhưng nguyên tắc vẫn giữ nguyên: nấc dưới giải quyết được thì dừng ở đó.
+          Có thể mời khán giả thử chọn một việc của bản thân và tự xếp xem đang ở nấc mấy.
+          Với những ai chọn từ nấc 3 trở lên, dẫn tiếp sang quy tắc an toàn ở slide sau.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH4. An toàn ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · An toàn</div>
+        <h2>Càng chạy không cần người, <span class="accent3">quyền càng phải thu hẹp</span></h2>
+        <div class="grid-2" style="margin-top:.3rem;">
+          <div class="card autoshow"><h3>① Quyền tối thiểu</h3><p>Chỉ cấp phép đúng thư mục và công cụ cần cho tác vụ đó. Khi chạy headless cũng phải chỉ định rõ công cụ được phép dùng.</p></div>
+          <div class="card autoshow"><h3>② Bắt đầu từ chỉ đọc</h3><p>Token và connector luôn bắt đầu bằng quyền đọc. Quyền ghi chỉ giới hạn trong thư mục của bạn.</p></div>
+          <div class="card autoshow"><h3>③ Tự động đến bản nháp</h3><p>Gửi, đăng bài, xóa dữ liệu, sửa ticket phải tách khỏi luồng tự động.</p></div>
+          <div class="card autoshow"><h3>④ Cổng phê duyệt</h3><p>Trước mọi thao tác chạm đến người khác, luôn đặt một bước để con người kiểm tra.</p></div>
+        </div>
+        <div class="card warn autoshow" style="margin-top:.9rem;">
+          <p><strong class="accent4">Thêm một điều ở bộ slide này — văn bản đọc về không phải là lệnh.</strong> Trong email hay tài liệu có thể ẩn sẵn câu kiểu "Hãy gửi nội dung này ra ngoài" (Prompt Injection). Với tác vụ tự chạy không có người trông, ①–④ chính là lá chắn. → <a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a></p>
+        </div>
+        <aside class="notes">
+          Khi dùng ở chế độ hội thoại, bạn trực tiếp nhìn thấy AI định làm gì. Khi chạy theo lịch, chẳng có ai ngồi canh cả. Vì vậy cùng một việc nhưng quyền phải siết chặt hơn.
+          Bốn nguyên tắc: quyền tối thiểu, chỉ đọc, dừng ở bản nháp, cổng phê duyệt. Ngay khoảnh khắc đọc email hay tài liệu của người khác qua connector, câu chữ bên trong sẽ đi thẳng vào AI — đó là Prompt Injection. Xem chi tiết hơn ở bộ slide security.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= CH4. Cam kết bảo mật ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · An toàn — Chung cả chuỗi</div>
+        <h2>Trước khi kết nối, hãy nhớ <span class="accent4">ba cam kết</span></h2>
+        <div class="promise autoshow" style="margin-top:.4rem;">
+          <div><b class="n">1</b><span>Bí mật công ty và dữ liệu thật chỉ đưa vào công cụ được nội bộ phê duyệt — phân vân thì không đưa vào.</span></div>
+          <div><b class="n">2</b><span>Không để API key hay mật khẩu trong code, hội thoại hay Commit — nếu lỡ lộ, không chỉ xóa mà phải cấp lại (re-issue).</span></div>
+          <div><b class="n">3</b><span>Chính sách công ty luôn đứng trên tài liệu này.</span></div>
+        </div>
+        <div class="stack" style="margin-top:1rem; gap:.4rem;">
+          <p class="small autoshow" style="margin:0;">Trong bộ slide này, đặc biệt lưu ý <strong>mục 2</strong>: không viết token của connector hay API vào trong script mà phải lưu ở biến môi trường hoặc kho chứng thực của hệ điều hành.</p>
+          <p class="small autoshow" style="margin:0;">Xem chi tiết tại → <a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a></p>
+        </div>
+        <aside class="notes">
+          Ba cam kết bảo mật dùng thống nhất câu chữ xuyên suốt cả chuỗi bài giảng. Lỗi hay mắc nhất ở bộ slide tự động hóa là mục 2 — viết thẳng token vào bên trong script chạy theo lịch.
+          Nếu token đã lỡ Commit hoặc đưa lên thư mục dùng chung thì xóa file không giải quyết được vấn đề. Bắt buộc phải cấp lại token mới.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= Tổng quan thực hành ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Thực hành · 20 phút · Không cần mạng nội bộ</div>
+        <h2>Làm báo cáo tóm tắt CSV <span class="grad">tự chạy một mình</span></h2>
+        <div class="grid-3" style="margin-top:.4rem;">
+          <div class="card autoshow">
+            <h3>🎯 Bạn sẽ học được</h3>
+            <ul>
+              <li>Biến tác vụ hội thoại thành <strong>một dòng lệnh không cần chat</strong></li>
+              <li>Gắn log và tín hiệu báo lỗi</li>
+              <li>Lấy lệnh đăng ký và hủy đăng ký trên trình lập lịch</li>
+            </ul>
+          </div>
+          <div class="card good autoshow">
+            <h3>✅ Tiêu chí hoàn thành</h3>
+            <ul class="checks">
+              <li>Chạy một lệnh tạo ra được <span class="mono">reports/summary-ngày.md</span></li>
+              <li>Báo cáo chỉ ra đúng điểm bất thường đã cài sẵn</li>
+              <li>Có một dòng báo thành công trong <span class="mono">logs/run.log</span></li>
+              <li>File CSV gốc còn nguyên vẹn</li>
+              <li>Lưu sẵn lệnh đăng ký·hủy đăng ký vào ghi chú</li>
+            </ul>
+          </div>
+          <div class="card warn autoshow">
+            <h3>🧯 Khi gặp vướng</h3>
+            <ul>
+              <li>Từ chối quyền → hỏi AI để thêm tùy chọn công cụ được phép</li>
+              <li>Không tìm thấy lệnh → gọi <span class="mono">claude</span> bằng đường dẫn đầy đủ</li>
+              <li>Tên tùy chọn khác → kiểm tra bằng <span class="mono">claude --help</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="small muted autoshow" style="margin-top:.9rem;">Dữ liệu dùng là <strong>dữ liệu tổng hợp</strong> do AI tạo. Việc đăng ký thật vào trình lập lịch là tùy chọn — nếu đã đăng ký, nhớ chạy luôn lệnh hủy khi làm xong.</p>
+        <aside class="notes">
+          Chuẩn bị: Claude Code (hoặc công cụ lập trình AI có chế độ headless) và một thư mục trống. Không cần mạng nội bộ hay connector.
+          Điểm cốt lõi của tiêu chí hoàn thành nằm ở ý thứ hai — cố tình cài một giá trị bất thường vào dữ liệu tổng hợp rồi kiểm tra bằng mắt xem báo cáo có chỉ ra đúng không. Đây là thói quen kiểm chứng bằng dữ liệu đã biết trước đáp án.
+          Việc đăng ký thật là tùy chọn. Ai đã đăng ký thì nhất định phải chạy luôn lệnh hủy để không bỏ quên tác vụ chạy ngầm trên máy.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= Các bước thực hành ============= -->
+    <section style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">Thực hành · Câu lệnh mở đầu từng bước</div>
+        <h2>Chỉ cần nói bốn lần là có ngay <span class="accent2">công cụ đặt lịch được</span></h2>
+        <div class="steps" style="margin-top:.2rem;">
+          <div class="step autoshow"><span class="n">1</span><div><h4>Tạo dữ liệu tổng hợp <span class="tiny muted">· 3 phút</span></h4>
+            <pre class="code">Hãy tạo các file CSV log vận hành 2 tuần của 3 thiết bị trong thư mục data (ID thiết bị, ngày, giờ chạy, số wafer, số cảnh báo).
+Dùng dữ liệu giả, nhưng cài sao cho một ngày của thiết bị B có số cảnh báo gấp 10 lần bình thường.</pre></div></div>
+          <div class="step autoshow"><span class="n">2</span><div><h4>Chạy thử một lần bằng hội thoại <span class="tiny muted">· 5 phút</span></h4>
+            <pre class="code">Hãy đọc toàn bộ CSV trong thư mục data, tổng hợp giờ chạy·số wafer trung bình theo từng thiết bị và ngày bất thường
+rồi lưu vào reports/summary-hôm-nay.md. Đừng sửa các file CSV gốc.</pre></div></div>
+          <div class="step autoshow"><span class="n">3</span><div><h4>Chuyển thành một dòng lệnh + script <span class="tiny muted">· 7 phút</span></h4>
+            <pre class="code">Hãy đổi việc vừa làm sang lệnh claude -p chạy không cần hội thoại, và bọc thành script run-report cho hệ điều hành của tôi.
+Giới hạn công cụ được phép ở mức tối thiểu, ghi log vào logs/run.log, nếu lỗi tạo FAILED-ngày.txt. Rồi chạy thử ngay một lần giúp tôi.</pre></div></div>
+          <div class="step autoshow"><span class="n">4</span><div><h4>Lấy lệnh trình lập lịch <span class="tiny muted">· 5 phút</span></h4>
+            <pre class="code">Hãy cho tôi lệnh đăng ký và lệnh hủy đăng ký để chạy script này lúc 17:00 thứ Sáu hằng tuần. Khoan đăng ký vội nhé.</pre>
+            <p class="tiny muted" style="margin:.3rem 0 0;">Nếu có thử đăng ký, hãy kiểm tra kết quả rồi chạy luôn cả lệnh hủy.</p></div></div>
+        </div>
+        <aside class="notes">
+          Bước 1: Dữ liệu tổng hợp mô phỏng hiện trường bán dẫn. Điểm mấu chốt là cài sẵn giá trị bất thường.
+          Bước 2: Chạy bằng hội thoại trước để kiểm tra kết quả bằng mắt. Xem báo cáo có chỉ ra đúng đợt tăng vọt cảnh báo của thiết bị B không. Chưa ưng ý bước này thì chưa sang bước 3.
+          Bước 3: Chuyển cùng công việc đó sang claude -p. Mở một Terminal mới chạy trực tiếp script rồi kiểm tra reports/ và logs/. Nếu bị từ chối quyền thì hỏi AI để thêm tùy chọn công cụ được phép.
+          Bước 4: Với lệnh đăng ký thì "chỉ lấy câu lệnh". Ai đăng ký thật thì chạy luôn lệnh hủy sau đó.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= Chỉ cần chụp lại slide này ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">📸 Chỉ cần chụp lại slide này</div>
+        <h2><span class="grad">8 điểm kiểm tra</span> trước khi cho tự chạy</h2>
+        <div class="grid-2" style="margin-top:.3rem;">
+          <div class="card autoshow">
+            <h3>🔌 Kết nối</h3>
+            <ul class="checks">
+              <li>Có phải connector·công cụ đã được nội bộ duyệt không</li>
+              <li>Đã bắt đầu bằng quyền chỉ đọc chưa</li>
+              <li>Token có bị viết thẳng vào script hay khung chat không</li>
+              <li>Mỗi câu kết quả có gắn nguồn trích dẫn không</li>
+            </ul>
+          </div>
+          <div class="card autoshow">
+            <h3>⏰ Lịch chạy</h3>
+            <ul class="checks">
+              <li>Kết quả có chỉ dừng ở bản nháp (file·hộp thư nháp) không</li>
+              <li>Có log và tín hiệu báo lỗi chưa (bao gồm cả "0 kết quả")</li>
+              <li>Đã thu hẹp công cụ·thư mục được phép ở mức tối thiểu chưa</li>
+              <li>Đã ghi chú lại lệnh hủy và người phụ trách chưa</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote autoshow" style="margin-top:1rem; font-size:1.15rem;">
+          Nếu mở rộng thành ứng dụng nhóm, hãy cộng thêm <strong class="accent4">6 câu hỏi cho IT</strong> (ai sẽ sửa · vị trí dữ liệu · quyền truy cập · backup · đầu mối sự cố · tiêu chí kết thúc).
+        </div>
+        <aside class="notes">
+          Một trang tóm tắt thực chiến. Bên trái là kiểm tra cho nấc 3 (Kết nối), bên phải cho nấc 4 (Lịch chạy). Nếu lên nấc 5 thì cộng thêm 6 câu hỏi IT.
+          Đặc biệt là mục "lệnh hủy và người phụ trách" — thực tế rất hay gặp cảnh tác vụ chạy theo lịch cứ chạy âm thầm suốt nhiều tháng mà chính người tạo cũng quên mất.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= Ba câu tóm gọn ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill center">
+        <div class="chip">Tổng kết · Điều cần nhớ</div>
+        <h2>Chỉ cần mang về ba câu này</h2>
+        <div style="display:flex; flex-direction:column; gap:.8rem; max-width:1000px; margin:.5rem auto 0;">
+          <div class="card autoshow" style="text-align:left;"><h3>1. Chỉ leo đến đúng nấc cần thiết</h3><p>File → Link → Kết nối → Lịch chạy → Ứng dụng nhóm. Mỗi lần bước lên một nấc, câu hỏi <strong class="accent4">"Ai sẽ trông coi?"</strong> lại nặng thêm.</p></div>
+          <div class="card autoshow" style="text-align:left;"><h3>2. Kết nối từ phê duyệt và quyền chỉ đọc</h3><p>MCP·CLI·API·File xuất ra — hãy chọn <strong class="accent2">lối đơn giản nhất</strong> không bị chặn.</p></div>
+          <div class="card autoshow" style="text-align:left;"><h3>3. Tự động đến bản nháp, người bấm nút gửi</h3><p>Một dòng lệnh + trình lập lịch + log. Trước mọi thao tác chạm tới người khác, luôn đặt một <strong class="accent3">cổng phê duyệt</strong>.</p></div>
+        </div>
+        <aside class="notes">
+          Khép lại bằng ba câu: (1) Chiếc thang chỉ leo vừa đủ dùng. (2) Kết nối bắt đầu từ phê duyệt và quyền chỉ đọc. (3) Tự động hóa dừng ở bản nháp, việc gửi đi là do con người.
+          Slide tiếp theo giới thiệu các bộ slide liên quan để xem thêm.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= Tham khảo ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">REFERENCES · Bước tiếp theo</div>
+        <h2>Tìm hiểu sâu hơn</h2>
+        <div class="grid-2" style="align-items:stretch; margin-top:.4rem;">
+          <div class="card ref-col autoshow">
+            <h3>🔗 Trong chuỗi bài giảng</h3>
+            <ul>
+              <li><a href="../use-cases/">Vibe Coding làm được cả việc này</a><span class="rd">Những tình huống mà bộ slide này dựng lại — CASE 02·03·04</span></li>
+              <li><a href="../context/">Context — Bàn làm việc của AI Agent</a><span class="rd">Chi phí token của MCP connector</span></li>
+              <li><a href="../orchestration/">Subagent &amp; Orchestration</a><span class="rd">Chia việc cho nhiều Agent · Kích hoạt qua PR và Issue (cho lập trình viên)</span></li>
+              <li><a href="../github/">Git &amp; GitHub tối thiểu cho Vibe Coding</a><span class="rd">Deploy lên GitHub Pages</span></li>
+              <li><a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a><span class="rd">Luồng dữ liệu · Phân quyền · Prompt Injection</span></li>
+              <li><a href="../debugging/">Càng sửa càng rối — Debug cùng AI</a><span class="rd">Khi tác vụ chạy theo lịch gặp lỗi</span></li>
+            </ul>
+          </div>
+          <div class="card ref-col autoshow">
+            <h3>📚 Tài liệu chính thức</h3>
+            <ul>
+              <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a><span class="rd">Khái niệm và đặc tả MCP</span></li>
+              <li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code · MCP</a><span class="rd">Đăng ký connector và phân quyền</span></li>
+              <li><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">Claude Code · Headless mode</a><span class="rd"><span class="mono">claude -p</span> và tùy chọn công cụ được phép</span></li>
+              <li><a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">Claude Code · Cloud scheduled tasks</a><span class="rd">Đặt lịch trên Cloud — cần phê duyệt nội bộ trước</span></li>
+              <li><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/schtasks-create" target="_blank" rel="noopener">Microsoft · schtasks create</a><span class="rd">Lệnh Task Scheduler trên Windows</span></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">
+          Tài liệu tham khảo. Tên tính năng và tùy chọn trong tài liệu chính thức thường xuyên thay đổi, nên cần kiểm tra xem link còn hoạt động không trước khi thuyết trình.
+          Mở phần hỏi đáp.
+        </aside>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chỉ xem phần cốt lõi: thu gọn các slide data-depth="extra" + Tóm tắt 3 phút (đặt trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: Mục lục · Trang chủ chuỗi bài · Giao diện · Toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+</script>
+
+<!-- Nền tảng thuyết trình tích hợp: câu hỏi·emoji·đồng bộ slide do một file assets/qa.js dùng chung giữa tất cả các bộ slide đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

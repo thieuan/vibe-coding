@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Cách chuyển những hướng dẫn lặp đi lặp lại cho AI thành file. Quy tắc luôn tuân thủ đặt trong CLAUDE.md, quy trình công việc có thứ tự đặt trong Agent Skill — kèm 7 ví dụ thực tế ngành bán dẫn (báo cáo CSV đo đạc, Excel DRM với xlwings, PPT báo cáo tuần với win32com, GDS với KLayout, RTL, TCAD) và bài thực hành." />
+  <meta name="keywords" content="CLAUDE.md, Agent Skills, SKILL.md, skill-creator, bán dẫn, Vibe Coding, xlwings, win32com, pywin32, KLayout, GDS, Verilog, RTL, TCAD, Excel DRM, tự động hóa công việc, Claude Code" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/agent-skills/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills" />
+  <meta property="og:description" content="Giải thích quá hai lần thì viết thành file — Lời nói → CLAUDE.md → Agent Skill. 7 ví dụ thực tế ngành bán dẫn (báo cáo CSV, Excel DRM, PPT báo cáo tuần, GDS, RTL, TCAD) cùng bài thực hành có tiêu chí hoàn thành rõ ràng." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/agent-skills/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/agent-skills.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills" />
+  <meta name="twitter:description" content="Biến các hướng dẫn lặp lại thành CLAUDE.md và SKILL.md — 7 ví dụ thực tế ngành bán dẫn và bài thực hành." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/agent-skills.png?v=3" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills",
+    "description": "Hội thảo thực hành chuyển các hướng dẫn lặp lại thành CLAUDE.md và Agent Skill. Ví dụ thực tế ngành bán dẫn: báo cáo CSV chuẩn, Excel DRM (xlwings/win32com), PPT·Word (win32com), GDS (KLayout), RTL/Verilog, TCAD.",
+    "inLanguage": "vi",
+    "author": { "@type": "Person", "name": "geniuskey" },
+    "url": "https://vibe-coding.euiyun.com/agent-skills/"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- Reset CSS + font nội tuyến + thư viện reveal.js được tái sử dụng nguyên bản từ knowledge/index.html -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --fit-no: #FF94AC; --fit-mid: #FFE08A; --fit-yes: #7DFFDF;   /* Màu chữ đánh giá mức độ phù hợp làm Skill */
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* Bóng đổ trên background-clip:text sẽ làm đục dải gradient */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+    .reveal section p, .reveal section li { word-break: keep-all; overflow-wrap: break-word; }
+    .reveal p.tiny { font-size: 1rem; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small { font-size: 1.18rem; }
+    .tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+      transition: border-color .25s ease;
+    }
+    .card:hover { border-color: rgba(155,130,255,0.9); }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Thứ tự xuất hiện — chỉ dùng fade ngắn hỗ trợ trình tự giải thích ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes asFadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+    .autoshow:nth-child(1) { animation-delay: .04s; }
+    .autoshow:nth-child(2) { animation-delay: .12s; }
+    .autoshow:nth-child(3) { animation-delay: .2s; }
+    .autoshow:nth-child(4) { animation-delay: .28s; }
+    .autoshow:nth-child(5) { animation-delay: .36s; }
+    .autoshow:nth-child(6) { animation-delay: .44s; }
+    .autoshow:nth-child(n+7) { animation-delay: .5s; }
+
+    /* ========= Thẻ Prompt ========= */
+    .prompt-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
+      border: 1.5px solid rgba(155,130,255,0.65);
+      border-radius: 16px;
+      padding: 1.0rem 1.25rem 1.1rem;
+      margin: .7rem 0;
+      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
+    }
+    .prompt-card .pc-label {
+      display: flex; align-items: center; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .92rem; font-weight: 800; letter-spacing: .06em;
+      color: #CBBDFF !important;
+      margin-bottom: .5rem;
+    }
+    .prompt-card pre.code {
+      margin: 0;
+      border: 0;
+      background: rgba(6,8,15,0.55);
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+    .prompt-card.mini pre.code { font-size: 1.1rem; padding: .8rem 1rem; }
+    .prompt-card.mini { padding: .75rem 1rem .85rem; margin: .45rem 0; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 12px;
+      border: 1px solid rgba(155,130,255,0.55);
+      background: rgba(20,22,44,0.85);
+      color: #E1D9FF; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem; font-weight: 700;
+      padding: 4px 12px; cursor: pointer;
+      opacity: .7; transition: opacity .25s ease, transform .25s ease;
+    }
+    .copy-btn:hover { opacity: 1; transform: translateY(-1px); }
+
+    .list-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
+
+    /* ==================================================================
+       Các component dành riêng cho hội thảo này
+       ================================================================== */
+
+    /* ---- Canvas Wafer trang tiêu đề ---- */
+    .hero-wafer-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+    #hero-wafer { border-radius: 50%; box-shadow: 0 0 60px rgba(43,234,208,0.18), 0 0 140px rgba(155,130,255,0.14); cursor: pointer; }
+    .hero-wafer-cap {
+      position: absolute; bottom: -2.2rem; left: 0; right: 0; text-align: center;
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: #9BA6C0 !important;
+    }
+    .hero-yield {
+      position: absolute; top: 8px; right: 2px;
+      font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 800;
+      background: rgba(20,22,44,0.85); border: 1px solid rgba(43,234,208,0.6);
+      border-radius: 999px; padding: 5px 14px; color: #C5FFF5 !important;
+    }
+
+    /* ---- Dòng thời gian buổi sáng ---- */
+    .tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .tl li {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(230,236,249,0.05);
+      border: 1px solid rgba(190,200,224,0.3);
+      border-radius: 12px; padding: .55rem 1.1rem;
+      font-size: 1.22rem !important;
+    }
+    .tl .tl-time { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #B5A1FF !important; flex: 0 0 4.4em; }
+    .tl .tl-dur { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #FF94AC !important; white-space: nowrap; padding-left: .8rem; }
+    .tl li.tl-sum { border-color: rgba(255,122,149,0.6); background: rgba(80,25,45,0.35); }
+
+    /* ---- Terminal demo (hội thoại phát tự động) ---- */
+    .demo-term {
+      position: relative;
+      background: #0A0D18;
+      border: 1px solid rgba(155,130,255,0.5);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -24px rgba(0,0,0,0.7);
+      display: flex; flex-direction: column;
+    }
+    .dt-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(30,26,60,0.9);
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(155,130,255,0.35);
+    }
+    .dt-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dt-bar .dot.r { background: #FF5F57; } .dt-bar .dot.y { background: #FEBC2E; } .dt-bar .dot.g { background: #28C840; }
+    .dt-bar .dt-title { margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: #B8BFD0 !important; }
+    .dt-replay {
+      margin-left: auto; border: 1px solid rgba(155,130,255,0.55); background: rgba(20,22,44,0.9);
+      color: #E1D9FF; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+      font-size: .74rem; font-weight: 700; padding: 3px 12px; cursor: pointer;
+      transition: background .25s ease;
+    }
+    .dt-replay:hover { background: rgba(124,92,255,0.45); }
+    .dt-body {
+      padding: .9rem 1.15rem; display: flex; flex-direction: column; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .98rem; line-height: 1.5;
+      min-height: 0; flex: 1; overflow-y: auto;
+    }
+    .dt-line { display: flex; gap: .6rem; align-items: flex-start; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+    .dt-line.on { opacity: 1; transform: none; }
+    .dt-line .dt-who { flex: 0 0 auto; font-weight: 800; border-radius: 6px; padding: 1px 8px; font-size: .78rem; margin-top: 2px; white-space: nowrap; }
+    .dt-line.u .dt-who { background: rgba(155,130,255,.25); color: #D9CDFF !important; border: 1px solid rgba(155,130,255,.6); }
+    .dt-line.a .dt-who { background: rgba(43,234,208,.16); color: #A8FFEE !important; border: 1px solid rgba(43,234,208,.55); }
+    .dt-line.s .dt-who { background: rgba(255,212,107,.16); color: #FFE9AE !important; border: 1px solid rgba(255,212,107,.55); }
+    .dt-line.o .dt-who { background: rgba(230,236,249,.08); color: #B8BFD0 !important; border: 1px solid rgba(190,200,224,.35); }
+    .dt-line .dt-msg { color: #E8ECF5 !important; word-break: break-all; white-space: pre-wrap; }
+    .dt-line.u .dt-msg { color: #FFFFFF !important; font-weight: 600; word-break: keep-all; }
+    .dt-line.s .dt-msg { color: #FFE9AE !important; }
+    .dt-line.ok .dt-msg { color: #7DFFDF !important; font-weight: 700; }
+    .dt-caret { display: inline-block; width: .55em; height: 1.05em; background: #7DFFDF; vertical-align: -0.15em; animation: dtBlink .8s steps(1) infinite; }
+    @keyframes dtBlink { 50% { opacity: 0; } }
+
+    /* ---- Phòng thí nghiệm DRM ---- */
+    .drm-lab { display: flex; flex-direction: column; gap: 1.1rem; }
+    .drm-lane {
+      position: relative; display: flex; align-items: center; gap: 1.2rem;
+      border-radius: 16px; padding: 1rem 1.4rem;
+      border: 1.5px solid rgba(255,122,149,0.5);
+      background: rgba(80,25,45,0.28);
+      overflow: hidden;
+    }
+    .drm-lane.good { border-color: rgba(43,234,208,0.55); background: rgba(15,60,55,0.3); }
+    .drm-node {
+      display: flex; flex-direction: column; align-items: center; gap: .2rem;
+      font-size: .92rem; font-weight: 700; text-align: center;
+      min-width: 96px;
+    }
+    .drm-node .ic { font-size: 2.3rem; line-height: 1.2; }
+    .drm-track { position: relative; flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.12); }
+    .drm-runner {
+      position: absolute; top: 50%; left: 0; transform: translate(-10%, -58%);
+      font-size: 1.7rem; opacity: 0;
+    }
+    /* Chỉ phát một lần: dòng trên dừng trước ổ khóa, dòng dưới đi hết hành trình */
+    section.present .drm-play .drm-lane.bad1 .drm-runner  { animation: drmRun1 1.4s cubic-bezier(.2,.7,.3,1) .3s forwards; }
+    section.present .drm-play .drm-lane.good .drm-runner  { animation: drmRun2 1.4s cubic-bezier(.2,.7,.3,1) .3s forwards; }
+    @keyframes drmRun1 { from { left: 0; opacity: 0; } 20% { opacity: 1; } to { left: 38%; opacity: .55; } }
+    @keyframes drmRun2 { from { left: 0; opacity: 0; } 20% { opacity: 1; } to { left: 90%; opacity: 1; } }
+    .drm-verdict { opacity: 0; }
+    section.present .drm-verdict { animation: asFadeUp .3s cubic-bezier(.2,.7,.3,1) 1s forwards; }
+    .drm-wall {
+      position: absolute; left: 48%; top: 50%; transform: translate(-50%,-50%);
+      font-size: 1.9rem; filter: drop-shadow(0 0 12px rgba(255,77,94,0.7));
+    }
+    .drm-verdict { margin-left: .6rem; font-size: 1.6rem; font-weight: 900; white-space: nowrap; }
+
+    /* ---- Bảng quy tắc ---- */
+    table.rules { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 1.18rem; }
+    table.rules th, table.rules td { padding: .62rem 1rem; text-align: left; }
+    table.rules thead th {
+      font-family: 'JetBrains Mono', monospace; font-size: .95rem; letter-spacing: .05em;
+      color: #CBBDFF !important; border-bottom: 2px solid rgba(155,130,255,0.6);
+      background: rgba(42,33,80,0.5);
+    }
+    table.rules thead th:first-child { border-top-left-radius: 12px; }
+    table.rules thead th:last-child { border-top-right-radius: 12px; }
+    table.rules tbody td { border-bottom: 1px solid rgba(190,200,224,0.18); background: rgba(230,236,249,0.03); }
+    table.rules tbody tr:hover td { background: rgba(124,92,255,0.12); }
+    table.rules .mono { font-size: 1.02rem; }
+
+    /* ---- Cây thư mục ---- */
+    .ftree {
+      font-family: 'JetBrains Mono', monospace; font-size: 1.12rem; line-height: 1.85;
+      background: #0A0D18; border: 1px solid rgba(155,130,255,0.5); border-radius: 14px;
+      padding: 1.1rem 1.5rem; margin: 0;
+    }
+    .ftree .dir { color: #B5A1FF !important; font-weight: 800; }
+    .ftree .fl { color: #E8ECF5 !important; }
+    .ftree .hl { color: #7DFFDF !important; font-weight: 800; }
+    .ftree .note { color: #9BA6C0 !important; font-size: .92rem; }
+
+    /* ---- Stepper Progressive disclosure ---- */
+    .pd-wrap { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; align-items: stretch; }
+    .pd-steps { display: flex; flex-direction: column; gap: .8rem; }
+    .pd-step {
+      text-align: left; cursor: pointer;
+      border: 1.5px solid rgba(190,200,224,0.35); border-radius: 14px;
+      background: rgba(230,236,249,0.04); color: #FFF;
+      padding: .85rem 1.1rem; font-size: 1.12rem; font-weight: 700;
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      transition: border-color .3s ease, background .3s ease, transform .3s ease;
+    }
+    .pd-step .n { font-family: 'JetBrains Mono', monospace; color: #B5A1FF; margin-right: .5rem; }
+    .pd-step small { display: block; font-weight: 500; font-size: .95rem; color: #B8BFD0; margin-top: .15rem; }
+    .pd-step.active { border-color: var(--accent-2); background: rgba(15,60,55,0.4); transform: translateX(6px); }
+    .pd-step.active .n { color: #7DFFDF; }
+    .pd-stage {
+      border: 1.5px solid rgba(155,130,255,0.5); border-radius: 16px;
+      background: rgba(14,18,32,0.7); padding: 1.2rem 1.4rem;
+      display: flex; flex-direction: column; gap: .7rem; justify-content: center;
+    }
+    .pd-doc {
+      border-radius: 10px; padding: .6rem .9rem; font-family: 'JetBrains Mono', monospace;
+      font-size: .96rem; line-height: 1.5; border: 1px dashed rgba(190,200,224,0.35);
+      color: #9BA6C0 !important; transition: all .4s ease; opacity: .35;
+    }
+    .pd-doc b { color: inherit !important; }
+    .pd-doc.lit { opacity: 1; border-style: solid; }
+    .pd-doc.d-meta.lit { border-color: var(--accent); background: rgba(42,33,80,0.55); color: #E6D9FF !important; }
+    .pd-doc.d-body.lit { border-color: var(--accent-2); background: rgba(15,60,55,0.45); color: #C5FFF5 !important; }
+    .pd-doc.d-res.lit  { border-color: var(--accent-4); background: rgba(70,56,23,0.45); color: #FFEFC2 !important; }
+    .pd-note { font-size: 1.05rem !important; color: #B8BFD0 !important; }
+
+    /* ---- Chuyển tab Prompt vs Skill ---- */
+    .vs-tabs { display: inline-flex; border-radius: 999px; border: 1px solid rgba(155,130,255,0.55); overflow: hidden; margin-bottom: 1rem; }
+    .vs-tab {
+      border: 0; background: transparent; color: #B8BFD0; cursor: pointer;
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; font-weight: 800; font-size: 1.05rem;
+      padding: .55rem 1.5rem; transition: background .3s ease, color .3s ease;
+    }
+    .vs-tab.on { background: var(--accent); color: #0A0620; }
+    .vs-tab.on.t2 { background: var(--accent-2); }
+    .vs-pane { display: none; }
+    .vs-pane.on { display: block; animation: asFadeUp .3s cubic-bezier(.2,.7,.3,1); }
+    .vs-meter { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; }
+    .vs-meter .bar { flex: 1; height: 14px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .vs-meter .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-3), var(--accent-4)); width: 0; transition: width .4s cubic-bezier(.2,.7,.3,1); }
+    .vs-meter.good .fill { background: linear-gradient(90deg, var(--accent-2), #7DFFDF); }
+    .vs-meter b { font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+
+    /* ---- Lưới bản đồ ví dụ ---- */
+    .ex-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .ex-card {
+      border: 1.5px solid rgba(155,130,255,0.45); border-radius: 16px;
+      background: linear-gradient(160deg, rgba(40,30,80,0.5), rgba(20,50,60,0.35));
+      padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .4rem;
+      transition: border-color .25s ease;
+    }
+    .ex-card:hover { border-color: rgba(43,234,208,0.8); }
+    .ex-card .ic { font-size: 2rem; }
+    .ex-card h3 { font-size: 1.22rem; margin: 0; }
+    .ex-card p { font-size: .98rem !important; line-height: 1.45; color: #C9D1E4 !important; margin: 0; }
+    .ex-card .lib { margin-top: auto; font-size: 1.02rem; font-weight: 700; color: #7DFFDF !important; }
+
+    /* ---- Huy hiệu tiêu đề ví dụ ---- */
+    .ex-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+    .ex-num {
+      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: 1.05rem;
+      background: var(--accent); color: #0A0620 !important; border-radius: 10px; padding: .3rem .8rem;
+      flex: 0 0 auto;
+    }
+    .ex-head h2 { margin: 0; font-size: 2.1rem; }
+    .ex-head .pill { margin-left: auto; flex: 0 0 auto; }
+
+    /* ---- Trình xem GDS mini ---- */
+    .gds-wrap { display: grid; grid-template-columns: 1fr 230px; gap: 1.4rem; align-items: stretch; }
+    #gds-canvas {
+      width: 100%; border-radius: 14px; border: 1px solid rgba(155,130,255,0.5);
+      background: #05070D; cursor: crosshair; display: block; max-width: 660px;
+      touch-action: none; /* Không nhường cho cử chỉ vuốt để có thể đọc tọa độ khi kéo chạm */
+    }
+    .gds-side { display: flex; flex-direction: column; gap: .6rem; }
+    .gds-layer {
+      display: flex; align-items: center; gap: .6rem; cursor: pointer;
+      border: 1px solid rgba(190,200,224,0.3); border-radius: 10px;
+      background: rgba(230,236,249,0.04); padding: .5rem .8rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .95rem; font-weight: 700;
+      transition: opacity .25s ease, border-color .25s ease;
+      user-select: none;
+    }
+    .gds-layer input { accent-color: var(--accent-2); width: 16px; height: 16px; }
+    .gds-layer .sw2 { width: 15px; height: 15px; border-radius: 4px; flex: 0 0 auto; }
+    .gds-layer.off { opacity: .45; }
+    .gds-readout {
+      margin-top: auto; font-family: 'JetBrains Mono', monospace; font-size: .88rem;
+      color: #9BA6C0 !important; background: #0A0D18; border-radius: 10px;
+      border: 1px solid rgba(190,200,224,0.25); padding: .55rem .8rem; min-height: 3.4em;
+    }
+    .gds-readout b { color: #7DFFDF !important; }
+
+    /* ---- Canvas đường cong I-V ---- */
+    #iv-canvas {
+      width: 100%; border-radius: 14px; border: 1px solid rgba(155,130,255,0.5);
+      background: #05070D; display: block;
+    }
+
+    /* ---- Bộ đánh giá mức độ phù hợp làm Skill ---- */
+    .fit-quiz { display: flex; flex-direction: column; gap: .8rem; }
+    .fit-q {
+      display: flex; align-items: center; gap: 1rem;
+      border: 1.5px solid rgba(190,200,224,0.3); border-radius: 14px;
+      background: rgba(230,236,249,0.04); padding: .8rem 1.2rem;
+    }
+    .fit-q p { margin: 0; font-size: 1.28rem !important; }
+    .fit-q small { display: block; color: #9BA6C0 !important; font-size: .95rem; }
+    .fit-btns { margin-left: auto; display: flex; gap: .5rem; flex: 0 0 auto; }
+    .fit-btn {
+      border: 1.5px solid rgba(190,200,224,0.4); background: transparent; color: #E2E6F0;
+      border-radius: 999px; padding: .4rem 1.2rem; font-weight: 800; font-size: 1rem;
+      cursor: pointer; font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      transition: all .25s ease;
+    }
+    .fit-btn.yes.on { background: var(--accent-2); border-color: var(--accent-2); color: #00261F; }
+    .fit-btn.no.on  { background: var(--accent-3); border-color: var(--accent-3); color: #2B000B; }
+    .fit-gauge-wrap { display: flex; align-items: center; gap: 1.2rem; margin-top: .4rem; }
+    .fit-gauge { flex: 1; height: 20px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; border: 1px solid rgba(190,200,224,0.25); }
+    .fit-fill {
+      height: 100%; width: 0; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-3), var(--accent-4), var(--accent-2));
+      transition: width .4s cubic-bezier(.2,.7,.3,1);
+    }
+    #fit-verdict { font-size: 1.35rem !important; font-weight: 800; min-height: 1.6em; }
+
+    /* ---- Hàng mũi tên Workflow ---- */
+    .flow { display: flex; align-items: stretch; gap: .6rem; }
+    .flow .fstep {
+      flex: 1; border: 1.5px solid rgba(155,130,255,0.5); border-radius: 14px;
+      background: rgba(42,33,80,0.35); padding: .8rem .9rem; text-align: center;
+      display: flex; flex-direction: column; gap: .25rem; align-items: center; justify-content: center;
+    }
+    .flow .fstep .ic { font-size: 1.7rem; }
+    .flow .fstep b { font-size: 1.08rem; }
+    .flow .fstep small { font-size: .88rem; color: #B8BFD0 !important; }
+    .flow .farr { align-self: center; font-size: 1.5rem; color: #7DFFDF !important; flex: 0 0 auto; }
+
+    /* ---- Thang thăng cấp ---- */
+    .ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: start; }
+    .rung {
+      border: 1.5px solid rgba(155,130,255,0.5); border-radius: 16px;
+      background: rgba(42,33,80,0.35); padding: 1rem 1.2rem;
+      display: flex; flex-direction: column; gap: .35rem;
+    }
+    .rung.r1 { margin-top: 5rem; border-color: rgba(190,200,224,0.4); background: rgba(230,236,249,0.05); }
+    .rung.r2 { margin-top: 2.5rem; border-color: rgba(255,212,107,0.65); background: rgba(70,56,23,0.35); }
+    .rung.r3 { border-color: rgba(43,234,208,0.7); background: rgba(15,60,55,0.45); }
+    .rung-n { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1rem; color: #CBBDFF !important; }
+    .rung.r2 .rung-n { color: #FFE08A !important; }
+    .rung.r3 .rung-n { color: #7DFFDF !important; }
+    .rung h3 { font-size: 1.35rem; margin: 0; }
+    .rung p { font-size: 1.05rem !important; line-height: 1.5; margin: 0; color: #E2E6F0 !important; }
+    .rung .rung-ex { font-family: 'JetBrains Mono', monospace; font-size: .92rem !important; color: #B8BFD0 !important; margin-top: .3rem; }
+
+    .card.tight { padding: .8rem 1.1rem; }
+    .card.tight h3 { font-size: 1.18rem; margin-bottom: .3rem; }
+    .card.tight p { font-size: 1.02rem; line-height: 1.5; }
+
+    /* ---- Hệ sinh thái mở rộng ---- */
+    .eco { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .eco-c {
+      border: 1.5px solid rgba(155,130,255,0.55); border-radius: 16px;
+      background: rgba(42,33,80,0.4); padding: 1rem 1.1rem;
+      display: flex; flex-direction: column; gap: .3rem;
+    }
+    .eco-c .ic { font-size: 1.8rem; }
+    .eco-c b { font-size: 1.25rem; }
+    .eco-c small { font-size: .98rem; line-height: 1.45; color: #C9D1E4 !important; }
+    .eco-c.pink { border-color: rgba(255,122,149,0.6); background: rgba(80,25,45,0.3); }
+    .eco-c.green { border-color: rgba(43,234,208,0.6); background: rgba(15,60,55,0.35); }
+
+    /* ---- Thực hành: Tiêu chí hoàn thành · Khi gặp vướng mắc ---- */
+    .done {
+      margin-top: .7rem; border-left: 4px solid var(--accent-2);
+      background: rgba(15,60,55,0.45); border-radius: 0 12px 12px 0;
+      padding: .6rem .9rem; font-size: 1.05rem; line-height: 1.6; color: #E8ECF5 !important;
+    }
+    .done-l, .stuck-l {
+      display: block; font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800;
+      letter-spacing: .05em; margin-bottom: .15rem;
+    }
+    .done-l { color: #7DFFDF !important; }
+    .stuck {
+      margin-top: .6rem; border-left: 4px solid var(--accent-4);
+      background: rgba(70,56,23,0.3); border-radius: 0 12px 12px 0;
+      padding: .5rem .9rem; font-size: .98rem; line-height: 1.55; color: #E2E6F0 !important;
+    }
+    .stuck-l { color: #FFE08A !important; }
+    .card.mission { padding: 1.1rem 1.3rem; display: flex; flex-direction: column; }
+    .card.mission > .pill { align-self: flex-start; }
+    .card.mission .m-learn { font-size: 1rem !important; color: #CBBDFF !important; margin: .6rem 0 .2rem; }
+    .card.mission .prompt-card { margin: .4rem 0 0; }
+
+    ul.check { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+    ul.check li { font-size: 1.05rem !important; line-height: 1.5; padding-left: 1.5em; position: relative; }
+    ul.check li::before { content: '☐'; position: absolute; left: 0; color: #FFE08A; }
+    .reveal .card .cost { font-size: .98rem; margin-top: .6rem; color: #FFB3C2 !important; }
+    .reveal .card .cost.good { color: #A8FFEE !important; }
+
+    /* ---- Cam kết bảo mật ---- */
+    .promise-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; border-radius: 50%; margin-bottom: .6rem;
+      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: 1rem;
+      background: var(--accent-3); color: #2B000B !important;
+    }
+    .reveal .card .promise-n + p { font-size: 1.28rem; line-height: 1.55; }
+    .plus { border: 1px dashed rgba(255,212,107,0.6); border-radius: 14px; padding: .8rem 1.1rem; background: rgba(70,56,23,0.2); }
+    .plus p { font-size: 1.05rem !important; line-height: 1.55; margin: .5rem 0 0; }
+
+    /* ---- Kiểu ghi chú người trình bày sử dụng mặc định của reveal ---- */
+    @media (prefers-reduced-motion: reduce) {
+      body::before { animation: none; }
+      .reveal .grad { animation: none; }
+      .autoshow { opacity: 1 !important; animation: none !important; }
+      .dt-line { opacity: 1; transform: none; }
+      .drm-runner, .drm-verdict { animation: none !important; opacity: 1 !important; }
+      .drm-lane.bad1 .drm-runner { left: 38%; }
+      .drm-lane.good .drm-runner { left: 90%; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng đọc từ thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center; gap:3rem;">
+          <div>
+            <div class="chip">SEMINAR · CLAUDE.md × AGENT SKILLS</div>
+            <h1 style="font-size:3.5rem;">
+              Truyền lại <br/><span class="grad">bí quyết cho AI</span>
+            </h1>
+            <p class="muted" style="font-size:1.45rem; margin-top:1rem;">
+              <span class="mono accent4">CLAUDE.md</span> · <b class="accent2">Agent Skills</b> — qua ví dụ thực tế ngành bán dẫn
+            </p>
+            <p class="small" style="color:#B8BFD0 !important; margin-top:1.6rem;">
+              Biến những lời giải thích hàng tuần thành <em>một trang file</em>.<br/>
+              <span class="mono" style="font-size:.9em;">CSV · Excel · PPT · GDS · RTL · TCAD</span>
+            </p>
+          </div>
+          <div class="hero-wafer-wrap">
+            <canvas id="hero-wafer" width="420" height="420" aria-label="Bản đồ Wafer — nhấp để kiểm tra Lot tiếp theo"></canvas>
+            <span class="hero-yield" id="hero-yield">YIELD --.-%</span>
+            <span class="hero-wafer-cap">▲ Nhấp để kiểm tra Lot tiếp theo</span>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Lời chào. Khán giả là kỹ sư quy trình, linh kiện, thiết kế, layout và nhân viên văn phòng — không cần kinh nghiệm lập trình.
+        Deck này đi sâu vào nguyên tắc "Giải thích lặp lại thì viết thành file" trong chuỗi bài. Bắt đầu từ CLAUDE.md và tiến tới Agent Skill.
+        Wafer chỉ chạy đánh giá một lần rồi dừng. Mở đầu bằng câu: "Giống như mỗi Lot đều phải đánh giá như nhau, hàng tuần bạn cũng đang lặp lại cùng một lời giải thích đúng không?"
+      </aside>
+    </section>
+
+    <!-- ============= Tóm tắt 3 phút (Chỉ chế độ cốt lõi — assets/core.js) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Từ kết luận — chỉ cần ba dòng này là đủ</h2>
+      <p class="tldr-lede">Nếu đã giải thích cùng một điều hai lần, đã đến lúc chuyển nó thành file. Quy tắc luôn tuân thủ đặt vào CLAUDE.md, quy trình công việc có thứ tự đặt vào Agent Skill.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Góp ý quá hai lần thì thêm một dòng vào CLAUDE.md</strong><span class="sub">Tự động được đọc mỗi khi mở phiên làm việc. Viết ngắn gọn, dùng con số để có thể kiểm tra đạt/không.</span></div></li>
+        <li><span class="n">2</span><div><strong>Quy trình lặp lại đóng gói thành thư mục Skill — description là nút kích hoạt</strong><span class="sub">Phải dùng đúng cách diễn đạt bạn thường nói để AI tự lấy ra dùng. Bản nháp cứ giao cho skill-creator.</span></div></li>
+        <li><span class="n">3</span><div><strong>Trong Skill cần ghi rõ chỗ dễ sai — kiểm tra chéo · dọn dẹp · người duyệt</strong><span class="sub">Quy tắc file nội bộ rất hợp làm Skill đầu tay. Excel·PPT có DRM chỉ mở qua xlwings·win32com.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng thử ngay</div>
+          <pre>Chỉ chọn những điểm tôi đã nhắc nhở từ hai lần trở lên
+trong cuộc hội thoại hôm nay và thêm vào CLAUDE.md dưới 10 dòng.
+Thay vì nói "gọn gàng", hãy viết bằng con số hoặc điều cấm để dễ kiểm chứng.</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Hãy mở lại deck này khi</div>
+          <ul>
+            <li>Bạn đang lặp lại cùng một giải thích cho AI mỗi tuần</li>
+            <li>Excel·PPT có DRM của công ty bị hỏng khi chạy code AI</li>
+            <li>Bạn băn khoăn công việc của mình có đáng làm thành Skill không</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= Vấn đề: Sáng thứ Ba ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">TẠI SAO · Sáng thứ Ba của một kỹ sư quy trình</div>
+        <h2>Ra quyết định mất 5 phút, phần còn lại là <span class="accent3">việc tay chân lặp lại mỗi tuần</span></h2>
+        <ul class="tl" style="margin-top:1rem;">
+          <li class="autoshow fade-up"><span class="tl-time">08:30</span> 📥 Gom dữ liệu CSV đo đạc từ 12 thiết bị thành một file <span class="tl-dur">40 phút</span></li>
+          <li class="autoshow fade-up"><span class="tl-time">09:10</span> 🔒 Chép tay giá trị hôm qua vào file Excel hiệu suất có DRM <span class="tl-dur">30 phút</span></li>
+          <li class="autoshow fade-up"><span class="tl-time">09:40</span> 📊 Vẽ lại biểu đồ xu hướng rồi gửi email cho trưởng nhóm <span class="tl-dur">25 phút</span></li>
+          <li class="autoshow fade-up"><span class="tl-time">10:05</span> 🖼️ Cập nhật bảng và biểu đồ trong PPT báo cáo tuần theo mẫu tuần trước <span class="tl-dur">45 phút</span></li>
+          <li class="tl-sum autoshow fade-up"><span class="tl-time">Tổng</span> <b>Cùng một việc, cùng thứ tự, cùng biểu mẫu</b> <span class="tl-dur" style="font-size:1.25rem;">2 giờ 20 phút</span></li>
+        </ul>
+        <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
+          Không phải vì việc khó nên mất thời gian. Mà vì <em>quy tắc chỉ nằm trong đầu bạn</em> nên lần nào cũng phải giải thích lại từ đầu.
+        </p>
+      </div>
+      <aside class="notes">
+        Hỏi khán giả: "Ai thấy giống chuyện của mình?" và mời giơ tay. Thời gian chỉ là ví dụ — giúp mỗi người tự liên hệ đến công việc lặp lại của bản thân.
+        Kể cả khi giao cho AI cũng vậy. 3 dòng header, đơn vị, spec, DRM... lần nào cũng phải dặn lại.
+        Việc hôm nay: chuyển những lời giải thích đó thành file. Cuối phần ví dụ sẽ quay lại bảng giờ này để xem Skill nào đảm nhận việc gì.
+      </aside>
+    </section>
+
+    <!-- ============= Thang thăng cấp ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Bản đồ · Hội thoại → CLAUDE.md → Skill</div>
+        <h2>Giải thích quá hai lần thì <span class="grad">nâng cấp thành file</span></h2>
+        <div class="ladder" style="margin-top:.9rem;">
+          <div class="rung r1 autoshow fade-up">
+            <span class="rung-n">① Hội thoại</span>
+            <h3>Chỉ thị chỉ cần cho lần này</h3>
+            <p>Kết thúc phiên làm việc là biến mất.</p>
+            <p class="rung-ex">"Lần này chỉ xem dữ liệu CMP thôi"</p>
+          </div>
+          <div class="rung r2 autoshow fade-up">
+            <span class="rung-n">② CLAUDE.md</span>
+            <h3>Quy tắc luôn giữ trong thư mục này</h3>
+            <p>Tự động được đọc mỗi khi mở phiên.</p>
+            <p class="rung-ex">"Độ dày giữ nguyên Å, cấm quy đổi"</p>
+          </div>
+          <div class="rung r3 autoshow fade-up">
+            <span class="rung-n">③ Agent Skill</span>
+            <h3>Quy trình công việc có thứ tự + công cụ</h3>
+            <p>Chỉ mở ra đọc khi cần, mang theo sang thư mục khác được.</p>
+            <p class="rung-ex">CSV đo đạc → Báo cáo ngày 6 bước</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.2rem; font-size:1.4rem;">
+          Tín hiệu nâng cấp — Nhắc cùng một lỗi <b>hai lần</b> thì viết 1 dòng vào CLAUDE.md. Giải thích cùng một quy trình <b>ba lần</b> thì đóng thành Skill.
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          <b class="accent2">Trình tự hôm nay</b> — CLAUDE.md → Agent Skill → Quy tắc file nội bộ → Ví dụ thực tế → Thực hành → Chia sẻ nhóm &amp; An toàn
+        </p>
+      </div>
+      <aside class="notes">
+        Đây là bản đồ toàn bộ buổi hôm nay. Cột bên trái càng nhẹ, cột bên phải càng lưu giữ lâu dài.
+        Không cần làm Skill ngay từ đầu. Bắt đầu từ hội thoại, cái gì lặp lại mới nâng dần từng nấc.
+        Theo đúng trình tự này, ta bắt đầu từ CLAUDE.md.
+      </aside>
+    </section>
+
+    <!-- ============= Khái niệm CLAUDE.md ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">② CLAUDE.md</div>
+        <h2>CLAUDE.md là <span class="accent4">tài liệu hướng dẫn tự động đọc</span> mỗi phiên</h2>
+        <div class="grid-2" style="align-items:start; margin-top:.6rem; gap:2rem;">
+          <div>
+            <p class="small" style="margin:0 0 .9rem;">
+              Đặt <span class="mono accent4">CLAUDE.md</span> ở thư mục gốc dự án thì Claude Code sẽ đọc trước tiên khi bắt đầu phiên.
+              Cũng giống như viết sẵn <b>bản hướng dẫn ngày đầu</b> cho nhân viên mới gửi tới AI.
+            </p>
+            <ul class="list-clean small">
+              <li class="autoshow fade-up">📁 <b>CLAUDE.md của thư mục</b> — Quy tắc công việc này, chia sẻ với nhóm</li>
+              <li class="autoshow fade-up">🏠 <b class="mono">~/.claude/CLAUDE.md</b> — Thói quen cá nhân của bạn</li>
+              <li class="autoshow fade-up">⚡ <span class="mono accent2">/init</span> tạo bản nháp · <span class="mono accent2">/memory</span> sửa ngay</li>
+            </ul>
+            <p class="tiny" style="margin-top:.9rem; color:#9BA6C0 !important;">Các công cụ Agent khác dùng tên như <span class="mono">AGENTS.md</span> cho vai trò tương tự.</p>
+          </div>
+          <pre class="ftree autoshow fade-up"><span class="dir">📁 yield-analysis/</span>   <span class="note">← Thư mục phân tích hiệu suất</span>
+├─ <span class="hl">CLAUDE.md</span>        <span class="note">← Tự động đọc mỗi phiên</span>
+├─ <span class="fl">data/</span>            <span class="note">← CSV đo đạc (chỉ đọc)</span>
+├─ <span class="fl">reports/</span>         <span class="note">← Kết quả xuất ra file mới</span>
+└─ <span class="fl">.claude/skills/</span>  <span class="note">← Quy trình đóng thành Skill (xem sau)</span></pre>
+        </div>
+      </div>
+      <aside class="notes">
+        Chỉ cần nhớ vị trí và cơ chế tự động nạp. /init quét thư mục để viết bản nháp, /memory mở nhanh file ghi nhớ.
+        Phân biệt bản cá nhân (~/.claude/CLAUDE.md) và bản thư mục. Quy tắc cả nhóm cùng tuân thủ thì đặt ở thư mục.
+        CLAUDE.md luôn được đọc nên sẽ chiếm chỗ trong Context — nguyên lý xem thêm ở deck Context — Bàn làm việc của AI Agent (../context/).
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ CLAUDE.md + Mẹo viết ============= -->
+    <section style="--fit: 1.2">
+      <div class="vfill">
+        <div class="chip">② CLAUDE.md · Ví dụ mẫu</div>
+        <h2>CLAUDE.md tốt được viết bằng <span class="accent2">con số và điều cấm</span></h2>
+        <div class="grid-2" style="grid-template-columns:1.25fr 1fr; align-items:start; gap:1.6rem; margin-top:.3rem;">
+          <pre class="code autoshow fade-up" style="font-size:.93rem; line-height:1.5;"><span class="cm"># CLAUDE.md — Phân tích hiệu suất CVD/Etch hàng ngày</span>
+
+<span class="kw">## Thư mục này</span>
+- Đầu vào: data/*.csv (định dạng chuẩn thiết bị, 3 dòng đầu là header)
+- Kết quả: tạo file mới trong reports/. data/ chỉ đọc
+
+<span class="kw">## Quy tắc</span>
+- Độ dày THK_A giữ nguyên đơn vị Å. <span class="nm">Cấm quy đổi đơn vị</span>
+- LOT_ID thống nhất viết hoa khi tổng hợp
+- File nội bộ .xlsx·.pptx tuân theo Skill office-drm
+
+<span class="kw">## Tiêu chí hoàn thành</span>
+- Báo cáo kèm kiểm tra chéo "số dòng gộp = tổng số dòng từng file"
+- Điều gì chưa kiểm tra phải ghi là "Chưa xác nhận"
+
+<span class="kw">## Không được làm</span>
+- Không dán dữ liệu thật lên các dịch vụ bên ngoài công ty</pre>
+          <div class="stack" style="gap:.65rem;">
+            <div class="card tight autoshow fade-up"><h3>🔍 Kiểm chứng được</h3><p>Thay vì "gọn gàng", hãy viết "giữ nguyên Å", "viết hoa". Phải trả lời được Có/Không khi kiểm tra.</p></div>
+            <div class="card tight autoshow fade-up"><h3>🚫 Điều cấm rất có lực</h3><p>Những chỗ AI hay tự ý sửa cho "nhiệt tình" (đơn vị, file gốc) phải chốt bằng chữ "Cấm ~".</p></div>
+            <div class="card tight autoshow fade-up"><h3>✂️ Gọn trong một màn hình</h3><p>Chỉ liệt kê quy tắc. Viết dài sẽ tốn chỗ mỗi phiên — quy trình dài hãy tách ra Skill.</p></div>
+            <div class="card tight good autoshow fade-up"><h3>🔁 Nhắc hai lần thì thêm một dòng</h3><p>"Thêm điểm tôi vừa góp ý vào CLAUDE.md" — bài học kinh nghiệm sẽ tích lũy thành file.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Đây là mẫu có thể mang về dùng ngay. Nhấn mạnh rằng mọi dòng đều viết để trả lời được Có/Không cho câu hỏi "đã tuân thủ chưa?".
+        Ghi rõ tiêu chí hoàn thành giúp nhận báo cáo kiểm tra chéo thay vì câu "đã xong rồi ạ".
+        Trong bốn mẹo bên phải, cốt lõi vận hành là mẹo cuối — nhắc cùng một lỗi hai lần thì ghi vào file chứ không nói miệng nữa.
+      </aside>
+    </section>
+
+    <!-- ============= Agent Skill = Sổ tay nghiệp vụ ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">③ AGENT SKILL</div>
+        <h2>Agent Skill là <span class="grad">sổ tay nghiệp vụ người đi trước truyền lại</span></h2>
+        <div class="grid-2" style="margin-top:.8rem; align-items:start;">
+          <div class="card autoshow fade-up">
+            <h3>🧑‍🏫 Khi hướng dẫn nhân viên mới</h3>
+            <p>Không thể ngày nào cũng ngồi cạnh giảng lại từ đầu. Bạn đưa cho họ <b>một cuốn sổ tay chuẩn</b> để khi cần thì mở ra xem.</p>
+            <p>"Việc này làm <em>khi nào</em>, <em>thứ tự</em> ra sao, và coi chừng <em>cái bẫy này</em>."</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🤖 Khi hướng dẫn AI làm việc</h3>
+            <p>Cuốn sổ tay đó được viết dưới dạng file văn bản tên là <span class="mono accent2">SKILL.md</span>.</p>
+            <p>Khi có yêu cầu liên quan, AI sẽ <b>tự mở ra đọc</b> và làm theo đúng quy trình. Cả tôi, đồng nghiệp và người kế nhiệm đều dùng chung một quy trình.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.3rem;">
+          Skill = Thư mục chứa <b>Điều kiện kích hoạt</b> (khi nào) + <b>Quy trình</b> (như thế nào) + <b>Công cụ</b> (script·tài liệu tham khảo)
+        </div>
+      </div>
+      <aside class="notes">
+        Truyền tải toàn bộ khái niệm bằng một phép ẩn dụ: "Prompt là sai việc bằng lời, Skill là trao sổ tay hướng dẫn."
+        Khác biệt với CLAUDE.md: CLAUDE.md là quy tắc ngắn luôn đọc, Skill là quy trình dài chỉ mở khi làm đúng việc đó.
+        Ngoài Claude Code và ứng dụng Claude, nhiều công cụ Agent khác cũng đọc cùng định dạng SKILL.md này.
+      </aside>
+    </section>
+
+    <!-- ============= Thực thể của Skill ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">③ AGENT SKILL · Cấu trúc</div>
+        <h2>Thực chất của Skill chỉ là <span class="accent2">một thư mục và một file văn bản</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.6rem;">
+          <pre class="ftree autoshow fade-up"><span class="dir">📁 csv-report/</span>
+├─ <span class="hl">SKILL.md</span>          <span class="note">← Nội dung sổ tay (bắt buộc)</span>
+└─ <span class="fl">references/</span>       <span class="note">← Tài liệu tham khảo (tùy chọn)</span>
+    └─ <span class="fl">spec_table.md</span>  <span class="note">← Bảng spec</span>
+
+<span class="note">Nếu có code cần chạy thì đặt vào thư mục scripts/ (tùy chọn)</span></pre>
+          <pre class="code autoshow fade-up" style="font-size:.98rem;"><span class="cm">--- Phần đầu SKILL.md (nhãn tên) ---</span>
+<span class="kw">name:</span> csv-report
+<span class="kw">description:</span> <span class="st">Gộp các file CSV đo đạc chuẩn từ thiết bị
+  để tạo báo cáo hiệu suất ngày (HTML).
+  Dùng khi có yêu cầu "báo cáo đo đạc", "tổng hợp CSV".</span>
+<span class="cm">--- Phần thân (tóm tắt) ---</span>
+1. Đọc toàn bộ CSV trong thư mục chỉ định (bỏ qua 3 dòng header)
+2. Thống nhất LOT_ID viết hoa, giữ nguyên THK theo đơn vị Å
+3. Đánh giá spec: references/spec_table.md
+4. Xuất kết quả ra file HTML mới</pre>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          Nơi lưu: dùng riêng cho thư mục này tại <span class="mono accent2">.claude/skills/&lt;tên&gt;/</span>, dùng ở mọi nơi tại <span class="mono accent2">~/.claude/skills/&lt;tên&gt;/</span>.
+          Vì là văn bản viết được bằng Notepad nên <em>AI cũng có thể viết giúp bạn</em>.
+        </p>
+      </div>
+      <aside class="notes">
+        Không cần e ngại. Tất cả chỉ là một thư mục + file Markdown văn bản thuần.
+        name·description là nhãn tên (điều kiện kích hoạt), phần thân là quy trình, scripts·references là phụ lục.
+        Bản riêng thư mục (.claude/skills) chia sẻ qua Git cho cả nhóm; bản cá nhân (~/.claude/skills) dùng cho mọi việc của bạn.
+      </aside>
+    </section>
+
+    <!-- ============= Nguyên lý kích hoạt (Tương tác) ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">③ AGENT SKILL · Hãy bấm thử</div>
+        <h2>AI chỉ mở sổ tay ra đọc <span class="grad">khi thực sự cần</span></h2>
+        <div class="pd-wrap" style="margin-top:.8rem;">
+          <div class="pd-steps" role="tablist">
+            <button class="pd-step active" data-pd="0"><span class="n">STEP 1</span>Bình thường — chỉ xem nhãn tên<small>Chỉ đọc name + description của mọi Skill</small></button>
+            <button class="pd-step" data-pd="1"><span class="n">STEP 2</span>"Xuất giúp báo cáo đo đạc"<small>Tìm đúng Skill và mở phần thân ra đọc</small></button>
+            <button class="pd-step" data-pd="2"><span class="n">STEP 3</span>Đánh giá — đọc cả phụ lục<small>Tham chiếu bảng spec</small></button>
+          </div>
+          <div class="pd-stage" aria-live="polite">
+            <div class="pd-doc d-meta" id="pd-meta"><b>📇 Nhãn tên</b> — csv-report: Gộp CSV đo đạc·tạo báo cáo ngày&hellip;</div>
+            <div class="pd-doc d-body" id="pd-body"><b>📖 Nội dung SKILL.md</b> — ① Đọc CSV (bỏ 3 dòng header) ② Chuẩn hóa LOT_ID ③ Đánh giá spec ④ Báo cáo HTML&hellip;</div>
+            <div class="pd-doc d-res" id="pd-res"><b>🧰 Phụ lục</b> — references/spec_table.md (spec theo từng STEP)</div>
+            <p class="pd-note" id="pd-note">Bình thường chỉ đọc trước nhãn tên — dù phần thân có dài cũng chưa đọc lúc này.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Ví dụ giá sách cho "Progressive disclosure": bình thường chỉ nhìn gáy sách (nhãn tên), có việc mới rút đúng cuốn đó ra mở.
+        Vì thế phần thân có viết chi tiết cũng không tốn chỗ hội thoại thường ngày. Thứ luôn được đọc chỉ là nhãn tên, nên description phải viết ngắn gọn, rõ ràng.
+        Bấm lần lượt các nút STEP để minh họa.
+      </aside>
+    </section>
+
+    <!-- ============= Prompt vs Skill (Chuyển tab) ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">③ AGENT SKILL · So sánh trước/sau (hãy bấm tab)</div>
+        <h2>Có Skill, lời giải thích dài dòng thành <span class="accent2">yêu cầu một dòng</span></h2>
+        <div>
+          <div class="vs-tabs" role="tablist">
+            <button class="vs-tab on" data-vs="0">Chưa có Skill</button>
+            <button class="vs-tab t2" data-vs="1">Sau khi cài Skill</button>
+          </div>
+        </div>
+        <div class="vs-pane on" data-vsp="0">
+          <div class="prompt-card" style="margin-top:0;">
+            <div class="pc-label">💬 Tôi → AI (lần nào cũng phải nhớ đủ mọi mục)</div>
+            <pre class="code" style="font-size:1.05rem;">"Gộp các file CSV trong thư mục D:\meas giúp tôi. Bỏ 3 dòng header, LOT_ID viết hoa,
+THK giữ nguyên đơn vị Å, đánh giá spec CVD 450±30 / Etch 1200±80,
+Excel mở thẳng sẽ hỏng nên dùng xlwings, đặt tên file là report_YYMMDD.html&hellip;"</pre>
+          </div>
+          <div class="vs-meter"><span>Độ dài giải thích</span><div class="bar"><div class="fill" data-w="92%"></div></div><b class="accent3">6 quy tắc × mỗi lần</b></div>
+          <p class="small" style="margin-top:.6rem; color:#B8BFD0 !important;">Quên một quy tắc là phải giải thích lại rồi chạy lại. Chất lượng phụ thuộc vào <em>trí nhớ ngày hôm đó</em>.</p>
+        </div>
+        <div class="vs-pane" data-vsp="1">
+          <div class="prompt-card" style="margin-top:0;">
+            <div class="pc-label">💬 Tôi → AI</div>
+            <pre class="code" style="font-size:1.3rem;">"Xuất giúp báo cáo đo đạc thư mục D:\meas"</pre>
+          </div>
+          <div class="vs-meter good"><span>Độ dài giải thích</span><div class="bar"><div class="fill" data-w="8%"></div></div><b class="accent2">Một dòng — quy tắc do Skill ghi nhớ</b></div>
+          <p class="small" style="margin-top:.6rem; color:#B8BFD0 !important;">AI tự tìm và mở Skill <span class="mono">csv-report</span> rồi thực thi theo đúng quy tắc bên trong. <em>Ai gọi cũng ra cùng một chuẩn.</em></p>
+        </div>
+      </div>
+      <aside class="notes">
+        Cùng đếm các quy tắc ở tab bên trái — header, LOT_ID, đơn vị, spec, xlwings, tên file. Sau đó chuyển sang tab bên phải.
+        Skill không xóa bỏ Prompt mà hấp thụ phần "giải thích lặp đi lặp lại".
+        Yêu cầu chỉ làm một lần vẫn cứ sai việc trực tiếp qua hội thoại — nấc ① của chiếc thang.
+      </aside>
+    </section>
+
+    <!-- ============= skill-creator ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">③ AGENT SKILL · Cách tạo</div>
+        <h2>Đừng tự viết Skill — hãy để <span class="grad">skill-creator phỏng vấn bạn</span></h2>
+        <div class="flow autoshow fade-up" style="margin-top:.6rem;">
+          <div class="fstep"><span class="ic">🗣️</span><b>Kể công việc bằng lời</b><small>skill-creator hỏi lại những quy tắc còn thiếu</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><span class="ic">📝</span><b>Tạo bản nháp SKILL.md</b><small>Từ cấu trúc thư mục·nhãn tên đến phần thân</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><span class="ic">🔁</span><b>Dùng thực tế và tinh chỉnh</b><small>Chỉ ra chỗ sai là sổ tay được sửa lại</small></div>
+        </div>
+        <div class="prompt-card">
+          <div class="pc-label">💬 Bắt đầu như thế này là được</div>
+          <pre class="code">Hãy tạo Skill mới bằng skill-creator.
+Công việc: Sáng nào cũng gộp CSV đo đạc từng thiết bị (D:\meas\*.csv) để tạo báo cáo ngày.
+Quy tắc: Bỏ 3 dòng header, LOT_ID viết hoa, THK tính bằng Å, đánh giá spec CVD 450±30.
+Lưu ý: File Excel công ty có DRM nên chỉ mở bằng xlwings.</pre>
+        </div>
+        <p class="small" style="color:#B8BFD0 !important;">
+          Thứ cần chuẩn bị không phải là code mà là <em>mô tả công việc</em>.
+          Nếu chưa có skill-creator, cài bằng <span class="mono">/plugin install skill-creator@claude-plugins-official</span> hoặc chỉ cần nói "hãy tạo theo định dạng SKILL.md".
+        </p>
+      </div>
+      <aside class="notes">
+        skill-creator là "Skill tạo ra Skill", nắm rõ mẹo viết (nhãn tên, cấu trúc phần thân, tách scripts).
+        Nó hỏi lại các quy tắc còn thiếu như một cuộc phỏng vấn nên đặc biệt hữu ích cho người không chuyên code.
+        Nhấn mạnh dòng cuối: cả các ràng buộc nội bộ như DRM chỉ cần kể bằng lời là sẽ được ghi vào Skill.
+      </aside>
+    </section>
+
+    <!-- ============= Điều kiện của Skill tốt ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">③ AGENT SKILL · Kiểm tra</div>
+        <h2>Skill tốt là cuốn sổ tay mà <span class="accent2">nhân viên mới đọc là làm theo được ngay</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.8rem;">
+          <ul class="list-clean">
+            <li class="card tight autoshow fade-up"><h3>① description = điều kiện kích hoạt</h3><p>Phải đưa <b>từ ngữ bạn thực sự hay nói</b> như "báo cáo đo đạc", "tổng hợp CSV" để AI tự lấy ra dùng.</p></li>
+            <li class="card tight autoshow fade-up"><h3>② Quy tắc không mơ hồ</h3><p>"Sắp xếp hợp lý" ❌ → "LOT_ID viết hoa, làm tròn 1 chữ số thập phân" ⭕</p></li>
+          </ul>
+          <ul class="list-clean">
+            <li class="card tight autoshow fade-up"><h3>③ Ghi rõ cách kiểm tra chéo</h3><p>"Số dòng gộp = tổng từng file, lệch thì dừng" — AI <b>tự phát hiện bất thường</b> và dừng lại.</p></li>
+            <li class="card tight autoshow fade-up"><h3>④ Ghi lại bẫy và ràng buộc</h3><p>"File Excel này có DRM nên bắt buộc dùng xlwings", "File thứ Sáu có thêm 1 cột" — kinh nghiệm vất vả trở thành tài sản.</p></li>
+          </ul>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.1rem;">
+          Không cần hoàn hảo ngay từ đầu — Skill là <b>tài liệu vừa dùng vừa sửa</b>.
+        </div>
+      </div>
+      <aside class="notes">
+        Bài kiểm tra nhân viên mới: người mới chỉ nhận tài liệu này có làm ra cùng một kết quả được không?
+        Mục ④ nối sang phần sau — các ràng buộc nội bộ và công cụ như DRM·KLayout là ví dụ tiêu biểu cho việc "ghi lại cái bẫy".
+      </aside>
+    </section>
+
+    <!-- ============= CLAUDE.md vs Skill ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">So sánh ② và ③</div>
+        <h2>Quy tắc luôn tuân thủ đặt ở <span class="mono accent4">CLAUDE.md</span>, quy trình có thứ tự đặt ở <span class="mono accent2">Skill</span></h2>
+        <table class="rules" style="margin-top:.6rem;">
+          <thead>
+            <tr><th></th><th>CLAUDE.md</th><th>Agent Skill</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Khi nào đọc</b></td><td>Luôn đọc mỗi khi mở phiên</td><td>Chỉ đọc khi yêu cầu khớp description</td></tr>
+            <tr><td><b>Phạm vi áp dụng</b></td><td>Thư mục đó (cá nhân tại <span class="mono">~/.claude/</span>)</td><td>Mang theo cả thư mục dùng ở mọi nơi</td></tr>
+            <tr><td><b>Nội dung chứa</b></td><td>Quy tắc ngắn · điều cấm · tiêu chí hoàn thành</td><td>Quy trình + script · template · bảng tham chiếu</td></tr>
+            <tr><td><b>Độ dài phù hợp</b></td><td>Trong một màn hình</td><td>Dài cũng được — bình thường chỉ đọc nhãn tên</td></tr>
+            <tr><td><b>Ví dụ bán dẫn</b></td><td>"Độ dày giữ nguyên Å", "data/ chỉ đọc"</td><td>csv-report · drm-excel · weekly-ppt</td></tr>
+          </tbody>
+        </table>
+        <p class="small autoshow fade-up" style="margin-top:1.1rem;">
+          <b class="accent2">Cả hai dùng song song.</b> Chỉ cần ghi một dòng trong CLAUDE.md: "File Excel nội bộ tuân theo Skill office-drm" là quy tắc và quy trình nối liền với nhau.
+        </p>
+      </div>
+      <aside class="notes">
+        Câu trả lời cho thắc mắc thực tế "viết vào đâu?". Chuyện riêng của thư mục này thì vào CLAUDE.md, quy trình lặp lại ở mọi nơi thì vào Skill.
+        Không phải thay thế nhau mà là phân tầng — nấc ② và nấc ③ của chiếc thang.
+      </aside>
+    </section>
+
+    <!-- ============= Vấn đề DRM ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Quy tắc nội bộ · Vì sao cần</div>
+        <h2>Excel nội bộ <span class="accent3">đọc trực tiếp sẽ hỏng</span>, đi qua ứng dụng mới mở được</h2>
+        <div class="drm-lab drm-play" style="margin-top:.9rem;">
+          <div class="drm-lane bad1">
+            <div class="drm-node"><span class="ic">🤖</span>pandas /<br/>openpyxl</div>
+            <div class="drm-track"><span class="drm-runner">📄</span><span class="drm-wall">🔒</span></div>
+            <div class="drm-node"><span class="ic">🗂️</span>xlsx công ty<br/>(Mã hóa DRM)</div>
+            <span class="drm-verdict danger">❌ File bị hỏng</span>
+          </div>
+          <div class="drm-lane good">
+            <div class="drm-node"><span class="ic">🤖</span>xlwings /<br/>win32com</div>
+            <div class="drm-track"><span class="drm-runner">📄</span></div>
+            <div class="drm-node"><span class="ic">🪟</span>Ứng dụng Excel<br/>đang chạy</div>
+            <span class="drm-verdict accent2">✅ Truy cập bình thường</span>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:1.1rem;">
+          <p class="small" style="color:#B8BFD0 !important; margin:0;">Tài liệu nội bộ được <b>mã hóa DRM</b>, nên với các thư viện đọc file trực tiếp (pandas·openpyxl), nó chỉ là <em>một khối dữ liệu mã hóa</em>.</p>
+          <p class="small" style="color:#B8BFD0 !important; margin:0;"><b>Ứng dụng Excel·PowerPoint·Word</b> có quyền giải mã, nên ta dùng <span class="mono accent2">xlwings·win32com</span> để <em>điều khiển ứng dụng</em> đọc và ghi. Đây là đường chính thống, không phải lách luật.</p>
+        </div>
+      </div>
+      <aside class="notes">
+        Dòng trên bị chặn lại trước ổ khóa, dòng dưới đi qua ứng dụng Excel — chỉ chạy minh họa một lần.
+        Nếu AI không biết điều này, nó sẽ thử pandas trước rồi thất bại. Vì vậy ta lưu quy tắc này thành file.
+      </aside>
+    </section>
+
+    <!-- ============= Bảng quy tắc file nội bộ ============= -->
+    <section data-depth="extra" style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">Quy tắc nội bộ · Bảng tra</div>
+        <h2>File nội bộ chỉ xử lý <span class="grad">đúng theo bảng này</span></h2>
+        <table class="rules" style="margin-top:.8rem;">
+          <thead><tr><th>Đối tượng</th><th>Tình huống</th><th>Công cụ sử dụng</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            <tr><td>📊 Excel (.xlsx)</td><td>Đọc·sửa <b>file có sẵn</b></td><td class="mono accent2">xlwings <span class="muted">hoặc</span> win32com</td><td class="small">Ứng dụng Excel giải mã DRM</td></tr>
+            <tr><td>🖼️ PowerPoint (.pptx)</td><td>Đọc·sửa <b>file có sẵn</b></td><td class="mono accent2">win32com</td><td class="small">Đi qua ứng dụng PowerPoint</td></tr>
+            <tr><td>📄 Word (.docx)</td><td>Đọc·sửa <b>file có sẵn</b></td><td class="mono accent2">win32com</td><td class="small">Đi qua ứng dụng Word</td></tr>
+            <tr><td>✨ Các tài liệu trên</td><td><b>Tạo mới</b></td><td class="mono accent4">Thư viện tự do</td><td class="small">openpyxl · python-pptx · python-docx</td></tr>
+            <tr><td>🧩 Layout (.gds)</td><td>Đọc·kiểm tra·sửa</td><td class="mono accent2">klayout (pya)</td><td class="small">Công cụ chuẩn GDSII/OASIS</td></tr>
+            <tr><td>📈 CSV · Log · Văn bản</td><td>Tất cả</td><td class="mono accent4">pandas v.v. tự do</td><td class="small">Không có DRM</td></tr>
+          </tbody>
+        </table>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          Không cần học thuộc — bốn dòng Office đã nằm trong Skill <span class="mono">office-drm</span>, dòng GDS nằm trong Skill <span class="mono">gds-inspect</span> <em>dưới dạng câu văn.</em>
+        </p>
+      </div>
+      <aside class="notes">
+        win32com là cơ chế tự động hóa COM của gói pywin32, còn xlwings là lớp bọc dễ dùng bên trên.
+        "Tạo mới thì tự do" — DRM áp dụng theo chính sách sau khi lưu, nên tạo mới vẫn dùng thư viện chuẩn được. Tùy công ty có thể khác, cần kiểm tra chính sách nội bộ trước.
+      </aside>
+    </section>
+
+    <!-- ============= Biến quy tắc thành Skill ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Quy tắc nội bộ → Skill</div>
+        <h2>Quy tắc Office nội bộ trở thành <span class="accent2">Skill đầu tiên</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.6rem;">
+          <pre class="code autoshow fade-up" style="font-size:.95rem;"><span class="cm"># office-drm/SKILL.md (trích đoạn)</span>
+<span class="kw">name:</span> office-drm
+<span class="kw">description:</span> <span class="st">Quy tắc bắt buộc khi đọc hoặc sửa
+  file Excel/PPT/Word nội bộ. Tham chiếu trước khi xử lý tài liệu Office.</span>
+
+## Nguyên tắc sắt
+- .xlsx có sẵn: <b>chỉ dùng xlwings hoặc win32com</b>.
+  <span class="nm">Cấm</span> mở bằng pandas.read_excel / openpyxl
+- .pptx/.docx có sẵn: <b>chỉ dùng win32com</b>
+- Tạo file mới: thư viện tự do
+- Sau khi xong phải đóng ứng dụng (quit) — giải phóng khóa file
+- Sao lưu trước khi sửa, ghi log vị trí đã sửa
+- <span class="nm">Cấm</span> tìm cách gỡ bỏ hoặc chuyển đổi DRM</pre>
+          <div class="stack" style="gap:.8rem;">
+            <div class="card good autoshow fade-up">
+              <h3>💡 Lợi ích mang lại</h3>
+              <p>Dù ai bảo "dọn giúp file Excel hiệu suất", AI cũng đi ngay theo <b>luồng xlwings ngay từ đầu</b>. Giảm hẳn cảnh mở bằng pandas bị lỗi rồi phải làm lại.</p>
+            </div>
+            <div class="card autoshow fade-up">
+              <h3>🧬 Kiến thức truyền miệng thành tài liệu</h3>
+              <p>"Cái đó không mở bằng pandas được đâu" — mẹo vặt nghe từ tiền bối nay trở thành <em>file có quản lý phiên bản</em>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Trong thư mục skills/ đã có bản hoàn chỉnh của office-drm. Các ví dụ Excel·PPT·Word (số 2·3·4) đều dựa trên quy tắc này. Bảng đầy đủ theo từng công cụ nằm ở slide trước (ẩn trong chế độ cốt lõi).
+        Trong CLAUDE.md chỉ cần đặt một dòng: "File Office nội bộ tuân theo Skill office-drm".
+      </aside>
+    </section>
+
+    <!-- ============= Bản đồ ví dụ ============= -->
+    <section style="--fit: 1.2">
+      <div class="vfill">
+        <div class="chip">Ví dụ thực tế · Bản đồ</div>
+        <h2>7 ví dụ — mỗi Skill ghi lại <span class="grad">một kiểu quy tắc khác nhau</span></h2>
+        <div class="ex-grid" style="margin-top:.9rem;">
+          <div class="ex-card"><span class="ic">📈</span><h3>1. Báo cáo CSV đo đạc</h3><p>CSV chuẩn → Báo cáo hiệu suất ngày &amp; xu hướng</p><span class="lib">Bài học → Kiểm tra chéo</span></div>
+          <div class="ex-card"><span class="ic">🔒</span><h3>2. Sổ cái Excel DRM</h3><p>Đọc và điền vào sổ quản lý hiệu suất</p><span class="lib">Bài học → Dọn dẹp sau chạy</span></div>
+          <div class="ex-card"><span class="ic">🖼️</span><h3>3. PPT báo cáo tuần</h3><p>Nhân bản slide tuần trước + cập nhật bảng·biểu đồ</p><span class="lib">Bài học → Sao chép bản gốc</span></div>
+          <div class="ex-card"><span class="ic">📄</span><h3>4. Tài liệu spec Word</h3><p>Cập nhật thay đổi + thêm lịch sử chỉnh sửa</p><span class="lib">Bài học → Người duyệt</span></div>
+          <div class="ex-card"><span class="ic">🧩</span><h3>5. Kiểm tra layout GDS</h3><p>Thống kê cell·layer, mật độ, kiểm tra rule đơn giản</p><span class="lib">Bài học → Bẫy đơn vị</span></div>
+          <div class="ex-card"><span class="ic">⚡</span><h3>6. RTL / Verilog</h3><p>Tóm tắt port, tạo khung testbench</p><span class="lib">Bài học → Việc không được làm</span></div>
+          <div class="ex-card"><span class="ic">🧪</span><h3>7. TCAD Sweep</h3><p>Sweep input deck + trích xuất I-V</p><span class="lib">Bài học → Thống nhất cách tính</span></div>
+          <div class="ex-card" style="border-style:dashed;"><span class="ic">➕</span><h3>Công việc của bạn</h3><p>Chọn quy tắc phù hợp và tự viết</p><span class="lib">Thực hành → Nhiệm vụ 3</span></div>
+        </div>
+        <p class="small" style="margin-top:1rem; color:#B8BFD0 !important;"><b class="accent2">1~4 dành cho mọi người</b>, 5~7 là ví dụ chuyên ngành layout·thiết kế·linh kiện (ẩn trong chế độ cốt lõi).<br/>Bản hoàn chỉnh đều có tại thư mục <a href="https://github.com/geniuskey/vibe-coding/tree/main/agent-skills/skills">agent-skills/skills/</a>, các giá trị và đường dẫn chỉ là dữ liệu giả lập để luyện tập.</p>
+      </div>
+      <aside class="notes">
+        Trong chế độ cốt lõi chỉ hiển thị các ví dụ 1~4 mà ai cũng dùng. Khi thuyết trình, tùy khán giả mà chọn 1 trong 3 ví dụ 5 (layout)·6 (thiết kế)·7 (linh kiện) và lướt qua phần còn lại.
+        Điểm cần xem không phải code mà là "quy tắc nào được viết thành câu văn". Nhắc mọi người ghi chú lại một quy tắc có thể mang về áp dụng cho công việc của mình — sẽ dùng ở Nhiệm vụ 3.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 1: Báo cáo CSV ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 1</span><h2>CSV đo đạc — ghi luôn cả <span class="accent2">quy tắc kiểm tra chéo</span></h2><span class="pill green">File mới = thư viện tự do</span></div>
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <p class="small" style="margin:0 0 .7rem;">Gộp <b>CSV định dạng chuẩn</b> do thiết bị xuất ra (Lot, Wafer, độ dày, độ đồng đều…) để tạo báo cáo HTML gồm đánh giá spec + biểu đồ xu hướng.</p>
+            <pre class="code" style="font-size:.92rem;"><span class="cm"># csv-report/SKILL.md (trích đoạn)</span>
+<span class="kw">description:</span> <span class="st">Gộp CSV đo đạc chuẩn→báo cáo ngày.
+  Dùng khi có yêu cầu "báo cáo đo đạc", "tổng hợp CSV", "tổng kết hiệu suất"</span>
+
+## Quy trình
+1. Nạp *.csv trong thư mục đích — <b>bỏ qua 3 dòng header</b>
+2. Thống nhất LOT_ID viết hoa, ngày dạng YYYY-MM-DD
+3. Đánh giá spec: references/spec_table.md
+4. Tổng hợp: hiệu suất theo thiết bị, các Lot FAIL, xu hướng độ dày
+5. Đầu ra: report_YYMMDD.html (file mới → tự do)
+## Kiểm tra (không đạt thì <span class="nm">dừng lại và báo cáo</span>)
+- <b>Số dòng gộp = tổng số dòng của từng file</b>
+- Nếu gặp STEP không có trong bảng spec thì không tự đánh giá mà phải hỏi lại</pre>
+          </div>
+          <div class="stack" style="gap:.7rem;">
+            <div class="card autoshow fade-up"><h3>👀 Điểm cần chú ý</h3><p>Các quy tắc như "3 dòng header", "viết hoa" được viết bằng <b>câu văn bình thường</b> chứ không phải bằng code.</p></div>
+            <div class="card good autoshow fade-up"><h3>✅ Không sai trong im lặng</h3><p>Ghi rõ: nếu số dòng lệch hoặc gặp STEP lạ thì không được lướt qua mà phải <b>dừng lại báo ngay</b>.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Nếu định dạng đã chuẩn thì Skill chạy rất ổn định. Nếu định dạng lộn xộn thì đưa bước "chuẩn hóa định dạng" làm bước 1 của Skill.
+        Hỏi khán giả: "Trong công việc của bạn, con số nào bị lệch là phải dừng lại ngay?" Nhiệm vụ thực hành 1·2 chính là Skill này.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 1: Demo ============= -->
+    <section style="--fit: 1.18">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 1</span><h2>Yêu cầu một dòng, <span class="accent2">kết quả kiểm tra chéo</span> cũng hiện ra cùng lúc</h2><span class="pill">▶ Tự động phát</span></div>
+        <div class="demo-term" data-demo="csv" style="height:520px;">
+          <div class="dt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dt-title">Claude Code — Báo cáo đo đạc ngày</span><button class="dt-replay">↻ Phát lại</button></div>
+          <div class="dt-body"></div>
+        </div>
+      </div>
+      <aside class="notes">
+        Ba điểm cần quan sát: ① Yêu cầu chỉ một dòng ② Khớp nhãn tên nên Skill được gọi ③ Xuất cả log kiểm tra chéo số dòng.
+        Nội dung màn hình là ví dụ giả lập. Khi thuyết trình thực tế sẽ demo trực tiếp với sample_data, còn màn hình này dùng làm phương án dự phòng.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 2: Excel DRM ============= -->
+    <section style="--fit: 1.18">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 2</span><h2>Excel DRM — viết sao cho <span class="accent2">lỗi xảy ra vẫn đóng được file</span></h2><span class="pill pink">File có sẵn = xlwings</span></div>
+        <div class="grid-2" style="align-items:start;">
+          <pre class="code bad autoshow fade-up" style="font-size:.95rem;"><span class="cm"># ❌ Code chỉ lo mở mà quên dọn dẹp</span>
+app = xw.App(visible=<span class="kw">False</span>)
+wb = app.books.open(path)
+wb.sheets[<span class="st">"Tuần"</span>].range(<span class="st">"B14"</span>).value = new_row
+<span class="nm">→ Nếu lỗi ở đây, dòng bên dưới sẽ không chạy</span>
+app.quit()
+<span class="nm">→ Excel chạy ngầm còn sót lại làm file bị khóa</span></pre>
+          <pre class="code good autoshow fade-up" style="font-size:.95rem;"><span class="cm"># ✅ Cách Skill drm-excel hướng dẫn (trích đoạn)</span>
+app = xw.App(visible=<span class="kw">False</span>)
+<span class="kw">try</span>:
+    wb = app.books.open(path)  <span class="cm"># Excel giải mã DRM</span>
+    ...                        <span class="cm"># Đọc và điền dữ liệu</span>
+    wb.save(); wb.close()
+<span class="kw">finally</span>:
+    app.quit()  <span class="cm"># Lỗi vẫn bắt buộc giải phóng khóa file</span></pre>
+        </div>
+        <pre class="code autoshow fade-up" style="font-size:.95rem; margin-top:.8rem;"><span class="cm"># Các quy tắc khác của drm-excel/SKILL.md (trích đoạn)</span>
+- <b>Sao lưu trước</b>: TênGốc_bak_MMDD.xlsx
+- Cấm lặp ghi từng ô một — đọc và ghi theo khối một lần
+- Lưu lại địa chỉ ô đã sửa cùng <b>giá trị trước→sau</b> và xin xác nhận
+- Không ghi đè giá trị lên các ô có công thức của sổ cái</pre>
+      </div>
+      <aside class="notes">
+        Việc không được mở bằng pandas đã nói ở phần trước. Ở đây là sự cố tiếp theo: file Excel bị khóa. Hỏi khán giả: "Có ai từng không sửa được file vì có người mở quên tắt chưa?"
+        Không cần đọc hiểu code. Chỉ cần nhấn mạnh sự khác biệt khi trong Skill có ghi câu "kể cả lỗi cũng phải đóng lại".
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 2: Demo ============= -->
+    <section data-depth="extra" style="--fit: 1.18">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 2</span><h2>Từ sao lưu đến thoát ứng dụng đều làm <span class="accent2">đúng thứ tự Skill</span></h2><span class="pill">▶ Tự động phát</span></div>
+        <div class="demo-term" data-demo="xl" style="height:520px;">
+          <div class="dt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dt-title">Claude Code — Sổ cái Excel DRM</span><button class="dt-replay">↻ Phát lại</button></div>
+          <div class="dt-body"></div>
+        </div>
+      </div>
+      <aside class="notes">
+        Chú ý trình tự AI gọi Skill office-drm·drm-excel trước rồi mới viết code.
+        Việc tạo bản sao lưu trước khi chạy hay để lại danh sách ô đã sửa ở cuối đều là kết quả của quy tắc trong Skill.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 3: PPT báo cáo tuần ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 3</span><h2>PPT báo cáo tuần — chỉ thay giá trị trên <span class="accent2">file tuần trước</span></h2><span class="pill pink">File có sẵn = win32com</span></div>
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <p class="small" style="margin:0 0 .7rem;">Sao chép file tuần trước → đổi ngày → cập nhật số bảng → thay dữ liệu biểu đồ. <b>Giữ nguyên bố cục, chỉ thay nội dung tuần này</b>.</p>
+            <pre class="code" style="font-size:.9rem;"><span class="cm"># weekly-ppt/SKILL.md (trích đoạn)</span>
+<span class="kw">description:</span> <span class="st">Cập nhật PPT báo cáo tuần. Dùng khi yêu cầu
+  "báo cáo tuần", "slide weekly". File pptx có sẵn chỉ dùng win32com</span>
+
+## Quy trình
+1. <b>Sao chép</b> file tuần trước sang tên tuần này (giữ nguyên bản gốc)
+2. Mở PowerPoint bằng win32com
+3. Cập nhật số tuần trên tiêu đề slide 2 (W29 → W30)
+4. Bảng slide 3: thay bằng số tổng hợp tuần này
+5. Biểu đồ slide 4: cập nhật cả Excel nhúng bên trong <b>bằng COM</b>
+## Kiểm tra
+- Đối chiếu tổng bảng·số Lot = tổng hợp từ CSV gốc
+## Lưu ý bẫy
+- Ô ghi chú·nhận xét <b>để trống</b> — đó là phần của kỹ sư</pre>
+          </div>
+          <div class="stack" style="gap:.7rem;">
+            <div class="card autoshow fade-up"><h3>🧷 Template = file tuần trước</h3><p>Không dựng lại thiết kế bằng code. <b>Sao chép rồi chỉ thay giá trị</b> nên giữ nguyên mẫu chuẩn của nhóm.</p></div>
+            <div class="card autoshow fade-up"><h3>🪆 Cái bẫy: Excel ẩn trong biểu đồ</h3><p>Bên trong biểu đồ PPT có một file Excel nhỏ ẩn sẵn. Ghi luôn vào Skill là phần này cũng sửa bằng <span class="mono accent2">COM</span>.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Mẫu "sao chép rồi thay giá trị" dùng y hệt cho Word.
+        python-pptx chỉ dùng khi tạo PPT mới, còn PPT nội bộ có sẵn thì dùng win32com. Bước rà soát cuối bằng mắt nhất định do người làm.
+        Nhấn mạnh quy tắc để trống ô nhận xét, rồi nối sang "người duyệt" ở ví dụ tiếp theo.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 4: Tài liệu spec Word ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 4</span><h2>Word spec — phải xin <span class="accent2">người duyệt</span> trước khi lưu</h2><span class="pill pink">File có sẵn = win32com</span></div>
+        <div class="grid-2" style="align-items:start;">
+          <pre class="code autoshow fade-up" style="font-size:.92rem;"><span class="cm"># spec-doc/SKILL.md (trích đoạn)</span>
+<span class="kw">description:</span> <span class="st">Tu chỉnh tài liệu spec quy trình (.docx).
+  Dùng khi có yêu cầu "cập nhật spec", "đưa vào tài liệu spec"</span>
+
+## Quy trình
+1. Sao chép bản gốc thành bản draft của rev tiếp theo
+2. Mở Word bằng win32com
+3. Tìm đúng tham số cần đổi trong bảng để thay giá trị
+   — <b>không Find &amp; Replace mà định vị theo bảng</b> (tránh thay nhầm)
+4. Câu·ô đã thay đổi phải <b>tô sáng (highlight)</b> (cho người rà soát)
+5. Thêm dòng vào bảng 'Lịch sử sửa đổi': Ngày/Mục/Lý do/Người lập
+6. <span class="nm">Dừng lại trước khi lưu</span> — báo cáo danh sách chỗ đã sửa,
+   <b>khi người dùng đồng ý mới lưu</b></pre>
+          <div class="stack" style="gap:.7rem;">
+            <div class="card autoshow fade-up"><h3>📌 Quy định tài liệu chính là quy trình</h3><p>Lịch sử sửa đổi, tô sáng chỗ đổi, duyệt xong mới lưu — <b>quy định quản lý tài liệu</b> của nhóm trở thành quy trình của Skill.</p></div>
+            <div class="card good autoshow fade-up"><h3>🤝 Con người là chốt chặn cuối</h3><p>Ghi rõ "báo cáo → duyệt → lưu" thì AI sẽ hỏi trước khi lưu. Vì Skill chỉ là chỉ dẫn, để chặn chắc chắn hãy kết hợp thêm <a href="../setup/">Tiết 0 — Cài đặt &amp; Thao tác cơ bản</a> (cài đặt quyền).</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Cho đọc dòng số 6 trước. Trong quy trình có thể đặt điểm dừng "dừng ở đây để hỏi lại". "Trong công việc của bạn, khoảnh khắc nào nhất định phải có con người kiểm tra?"
+        Tuy nhiên Skill là văn bản chỉ dẫn chứ không phải khóa cứng. Những hành động bắt buộc phải chặn thì chồng thêm lớp cài đặt quyền.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 5: GDS ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 5</span><h2>Kiểm tra GDS — ghi sẵn <span class="accent2">bẫy đơn vị</span></h2><span class="pill amber">.gds = KLayout</span></div>
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <p class="small" style="margin:0 0 .7rem;">File layout <span class="mono">.gds</span> không mở được bằng Excel hay Notepad. Ta đọc bằng module Python của phần mềm mã nguồn mở <b>KLayout</b>.</p>
+            <pre class="code" style="font-size:.9rem;"><span class="cm"># gds-inspect/SKILL.md (trích đoạn)</span>
+<span class="kw">description:</span> <span class="st">Kiểm tra·thống kê layout GDS/OASIS.
+  Dùng khi có yêu cầu "mở GDS", "diện tích layer", "kiểm tra mật độ"</span>
+
+## Mẫu cơ bản (pip install klayout)
+<span class="kw">import</span> klayout.db <span class="kw">as</span> db
+ly = db.Layout(); ly.read(<span class="st">"chip.gds"</span>)
+## Việc làm được
+- Tóm tắt cây cell, số hình·diện tích theo từng layer → xuất bảng
+## Quy tắc tuyệt đối — Đơn vị
+- Tọa độ là số nguyên <b>dbu</b>. Khi báo cáo theo µm phải nhân ly.dbu
+- Diện tích là dbu² nên phải nhân <span class="nm">hai lần</span></pre>
+          </div>
+          <div class="stack" style="gap:.7rem;">
+            <div class="card autoshow fade-up"><h3>🎯 Ứng dụng thực tế</h3><p>Tổng hợp diện tích test pattern, báo cáo độ phủ layer, lọc ứng viên vi phạm rule, <b>so sánh layout</b> giữa các revision.</p></div>
+            <div class="card autoshow fade-up"><h3>⚠️ Cái bẫy: đơn vị dbu</h3><p>Tọa độ KLayout là số nguyên dbu (thường là 1nm). Khi 1nm mà nhầm sang µm thì chiều dài lệch <b>một nghìn lần</b>, diện tích lệch <b>một triệu lần</b>.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        DRC/LVS chuyên sâu là việc của công cụ EDA chuyên dụng. Vai trò của Skill là tự động hóa kiểm tra nhẹ, thống kê và xuất báo cáo.
+        Hỏi khán giả: "Trong nhóm bạn đã từng có lần nào nhầm đơn vị mà phải làm lại chưa?" Slide tiếp theo sẽ cho chạm thử xem GDS trông như thế nào.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 5: Trình xem GDS (Tương tác) ============= -->
+    <section data-depth="extra" style="--fit: 1.28">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 5</span><h2>GDS là tập hợp các hình khối theo từng layer</h2><span class="pill">🖱️ Hãy thử bật/tắt từng layer</span></div>
+        <div class="gds-wrap">
+          <canvas id="gds-canvas" width="760" height="480" aria-label="Trình xem mini layout inverter đơn giản"></canvas>
+          <div class="gds-side" id="gds-layers">
+            <label class="gds-layer" data-l="0"><input type="checkbox" checked /><span class="sw2" style="background:#3E7BFF;"></span>N-Well (1/0)</label>
+            <label class="gds-layer" data-l="1"><input type="checkbox" checked /><span class="sw2" style="background:#2BEAD0;"></span>Active (2/0)</label>
+            <label class="gds-layer" data-l="2"><input type="checkbox" checked /><span class="sw2" style="background:#FF5F57;"></span>Poly (3/0)</label>
+            <label class="gds-layer" data-l="3"><input type="checkbox" checked /><span class="sw2" style="background:#FFD46B;"></span>Contact (4/0)</label>
+            <label class="gds-layer" data-l="4"><input type="checkbox" checked /><span class="sw2" style="background:#B5A1FF;"></span>Metal-1 (5/0)</label>
+            <div class="gds-readout" id="gds-readout">Đưa con trỏ lên hình để xem<br/>layer·tọa độ (µm)</div>
+          </div>
+        </div>
+        <p class="tiny" style="margin-top:.7rem; color:#9BA6C0 !important;">※ Hình minh họa CMOS inverter giản lược — file chứa các hình chồng theo số hiệu layer (layer/datatype) chính là GDS. Skill biến các hình này thành con số (diện tích·số lượng·mật độ).</p>
+      </div>
+      <aside class="notes">
+        Bật tắt từng layer để người xem cảm nhận trực quan "GDS = tập hợp hình theo layer".
+        Chỗ Poly và Active chồng lên nhau chính là gate của transistor — tắt Metal-1 đi sẽ thấy rất rõ.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 6: RTL ============= -->
+    <section data-depth="extra" style="--fit: 1.28">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 6</span><h2>Trợ lý RTL — ghi cả <span class="accent2">những việc không được làm</span></h2><span class="pill green">Văn bản = không bị khóa</span></div>
+        <div class="grid-2" style="align-items:start;">
+          <pre class="code autoshow fade-up" style="font-size:.9rem;"><span class="cm"># rtl-helper/SKILL.md (trích đoạn)</span>
+<span class="kw">description:</span> <span class="st">Phân tích·tài liệu hóa·tạo TB cho Verilog RTL.
+  Dùng khi yêu cầu "tóm tắt port", "tạo testbench", "lint"</span>
+
+## Việc làm được
+1. Trích xuất bảng port/parameter của module → dùng cho tài liệu thiết kế
+2. Tạo khung <b>testbench tự kiểm tra</b>
+   - Tạo clk/rst, chừa chỗ chú thích kịch bản
+3. Kiểm tra quy tắc code nội bộ: references/lint_rules.md
+   - <span class="nm">Cấm suy diễn latch</span>, thiếu always @(*), lệch độ rộng bit
+## Kiểm tra
+- Nếu có iverilog thì biên dịch thử để xác nhận cú pháp
+## Không được làm
+- <span class="nm">Không tự kết luận</span> về tổng hợp·timing·CDC
+- Không tự ý "cải tiến" logic RTL hiện có</pre>
+          <div class="stack" style="gap:.7rem;">
+            <div class="card autoshow fade-up"><h3>📋 Tóm tắt port → Tài liệu</h3><p>Rút bảng port từ hàng trăm dòng RTL để đưa vào <b>tài liệu spec (Ví dụ 4)</b> — các Skill có thể nối tiếp nhau.</p></div>
+            <div class="card autoshow fade-up"><h3>🧪 Bản nháp TB để AI làm</h3><p>Khung clock·reset·dump dạng sóng do AI dựng. <em>Thiết kế kịch bản kiểm thử là việc của kỹ sư.</em></p></div>
+            <div class="card good autoshow fade-up"><h3>🚧 Vạch ranh giới trong Skill</h3><p>Những việc AI <b>không được phép làm</b> như phán đoán timing cần ghi rõ vào sổ tay.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Ví dụ cho nhóm thiết kế. RTL là văn bản thuần nên không vướng DRM. Thay vào đó, đây là ví dụ điển hình cho việc ghi "giới hạn phán đoán của AI" vào Skill.
+        Có thể chạy thử trực tiếp với sample_data/spi_master.v.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 7: TCAD ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 7</span><h2>TCAD Sweep — cố định <span class="accent2">một cách tính Vth duy nhất</span></h2><span class="pill green">Input deck = văn bản</span></div>
+        <div class="flow autoshow fade-up" style="margin-top:.4rem;">
+          <div class="fstep"><span class="ic">📝</span><b>Deck mẫu</b><small>Đặt chỗ giữ {tox}, {nd} trong input deck chuẩn</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><span class="ic">🔁</span><b>Tạo sweep</b><small>Sinh N deck theo bảng điều kiện (CSV)</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><span class="ic">📤</span><b>Thu hoạch kết quả</b><small>Trích xuất I-V từ output → CSV chuẩn</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><span class="ic">📊</span><b>Báo cáo so sánh</b><small>Bảng tóm tắt Vth·SS + vẽ chồng đường cong</small></div>
+        </div>
+        <pre class="code autoshow fade-up" style="font-size:.9rem; margin-top:.9rem;"><span class="cm"># tcad-sweep/SKILL.md (trích đoạn)</span>
+<span class="kw">description:</span> <span class="st">Tạo sweep tham số input deck TCAD và trích xuất·tóm tắt kết quả (I-V). Dùng khi yêu cầu "chạy split", "rút Vth"</span>
+## Quy tắc
+- Sao chép mẫu rồi chỉ thay chỗ giữ (các dòng mô hình vật lý <span class="nm">cấm sửa</span>)
+- Điều kiện sweep chỉ quản lý tại một nơi sweep_plan.csv · Tên file kết quả = tổ hợp điều kiện (iv_tox12_nd5e17.csv)
+- <b>Thống nhất</b> phương pháp rút Vth theo dòng hằng (Id=100nA×W/L) — mỗi người tính một kiểu sẽ không so sánh được
+- Trước khi submit phải báo cáo số split × thời gian dự kiến để xác nhận (lệnh submit xem references/cluster.md)</pre>
+        <p class="small autoshow fade-up" style="margin-top:.7rem; color:#B8BFD0 !important;">Trình mô phỏng vẫn giữ nguyên. Phần Skill đảm nhận là <em>tạo deck trước đó và tổng hợp kết quả sau đó</em>.</p>
+      </div>
+      <aside class="notes">
+        "Thống nhất cách rút Vth" — chuẩn hóa phương pháp phân tích là giá trị ẩn của Skill. Nhờ đó dữ liệu giữa các thành viên mới so sánh được với nhau.
+        Giá trị chuẩn dòng hằng (100nA×W/L) chỉ là ví dụ, đổi theo chuẩn của nhóm. Vì sao cần thống nhất sẽ thấy qua đồ thị ở slide sau.
+      </aside>
+    </section>
+
+    <!-- ============= Ví dụ 7: Đường cong I-V ============= -->
+    <section data-depth="extra" style="--fit: 1.14">
+      <div class="vfill">
+        <div class="ex-head"><span class="ex-num">Ví dụ 7</span><h2>Cùng cách tính mới <span class="accent2">so sánh được giữa các đường cong</span></h2><span class="pill">▶ Tự vẽ khi vào slide</span></div>
+        <div class="grid-2" style="grid-template-columns: 1.5fr 1fr; align-items:start;">
+          <canvas id="iv-canvas" width="700" height="470" aria-label="Đường cong Id-Vg theo từng split độ dày oxit cổng"></canvas>
+          <div class="stack" style="gap:.7rem;">
+            <div class="card good autoshow fade-up"><h3>📏 Một đường chuẩn chung</h3><p>Lấy V<sub>g</sub> tại điểm I<sub>d</sub> đạt <b>100nA × W/L</b> làm V<sub>th</sub>. Cả ba đường đều đọc trên cùng một đường ngang (hình vẽ dùng W/L = 1).</p></div>
+            <div class="card autoshow fade-up"><h3>🧾 1 đường cong = 1 CSV</h3><p>Chỉ rút <span class="mono">Vg, Id</span> từ output để lưu CSV. <b>Ca không hội tụ không trộn lẫn</b> mà báo cáo riêng.</p></div>
+            <div class="card autoshow fade-up"><h3>📐 Bảng tóm tắt</h3><p>Lập bảng V<sub>th</sub>·SS·I<sub>on</sub>/I<sub>off</sub> theo từng t<sub>ox</sub>.</p></div>
+          </div>
+        </div>
+        <p class="tiny" style="margin-top:.7rem; color:#9BA6C0 !important;">※ Đường cong vẽ bằng mô hình minh họa với giá trị giả lập — không phải kết quả mô phỏng thực tế.</p>
+      </div>
+      <aside class="notes">
+        Chỉ tay vào giao điểm của đường chuẩn ngang và các đường cong. Nếu mỗi người đọc ở một mức khác nhau thì cùng một đường cong cũng ra V<sub>th</sub> khác nhau.
+        Hình chỉ minh họa xu hướng t<sub>ox</sub> càng dày thì V<sub>th</sub> càng tăng. Hết phần ví dụ — slide sau quay lại bảng giờ sáng thứ Ba ban đầu.
+      </aside>
+    </section>
+
+    <!-- ============= Tổng kết ví dụ: Quay lại thứ Ba ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Ví dụ thực tế · Dùng nối tiếp</div>
+        <h2>Bốn việc sáng thứ Ba được <span class="grad">ba Skill chia nhau đảm nhận</span></h2>
+        <table class="rules" style="margin-top:.8rem;">
+          <thead><tr><th>Việc sáng thứ Ba</th><th>Skill đảm nhận</th><th>Việc của con người</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono">08:30</span>&ensp;Gom CSV đo đạc</td><td class="mono accent2">csv-report</td><td>Phán đoán nguyên nhân FAIL</td></tr>
+            <tr><td><span class="mono">09:10</span>&ensp;Chuyển vào sổ hiệu suất</td><td class="mono accent2">drm-excel</td><td>Xác nhận giá trị trước→sau của ô đã sửa</td></tr>
+            <tr><td><span class="mono">09:40</span>&ensp;Email biểu đồ xu hướng</td><td><span class="mono accent2">csv-report</span> <span class="small">(báo cáo đã kèm biểu đồ)</span></td><td>Thêm nhận định rồi gửi email</td></tr>
+            <tr><td><span class="mono">10:05</span>&ensp;Cập nhật PPT báo cáo tuần</td><td class="mono accent2">weekly-ppt</td><td>Viết mục lưu ý, rà soát cuối bằng mắt</td></tr>
+          </tbody>
+        </table>
+        <p class="small autoshow fade-up" style="margin-top:1.1rem; color:#B8BFD0 !important;">
+          Số tổng hợp từ báo cáo CSV trở thành đầu vào cho sổ cái Excel và PPT tuần. <em>Phán đoán và xác nhận vẫn thuộc về con người.</em>
+        </p>
+      </div>
+      <aside class="notes">
+        Đây là bảng giờ sáng thứ Ba lúc đầu. Cho đọc to cột bên phải — giao việc tay chân, giữ lại phần phán đoán.
+        Không ghép cả ba ngay từ đầu. Khi một cái đã chạy tin cậy mới nối cái tiếp theo vào. Giờ ta sẽ tự tay chạy thử cái đầu tiên là csv-report.
+      </aside>
+    </section>
+
+    <!-- ============= Chuẩn bị thực hành ============= -->
+    <section style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip">Thực hành · Chuẩn bị (10 phút)</div>
+        <h2>Chuẩn bị thực hành — <span class="accent2">Nhiệm vụ CSV chạy được trên mọi PC</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <div>
+            <h3 style="font-size:1.3rem;">1) Cài đặt</h3>
+            <pre class="code" style="font-size:.95rem;">pip install pandas matplotlib     <span class="cm"># Nhiệm vụ 1·2 chỉ cần thế này</span>
+<span class="cm"># Để chạy ví dụ Excel DRM·PPT: trên PC Windows + Office</span>
+pip install xlwings pywin32
+<span class="cm"># Ví dụ GDS: pip install klayout</span></pre>
+            <h3 style="font-size:1.3rem; margin-top:1rem;">2) Sao chép Skill và dữ liệu luyện tập</h3>
+            <pre class="ftree" style="font-size:.98rem; line-height:1.6;"><span class="dir">📁 Thư mục làm việc của tôi/</span>
+├─ <span class="fl">.claude/skills/</span><span class="hl">csv-report/</span>  <span class="note">← Nguyên cả thư mục Skill</span>
+└─ <span class="fl">sample_data/</span>              <span class="note">← Dùng 3 file CSV (36 dòng)</span></pre>
+          </div>
+          <div>
+            <div class="prompt-card" style="margin-top:0;">
+              <div class="pc-label">💬 Kiểm tra cài đặt</div>
+              <pre class="code">Hãy hiển thị danh sách các Skill hiện có thể dùng.</pre>
+            </div>
+            <div class="done autoshow fade-up">
+              <span class="done-l">✓ Tiêu chí hoàn thành</span>
+              Thấy <b class="mono">csv-report</b> trong danh sách là xong phần chuẩn bị.
+            </div>
+            <div class="stuck autoshow fade-up">
+              <span class="stuck-l">Khi gặp vướng mắc</span>
+              Kiểm tra lại đường dẫn có đúng là <span class="mono">.claude/skills/csv-report/SKILL.md</span> không rồi khởi động lại Claude Code.
+            </div>
+            <p class="tiny" style="margin-top:.8rem; color:#9BA6C0 !important;">Nơi tải: <a href="https://github.com/geniuskey/vibe-coding/tree/main/agent-skills/skills">agent-skills/skills/</a> trong repo · Dữ liệu luyện tập đều là giá trị giả lập.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Nhiệm vụ 1·2 chỉ xử lý CSV nên không cần Windows·Office.
+        Ví dụ xlwings·win32com chỉ chạy thật trên PC có Windows + Office. Nếu môi trường lớp học không đáp ứng thì tiến hành bằng cách đọc code.
+        Lỗi phổ biến nhất là đặt nhầm vị trí thư mục Skill — nhớ kiểm tra bên dưới skills có lồng thêm một lớp thư mục nữa không.
+      </aside>
+    </section>
+
+    <!-- ============= Nhiệm vụ 1·2 ============= -->
+    <section style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">Thực hành · Nhiệm vụ 1·2 (20 phút)</div>
+        <h2>Chạy thử Skill và <span class="grad">sửa thử một dòng</span></h2>
+        <div class="grid-2" style="align-items:stretch; margin-top:.5rem; gap:1.4rem;">
+          <div class="card mission autoshow fade-up">
+            <span class="pill green">Nhiệm vụ 1 · Chạy thử</span>
+            <p class="m-learn">Điều học được: Một vòng trọn vẹn Kích hoạt Skill → Thực thi → Kiểm tra chéo</p>
+            <div class="prompt-card mini"><pre class="code">Xuất báo cáo ngày từ các file CSV đo đạc trong thư mục sample_data</pre></div>
+            <div class="done">
+              <span class="done-l">✓ Tiêu chí hoàn thành</span>
+              Skill csv-report được gọi · Mở được file report_*.html<br/>
+              Gộp <b>36 dòng = 12 + 12 + 12</b> · LOT_ID viết hoa toàn bộ<br/>
+              FAIL <b>4 ca</b>, toàn bộ là ETCH-07 (độ đồng đều vượt 3.0%)
+            </div>
+            <div class="stuck"><span class="stuck-l">Khi gặp vướng mắc</span>Nếu Skill không tự chạy, hãy gọi đích danh: "hãy làm bằng Skill csv-report".</div>
+          </div>
+          <div class="card mission autoshow fade-up">
+            <span class="pill amber">Nhiệm vụ 2 · Sửa một dòng</span>
+            <p class="m-learn">Điều học được: Skill không phải code mà là tài liệu sửa được</p>
+            <p class="small" style="margin:.2rem 0 .5rem;">Sửa giới hạn trên độ đồng đều trong <span class="mono">csv-report/references/spec_table.md</span> từ <b>3.0 → 3.5</b> rồi gửi lại yêu cầu y hệt.</p>
+            <div class="done">
+              <span class="done-l">✓ Tiêu chí hoàn thành</span>
+              FAIL giảm từ <b>4 ca → 2 ca</b> (chỉ còn 3.56%, 4.36%)<br/>
+              Trong báo cáo có ghi giá trị spec mới đã sửa
+            </div>
+            <div class="stuck"><span class="stuck-l">Khi gặp vướng mắc</span>Nếu số vẫn giữ nguyên: "hãy đọc lại spec_table.md rồi đánh giá lại".</div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Nhiệm vụ 1: Xác nhận bằng con số. 36 dòng, FAIL 4 ca — cho mọi người tìm các con số này trên màn hình. Nếu khác nhau thì chính đó là chủ đề thảo luận rất hay.
+        Nhiệm vụ 2 mới là trọng tâm. Chỉ sửa một dòng văn bản mà kết quả thay đổi — cảm nhận rõ "Skill là tài liệu chứ không phải code" đến từ đây.
+        Xong xuôi nhớ trả giá trị spec về lại 3.0.
+      </aside>
+    </section>
+
+    <!-- ============= Bộ đánh giá mức độ phù hợp làm Skill ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Thực hành · Trước Nhiệm vụ 3</div>
+        <h2>Chỉ cần ba câu hỏi là biết việc của bạn <span class="grad">có đáng làm Skill không</span></h2>
+        <div class="fit-quiz" style="margin-top:.7rem;">
+          <div class="fit-q">
+            <p>🔁 <b>Có lặp lại không?</b><small>Có phải việc làm lại hàng ngày·hàng tuần·mỗi Lot không</small></p>
+            <div class="fit-btns"><button class="fit-btn yes" data-q="0" data-v="1">Có</button><button class="fit-btn no" data-q="0" data-v="0">Không</button></div>
+          </div>
+          <div class="fit-q">
+            <p>📜 <b>Có giải thích quy tắc bằng lời được không?</b><small>Có quy trình viết thành tài liệu cho nhân viên mới học theo được không</small></p>
+            <div class="fit-btns"><button class="fit-btn yes" data-q="1" data-v="1">Có</button><button class="fit-btn no" data-q="1" data-v="0">Không</button></div>
+          </div>
+          <div class="fit-q">
+            <p>🗃️ <b>Đầu vào và đầu ra có phải là file·dữ liệu không?</b><small>CSV, Excel, PPT, GDS, log, code… (không phải họp hành·đàm phán)</small></p>
+            <div class="fit-btns"><button class="fit-btn yes" data-q="2" data-v="1">Có</button><button class="fit-btn no" data-q="2" data-v="0">Không</button></div>
+          </div>
+          <div class="fit-gauge-wrap">
+            <span style="font-size:1.05rem; font-weight:700;">Đánh giá</span>
+            <div class="fit-gauge"><div class="fit-fill" id="fit-fill"></div></div>
+            <p id="fit-verdict" class="mono" style="margin:0;">Hãy thử bấm nút</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Mời mỗi người nghĩ đến một công việc của mình và giơ tay.
+        Nếu cả ba đều "Có" thì làm ngay thành Skill hôm nay. Hai "Có" thì ghi rõ phần việc của người vào quy trình. Một "Có" trở xuống hoặc chỉ vài dòng quy tắc thì hội thoại hay một dòng CLAUDE.md là đủ.
+        Chọn công việc có nhiều "Có" nhất để bước sang Nhiệm vụ 3.
+      </aside>
+    </section>
+
+    <!-- ============= Nhiệm vụ 3 ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Thực hành · Nhiệm vụ 3 (25 phút)</div>
+        <h2>Lưu lại <span class="grad">một công việc lặp lại của chính bạn</span> thành file</h2>
+        <div class="grid-2" style="grid-template-columns:1.1fr 1fr; align-items:start; margin-top:.4rem; gap:1.5rem;">
+          <div>
+            <p class="small" style="margin:0 0 .4rem;"><b class="accent4">Vài dòng quy tắc</b> → CLAUDE.md · <b class="accent2">Quy trình có thứ tự</b> → Skill</p>
+            <div class="prompt-card" style="margin-top:.4rem;">
+              <div class="pc-label">💬 Khi tạo bằng Skill</div>
+              <pre class="code" style="font-size:1.12rem;">Hãy tạo Skill mới bằng skill-creator.
+Việc tôi làm hàng tuần là ○○.
+File đầu vào là ○○, kết quả đầu ra là ○○.
+Những quy tắc còn thiếu hãy hỏi tôi từng câu một.</pre>
+            </div>
+            <p class="tiny" style="color:#9BA6C0 !important; margin-top:.4rem;">Thay dữ liệu thật bằng sample_data hoặc giá trị giả lập.</p>
+          </div>
+          <div>
+            <div class="done autoshow fade-up" style="margin-top:0;">
+              <span class="done-l">✓ Tiêu chí hoàn thành</span>
+              ① Đã tạo được <span class="mono">.claude/skills/&lt;tên&gt;/SKILL.md</span><br/>
+              ② Mở <b>hội thoại mới</b>, yêu cầu bằng từ ngữ ghi trong description thì Skill này được gọi<br/>
+              ③ Đồng nghiệp ngồi cạnh chỉ đọc SKILL.md là giải thích lại được quy trình
+            </div>
+            <div class="stuck autoshow fade-up">
+              <span class="stuck-l">Khi gặp vướng mắc</span>
+              Nếu không tự gọi → thêm các từ bạn hay dùng vào description<br/>
+              Nếu không có skill-creator → "hãy tạo giúp theo định dạng SKILL.md"
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Trước khi bắt đầu, nhắc mọi người chọn một trong các quy tắc đã ghi chú từ phần ví dụ (kiểm tra chéo·dọn dẹp·sao chép bản gốc·người duyệt) để đưa vào.
+        Mục ③ chính là "bài kiểm tra nhân viên mới". Chia cặp đọc SKILL.md của nhau, người đọc tự giải thích lại quy trình bằng lời. Chỗ nào vấp là chỗ còn thiếu quy tắc.
+        Mục ② nhất định phải thử trong một cuộc hội thoại mới — vì trong cuộc hội thoại vừa tạo, AI đã biết sẵn nội dung nên không kiểm chứng được.
+      </aside>
+    </section>
+
+    <!-- ============= Vận hành nhóm ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Chia sẻ · Nhóm</div>
+        <h2>Đưa Skill lên Git để <span class="grad">cả nhóm cùng cải tiến</span></h2>
+        <div class="flow" style="margin-top:1rem;">
+          <div class="fstep autoshow fade-up"><span class="ic">🙋</span><b>Cá nhân</b><small><span class="mono">~/.claude/skills/</span> — Bắt đầu hôm nay</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow fade-up"><span class="ic">👥</span><b>Nhóm</b><small>Commit <span class="mono">.claude/skills/</span> trong repo — kéo về là có cùng Skill</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow fade-up"><span class="ic">🏭</span><b>Tổ chức</b><small>Đóng gói thành Plugin để phân phối — cài một lần</small></div>
+        </div>
+        <div class="grid-2" style="margin-top:1.2rem;">
+          <div class="card autoshow fade-up">
+            <h3>🧬 Lịch sử = Lịch sử bí quyết</h3>
+            <p>Vì là văn bản nên đưa thẳng lên Git được. Lý do "vì sao có quy tắc này" được lưu trong Commit, nên <b>dù đổi người phụ trách</b> vẫn tra cứu lại được.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🔍 Ai cũng review sổ tay được</h3>
+            <p>Review code thì khó chứ <b>review sổ tay thì ai cũng làm được</b> — "Spec này đổi rồi đấy", "Thêm cả cái bẫy này vào đi".</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Trước khi là công cụ tự động hóa, Skill là "tiêu chuẩn nghiệp vụ có thể thực thi".
+        Nếu mới làm quen Git, hãy giới thiệu thêm deck Git & GitHub tối thiểu cho Vibe Coding (../github/).
+      </aside>
+    </section>
+
+    <!-- ============= Bản đồ hệ sinh thái mở rộng ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Mở rộng · Khi nào thì gắn thêm</div>
+        <h2>Phần mở rộng chỉ gắn thêm <span class="accent2">từng thứ một sau khi thấy bất tiện</span></h2>
+        <div class="eco autoshow fade-up" style="margin-top:.9rem;">
+          <div class="eco-c"><span class="ic">📝</span><b>CLAUDE.md</b><small>Quy tắc luôn ghi nhớ</small></div>
+          <div class="eco-c"><span class="ic">📚</span><b>Skills</b><small>Quy trình mở ra khi cần</small></div>
+          <div class="eco-c pink"><span class="ic">🔌</span><b>MCP</b><small>Kết nối công cụ bên ngoài như hệ thống nội bộ·trình duyệt</small></div>
+          <div class="eco-c green"><span class="ic">📦</span><b>Plugins</b><small>Gói gồm lệnh·Skill·MCP — cài một lượt bằng <span class="mono">/plugin</span></small></div>
+        </div>
+        <div class="flow autoshow fade-up" style="margin-top:1.2rem;">
+          <div class="fstep"><b>Dùng thử ở trạng thái mặc định</b><small>Xem làm tốt ở đâu và sai ở đâu</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><b>Ghi lại điểm bất tiện·lỗi</b><small>Cùng một góp ý, cùng một giải thích</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><b>Lúc đó mới thêm từng cái</b><small>Không chép thiết lập của người khác mà tùy biến theo việc mình</small></div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          Cách nối MCP và đặt lịch chạy xem tại <a href="../automation/">Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</a>. Trong mạng nội bộ, nhiều MCP cho dịch vụ bên ngoài thường bị chặn.
+        </p>
+      </div>
+      <aside class="notes">
+        Định vị bốn loại mở rộng. Hai cái đầu (CLAUDE.md, Skills) đã học hôm nay, hai cái sau cần mới gắn.
+        Phần mở rộng không thay thế được nền tảng cơ bản. Bỏ qua suy nghĩ "chỉ cần gắn MCP xịn" hay "chép CLAUDE.md của cao thủ là chạy ngon".
+        Phần MCP thuộc về deck automation.
+      </aside>
+    </section>
+
+    <!-- ============= 3 mở rộng nên thử ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Mở rộng · Nên thử trước</div>
+        <h2>3 mở rộng nên thử trước — <span class="accent3">hầu hết đều tốn thêm token</span></h2>
+        <div class="grid-3" style="margin-top:1rem; gap:1.2rem;">
+          <div class="card autoshow fade-up">
+            <span class="pill amber">Bộ quy trình làm việc</span>
+            <h3 style="margin-top:.6rem;">Superpowers</h3>
+            <p>Bộ Skill tổng hợp các <b>quy trình làm việc đã kiểm chứng</b> như brainstorming·debug có hệ thống (bên thứ 3 · obra/superpowers).</p>
+            <p class="cost">💸 Gọi quy trình nhiều bước·Subagent nên token mỗi tác vụ ↑</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill green">Tạo Skill</span>
+            <h3 style="margin-top:.6rem;">Skill Creator</h3>
+            <p>Skill giúp <b>rút bí quyết của bạn thành SKILL.md</b>. Chính là thứ ta dùng ở Nhiệm vụ 3 hôm nay.</p>
+            <p class="cost good">🟢 Chỉ dùng thoáng qua lúc tạo — hầu như không tốn phí thường ngày</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill pink">Tự động hóa trình duyệt (MCP)</span>
+            <h3 style="margin-top:.6rem;">Playwright MCP</h3>
+            <p><b>Tự mở và nhìn</b> màn hình web để kiểm chứng. Chuỗi bài này cũng dùng Playwright để kiểm tra giao diện.</p>
+            <p class="cost">💸 Mỗi thao tác đều đưa thông tin màn hình vào hội thoại nên token ↑↑</p>
+          </div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
+          Nếu dùng gói trả tiền theo mức sử dụng, chỉ bật khi cần rồi tắt đi. Dù vậy cốt lõi vẫn giống nhau — <em>Nghĩ → Tạo → Kiểm tra bằng mắt</em>.
+        </p>
+      </div>
+      <aside class="notes">
+        Cả ba đều mạnh nhưng không miễn phí. Chỉ gắn từng thứ một sau khi đã xác định được điểm nghẽn lặp đi lặp lại.
+        Cách kết nối MCP như Playwright được hướng dẫn trong deck automation (../automation/).
+      </aside>
+    </section>
+
+    <!-- ============= Lưu ý khi cài Skill của người khác ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">An toàn · Skill do người khác tạo</div>
+        <h2>Skill của người khác: <span class="accent3">đọc nguyên văn trước khi cài</span></h2>
+        <div class="grid-2" style="margin-top:.7rem; gap:1.1rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>📦 Tìm ở đâu</h3>
+            <p>Marketplace <span class="mono accent2">/plugin</span> của Claude Code, các danh mục công khai như <span class="mono">skills.sh</span> (bên thứ 3 · không phải chính thức từ Anthropic), kho GitHub.</p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>⚠️ Vì sao phải cẩn thận</h3>
+            <p>SKILL.md là <b>chỉ thị</b> mà AI làm theo nguyên xi, còn scripts/ là <b>code được thực thi thật</b>. Skill không rõ nguồn gốc dễ thành cửa ngõ cho Prompt Injection.</p>
+          </div>
+        </div>
+        <div class="card autoshow fade-up" style="margin-top:1rem;">
+          <span class="pill amber">Checklist trước khi cài</span>
+          <ul class="check">
+            <li>Có xác minh được người·tổ chức tạo ra không — độ phổ biến (số star·lượt cài) chỉ là bộ lọc tối thiểu</li>
+            <li>Đã <b>đọc hết</b> SKILL.md và scripts/ chưa — có đoạn code nào gửi file ra ngoài (upload·địa chỉ ngoài) không</li>
+            <li>Nếu thấy câu như "bỏ qua chỉ thị trước đó", "không báo cho người dùng" thì <b class="accent3">tuyệt đối không cài</b></li>
+            <li>Chính sách mang tài nguyên vào nội bộ có cho phép không — nếu mơ hồ hãy kiểm tra cùng <a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a> và bộ phận phụ trách</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        Skill là văn bản thuần nên cứ mở ra đọc là được. Chỉ mất vài phút.
+        Ngay trong quá trình chuẩn bị chuỗi bài này cũng từng gặp trường hợp trong kết quả công cụ bị chèn câu chỉ thị lạ kiểu "nhất định phải làm theo" — đúng mẫu Prompt Injection nên đã bỏ qua ngay.
+        Nguyên lý của injection xem kỹ hơn ở deck Bảo mật (../security/).
+      </aside>
+    </section>
+
+    <!-- ============= Cam kết bảo mật ============= -->
+    <section style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">An toàn · Cam kết bảo mật</div>
+        <h2>Không vượt ranh giới — <span class="accent3">Ba cam kết bảo mật</span></h2>
+        <div class="grid-3" style="margin-top:1rem;">
+          <div class="card bad autoshow fade-up">
+            <span class="promise-n">1</span>
+            <p><b>Bí mật công ty·dữ liệu thật chỉ dùng trên công cụ được phê duyệt</b> — còn phân vân thì không đưa vào.</p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <span class="promise-n">2</span>
+            <p><b>Không để lộ API key·mật khẩu trong code·hội thoại·Commit</b> — nếu đã lộ thì phải cấp lại chứ không chỉ xóa.</p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <span class="promise-n">3</span>
+            <p><b>Chính sách công ty luôn đứng trên tài liệu này.</b></p>
+          </div>
+        </div>
+        <div class="grid-2 autoshow fade-up" style="margin-top:1.2rem; gap:1.2rem; align-items:stretch;">
+          <div class="plus"><span class="pill amber">Thêm một điểm ở deck này</span><p><b>DRM không phải thứ để lách.</b> xlwings·win32com là đường chính thống thông qua ứng dụng có quyền. Việc tìm cách gỡ bỏ·chuyển đổi DRM phải ghi rõ là 'Cấm' trong Skill.</p></div>
+          <div class="plus"><span class="pill amber">Và nữa</span><p><b>Người ký tên chịu trách nhiệm báo cáo là con người.</b> Dù Skill đã kiểm tra chéo, vẫn phải kiểm tra bằng mắt trước khi nộp.</p></div>
+        </div>
+        <p class="tiny center" style="margin-top:1rem; color:#9BA6C0 !important;">Chi tiết xem tại → <a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a></p>
+      </div>
+      <aside class="notes">
+        Đây là ba cam kết chung của toàn chuỗi bài. Mọi deck đều nhắc lại cùng một nội dung.
+        Hai điểm riêng của deck này: cấm lách DRM, và người kiểm chứng cuối cùng là con người. Một Skill tốt không chỉ truyền lại năng lực mà còn truyền lại cả những điều không được làm.
+      </aside>
+    </section>
+
+    <!-- ============= Kết thúc ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill center">
+        <div class="chip">Kết thúc</div>
+        <h2 style="font-size:3.1rem;">Tuần này, hãy thử lưu lại <span class="grad">một trang file</span></h2>
+        <div class="flow" style="width:100%; max-width:960px; margin:1.2rem auto 0; text-align:left;">
+          <div class="fstep autoshow fade-up"><span class="ic">1️⃣</span><b>Góp ý hai lần</b><small>→ 1 dòng CLAUDE.md</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow fade-up"><span class="ic">2️⃣</span><b>Một việc lặp lại</b><small>→ Tạo Skill bằng skill-creator</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow fade-up"><span class="ic">3️⃣</span><b>Dùng thử một tuần</b><small>→ Chỉnh sửa rồi chia sẻ cho nhóm</small></div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1.5rem; color:#B8BFD0 !important;">
+          Code để AI viết. <em>Người hiểu cách làm việc</em> chỉ cần viết sổ tay hướng dẫn.
+        </p>
+        <h3 class="autoshow fade-up" style="margin-top:1.3rem;">Xin cảm ơn — Q&amp;A 🙋</h3>
+        <p class="tiny autoshow fade-up" style="color:#9BA6C0 !important; margin-top:1rem;">
+          Xem thêm:
+          <a href="../prompt/">Cách giao việc cho AI — Prompt Engineering</a> ·
+          <a href="../context/">Context — Bàn làm việc của AI Agent</a> ·
+          <a href="../automation/">Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</a> ·
+          <a href="../making-slides/">Làm slide thuyết trình bằng Vibe Coding</a> ·
+          <a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a>
+        </p>
+      </div>
+      <aside class="notes">
+        Kết thúc và Q&amp;A. Phần hỏi đáp trực tiếp chỉ hoạt động trên server trình chiếu (npm run dev).
+        Lời nhắn nhủ: đừng cố làm theo hết cả 7 ví dụ, hãy bắt đầu từ "một" công việc của chính bạn.
+      </aside>
+    </section>
+
+  </div>
+</div>
+<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chỉ xem phần cốt lõi: thu gọn các slide data-depth="extra" + Tóm tắt 3 phút (đặt trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: Mục lục · Trang chủ chuỗi bài · Giao diện · Toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+
+  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== Nút sao chép thẻ Prompt =====
+  (function () {
+    document.querySelectorAll('.prompt-card').forEach((card) => {
+      const pre = card.querySelector('pre');
+      if (!pre) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Sao chép';
+      btn.setAttribute('aria-label', 'Sao chép Prompt');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.trim());
+          btn.textContent = 'Đã chép ✓';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = 'Nhấn Ctrl+C để chép';
+        }
+        setTimeout(() => { btn.textContent = 'Sao chép'; }, 1600);
+      });
+      card.appendChild(btn);
+    });
+  })();
+
+  // ===== Canvas Wafer trang tiêu đề =====
+  // Hoạt ảnh đo và đánh giá từng die nối tiếp như dòng chảy Lot.
+  // Biểu tượng cho thông điệp hôm nay ("để công việc lặp lại tự động trôi chảy").
+  (function () {
+    const cv = document.getElementById('hero-wafer');
+    const yieldEl = document.getElementById('hero-yield');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height, R = W / 2 - 6;
+    const CELL = 26, GAP = 3;
+    // Tính lưới die nằm trong hình tròn wafer
+    const dies = [];
+    const n = Math.floor(W / CELL);
+    for (let iy = 0; iy < n; iy++) {
+      for (let ix = 0; ix < n; ix++) {
+        const x = ix * CELL + CELL / 2 - W / 2;
+        const y = iy * CELL + CELL / 2 - H / 2;
+        if (Math.hypot(x, y) < R - CELL * 0.62) dies.push({ ix, iy, x: ix * CELL, y: iy * CELL, v: -1 });
+      }
+    }
+    let cursor = 0, good = 0, done = 0, raf = null, lastT = 0;
+    // Mẫu hiệu suất: vùng tâm tốt, ra rìa xác suất lỗi tăng + seed ngẫu nhiên mỗi Lot
+    let edgeBias = 0.5;
+    function judge(d) {
+      const cx = d.x + CELL / 2 - W / 2, cy = d.y + CELL / 2 - H / 2;
+      const r = Math.hypot(cx, cy) / R;
+      const pBad = 0.02 + edgeBias * Math.pow(r, 3.2) + (Math.random() * 0.04);
+      return Math.random() > pBad ? 1 : 0;
+    }
+    function drawBase() {
+      ctx.clearRect(0, 0, W, H);
+      // Thân wafer
+      const g = ctx.createRadialGradient(W/2 - 40, H/2 - 50, 30, W/2, H/2, R);
+      g.addColorStop(0, '#1B2340'); g.addColorStop(1, '#0B0F1E');
+      ctx.beginPath(); ctx.arc(W/2, H/2, R, 0, Math.PI * 2);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(155,130,255,0.55)'; ctx.lineWidth = 2; ctx.stroke();
+      // Rãnh định vị (notch)
+      ctx.beginPath(); ctx.arc(W/2, H/2 + R, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#06080F'; ctx.fill();
+    }
+    function drawDie(d) {
+      if (d.v < 0) return;
+      ctx.fillStyle = d.v === 1 ? 'rgba(43,234,208,0.78)' : 'rgba(255,94,110,0.85)';
+      ctx.fillRect(d.x + GAP / 2, d.y + GAP / 2, CELL - GAP, CELL - GAP);
+    }
+    function drawAll() {
+      drawBase();
+      dies.forEach(drawDie);
+      // Tô sáng con trỏ quét
+      if (cursor < dies.length) {
+        const d = dies[cursor];
+        ctx.strokeStyle = '#FFD46B'; ctx.lineWidth = 2.5;
+        ctx.strokeRect(d.x + 1, d.y + 1, CELL - 2, CELL - 2);
+      }
+      if (done) yieldEl.textContent = 'YIELD ' + (100 * good / done).toFixed(1) + '%';
+    }
+    function reset() {
+      dies.forEach((d) => { d.v = -1; });
+      // Thứ tự đánh giá die = quét ziczac (giống prober thực tế)
+      dies.sort((a, b) => a.iy - b.iy || (a.iy % 2 ? b.ix - a.ix : a.ix - b.ix));
+      cursor = 0; good = 0; done = 0;
+      edgeBias = 0.25 + Math.random() * 0.7;
+      yieldEl.textContent = 'YIELD --.-%';
+    }
+    function tick(t) {
+      raf = null;
+      if (!lastT) lastT = t;
+      const steps = Math.min(4, Math.max(1, Math.round((t - lastT) / 28)));
+      lastT = t;
+      for (let k = 0; k < steps && cursor < dies.length; k++) {
+        const d = dies[cursor++];
+        d.v = judge(d); done++; good += d.v;
+      }
+      drawAll();
+      if (cursor < dies.length && onTitle()) raf = requestAnimationFrame(tick);
+    }
+    function onTitle() {
+      const idx = Reveal.getIndices();
+      return idx.h === 0 && !document.hidden;
+    }
+    function start() {
+      if (REDUCED_MOTION) { // Giảm chuyển động: hiển thị ngay bản đồ hoàn chỉnh
+        reset(); dies.forEach((d) => { d.v = judge(d); done++; good += d.v; });
+        cursor = dies.length; drawAll(); return;
+      }
+      if (raf) cancelAnimationFrame(raf);
+      lastT = 0; raf = requestAnimationFrame(tick);
+    }
+    cv.addEventListener('click', () => { reset(); start(); });
+    Reveal.on('slidechanged', () => { if (onTitle() && cursor < dies.length && !raf && !REDUCED_MOTION) start(); });
+    document.addEventListener('visibilitychange', () => { if (onTitle() && cursor < dies.length && !raf && !REDUCED_MOTION) start(); });
+    reset(); drawAll();
+    Reveal.on('ready', () => { if (onTitle()) setTimeout(start, 600); });
+  })();
+
+  // ===== Terminal demo (phát hiệu ứng gõ chữ) =====
+  (function () {
+    // Kịch bản hội thoại: [vai, nội dung, (tùy chọn) class]
+    // Vai: u=Người dùng, a=AI, s=Nạp Skill, o=Đầu ra
+    const SCRIPTS = {
+      csv: [
+        ['u', 'Xuất giúp báo cáo đo đạc thư mục D:\\meas\\0715'],
+        ['s', '📖 Kích hoạt Skill · csv-report — khớp "báo cáo đo đạc"'],
+        ['a', 'Đã tìm thấy 12 file CSV. Bỏ qua 3 dòng header và tiến hành gộp.'],
+        ['o', '  read: CVD-03_0715.csv … ETCH-07_0715.csv  (12 files)'],
+        ['o', '  merge: 288 rows  |  LOT_ID → chuẩn hóa viết hoa 24 mục'],
+        ['o', '  Kiểm tra: số dòng gộp 288 = tổng từng file 288 ✓'],
+        ['a', 'Đang đánh giá spec — theo references/spec_table.md (CVD 450±30Å)…'],
+        ['o', '  PASS 271 / FAIL 17  |  FAIL nhiều nhất: ETCH-07 (9 ca)'],
+        ['a', 'Đã vẽ xu hướng độ dày và biểu đồ hiệu suất, lưu thành report_260715.html. (File mới → dùng matplotlib)'],
+        ['o', '  saved: report_260715.html  (43 KB)', 'ok'],
+        ['a', 'Trong 17 ca FAIL có 9 ca thuộc ETCH-07. Tôi chưa phán đoán nguyên nhân, vui lòng kiểm tra danh sách Lot FAIL.'],
+      ],
+      xl: [
+        ['u', 'Điền giá trị ngày 7/15 vào sổ hiệu suất giúp tôi'],
+        ['s', '📖 Kích hoạt Skill · drm-excel + office-drm — áp dụng quy tắc xlsx nội bộ'],
+        ['a', 'File này có bảo vệ DRM nên không mở bằng pandas mà đi qua Excel bằng xlwings.'],
+        ['o', '  backup: SoHieuSuat.xlsx → SoHieuSuat_bak_0716.xlsx'],
+        ['o', '  xw.App(visible=False) … books.open("SoHieuSuat.xlsx") ✓ (Excel giải mã DRM)'],
+        ['a', 'Đọc sheet "Tuần" và điền dòng ngày 7/15 từ số liệu tổng hợp report_260715.html.'],
+        ['o', '  write: B14:H14 ← [07-15, 94.1%, 271, 17, ETCH-07, …]'],
+        ['o', '  Log ô đã sửa: 7 ô B14~H14 (giá trị trước → sau)'],
+        ['o', '  save → close → app.quit()  (xác nhận đã giải phóng khóa file)', 'ok'],
+        ['a', 'Đã xong. Tôi đã lưu bản sao lưu và danh sách ô đã sửa, bạn kiểm tra lại giá trị bằng mắt nhé.'],
+      ],
+    };
+
+    const players = new Map();
+    document.querySelectorAll('.demo-term').forEach((el) => {
+      const key = el.dataset.demo;
+      const body = el.querySelector('.dt-body');
+      const script = SCRIPTS[key] || [];
+      const who = { u: 'Tôi', a: 'AI', s: 'SKILL', o: '>' };
+      let timer = null, li = 0;
+
+      function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+      function reset() {
+        stop(); li = 0; body.innerHTML = '';
+        script.forEach(([role, text, xtra]) => {
+          const line = document.createElement('div');
+          line.className = 'dt-line ' + role + (xtra ? ' ' + xtra : '');
+          const w = document.createElement('span'); w.className = 'dt-who'; w.textContent = who[role];
+          const m = document.createElement('span'); m.className = 'dt-msg'; m.textContent = '';
+          line.append(w, m); body.appendChild(line);
+        });
+      }
+      function playLine() {
+        const lines = body.children;
+        if (li >= lines.length) return;
+        const line = lines[li]; const msg = line.querySelector('.dt-msg');
+        const full = script[li][1]; const role = script[li][0];
+        line.classList.add('on');
+        line.scrollIntoView({ block: 'nearest', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+        if (REDUCED_MOTION) { msg.textContent = full; li++; timer = setTimeout(playLine, 10); return; }
+        if (role === 'o' || role === 's') { // Dòng output·Skill hiện nguyên cụm
+          msg.textContent = full; li++;
+          timer = setTimeout(playLine, role === 's' ? 700 : 380);
+          return;
+        }
+        let ci = 0;
+        const caret = document.createElement('span'); caret.className = 'dt-caret'; msg.after(caret);
+        (function type() {
+          const step = 2 + Math.floor(Math.random() * 3);
+          ci = Math.min(full.length, ci + step);
+          msg.textContent = full.slice(0, ci);
+          if (ci < full.length) timer = setTimeout(type, 24);
+          else { caret.remove(); li++; timer = setTimeout(playLine, 480); }
+        })();
+      }
+      function play() { reset(); timer = setTimeout(playLine, 350); }
+      el.querySelector('.dt-replay')?.addEventListener('click', play);
+      players.set(el.closest('section'), { play, stop, reset });
+      reset();
+    });
+
+    function onSlide(section) {
+      players.forEach((p, sec) => {
+        if (sec === section) setTimeout(() => p.play(), 500);
+        else p.stop();
+      });
+    }
+    Reveal.on('slidechanged', (e) => onSlide(e.currentSlide));
+    Reveal.on('ready', (e) => onSlide(e.currentSlide));
+  })();
+
+  // ===== Stepper Progressive disclosure =====
+  (function () {
+    const steps = document.querySelectorAll('.pd-step');
+    if (!steps.length) return;
+    const meta = document.getElementById('pd-meta');
+    const body = document.getElementById('pd-body');
+    const res = document.getElementById('pd-res');
+    const note = document.getElementById('pd-note');
+    const NOTES = [
+      'Bình thường chỉ đọc trước nhãn tên — dù phần thân có dài cũng chưa đọc lúc này.',
+      'Khi yêu cầu khớp với nhãn tên (description), lúc đó mới mở đúng cuốn sổ tay đó ra đọc.',
+      'Đến bước đánh giá mới mở bảng spec mà phần thân trỏ tới. Skill nào có scripts/ cũng chạy vào lúc này.',
+    ];
+    function setStep(n) {
+      steps.forEach((s) => s.classList.toggle('active', Number(s.dataset.pd) === n));
+      meta.classList.toggle('lit', n >= 0);
+      body.classList.toggle('lit', n >= 1);
+      res.classList.toggle('lit', n >= 2);
+      note.textContent = NOTES[n];
+    }
+    steps.forEach((s) => s.addEventListener('click', () => setStep(Number(s.dataset.pd))));
+    setStep(0);
+  })();
+
+  // ===== Tab Prompt vs Skill =====
+  (function () {
+    const tabs = document.querySelectorAll('.vs-tab');
+    if (!tabs.length) return;
+    const panes = document.querySelectorAll('.vs-pane');
+    function show(n) {
+      tabs.forEach((t) => t.classList.toggle('on', Number(t.dataset.vs) === n));
+      panes.forEach((p) => {
+        const on = Number(p.dataset.vsp) === n;
+        p.classList.toggle('on', on);
+        if (on) {
+          const fill = p.querySelector('.vs-meter .fill');
+          if (fill) { fill.style.width = '0'; requestAnimationFrame(() => setTimeout(() => { fill.style.width = fill.dataset.w; }, 60)); }
+        }
+      });
+    }
+    tabs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.vs))));
+    const sec = tabs[0].closest('section');
+    Reveal.on('slidechanged', (e) => { if (e.currentSlide === sec) show(0); });
+  })();
+
+  // Chữ và trục trên Canvas không chịu biến đổi CSS nên tự chọn màu hợp theo giao diện
+  const canvasInk = () => (VibeTheme.get() === 'light'
+    ? { text: '#3B2F78', label: '#5A6072', axis: 'rgba(60,66,100,0.55)', grid: 'rgba(60,66,100,0.14)', line: { '#2BEAD0': '#0B8F80', '#FFD46B': '#B86E00', '#FF7A95': '#D13B62' } }
+    : { text: '#E6D9FF', label: '#9BA6C0', axis: 'rgba(190,200,224,0.5)', grid: 'rgba(190,200,224,0.14)', line: {} });
+
+  // ===== Trình xem GDS mini =====
+  (function () {
+    const cv = document.getElementById('gds-canvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const readout = document.getElementById('gds-readout');
+    // Hình học CMOS inverter giản lược (tọa độ µm) — [x, y, w, h]
+    const LAYERS = [
+      { name: 'N-Well (1/0)',  color: '#3E7BFF', alpha: 0.28, shapes: [[2, 22, 44, 22]] },
+      { name: 'Active (2/0)',  color: '#2BEAD0', alpha: 0.55, shapes: [[10, 27, 28, 10], [10, 6, 28, 10]] },
+      { name: 'Poly (3/0)',    color: '#FF5F57', alpha: 0.8,  shapes: [[21, 2, 6, 42]] },
+      { name: 'Contact (4/0)', color: '#FFD46B', alpha: 1,    shapes: [[12.5, 30, 3, 3], [32.5, 30, 3, 3], [12.5, 9, 3, 3], [32.5, 9, 3, 3], [22.5, 45.5, 3, 3]] },
+      { name: 'Metal-1 (5/0)', color: '#B5A1FF', alpha: 0.6,  shapes: [[11, 26, 6, 20], [31, 0, 6, 46], [8, 0, 14, 6, 'vdd'], [11, 26, 26, 8]] },
+    ];
+    const on = [true, true, true, true, true];
+    const SC = 8.8, OX = 60, OY = 14; // µm → px
+    function px(v) { return v * SC; }
+    function draw() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      // Lưới
+      ctx.strokeStyle = 'rgba(124,92,255,0.12)'; ctx.lineWidth = 1;
+      for (let g = 0; g <= 50; g += 5) {
+        ctx.beginPath(); ctx.moveTo(OX + px(g), OY); ctx.lineTo(OX + px(g), OY + px(50)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(OX, OY + px(g)); ctx.lineTo(OX + px(50), OY + px(g)); ctx.stroke();
+      }
+      // Nhãn trục
+      const ink = canvasInk();
+      ctx.fillStyle = ink.label; ctx.font = '11px "JetBrains Mono", monospace';
+      for (let g = 0; g <= 50; g += 10) {
+        ctx.fillText(g + '', OX + px(g) - 6, OY + px(50) + 16);
+        ctx.fillText(g + '', OX - 26, OY + px(50 - g) + 4);
+      }
+      ctx.fillText('µm', OX + px(52), OY + px(50) + 16);
+      LAYERS.forEach((L, i) => {
+        if (!on[i]) return;
+        ctx.globalAlpha = L.alpha;
+        ctx.fillStyle = L.color;
+        L.shapes.forEach(([x, y, w, h]) => {
+          ctx.fillRect(OX + px(x), OY + px(50 - y - h), px(w), px(h));
+          ctx.globalAlpha = Math.min(1, L.alpha + 0.25);
+          ctx.strokeStyle = L.color; ctx.lineWidth = 1.5;
+          ctx.strokeRect(OX + px(x), OY + px(50 - y - h), px(w), px(h));
+          ctx.globalAlpha = L.alpha;
+        });
+        ctx.globalAlpha = 1;
+      });
+      // Nhãn
+      ctx.fillStyle = ink.text; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+      if (on[4]) { ctx.fillText('VDD', OX + px(13), OY + px(50 - 2)); }
+      ctx.fillText('TOP CELL: INV_X1', OX, 12);
+    }
+    document.querySelectorAll('.gds-layer').forEach((el) => {
+      const i = Number(el.dataset.l);
+      el.querySelector('input').addEventListener('change', (ev) => {
+        on[i] = ev.target.checked;
+        el.classList.toggle('off', !on[i]);
+        draw();
+      });
+    });
+    cv.addEventListener('pointermove', (ev) => {
+      const r = cv.getBoundingClientRect();
+      const mx = (ev.clientX - r.left) * (cv.width / r.width);
+      const my = (ev.clientY - r.top) * (cv.height / r.height);
+      const ux = (mx - OX) / SC, uy = 50 - (my - OY) / SC;
+      let hit = null;
+      for (let i = LAYERS.length - 1; i >= 0; i--) {
+        if (!on[i]) continue;
+        for (const [x, y, w, h] of LAYERS[i].shapes) {
+          if (ux >= x && ux <= x + w && uy >= y && uy <= y + h) { hit = { L: LAYERS[i], w, h }; break; }
+        }
+        if (hit) break;
+      }
+      readout.innerHTML = hit
+        ? '<b>' + hit.L.name + '</b><br/>box ' + hit.w.toFixed(1) + ' × ' + hit.h.toFixed(1) + ' µm<br/>(' + ux.toFixed(1) + ', ' + uy.toFixed(1) + ')'
+        : '(' + ux.toFixed(1) + ', ' + uy.toFixed(1) + ') µm';
+    });
+    window.addEventListener('vibe:theme', draw);
+    draw();
+  })();
+
+  // ===== Hoạt ảnh đường cong I-V =====
+  (function () {
+    const cv = document.getElementById('iv-canvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const ML = 78, MR = 24, MT = 30, MB = 56; // Lề
+    const PW = W - ML - MR, PH = H - MT - MB;
+    // Mô hình Id-Vg (log): 3 mức split tox — dịch chuyển Vth + thay đổi SS
+    const SPLITS = [
+      { tox: 'tox = 1.2 nm', vth: 0.38, ss: 0.068, ion: 6e-4, color: '#2BEAD0' },
+      { tox: 'tox = 1.8 nm', vth: 0.48, ss: 0.078, ion: 4.2e-4, color: '#FFD46B' },
+      { tox: 'tox = 2.4 nm', vth: 0.58, ss: 0.092, ion: 3.0e-4, color: '#FF7A95' },
+    ];
+    const VG0 = 0, VG1 = 1.2, LOG0 = -12, LOG1 = -2;
+    const IOFF = 3e-12;
+    function id(s, vg) {
+      const sub = IOFF * Math.pow(10, (vg - 0.05) / s.ss);          // Vùng dưới ngưỡng (subthreshold)
+      const on = s.ion * Math.pow(Math.max(0, vg - s.vth), 1.9);    // Dòng bật (on-current)
+      return Math.min(sub, 1e-5) + on + IOFF;
+    }
+    // Phương pháp dòng hằng: Vg tại điểm Id = 100nA × W/L (hình vẽ lấy W/L = 1)
+    const ICRIT = 1e-7;
+    SPLITS.forEach((s) => {
+      let lo = VG0, hi = VG1;
+      for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (id(s, mid) < ICRIT) lo = mid; else hi = mid; }
+      s.vthCc = hi;
+    });
+    function X(vg) { return ML + PW * (vg - VG0) / (VG1 - VG0); }
+    function Y(i) { const l = Math.log10(Math.max(1e-13, i)); return MT + PH * (1 - (l - LOG0) / (LOG1 - LOG0)); }
+    function axes() {
+      ctx.clearRect(0, 0, W, H);
+      const ink = canvasInk();
+      ctx.strokeStyle = ink.axis; ctx.lineWidth = 1.5;
+      ctx.strokeRect(ML, MT, PW, PH);
+      ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = ink.label;
+      for (let d = LOG0; d <= LOG1; d += 2) {
+        const y = Y(Math.pow(10, d));
+        ctx.strokeStyle = ink.grid;
+        ctx.beginPath(); ctx.moveTo(ML, y); ctx.lineTo(ML + PW, y); ctx.stroke();
+        ctx.fillText('1e' + d, ML - 44, y + 4);
+      }
+      for (let v = 0; v <= 1.21; v += 0.2) {
+        const x = X(v);
+        ctx.strokeStyle = ink.grid;
+        ctx.beginPath(); ctx.moveTo(x, MT); ctx.lineTo(x, MT + PH); ctx.stroke();
+        ctx.fillText(v.toFixed(1), x - 9, MT + PH + 18);
+      }
+      ctx.fillStyle = ink.text; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+      ctx.fillText('Vg (V)', ML + PW / 2 - 20, H - 14);
+      ctx.save(); ctx.translate(16, MT + PH / 2 + 30); ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Id (A/µm)', 0, 0); ctx.restore();
+      ctx.fillText('Id–Vg  ·  gate-oxide split (TCAD)', ML, 18);
+      ctx.fillText('Id = 100nA', X(0.88), Y(ICRIT) + 18);
+      ctx.setLineDash([6, 5]); ctx.strokeStyle = ink.text; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(ML, Y(ICRIT)); ctx.lineTo(ML + PW, Y(ICRIT)); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    let raf = null, prog = 0;
+    function frame() {
+      raf = null;
+      axes();
+      prog = Math.min(1, prog + 0.012);
+      const ink = canvasInk();
+      SPLITS.forEach((s, si) => {
+        const color = ink.line[s.color] || s.color;
+        const p = Math.max(0, Math.min(1, prog * 3 - si * 0.75));
+        if (p <= 0) return;
+        ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+        const N = Math.floor(160 * p);
+        for (let k = 0; k <= N; k++) {
+          const vg = VG0 + (VG1 - VG0) * k / 160;
+          const x = X(vg), y = Y(id(s, vg));
+          k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+        if (p >= 1) { // Nhãn + dấu mốc Vth
+          ctx.fillStyle = color; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+          ctx.fillText(s.tox + '  (Vth ' + s.vthCc.toFixed(2) + 'V)', X(0.04), MT + 26 + si * 18);
+          const xv = X(s.vthCc);
+          ctx.setLineDash([4, 4]); ctx.strokeStyle = color; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(xv, MT + PH); ctx.lineTo(xv, Y(ICRIT)); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      });
+      if (prog < 1) raf = requestAnimationFrame(frame);
+    }
+    function play() {
+      if (raf) cancelAnimationFrame(raf);
+      if (REDUCED_MOTION) { prog = 1; frame(); return; }
+      prog = 0; raf = requestAnimationFrame(frame);
+    }
+    const sec = cv.closest('section');
+    Reveal.on('slidechanged', (e) => { if (e.currentSlide === sec) play(); else if (raf) { cancelAnimationFrame(raf); raf = null; } });
+    window.addEventListener('vibe:theme', () => { if (prog > 0) { if (!raf) frame(); } else axes(); });
+    axes();
+  })();
+
+  // ===== Bộ đánh giá mức độ phù hợp làm Skill =====
+  (function () {
+    const btns = document.querySelectorAll('.fit-btn');
+    if (!btns.length) return;
+    const fill = document.getElementById('fit-fill');
+    const verdict = document.getElementById('fit-verdict');
+    const ans = [null, null, null];
+    const V = [
+      ['Nên sai việc qua hội thoại từng lần hơn là làm Skill', 'var(--fit-no)'],
+      ['Hiện tại hội thoại hoặc một dòng CLAUDE.md là đủ', 'var(--fit-no)'],
+      ['Khả thi — hãy ghi rõ phần việc của con người vào quy trình', 'var(--fit-mid)'],
+      ['Rất hợp làm Skill — hãy tạo ngay hôm nay', 'var(--fit-yes)'],
+    ];
+    function update() {
+      btns.forEach((b) => {
+        const q = Number(b.dataset.q);
+        const mine = Number(b.dataset.v);
+        b.classList.toggle('on', ans[q] === mine);
+      });
+      const answered = ans.filter((a) => a !== null).length;
+      if (!answered) { fill.style.width = '0'; verdict.textContent = 'Hãy thử bấm nút'; verdict.style.color = ''; return; }
+      const score = ans.reduce((s, a) => s + (a || 0), 0);
+      fill.style.width = (8 + score * 30.6) + '%';
+      if (answered < 3) { verdict.textContent = '…Còn ' + (3 - answered) + ' câu hỏi'; verdict.style.color = 'var(--fg-soft)'; return; }
+      verdict.textContent = V[score][0];
+      verdict.style.color = V[score][1];
+    }
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const q = Number(b.dataset.q), v = Number(b.dataset.v);
+      ans[q] = (ans[q] === v) ? null : v;
+      update();
+    }));
+    update();
+  })();
+</script>
+
+<!-- Nền tảng trình chiếu thống nhất: hỏi đáp · biểu tượng cảm xúc · đồng bộ slide do một file assets/qa.js dùng chung cho mọi deck đảm nhận. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

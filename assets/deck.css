@@ -1,0 +1,145 @@
+/*
+ * Thanh công cụ dùng chung (menu góc trên bên phải) — đi cặp với assets/deck.js. Không định nghĩa lại trong từng bộ slide.
+ * Thứ tự luôn thống nhất ở mọi nơi: [Công cụ riêng] Mục lục · Trang chủ · Giao diện · Toàn màn hình
+ * Ba nút bên phải có chiều rộng cố định để khi chuyển qua lại giữa các bộ slide vẫn nằm đúng vị trí.
+ */
+:root {
+  --tb-bg: rgba(20, 22, 44, .86);
+  --tb-bg-hover: rgba(58, 46, 120, .96);
+  --tb-line: rgba(155, 130, 255, .5);
+  --tb-line-hover: rgba(91, 255, 224, .8);
+  --tb-fg: #E6D9FF;
+  --tb-on-bg: rgba(18, 84, 78, .92);
+  --tb-on-fg: #DFFFF8;
+  --tb-focus: #5BFFE0;
+  --tb-menu: #14162C;
+  --chrome-bg: rgba(20, 22, 44, .6);
+  --chrome-accent: #B5A1FF;
+  --tb-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+}
+html[data-theme="light"] {
+  --tb-bg: rgba(255, 255, 255, .92);
+  --tb-bg-hover: #EFEBFF;
+  --tb-line: rgba(91, 63, 214, .34);
+  --tb-line-hover: #5B3FD6;
+  --tb-fg: #3B2F78;
+  --tb-on-bg: #D5F5EF;
+  --tb-on-fg: #0B5A50;
+  --tb-focus: #5B3FD6;
+  --tb-menu: #FFFFFF;
+  --chrome-bg: rgba(255, 255, 255, .75);
+  --chrome-accent: #5B3FD6;
+  --tb-shadow: 0 12px 32px rgba(40, 32, 90, .18);
+}
+
+.dl-toolbar {
+  position: fixed; z-index: 9999;
+  top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right));
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Be Vietnam Pro', 'Pretendard', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.dl-toolbar.in-flow { position: static; flex: none; }
+.dl-btn,
+.dl-select {
+  box-sizing: border-box; height: 34px; margin: 0; padding: 0 13px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+  border: 1px solid var(--tb-line); border-radius: 999px;
+  background: var(--tb-bg); color: var(--tb-fg) !important;
+  font: 700 13px/1 'Be Vietnam Pro', 'Pretendard', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0;
+  text-decoration: none !important; text-shadow: none; white-space: nowrap;
+  opacity: .82; cursor: pointer; touch-action: manipulation;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: opacity .2s, background-color .2s, border-color .2s;
+}
+.dl-btn:hover,
+.dl-select:hover,
+.dl-toolbar:focus-within .dl-btn,
+.dl-toolbar:focus-within .dl-select { opacity: 1; }
+.dl-btn:hover { background: var(--tb-bg-hover); border-color: var(--tb-line-hover); }
+.dl-select:hover { border-color: var(--tb-line-hover); }
+.dl-btn:focus-visible,
+.dl-select:focus-visible { opacity: 1; outline: 2px solid var(--tb-focus); outline-offset: 2px; }
+.dl-btn.active { opacity: 1; background: var(--tb-on-bg); border-color: currentColor; color: var(--tb-on-fg) !important; }
+.dl-btn svg { width: 16px; height: 16px; flex: none; display: block; }
+.dl-select { display: block; text-overflow: ellipsis; }
+.dl-select option { background: var(--tb-menu); color: var(--tb-fg); }
+.dl-toolbar #tocSelect { width: 300px; }
+.dl-toolbar #homeBtn { width: 118px; }
+.dl-toolbar #themeBtn { width: 88px; }
+.dl-toolbar #fullscreenBtn { width: 146px; }
+.no-fullscreen #fullscreenBtn { display: none; }
+
+/* Công cụ riêng của bộ slide — nội dung trong <template id="deckTools">. Dùng data-menu để gom vào nút "⋯" */
+.dl-tools { display: flex; align-items: center; gap: 8px; }
+.dl-more { position: relative; }
+.dl-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; display: none;
+  flex-direction: column; gap: 8px; min-width: 230px; padding: 10px;
+  border: 1px solid var(--tb-line); border-radius: 16px;
+  background: var(--tb-menu); box-shadow: var(--tb-shadow);
+}
+.dl-more.open .dl-menu { display: flex; }
+.dl-menu .dl-btn, .dl-menu .dl-select { width: 100%; opacity: 1; }
+
+/* Khi thiếu chiều rộng thì ẩn chữ trước (vẫn giữ biểu tượng + aria-label) */
+@media (max-width: 1180px) {
+  .dl-toolbar.has-tools .dl-tools > .dl-btn > span:not(.dl-ico) { display: none; }
+  .dl-toolbar.has-tools #tocSelect { width: 220px; }
+}
+@media (max-width: 820px) {
+  .dl-toolbar { gap: 6px; }
+  .dl-toolbar:not(.in-flow) {
+    top: max(8px, env(safe-area-inset-top)); right: 8px; left: 8px; justify-content: flex-end;
+  }
+  .dl-toolbar #tocSelect, .dl-toolbar.has-tools #tocSelect { flex: 1 1 0; width: auto; min-width: 0; max-width: 300px; }
+  .dl-btn { padding: 0 10px; }
+  .dl-toolbar > .dl-btn > span, .dl-tools > .dl-btn > span:not(.dl-ico) { display: none; }
+  .dl-toolbar #homeBtn, .dl-toolbar #themeBtn, .dl-toolbar #fullscreenBtn { width: 38px; padding: 0; }
+  .dl-tools { gap: 6px; }
+}
+@media (max-width: 480px) {
+  .dl-tools > .dl-optional { display: none; }
+}
+@media (pointer: coarse) {
+  .dl-btn, .dl-select { height: 40px; }
+  .dl-toolbar > .dl-btn { min-width: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .dl-btn, .dl-select { transition: none; } }
+@media print { .dl-toolbar { display: none !important; } }
+html.print-pdf .dl-toolbar, html.reveal-print .dl-toolbar { display: none !important; }
+
+/*
+ * Số trang · Mũi tên · Thanh tiến trình. Nếu bộ slide tự vẽ thì thêm <html data-deck-chrome="own">
+ */
+html:not([data-deck-chrome="own"]) .reveal .slide-number {
+  left: 50%; right: auto; bottom: 14px; transform: translateX(-50%);
+  padding: 4px 14px; border-radius: 999px;
+  background: var(--chrome-bg); color: var(--tb-fg);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+html:not([data-deck-chrome="own"]) .reveal .slide-number a { color: inherit !important; text-decoration: none; }
+html:not([data-deck-chrome="own"]) .reveal .controls,
+html:not([data-deck-chrome="own"]) .reveal .progress { color: var(--chrome-accent); }
+html:not([data-deck-chrome="own"]) .reveal .controls[data-controls-layout="edges"] :is(.navigate-left, .navigate-right) {
+  top: auto; bottom: 8px; margin-top: 0;
+}
+html:not([data-deck-chrome="own"]) .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
+html:not([data-deck-chrome="own"]) .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
+html:not([data-deck-chrome="own"]) .reveal .controls .controls-arrow { opacity: .55; transition: opacity .3s ease; }
+html:not([data-deck-chrome="own"]) .reveal .controls .controls-arrow:hover { opacity: 1; }
+
+/*
+ * Khắc phục lỗi kích thước `.reveal p` của bộ slide đè lên `.small` · `.tiny` khiến chú thích to bằng nội dung chính.
+ * Dùng :where() nên sẽ không ghi đè kích thước cụ thể hơn mà từng bộ slide tự định nghĩa.
+ */
+.reveal :is(p, li):where(.small) { font-size: 1.25rem; }
+.reveal :is(p, li):where(.tiny) { font-size: 1.1rem; }
+
+/*
+ * Với slide ít nội dung, chỉ phóng to phần thân để hàng ghế sau vẫn đọc rõ (cỡ tiêu đề giữ đồng nhất mọi slide): <section style="--fit: 1.2">
+ * Chỉ dùng giá trị lớn hơn 1. Nếu sau khi sửa slide bị tràn thì giảm giá trị hoặc bỏ đi.
+ */
+.reveal .slides > section[style*="--fit"] > .vfill > :not(.chip, h1, h2, :has(> h2), :first-child:has(> .chip)) { zoom: var(--fit); }
+
+/* Canvas nền trong suốt (hiệu ứng hạt, v.v.) — ở giao diện sáng giữ nguyên sắc độ và chỉ đảo độ sáng tối */
+html[data-theme="light"] canvas.theme-invert { filter: invert(1) hue-rotate(180deg); }

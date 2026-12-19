@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Càng sửa càng rối — Debug cùng AI | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Khi nhờ AI sửa mãi vẫn lặp lại cùng một lỗi, càng sửa càng rối. Vòng lặp debug Tái hiện → Truyền đạt → Giả thuyết → Từng bước một → Kiểm chứng; chèn log, thu nhỏ dữ liệu đầu vào, quay lại phiên bản trước, reset phiên mới; thuật ngữ tối thiểu để hiểu lời AI và cách xử lý các lỗi thường gặp trong doanh nghiệp — hội thảo Debug cùng AI cho người không chuyên lập trình." />
+  <meta name="keywords" content="Debug cùng AI, Vibe Coding, lặp lại cùng một lỗi, xử lý lỗi, tái hiện, giả thuyết, log, encoding, cp949, UTF-8, ModuleNotFoundError, port đang được dùng, FileNotFoundError, proxy, chứng chỉ, từ chối quyền truy cập, DRM, Claude Code" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/debugging/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Càng sửa càng rối — Debug cùng AI" />
+  <meta property="og:description" content="Khi cùng một lỗi lặp đi lặp lại: Tái hiện → Truyền đạt → Giả thuyết → Từng bước một → Kiểm chứng. Chèn log, thu nhỏ dữ liệu, reset phiên mới và cách xử lý lỗi thường gặp trong doanh nghiệp." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/debugging/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/debugging.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Càng sửa càng rối — Debug cùng AI" />
+  <meta name="twitter:description" content="Đừng chỉ giục 'sửa đi' mạnh hơn — hãy thay đổi thông tin và thứ tự làm việc. Vòng lặp Debug cùng AI cho người không chuyên." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/debugging.png?v=2" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Càng sửa càng rối — Debug cùng AI",
+    "headline": "Càng sửa càng rối — Debug cùng AI | Hội thảo Vibe Coding",
+    "description": "Vòng lặp debug khi lỗi lặp lại và càng sửa càng rối (Tái hiện · Truyền đạt · Giả thuyết · Từng bước một · Kiểm chứng), chèn log · thu nhỏ đầu vào · quay lại · reset phiên mới, thuật ngữ tối thiểu và cách xử lý lỗi thường gặp trong doanh nghiệp — hội thảo Debug cùng AI cho người không chuyên.",
+    "url": "https://vibe-coding.euiyun.com/debugging/",
+    "image": "https://vibe-coding.euiyun.com/og/debugging.png?v=2",
+    "inLanguage": "vi",
+    "datePublished": "2026-11",
+    "dateModified": "2026-11",
+    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "isPartOf": "https://vibe-coding.euiyun.com/",
+    "keywords": "Debug cùng AI, lặp lại lỗi, tái hiện, giả thuyết, log, encoding, đường dẫn, port, proxy, Vibe Coding"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+      --ease-out: cubic-bezier(.2,.7,.2,1);
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    /* Lưới nền — phong cách chung của chuỗi bài, cố định không chuyển động. */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 { color: #FFFFFF; }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.2;
+      color: #FFFFFF !important;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.85), 0 2px 4px rgba(0,0,0,0.55);
+      word-break: keep-all;
+    }
+    .reveal section p, .reveal section li { text-shadow: 0 1px 2px rgba(0,0,0,0.75); word-break: keep-all; }
+    .reveal .grad { text-shadow: none !important; }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.45rem; }
+    .reveal h3 { font-size: 1.6rem; }
+    .reveal p, .reveal li { font-size: 1.4rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #C9D2E4 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: normal; font-weight: 700; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .reveal .small { font-size: 1.12rem; }
+    .reveal .tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* Chữ gradient — cố định (không chuyển động) */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 60%, #8FF5E2 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+    }
+
+    .chip {
+      display: inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .9rem; color: #FFFFFF !important; font-weight: 700; letter-spacing: 0.05em;
+      background: #2A2150; border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.1rem;
+    }
+    .chip.live { background: #0D3D38; border-color: rgba(43,234,208,.85); }
+    .chip.warn { background: #463817; border-color: rgba(255,212,107,.85); }
+
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 16px;
+      padding: 1.1rem 1.4rem;
+      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .card h3 { font-size: 1.32rem; margin: 0 0 .5rem 0; }
+    .card p { font-size: 1.08rem; line-height: 1.55; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: .45rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.3rem; line-height: 1.5;
+      padding: .9rem 1.4rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      margin-top: 1rem;
+      word-break: keep-all;
+    }
+    .quote * { color: #FFFFFF; }
+
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: .9rem 1.1rem;
+      font-family: 'JetBrains Mono', 'D2Coding', monospace;
+      font-size: .98rem; line-height: 1.6;
+      color: #FFFFFF; margin: 0;
+      white-space: pre-wrap; word-break: keep-all;
+      box-shadow: none; width: auto;
+    }
+    .code .kw { color: #B5A1FF; font-weight: 700; }
+    .code .st { color: #5BFFE0; }
+    .code .cm { color: #9BA6C0; }
+    .code .nm { color: #FFE08A; }
+    .code .er { color: #FF94AC; font-weight: 700; }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block; padding: .1em .55em; margin: 0 .1em;
+      border-radius: 7px; background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6); border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace; font-size: .9em; font-weight: 700; color: #E1D9FF;
+    }
+
+    /* ========= Xuất hiện lần lượt — ngắn và mượt, chỉ một lần ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow { animation: asFadeUp .34s var(--ease-out) forwards; }
+    section.present .autoshow.fade-in { animation-name: asFadeIn; }
+    @keyframes asFadeUp { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeIn { from { opacity:0; } to { opacity:1; } }
+    .autoshow:nth-child(1) { animation-delay: .04s; }
+    .autoshow:nth-child(2) { animation-delay: .12s; }
+    .autoshow:nth-child(3) { animation-delay: .20s; }
+    .autoshow:nth-child(4) { animation-delay: .28s; }
+    .autoshow:nth-child(5) { animation-delay: .36s; }
+    .autoshow:nth-child(6) { animation-delay: .44s; }
+    .autoshow:nth-child(7) { animation-delay: .52s; }
+    .autoshow:nth-child(8) { animation-delay: .60s; }
+
+    .reveal .fragment.rise { opacity: 0; transform: translateY(8px); transition: opacity .3s var(--ease-out), transform .3s var(--ease-out); }
+    .reveal .fragment.rise.visible { opacity: 1; transform: none; }
+
+    /* ========= Thẻ Prompt (cùng kiểu với deck prompt) ========= */
+    .prompt-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
+      border: 1.5px solid rgba(155,130,255,0.65);
+      border-radius: 14px;
+      padding: .75rem 1rem .85rem;
+      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
+    }
+    .prompt-card .pc-label {
+      font-family: 'JetBrains Mono', monospace; font-size: .84rem; font-weight: 800; letter-spacing: .05em;
+      color: #CBBDFF !important; margin-bottom: .4rem; padding-right: 4.5rem;
+    }
+    .prompt-card pre.code {
+      border: 0; background: rgba(6,8,15,0.55);
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; font-size: 1.08rem; font-weight: 600; line-height: 1.55;
+      padding: .65rem .85rem;
+    }
+    .prompt-card.good { border-color: rgba(43,234,208,0.7); }
+    .prompt-card.good .pc-label { color: #A9FFF0 !important; }
+    .prompt-card.bad  { border-color: rgba(255,122,149,0.65); }
+    .prompt-card.bad .pc-label { color: #FFB9C7 !important; }
+    .copy-btn {
+      position: absolute; top: 8px; right: 10px;
+      border: 1px solid rgba(155,130,255,0.55); background: rgba(20,22,44,0.85);
+      color: #E1D9FF; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: .74rem; font-weight: 700;
+      padding: 3px 11px; cursor: pointer; opacity: .75; transition: opacity .2s ease;
+    }
+    .copy-btn:hover, .copy-btn:focus-visible { opacity: 1; }
+
+    /* ========= Mở đầu: Cuộc hội thoại luẩn quẩn ========= */
+    .chat { display: flex; flex-direction: column; gap: .45rem; }
+    .chat .me, .chat .ai {
+      font-size: 1.08rem; line-height: 1.4; padding: .45rem .9rem; border-radius: 12px; max-width: 88%;
+    }
+    .chat .me { align-self: flex-end; background: rgba(155,130,255,.22); border: 1px solid rgba(155,130,255,.5); }
+    .chat .ai { align-self: flex-start; background: rgba(230,236,249,.06); border: 1px solid rgba(190,200,224,.3); font-family: 'JetBrains Mono', monospace; font-size: .98rem; }
+    .chat .ai b { color: #8FF5E2; }
+    .chat .round { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: #9BA6C0 !important; align-self: center; letter-spacing: .1em; }
+    .miss-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+    .miss-list li { font-size: 1.12rem; line-height: 1.45; padding-left: 1.6em; position: relative; }
+    .miss-list li::before { content: "✗"; position: absolute; left: .2em; color: #FF94AC; font-weight: 800; }
+    .miss-list li.got::before { content: "✓"; color: #5BFFE0; }
+
+    /* ========= Vòng lặp Debug (điểm nhấn) ========= */
+    .loop5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; position: relative; }
+    .lp {
+      position: relative;
+      display: flex; flex-direction: column; gap: .3rem;
+      padding: .8rem .9rem .9rem; border-radius: 14px;
+      border: 1px solid rgba(155,130,255,.45); background: rgba(40,30,80,.3);
+      min-height: 132px;
+    }
+    .lp .no { font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 800; color: #B5A1FF !important; letter-spacing: .08em; }
+    .lp .nm { font-size: 1.36rem; font-weight: 800; }
+    .lp .ds { font-size: 1.06rem; line-height: 1.45; color: #D5DCEB !important; }
+    .lp:nth-child(-n+4)::after {
+      content: "→"; position: absolute; right: -.62rem; top: 50%; transform: translate(50%, -50%);
+      color: #9BA6C0; font-weight: 800; font-size: 1.1rem; z-index: 2;
+    }
+    .lp.fix { border-color: rgba(255,212,107,.6); background: rgba(70,56,23,.35); }
+    .lp.fix .no { color: #FFE08A !important; }
+    .lp.ok { border-color: rgba(43,234,208,.6); background: rgba(15,60,55,.35); }
+    .lp.ok .no { color: #5BFFE0 !important; }
+    .loop-back {
+      grid-column: 3 / 6; height: 30px; margin-top: .2rem;
+      border: 2px dashed rgba(255,148,172,.6); border-top: 0; border-radius: 0 0 14px 14px;
+      position: relative;
+    }
+    .loop-back span {
+      position: absolute; left: 50%; bottom: -.75rem; transform: translateX(-50%);
+      background: #0B0E1A; padding: 0 .7rem; white-space: nowrap;
+      font-size: .98rem; font-weight: 700; color: #FFB9C7 !important;
+    }
+    .loop-mini { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .9rem; }
+    .loop-mini span {
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 800;
+      padding: .25em .75em; border-radius: 999px; border: 1px solid rgba(190,200,224,.3); color: #9BA6C0 !important;
+    }
+    .loop-mini span.on { color: #06080F !important; background: #2BEAD0; border-color: #2BEAD0; }
+
+    /* ========= Mẫu câu tái hiện ========= */
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+    .slot { border-radius: 14px; padding: .8rem 1rem; border: 1.5px dashed rgba(155,130,255,.6); background: rgba(20,22,44,.5); }
+    .slot .sl { font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800; color: #B5A1FF !important; letter-spacing: .08em; }
+    .slot .sq { font-size: 1.3rem; font-weight: 800; margin: .15rem 0 .35rem; }
+    .slot .sx { font-size: 1.02rem; line-height: 1.45; color: #D5DCEB !important; }
+
+    /* ========= Bảng (Tình huống → Công cụ, Giải thích thực hành) ========= */
+    .dtable { width: 100%; border-collapse: collapse; }
+    .dtable th, .dtable td { padding: .6rem .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 1.1rem; line-height: 1.5; }
+    .dtable th { font-size: .95rem; font-weight: 800; white-space: nowrap; color: #B5A1FF; }
+    .dtable td { word-break: keep-all; }
+    .dtable td:first-child { font-weight: 700; }
+    .prompt-card.bad .copy-btn { display: none; } /* Ví dụ xấu không cần nút sao chép */
+
+    /* ========= Thanh thu nhỏ một nửa (bisect) ========= */
+    .bisect { display: flex; flex-direction: column; gap: .32rem; }
+    .bis-row { display: flex; align-items: center; gap: .7rem; }
+    .bis-row .bl { font-family: 'JetBrains Mono', monospace; font-size: .82rem; color: #9BA6C0 !important; width: 5.5em; text-align: right; flex: 0 0 auto; }
+    .bis-bar { height: 18px; border-radius: 5px; display: flex; overflow: hidden; }
+    .bis-bar i { display: block; height: 100%; }
+    .bis-bar i.ok { background: rgba(43,234,208,.55); }
+    .bis-bar i.ng { background: rgba(255,122,149,.8); }
+    .bis-row .br { font-size: .9rem; color: #D5DCEB !important; }
+
+    /* ========= Thẻ thuật ngữ ========= */
+    .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .term { border-radius: 14px; padding: .8rem 1.1rem; border: 1px solid rgba(155,130,255,.4); background: rgba(20,22,44,.55); }
+    .term .tt { font-size: 1.22rem; font-weight: 800; margin-bottom: .2rem; }
+    .term .tt .mono { font-size: .88rem; color: #B5A1FF !important; font-weight: 700; margin-left: .4rem; }
+    .term p { font-size: 1.02rem; line-height: 1.5; margin: 0; color: #E2E6F0 !important; }
+    .term p + p { margin-top: .3rem; }
+
+    .path-box { border-radius: 12px; padding: .6rem .9rem; background: #131829; border: 1px solid rgba(255,255,255,.14); }
+    .path-box .pl { font-size: .82rem; font-weight: 800; letter-spacing: .06em; color: #B5A1FF !important; font-family: 'JetBrains Mono', monospace; }
+    .path-box code { display: block; font-family: 'JetBrains Mono', monospace; font-size: .94rem; color: #FFFFFF; margin-top: .2rem; word-break: break-all; }
+    .path-box.bad { border-color: rgba(255,122,149,.5); }
+    .path-box.good { border-color: rgba(43,234,208,.55); }
+
+    /* ========= Thẻ hướng dẫn xử lý lỗi ========= */
+    .err-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .err-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .err {
+      border-radius: 14px; padding: .7rem 1rem .8rem;
+      border: 1px solid rgba(255,122,149,.4); background: rgba(40,18,30,.45);
+      display: flex; flex-direction: column; gap: .3rem;
+    }
+    .err .en { font-size: 1.18rem; font-weight: 800; }
+    .err .em {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; line-height: 1.45;
+      color: #FFB9C7 !important; background: rgba(6,8,15,.55); border-radius: 8px; padding: .3rem .55rem; word-break: normal; overflow-wrap: anywhere;
+    }
+    .err .ew, .err .ef { font-size: .95rem; line-height: 1.45; margin: 0; color: #E2E6F0 !important; }
+    .err .ew b { color: #FFE08A; }
+    .err .ef b { color: #8FF5E2; }
+    .err .ew b, .err .ef b { font-weight: 800; margin-right: .3em; }
+    .err .ef a { font-weight: 700; }
+
+    .warn-line { font-size: 1.05rem; line-height: 1.5; padding: .55rem 1rem; border-radius: 12px; border: 1px solid rgba(255,212,107,.5); background: rgba(70,56,23,.3); margin-top: .8rem; }
+
+    /* ========= Thực hành ========= */
+    .lab-cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.2rem; align-items: start; }
+    .lab-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; counter-reset: ls; }
+    .lab-steps li {
+      counter-increment: ls; position: relative;
+      font-size: 1.05rem !important; line-height: 1.5; padding: .5rem .9rem .5rem 2.7rem;
+      border-radius: 12px; border: 1px solid rgba(190,200,224,.28); background: rgba(230,236,249,.05);
+    }
+    .lab-steps li::before {
+      content: counter(ls); position: absolute; left: .8rem; top: .5rem;
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #5BFFE0;
+    }
+    .panel { border-radius: 14px; padding: .75rem 1rem .85rem; border: 1px solid rgba(155,130,255,.45); background: rgba(20,22,44,.55); }
+    .panel .pt { font-size: .86rem; font-weight: 800; letter-spacing: .06em; margin-bottom: .35rem; font-family: 'JetBrains Mono', monospace; }
+    .panel ul { margin: 0; padding: 0; list-style: none; }
+    .panel li { font-size: 1.1rem !important; line-height: 1.5; padding-left: 1.3em; position: relative; }
+    .panel li::before { content: "·"; position: absolute; left: .35em; font-weight: 800; }
+    .panel.learn { border-color: rgba(155,130,255,.55); }
+    .panel.learn .pt { color: #CBBDFF !important; }
+    .panel.done { border-color: rgba(43,234,208,.6); background: rgba(15,60,55,.3); }
+    .panel.done .pt { color: #5BFFE0 !important; }
+    .panel.done li::before { content: "☐"; left: 0; color: #5BFFE0; }
+    .panel.stuck { border-color: rgba(255,212,107,.55); background: rgba(70,56,23,.25); }
+    .panel.stuck .pt { color: #FFE08A !important; }
+    .dl-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: .8rem; }
+    .dl-chip {
+      display: inline-flex; align-items: center; gap: .35em;
+      padding: .3em .85em; border-radius: 999px; font-size: .92rem; font-weight: 700;
+      border: 1px solid rgba(43,234,208,.7); background: rgba(13,61,56,.8); color: #C5FFF5 !important; text-decoration: none !important;
+    }
+    .dl-chip.plain { border-color: rgba(155,130,255,.55); background: rgba(42,33,80,.8); color: #E1D9FF !important; }
+
+    /* ========= Nhóm thẻ sao chép nhanh ========= */
+    .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem .8rem; }
+    .pc-grid .prompt-card pre.code { font-size: .98rem; padding: .5rem .75rem; }
+    .pc-grid .prompt-card { padding: .55rem .8rem .65rem; }
+
+    /* ========= Checklist ========= */
+    .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+    .checklist li {
+      font-size: 1.14rem !important; line-height: 1.45; padding: .5rem .9rem .5rem 2.4rem; position: relative;
+      border-radius: 12px; border: 1px solid rgba(43,234,208,.35); background: rgba(15,60,55,.22);
+    }
+    .checklist li::before { content: "☐"; position: absolute; left: .85rem; top: .48rem; color: #5BFFE0; font-weight: 800; }
+    .gloss { width: 100%; border-collapse: collapse; }
+    .gloss td { font-size: 1.0rem; line-height: 1.4; padding: .38rem .6rem; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; }
+    .gloss td:first-child { font-family: 'JetBrains Mono', monospace; font-size: .88rem; color: #FFB9C7; white-space: nowrap; }
+
+    .link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+    .link-card { border-radius: 14px; padding: .75rem 1rem; border: 1px solid rgba(155,130,255,.45); background: rgba(20,22,44,.55); text-decoration: none !important; display: block; }
+    .link-card b { display: block; font-size: 1.1rem; color: #5BFFE0; margin-bottom: .2rem; }
+    .link-card span { font-size: .96rem; line-height: 1.45; color: #E2E6F0 !important; }
+
+    .recap { display: flex; flex-direction: column; gap: .6rem; }
+    .recap-row {
+      display: grid; grid-template-columns: 13rem 1fr auto; gap: 1rem; align-items: center;
+      padding: .7rem 1.1rem; border-radius: 14px; border: 1px solid rgba(190,200,224,.3); background: rgba(230,236,249,.05);
+    }
+    .recap-row .rd { font-size: 1.12rem; font-weight: 800; }
+    .recap-row .rd small { display: block; font-size: .84rem; color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+    .recap-row .rs { font-size: 1.02rem; line-height: 1.5; color: #E2E6F0 !important; }
+    .recap-row a { font-size: .95rem; font-weight: 700; white-space: nowrap; }
+
+    /* ========= Di động ========= */
+    @media (max-width: 760px) {
+      .reveal section { padding: 16px 28px; }
+    }
+
+    /* ========= overview / print / reduced-motion ========= */
+    .reveal.overview .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+    @media print {
+      .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+      .reveal .fragment.rise { opacity: 1 !important; transform: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+      .reveal .fragment.rise { transition: none !important; transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng đọc từ thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center; grid-template-columns: 1.05fr 1fr; gap:2.4rem;">
+          <div>
+            <div class="chip">SEMINAR · 2026.11 · 01 Kiến thức cơ bản · DEBUGGING</div>
+            <h1 style="font-size:4.1rem; line-height:1.12;">Càng sửa<br/><span class="grad">càng rối</span></h1>
+            <p style="font-size:1.6rem; font-weight:700; margin:.4rem 0 0;">Debug cùng AI</p>
+            <p class="muted" style="font-size:1.16rem; margin-top:1.1rem; max-width:520px;">
+              Đừng chỉ giục "sửa đi" mạnh hơn,<br/>hãy thay đổi <strong class="accent2">thông tin và thứ tự</strong> bạn đưa cho AI.
+            </p>
+            <p class="tiny muted" style="margin-top:1.6rem;">Không cần kinh nghiệm lập trình · Khoảng 40 phút · Gồm 15 phút thực hành</p>
+          </div>
+          <div class="chat" aria-label="Ví dụ cuộc hội thoại lặp lại cùng một lỗi">
+            <span class="me">Bị lỗi rồi. Sửa giúp tôi</span>
+            <span class="ai">● Tôi đã tìm ra nguyên nhân và <b>sửa xong ✓</b></span>
+            <span class="me">Vẫn y nguyên lỗi đó</span>
+            <span class="ai">● Tôi đã <b>sửa thêm</b> phần khác nữa ✓</span>
+            <span class="me">Lần này chỗ khác cũng hỏng theo rồi…</span>
+            <span class="ai">● Xin lỗi bạn. Tôi đã <b>sửa lại ✓</b></span>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Bộ slide debug thuộc lộ trình 01 Kiến thức cơ bản. Đối tượng là người không chuyên lập trình — không cần tự đọc code.
+        Đoạn hội thoại bên phải là cảnh ai cũng từng gặp ít nhất một lần. AI báo "sửa xong" ba lần nhưng lỗi vẫn y nguyên hoặc còn tệ hơn.
+        Thông điệp hôm nay chỉ có một: đừng lặp lại cùng một yêu cầu, hãy đổi thông tin đưa cho AI và thứ tự công việc.
+      </aside>
+    </section>
+
+    <!-- ============= Tóm tắt 3 phút (chỉ hiện ở chế độ cốt lõi — assets/core.js) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Đi thẳng vào kết luận — chỉ cần nhớ 3 dòng này</h2>
+      <p class="tldr-lede">Khi cùng một lỗi lặp đi lặp lại, đừng giục "sửa đi" mạnh hơn — hãy thay đổi thông tin và thứ tự đưa cho AI.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Đưa trước cách tái hiện và nguyên văn thông báo lỗi</strong><span class="sub">Một câu nêu rõ khi nào · làm gì · ra kết quả gì, toàn bộ dòng chữ đỏ, kết quả kỳ vọng so với thực tế.</span></div></li>
+        <li><span class="n">2</span><div><strong>Trước khi sửa, hãy yêu cầu 3 giả thuyết nguyên nhân và cách kiểm tra</strong><span class="sub">Kiểm tra để chốt đúng nguyên nhân, sau đó chỉ sửa từng thứ một rồi kiểm tra lại theo đúng quy trình cũ.</span></div></li>
+        <li><span class="n">3</span><div><strong>Luẩn quẩn 3 lần thì đổi bàn cờ</strong><span class="sub">Chèn log · Thu nhỏ đầu vào · Quay lại và thử hướng khác · Reset phiên mới · Tăng độ sâu suy luận chỉ để phân tích nguyên nhân.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng ngay bây giờ</div>
+          <pre>Đừng sửa vội. Trước tiên hãy liệt kê 3 nguyên nhân có thể gây ra lỗi này theo thứ tự khả năng cao nhất,
+và cho biết cách kiểm tra từng nguyên nhân.
+Sau khi xem kết quả kiểm tra và chọn nguyên nhân, ta sẽ chỉ sửa từng thứ một.</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Mở lại bộ slide này khi</div>
+          <ul>
+            <li>Cùng một lỗi lặp lại từ hai lần trở lên</li>
+            <li>Càng sửa thì các chỗ khác càng hỏng theo</li>
+            <li>Không hiểu các thuật ngữ lỗi mà AI đang nói</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 3. Mở đầu — Vấn đề nằm ở thông tin ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · Vì sao luẩn quẩn</div>
+        <h2>Chỉ một câu "sửa giúp tôi" thì AI cũng đành <span class="grad">đoán mò</span></h2>
+        <div class="grid-2" style="margin-top:.4rem;">
+          <div class="card bad autoshow">
+            <h3>Những gì AI nhận được</h3>
+            <ul class="miss-list">
+              <li class="got">"Bị lỗi rồi. Sửa giúp tôi" — đúng một dòng</li>
+              <li>Nguyên văn thông báo lỗi</li>
+              <li>Lỗi xảy ra khi nào, sau thao tác gì</li>
+              <li>Dùng file hay dữ liệu nào</li>
+              <li>Kết quả kỳ vọng ban đầu là gì</li>
+            </ul>
+          </div>
+          <div class="card autoshow">
+            <h3>Và thế là AI làm gì</h3>
+            <p><strong class="accent4">Đoán mò</strong> nguyên nhân phổ biến nhất rồi sửa đại.</p>
+            <p>Thậm chí chưa kiểm tra kết quả đã báo "đã sửa xong".</p>
+            <p>Đến lượt yêu cầu tiếp theo, AI lại chồng thêm một suy đoán khác <strong class="accent3">lên trên</strong>.</p>
+          </div>
+        </div>
+        <div class="quote autoshow">Đi khám bác sĩ mà chỉ nói "tôi đau" thì đơn thuốc cũng là đoán mò. Phải nói rõ đau ở đâu, từ khi nào và đau như thế nào.</div>
+        <aside class="notes">
+          Không nên chỉ trách năng lực của AI. Ở danh sách bên trái, thứ duy nhất AI nhận được chỉ là một dòng ngắn ngủi.
+          Thiếu thông tin thì AI sẽ sửa theo kiểu đoán "lỗi này thường do cái này". Đoán trúng thì may, đoán trật thì đoạn sửa sai đó vẫn nằm lại trong code.
+          Hỏi khán giả: gần đây có ai từng chỉ gửi đúng câu "sửa giúp tôi" không?
+          Thiếu thông tin là lý do đầu tiên trong 3 nguyên nhân khiến việc debug luẩn quẩn. Hai nguyên nhân còn lại sẽ xem ở slide tiếp theo.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 4. Ba lý do khiến lỗi lặp lại ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · Vì sao luẩn quẩn</div>
+        <h2>Ba lý do luẩn quẩn — Thiếu thông tin, Hội thoại bị nhiễu, Sửa đoán chồng chất</h2>
+        <div class="grid-3" style="margin-top:.4rem; align-items:stretch;">
+          <div class="card autoshow">
+            <h3>Thiếu thông tin nguyên nhân</h3>
+            <p>Chỉ nhận được triệu chứng nên AI sửa luôn mà không kiểm chứng.</p>
+            <p class="accent2" style="font-weight:700;">Cách xử lý → Đưa cách tái hiện · nguyên văn lỗi · kỳ vọng vs thực tế (CH 2)</p>
+          </div>
+          <div class="card autoshow">
+            <h3>Hội thoại bị nhiễu</h3>
+            <p>Các lần thử thất bại và giả thuyết sai tích tụ trong cuộc trò chuyện, rồi AI lại tham khảo chúng như sự thật.</p>
+            <p class="accent2" style="font-weight:700;">Cách xử lý → Mang bản tóm tắt sang phiên mới (CH 3)</p>
+          </div>
+          <div class="card autoshow">
+            <h3>Sửa đoán chồng chất</h3>
+            <p>Những lần sửa trật không bị xóa đi mà cứ nằm lại, khiến lỗi mới đè lên lỗi cũ. Đó chính là bản chất của "càng sửa càng rối".</p>
+            <p class="accent2" style="font-weight:700;">Cách xử lý → Quay lại bản cũ và sửa từng thứ một (CH 2 · 3)</p>
+          </div>
+        </div>
+        <div class="quote autoshow">Cả ba nguyên nhân đều không giải quyết được bằng cách "nhờ mạnh hơn". Phải đổi thông tin đưa vào, đổi phiên hội thoại và đổi thứ tự sửa.</div>
+        <aside class="notes">
+          Phân biệt được 3 nguyên nhân sẽ chọn đúng cách xử lý. (1) Thiếu thông tin → vòng lặp debug ở chương sau. (2) Hội thoại bị nhiễu → reset phiên mới. Nguyên lý chi tiết xem trong bộ slide Context — Bàn làm việc của AI Agent.
+          (3) Sửa đoán chồng chất → quay lại + sửa từng thứ một. Đặc biệt (3) là cái bẫy người không chuyên hay mắc nhất: mỗi lần nhờ sửa là code lại kỳ quặc thêm một chút.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 5. Kiến thức cơ bản đã học ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Kiến thức đã học</div>
+        <h2>Cách khôi phục cơ bản đã có ở bộ slide khác — bài này là bước tiếp theo</h2>
+        <div class="recap" style="margin-top:.4rem;">
+          <div class="recap-row autoshow">
+            <span class="rd">Câu lệnh khôi phục theo triệu chứng<small>prompt</small></span>
+            <span class="rs">Giữ nguyên văn lỗi · Tệ hơn thì quay về bản ngay trước đó · Thất bại 2 lần thì xin 2 hướng tiếp cận khác</span>
+            <a href="../prompt/#/rescue">../prompt/ →</a>
+          </div>
+          <div class="recap-row autoshow">
+            <span class="rd">3 bước khôi phục<small>workshop</small></span>
+            <span class="rs">Dán lỗi → Cho xem·mô tả → Sửa cục bộ·quay lại. Cách mở Console bằng <kbd class="key">F12</kbd> và bài thực hành "Cứu biểu đồ tỷ lệ đạt bị hỏng"</span>
+            <a href="../workshop/">../workshop/ →</a>
+          </div>
+          <div class="recap-row autoshow">
+            <span class="rd">Quay lại phiên bản cũ<small>github</small></span>
+            <span class="rs">Commit là điểm lưu game — hỏng thì quay về trạng thái Commit gần nhất</span>
+            <a href="../github/">../github/ →</a>
+          </div>
+        </div>
+        <div class="quote autoshow">Phần lớn lỗi đều xử lý được bằng các kỹ năng cơ bản này. Bộ slide này dành cho lúc lỗi vẫn lặp lại và càng sửa càng rối.</div>
+        <aside class="notes">
+          Không nhắc lại chi tiết những phần đã trùng. Nếu có nhiều người mới nghe lần đầu thì điểm nhanh 3 bước khôi phục trong Workshop thực hành Vibe Coding và phím F12 mở Console.
+          Vị trí của bộ slide này: cẩm nang mở ra khi các cách khôi phục cơ bản không ăn thua.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 6. Vòng lặp Debug ============= -->
+    <section id="loop" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 2 · Vòng lặp Debug</div>
+        <h2>"Sửa giúp tôi" là bước thứ 4 — hãy làm 3 bước trước đã</h2>
+        <div class="loop5" style="margin-top:.5rem;">
+          <div class="lp autoshow"><span class="no">① Tái hiện</span><span class="nm">Gây lại lỗi</span><span class="ds">Khi nào · Làm gì · Ra kết quả gì</span></div>
+          <div class="lp autoshow"><span class="no">② Truyền đạt</span><span class="nm">Nói chính xác</span><span class="ds">Nguyên văn lỗi · Ảnh chụp · Kỳ vọng vs Thực tế</span></div>
+          <div class="lp autoshow"><span class="no">③ Giả thuyết</span><span class="nm">Xin ứng viên nguyên nhân</span><span class="ds">3 giả thuyết và cách kiểm tra từng cái</span></div>
+          <div class="lp fix autoshow"><span class="no">④ Từng bước</span><span class="nm">Chỉ sửa một thứ</span><span class="ds">Một nguyên nhân đã xác nhận, giữ nguyên chỗ khác</span></div>
+          <div class="lp ok autoshow"><span class="no">⑤ Kiểm chứng</span><span class="nm">Kiểm tra lại y hệt</span><span class="ds">Làm lại đúng ① — ổn thì Commit</span></div>
+          <div class="loop-back autoshow fade-in"><span>Không hết lỗi thì hoàn tác bản sửa đó rồi quay về ③</span></div>
+        </div>
+        <div class="quote" style="margin-top:1.6rem;">Bỏ qua ①–③ mà nhảy thẳng vào ④ chính là sửa theo kiểu đoán mò.</div>
+        <aside class="notes">
+          Đây là khung xương của buổi hôm nay. Chỉ cần nhớ tên 5 bước: Tái hiện · Truyền đạt · Giả thuyết · Từng bước · Kiểm chứng.
+          Đa số mọi người bắt đầu ngay từ ④. Ba bước đầu giúp AI chọn đúng nguyên nhân thay vì đoán mò.
+          Ở ⑤ nếu chưa hết lỗi thì đừng giữ lại đoạn sửa đó — hãy hoàn tác rồi quay về ③ (thử giả thuyết khác). Đây là chìa khóa chặn "càng sửa càng rối".
+          Trong 4 slide tới, ta sẽ đi theo một ví dụ duy nhất (biểu đồ bị mất cột tháng 3) từ ① đến ⑤.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 7. ① Tái hiện ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="loop-mini"><span class="on">① Tái hiện</span><span>② Truyền đạt</span><span>③ Giả thuyết</span><span>④ Từng bước</span><span>⑤ Kiểm chứng</span></div>
+        <h2>① Tái hiện — Khi nào, làm gì, ra gì trong một câu duy nhất</h2>
+        <p class="small muted" style="margin:0 0 .6rem;">Ta sẽ theo một tình huống giả định đến tận bước ⑤ — biểu đồ theo tháng bị thiếu mất cột tháng 3.</p>
+        <div class="slots" style="margin-top:.4rem;">
+          <div class="slot autoshow"><span class="sl">KHI NÀO</span><div class="sq">Với file·dữ liệu nào</div><div class="sx">"Khi nạp file monthly.csv chứa dữ liệu tháng 1~6"</div></div>
+          <div class="slot autoshow"><span class="sl">LÀM GÌ</span><div class="sq">Thao tác theo thứ tự nào</div><div class="sx">"rồi bấm nút [Vẽ biểu đồ]"</div></div>
+          <div class="slot autoshow"><span class="sl">RA GÌ</span><div class="sq">Lỗi·màn hình hiện ra sao</div><div class="sx">"chỉ hiện 5 cột và mất tháng 3. Không có thông báo lỗi"</div></div>
+        </div>
+        <div class="grid-2" style="margin-top:1.1rem;">
+          <div class="card autoshow">
+            <h3>Lỗi xảy ra mọi lúc hay thỉnh thoảng?</h3>
+            <p>Nếu chỉ thỉnh thoảng thì "lúc lỗi và lúc không lỗi khác nhau ở điểm nào" là manh mối lớn nhất. Hãy so sánh file, thời điểm, máy tính và thứ tự bấm.</p>
+          </div>
+          <div class="card autoshow">
+            <h3>Không tái hiện được thì không biết đã sửa xong chưa</h3>
+            <p>Câu này sẽ được dùng lại nguyên vẹn ở bước ⑤ Kiểm chứng. Vì vậy cần ghi ra ngay từ đầu.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Câu tái hiện chỉ là điền vào 3 ô. Cụ thể như ví dụ — không phải "thỉnh thoảng bị hỏng" mà là "với file này, làm theo thứ tự này, thì ra kết quả này".
+          Ghép 3 ô lại là thành câu tái hiện. Mời khán giả thử diễn đạt một lỗi gần đây theo 3 ô này.
+          Có câu tái hiện thì AI cũng có thể tự chạy thử theo đúng quy trình. Đồng thời nó là tiêu chuẩn ở bước ⑤ để đánh giá đã sửa xong chưa.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 8. ② Truyền đạt ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="loop-mini"><span>① Tái hiện</span><span class="on">② Truyền đạt</span><span>③ Giả thuyết</span><span>④ Từng bước</span><span>⑤ Kiểm chứng</span></div>
+        <h2>② Truyền đạt — Đừng diễn giải, gửi nguyên văn cùng "Kỳ vọng vs Thực tế"</h2>
+        <div class="grid-2" style="margin-top:.3rem; grid-template-columns: .8fr 1.2fr;">
+          <div class="stack" style="gap:.8rem;">
+            <div class="prompt-card bad autoshow">
+              <div class="pc-label">😵 Truyền đạt mơ hồ</div>
+              <pre class="code">Biểu đồ hiện ra kỳ lắm. Sửa giúp tôi với.</pre>
+            </div>
+            <div class="card autoshow">
+              <p>📋 Thông báo lỗi hãy <strong>dán toàn bộ nguyên văn, đừng tóm tắt</strong>. Chỉ gửi dòng cuối rất dễ mất nguyên nhân gốc.</p>
+              <p>📸 Lỗi giao diện hãy gửi kèm ảnh chụp màn hình — những lệch lạc khó tả bằng lời sẽ hiện rõ ngay.</p>
+            </div>
+          </div>
+          <div class="prompt-card good autoshow">
+            <div class="pc-label">😎 Truyền đạt đủ để tìm nguyên nhân</div>
+            <pre class="code">Khi nạp monthly.csv và bấm [Vẽ biểu đồ] thì hiện biểu đồ cột.
+Kỳ vọng: 6 cột từ tháng 1 đến tháng 6
+Thực tế: chỉ có 5 cột, mất tháng 3. Không có thông báo lỗi
+Riêng dòng tháng 3 có dấu phẩy trong ô ghi chú — không rõ có liên quan không.
+Tôi có đính kèm ảnh chụp màn hình. Đừng sửa vội, cùng xem nguyên nhân trước nhé.</pre>
+          </div>
+        </div>
+        <aside class="notes">
+          Cấu trúc thẻ bên phải: Câu tái hiện + Kỳ vọng + Thực tế + Điểm khác biệt quan sát được + Ảnh chụp màn hình. Chi tiết "không có thông báo lỗi" cũng là thông tin quan trọng.
+          Lỗi phổ biến của người không chuyên là tự diễn giải lỗi theo ý mình — ví dụ "hình như lỗi file gì đó". Gửi nguyên văn tốt hơn nhiều.
+          Nếu nguyên văn lỗi có lẫn dữ liệu thật, thông tin cá nhân trong đường dẫn hoặc API key thì nhớ xóa đi trước khi dán (Cam kết bảo mật 1 & 2).
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 9. ③ Giả thuyết ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="loop-mini"><span>① Tái hiện</span><span>② Truyền đạt</span><span class="on">③ Giả thuyết</span><span>④ Từng bước</span><span>⑤ Kiểm chứng</span></div>
+        <h2>③ Giả thuyết — Trước khi sửa, xin "3 ứng viên nguyên nhân và cách kiểm tra"</h2>
+        <div class="grid-2" style="margin-top:.3rem;">
+          <div class="stack" style="gap:.8rem;">
+            <div class="prompt-card good autoshow">
+              <div class="pc-label">💬 Yêu cầu như sau</div>
+              <pre class="code">Đừng sửa vội. Hãy liệt kê 3 nguyên nhân có thể theo thứ tự khả năng cao nhất,
+và cho biết cách kiểm tra từng nguyên nhân.</pre>
+            </div>
+            <div class="card autoshow">
+              <p>Việc kiểm tra cũng có thể giao cho AI — <strong class="accent2">"Kiểm tra từ số 1 trước rồi chỉ báo kết quả cho tôi"</strong>.</p>
+              <p>Xem kết quả xong, chỉ đưa nguyên nhân đã xác định chắc chắn sang bước ④.</p>
+            </div>
+          </div>
+          <pre class="code autoshow" aria-label="Ví dụ danh sách nguyên nhân AI trả về"><span class="cm">● Ứng viên nguyên nhân (theo mức độ khả năng)</span>
+
+<span class="nm">1.</span> Dấu phẩy trong ô ghi chú làm dòng tháng 3 bị lệch cột
+   <span class="st">Kiểm tra:</span> Chạy thử với file chỉ giữ dòng tháng 3 rồi in ra số cột
+
+<span class="nm">2.</span> Định dạng ngày tháng 3 khác nên bị bỏ qua khi đọc
+   <span class="st">Kiểm tra:</span> In nguyên giá trị ngày ngay sau khi đọc file
+
+<span class="nm">3.</span> Điều kiện lọc của biểu đồ loại bỏ tháng 3
+   <span class="st">Kiểm tra:</span> So sánh số dòng trước và sau khi lọc</pre>
+        </div>
+        <div class="quote autoshow">Kết quả kiểm tra — riêng dòng tháng 3 có <strong class="accent4">8 cột</strong>, các dòng khác 7 cột. Ta chọn số 1 bằng <strong class="accent2">bằng chứng</strong> chứ không phải đoán mò.</div>
+        <aside class="notes">
+          Nếu chỉ mang về duy nhất một câu từ bộ slide này, hãy nhớ: "Đừng sửa vội. Cho tôi 3 nguyên nhân có thể và cách kiểm tra."
+          Cụm "đừng sửa vội" là cốt lõi. Không có câu này, AI sẽ vừa nêu giả thuyết vừa tự tiện sửa luôn phương án 1.
+          Có 3 giả thuyết giúp không bị bám chặt vào suy đoán đầu tiên. Cách kiểm tra thường là in log hoặc dùng dữ liệu nhỏ — sẽ học kỹ hơn ở CH 3.
+          Cho khán giả xem 3 giả thuyết rồi hỏi "nên kiểm tra cái nào trước?", sau đó đọc kết quả kiểm tra bên dưới. Đã chốt số 1 là nguyên nhân nên sang slide sau chỉ sửa đúng nó.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 10. ④ Từng bước ⑤ Kiểm chứng ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="loop-mini"><span>① Tái hiện</span><span>② Truyền đạt</span><span>③ Giả thuyết</span><span class="on">④ Từng bước</span><span class="on">⑤ Kiểm chứng</span></div>
+        <h2>④ Chỉ sửa một thứ, ⑤ kiểm chứng lại đúng quy trình tái hiện ban đầu</h2>
+        <div class="grid-2" style="margin-top:.3rem; align-items:stretch;">
+          <div class="card autoshow">
+            <h3>④ Từng thứ một</h3>
+            <p>Sửa ba chỗ cùng lúc thì sẽ không biết chỗ nào có tác dụng, cũng chẳng rõ lỗi mới phát sinh từ đâu.</p>
+            <div class="prompt-card" style="margin-top:.7rem;">
+              <div class="pc-label">💬</div>
+              <pre class="code">Chỉ sửa nguyên nhân số 1 thôi. Đừng đụng vào chỗ khác, và tóm tắt trong 3 dòng những gì đã thay đổi.</pre>
+            </div>
+          </div>
+          <div class="card good autoshow">
+            <h3>⑤ Kiểm chứng theo đúng quy trình cũ</h3>
+            <p>"Đã sửa xong" chỉ là lời báo cáo. Hãy tự làm lại đúng câu tái hiện ở ① và kiểm tra bằng mắt.</p>
+            <p>Trong ví dụ này: biểu đồ đã đủ <strong>6 cột</strong> chưa, và giá trị 5 tháng còn lại có <strong>giữ nguyên</strong> không?</p>
+            <p style="margin-top:.7rem;">✅ Hết lỗi → <strong class="accent2">Commit</strong> để tạo điểm lưu</p>
+            <p>❌ Vẫn lỗi → <strong class="accent3">Hoàn tác</strong> bản sửa đó rồi sang giả thuyết tiếp theo ở ③</p>
+            <p class="tiny muted" style="margin-top:.6rem;">Cách nhận bằng chứng kiểm chứng → <a href="../verification/">../verification/</a></p>
+          </div>
+        </div>
+        <aside class="notes">
+          Ở ④ nhất định phải kèm "đừng đụng vào chỗ khác" và "tóm tắt 3 dòng những gì đã đổi". Biết rõ đã đổi gì thì mới hoàn tác được.
+          Ở ⑤ nếu cứ để lại bản sửa thất bại thì các lần sửa đoán sẽ chồng chất — đó là gốc rễ của "càng sửa càng rối". Không được thì phải hoàn tác.
+          Ổn rồi thì Commit ngay. Liên kết với khái niệm điểm lưu game trong bộ slide Git & GitHub tối thiểu cho Vibe Coding.
+          Đừng chỉ nhìn chỗ vừa sửa, hãy kiểm tra cả 5 tháng vốn đang bình thường để bắt ngay lỗi "sửa chỗ này hỏng chỗ kia".
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 11. Năm công cụ đổi bàn cờ ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Khi vòng lặp bị kẹt</div>
+        <h2>Luẩn quẩn 3 lần thì đừng lặp lại cùng một yêu cầu — hãy đổi bàn cờ</h2>
+        <table class="dtable autoshow" style="margin-top:.3rem;">
+          <thead><tr><th>Nếu đang gặp tình huống này</th><th>Công cụ cần rút ra</th><th>Tác dụng</th></tr></thead>
+          <tbody>
+            <tr><td>Không thấy rõ nguyên nhân</td><td class="accent2">🪵 Chèn log</td><td>Hiển thị các giá trị trung gian vốn ẩn bên trong lên màn hình</td></tr>
+            <tr><td>Chỉ lỗi với dữ liệu nhất định</td><td class="accent2">✂️ Thu nhỏ đầu vào</td><td>So sánh dữ liệu chạy được và dữ liệu bị lỗi</td></tr>
+            <tr><td>Càng sửa càng rối</td><td class="accent2">↩️ Quay lại &amp; thử hướng khác</td><td>Dọn sạch các lần sửa đoán chồng chất</td></tr>
+            <tr><td>Lặp đi lặp lại cùng một sai lầm</td><td class="accent2">🧼 Reset phiên mới</td><td>Chỉ mang theo file tóm tắt sang một phiên trò chuyện sạch</td></tr>
+            <tr><td>Làm hết cách trên vẫn bí</td><td class="accent2">🧠 Suy luận sâu hơn</td><td>Không sửa vội, chỉ giao riêng việc phân tích nguyên nhân</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow">Nguyên tắc rất đơn giản — cùng một lỗi mà sửa <strong class="accent4">3 lần</strong> vẫn y nguyên thì tuyệt đối không gửi câu "sửa đi" lần thứ 4.</div>
+        <aside class="notes">
+          Con số 3 lần không phải luật cứng nhắc mà là một mốc dễ nhớ. Đến lần thứ 3 vẫn y nguyên triệu chứng nghĩa là trong khung hiện tại chưa đủ thông tin để tìm nguyên nhân.
+          Tìm tình huống của mình ở cột bên trái rồi dùng công cụ tương ứng ở dòng đó. Nếu dính nhiều dòng thì làm từ trên xuống dưới.
+          Hỏi khán giả dòng nào họ hay gặp nhất để dành thêm thời gian khi đến slide về công cụ đó.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 12. Chèn log ============= -->
+    <section style="--fit: 1.08">
+      <div class="vfill">
+        <div class="chip">CH 3 · 🪵 Chèn log</div>
+        <h2>Chèn log vào, bạn sẽ thấy ngay sai lệch bắt đầu từ đoạn nào</h2>
+        <div class="grid-2" style="margin-top:.3rem;">
+          <div class="stack" style="gap:.8rem;">
+            <p class="autoshow" style="margin:0; font-size:1.2rem;"><strong>Log</strong> = những dòng ghi chú chương trình để lại trong quá trình chạy. In giá trị ở từng bước sẽ cho thấy điểm đầu tiên giá trị bị sai — nguyên nhân nằm ngay quanh đó.</p>
+            <div class="prompt-card good autoshow">
+              <div class="pc-label">💬 Yêu cầu như sau</div>
+              <pre class="code">Đừng sửa vội, hãy thêm log in ra giá trị ngay sau khi đọc file · ngay trước khi tính toán · ngay trước khi vẽ lên màn hình. Xem kết quả chạy rồi chỉ ra chỗ bắt đầu bị sai lệch.</pre>
+            </div>
+            <p class="autoshow small muted" style="margin:0;">Nơi xem log — trang web mở <kbd class="key">F12</kbd> → tab Console, Python xem ở Terminal. Tìm ra nguyên nhân xong thì bảo: "Xóa các log debug đi giúp tôi".</p>
+          </div>
+          <pre class="code autoshow" aria-label="Ví dụ kết quả in log"><span class="cm"># Ví dụ kết quả log — tình huống tháng 3 ở trên</span>
+[Đọc file] Số dòng: 6
+[Đọc file] Số cột dòng tháng 3: <span class="er">8</span>   <span class="cm">← các dòng khác là 7</span>
+[Đọc file] Số tiền dòng tháng 3: <span class="er">"Bảo trì"</span>   <span class="cm">← không phải số</span>
+[Tính toán] Tổng theo tháng: T1 412 · T2 398 · <span class="er">T3 NaN</span>
+[Vẽ biểu đồ] Số cột: 5
+
+<span class="st">→ Ngay từ bước đọc file cột đã bị lệch.
+  Bước tính toán và vẽ biểu đồ không phải thủ phạm.</span></pre>
+        </div>
+        <aside class="notes">
+          Log với người không chuyên giống như chụp X-quang. Không cần đọc được code, chỉ nhìn kết quả in ra là thấy ngay giá trị bắt đầu lệch ở bước nào.
+          Trong ví dụ, ngay từ bước đọc file số cột đã là 8 — vậy sửa phần tính toán hay phần vẽ biểu đồ đều vô ích.
+          Lệnh "in ra số cột" dùng để kiểm tra giả thuyết ở bước ③ chính là log.
+          Khi nhờ chèn log cũng phải kèm "đừng sửa vội". Tách bạch giữa quan sát và sửa chữa.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 13. Thu nhỏ đầu vào ============= -->
+    <section style="--fit: 1.06">
+      <div class="vfill">
+        <div class="chip">CH 3 · ✂️ Thu nhỏ đầu vào</div>
+        <h2>So sánh dữ liệu chạy được và dữ liệu lỗi sẽ khoanh vùng ngay nguyên nhân</h2>
+        <div class="grid-2" style="margin-top:.3rem; grid-template-columns: 1fr 1fr;">
+          <div class="card autoshow">
+            <h3>Chia đôi liên tiếp để tìm dòng thủ phạm</h3>
+            <div class="bisect" style="margin-top:.4rem;">
+              <div class="bis-row"><span class="bl">1.000 dòng</span><div class="bis-bar" style="width:300px;"><i class="ng" style="width:100%"></i></div></div>
+              <div class="bis-row"><span class="bl">500 đầu</span><div class="bis-bar" style="width:150px;"><i class="ok" style="width:100%"></i></div><span class="br">Bình thường</span></div>
+              <div class="bis-row"><span class="bl">500 sau</span><div class="bis-bar" style="width:150px;"><i class="ng" style="width:100%"></i></div><span class="br">Lỗi → chia đôi tiếp</span></div>
+              <div class="bis-row"><span class="bl">…</span><div class="bis-bar" style="width:40px;"><i class="ng" style="width:100%"></i></div></div>
+              <div class="bis-row"><span class="bl">1 dòng</span><div class="bis-bar" style="width:8px;"><i class="ng" style="width:100%"></i></div><span class="br">Có ký tự xuống dòng trong ô ghi chú</span></div>
+            </div>
+            <p style="margin-top:.6rem;">Nếu chỉ có 1 dòng lỗi, kể cả 1.000 dòng cũng tìm ra <strong class="accent2">trong vòng 10 lần chia</strong>.</p>
+          </div>
+          <div class="stack" style="gap:.8rem;">
+            <div class="prompt-card good autoshow">
+              <div class="pc-label">💬 Yêu cầu như sau</div>
+              <pre class="code">Hãy chia đôi file CSV này rồi chạy thử từng nửa, cứ tiếp tục chia đôi nửa bị lỗi để tìm ra đúng dòng gây lỗi. Sau đó so sánh dòng đó khác gì với dòng bình thường.</pre>
+            </div>
+            <div class="card autoshow">
+              <p>🔒 Với mẫu nhỏ đã thu gọn, hãy thử <strong>thay bằng giá trị giả</strong> xem có còn lỗi không. Nếu còn, bạn có thể cùng AI tìm nguyên nhân mà không cần dùng dữ liệu thật.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Đây là cách hiệu quả nhất cho các lỗi kiểu "chỉ hỏng với file này". Vì 2 mũ 10 bằng 1.024 nên 1.000 dòng chỉ cần tối đa 10 lần chia là còn 1 dòng.
+          Đặt dòng lỗi cạnh dòng bình thường rồi hỏi "khác nhau ở đâu?" sẽ thấy ngay nguyên nhân: dấu phẩy, xuống dòng, ô trống, khác định dạng ngày, chữ lẫn trong số...
+          Lưu ý: thay bằng giá trị giả không có nghĩa là được đưa vào công cụ chưa được phê duyệt. Tên cột hay cấu trúc bảng cũng có thể là thông tin mật — nếu phân vân thì không đưa vào.
+          Nếu có nhiều dòng lỗi thì cả hai nửa đều lỗi; khi đó cứ chọn một nửa để tiếp tục thu nhỏ.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 14. Quay lại + Reset phiên mới ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 3 · ↩️ Quay lại · 🧼 Phiên mới</div>
+        <h2>Nếu đã rối thì gỡ bỏ các bản sửa chồng chất, rồi mở phiên hội thoại mới</h2>
+        <div class="grid-2" style="margin-top:.3rem; align-items:stretch;">
+          <div class="card autoshow">
+            <h3>↩️ Quay lại và thử hướng khác</h3>
+            <p>Quay về trạng thái chạy ổn gần nhất (Commit), bỏ qua cách làm đã thất bại rồi bắt đầu lại.</p>
+            <div class="prompt-card" style="margin-top:.6rem;">
+              <div class="pc-label">💬</div>
+              <pre class="code">Tôi muốn quay về trạng thái Commit gần nhất. Hãy liệt kê trước những thay đổi sẽ bị mất. Sau khi tôi xác nhận thì hoàn tác, rồi ta thử cách tiếp cận khác với trước đây.</pre>
+            </div>
+            <p class="tiny muted" style="margin-top:.6rem;">Trong Claude Code có thể nhấn <kbd class="key">Esc</kbd> hai lần (<span class="mono">/rewind</span>) để tua lại điểm trước đó · <a href="../github/">../github/</a></p>
+          </div>
+          <div class="card autoshow">
+            <h3>🧼 Reset phiên mới — Tóm tắt + File</h3>
+            <p>Trước tiên lưu lại diễn biến ra một file, rồi dùng <span class="mono">/clear</span> hoặc mở Terminal mới và chỉ cho AI đọc file đó.</p>
+            <div class="prompt-card" style="margin-top:.6rem;">
+              <div class="pc-label">💬 Trước khi reset</div>
+              <pre class="code">Hãy tóm tắt mọi thứ từ nãy đến giờ vào file debug-notes.md: triệu chứng · cách tái hiện · những gì đã thử và kết quả · giả thuyết còn lại. Đừng sửa code.</pre>
+            </div>
+            <div class="prompt-card" style="margin-top:.5rem;">
+              <div class="pc-label">💬 Ở phiên mới</div>
+              <pre class="code">Hãy đọc debug-notes.md, loại trừ các cách đã thất bại rồi lập lại danh sách nguyên nhân có thể.</pre>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Khi hoàn tác, các thay đổi chưa Commit sẽ biến mất. Vì vậy cần yêu cầu AI cho xem trước những gì sẽ mất. Nếu cần giữ lại ghi chép (debug-notes.md) thì tạo trước và sao chép sang chỗ khác.
+          Quay lại là thuốc trị "sửa đoán chồng chất", còn phiên mới là thuốc trị "hội thoại bị nhiễu". Rất hay phải dùng cả hai cùng lúc.
+          Mở phiên mới mà tay trắng thì AI sẽ lặp lại đúng sai lầm cũ, nên nhất định phải mang theo file tóm tắt như debug-notes.md. Phần "những gì đã thử và kết quả" là giá trị nhất.
+          Nguyên lý vì sao Context bị nhiễu và sự khác nhau giữa /clear với /compact xem trong bộ slide Context — Bàn làm việc của AI Agent.
+        </aside>
+        <div class="slide-refs" style="position:absolute; left:56px; bottom:12px; font-size:.78rem;">
+          <a href="../context/">Nguyên lý Context bị nhiễu → ../context/</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 15. Model mạnh hơn ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · 🧠 Suy luận sâu hơn</div>
+        <h2>Vẫn bế tắc thì tăng độ sâu suy luận, nhưng chỉ giao "phân tích nguyên nhân"</h2>
+        <div class="grid-2" style="margin-top:.3rem;">
+          <div class="stack" style="gap:.8rem;">
+            <div class="card autoshow">
+              <p>Chỉ ngay tại điểm bị kẹt, hãy tăng độ sâu suy luận bằng <span class="mono accent2">/effort</span> hoặc chọn model lớn hơn bằng <span class="mono accent2">/model</span>.</p>
+              <p>Phân tích xong thì quay lại cấu hình ban đầu để triển khai — cấu hình đắt tiền chỉ nên dùng ngắn gọn.</p>
+            </div>
+            <div class="card autoshow">
+              <p>Đưa cùng file tóm tắt cho một công cụ khác hoặc dòng model khác để xin <strong>ý kiến thứ hai</strong> cũng là một cách rất hiệu quả.</p>
+            </div>
+          </div>
+          <div class="prompt-card good autoshow">
+            <div class="pc-label">💬 Yêu cầu như sau</div>
+            <pre class="code">Đừng sửa code.
+Hãy đọc debug-notes.md và các file liên quan rồi phân tích:
+1) Vì sao các lần sửa trước đều thất bại
+2) Nguyên nhân gốc rễ là gì
+3) Cách để kiểm chứng nguyên nhân đó.</pre>
+          </div>
+        </div>
+        <p class="tiny muted autoshow" style="margin-top:1rem;">Khi nào chọn model nào và chi phí ra sao → phần chọn model trong <a href="../setup/">../setup/</a></p>
+        <aside class="notes">
+          Model mạnh phát huy hiệu quả rõ nhất khi nhờ "phân tích vì sao thất bại" thay vì "sửa giúp tôi". Tách phần phân tích và phần triển khai cũng giúp tiết kiệm chi phí.
+          Tên model và mức giá thay đổi thường xuyên nên không ghi cứng ở đây — tham khảo slide chọn model trong Tiết 0 — Cài đặt & Thao tác cơ bản.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 16. Thuật ngữ: Đường dẫn ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · Hiểu lời AI nói</div>
+        <h2>Không tìm thấy file thì kiểm tra thư mục gốc của đường dẫn trước tiên</h2>
+        <div class="grid-2" style="margin-top:.3rem;">
+          <div class="stack" style="gap:.6rem;">
+            <div class="path-box autoshow"><span class="pl">Đường dẫn tuyệt đối · Địa chỉ đầy đủ từ đầu đến cuối</span><code>C:\Users\kim\work\report\lots.csv</code><code>/Users/kim/work/report/lots.csv</code></div>
+            <div class="path-box autoshow"><span class="pl">Đường dẫn tương đối · Tính từ thư mục hiện tại</span><code>data/lots.csv</code></div>
+            <p class="autoshow small" style="margin:0;">Đường dẫn là địa chỉ của file. Đường dẫn tương đối sẽ trỏ sang chỗ khác nếu <strong class="accent4">thư mục gốc</strong> thay đổi. Đây là thủ phạm quen mặt của lỗi "không tìm thấy file".</p>
+          </div>
+          <div class="stack" style="gap:.6rem;">
+            <div class="path-box bad autoshow"><span class="pl">Tên thư mục nên tránh · Có dấu · Khoảng trắng</span><code>C:\Users\Nguyễn Văn A\Tài liệu\Báo cáo 2026\</code></div>
+            <div class="path-box good autoshow"><span class="pl">Thư mục làm việc nên dùng tiếng Anh · Không dấu cách</span><code>C:\work\yield-report\</code></div>
+            <p class="autoshow small" style="margin:0;">Một số công cụ ngắt đường dẫn ngay tại dấu cách, số khác lại không đọc được ký tự có dấu. Nếu có dấu cách, hãy bọc đường dẫn trong <span class="mono">"dấu ngoặc kép"</span>.</p>
+          </div>
+        </div>
+        <div class="quote autoshow">Windows phân cách thư mục bằng <span class="mono">\</span>, còn Mac dùng <span class="mono">/</span>. Nếu nhận code từ máy khác về mà báo "không tìm thấy file", hãy nghi ngờ điểm này đầu tiên.</div>
+        <aside class="notes">
+          CH 4 cung cấp vốn thuật ngữ tối thiểu để hiểu AI đang nói gì. Bắt đầu từ đường dẫn. Đường dẫn tuyệt đối giống địa chỉ nhà đầy đủ, còn đường dẫn tương đối giống chỉ đường "từ đây đi qua hai ngã tư".
+          Đường dẫn tương đối đổi nghĩa tùy theo vị trí bạn chạy lệnh. Mở Terminal ở thư mục khác rồi chạy thì cùng đoạn code đó sẽ không tìm thấy file.
+          Máy tính công ty thường có tên thư mục người dùng chứa dấu cách hoặc ký tự có dấu — nên khuyên tạo riêng một thư mục làm việc dưới C:\work.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 17. Bốn thuật ngữ cốt lõi ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · Hiểu lời AI nói</div>
+        <h2>Biết bốn từ này là thông báo lỗi sẽ bớt đáng sợ hơn hẳn</h2>
+        <div class="term-grid" style="margin-top:.3rem;">
+          <div class="term autoshow">
+            <div class="tt">📦 Package · Module <span class="mono">module</span></div>
+            <p>Linh kiện do người khác viết sẵn. <span class="mono">No module named …</span> nghĩa là "chưa cài linh kiện đó", hoặc "nơi cài và bản Python đang chạy là hai bản khác nhau".</p>
+          </div>
+          <div class="term autoshow">
+            <div class="tt">🔌 localhost · Port <span class="mono">:8000</span></div>
+            <p>localhost nghĩa là "chính máy tính của tôi", còn Port là số cửa bên trong máy đó.</p>
+            <p>Địa chỉ này chỉ mở được <strong class="accent4">khi server đang chạy</strong> trong Terminal. Đóng Terminal là server tắt, và máy người khác không thể mở được địa chỉ này.</p>
+          </div>
+          <div class="term autoshow">
+            <div class="tt">🖥 Console <span class="mono">console</span></div>
+            <p>Cửa sổ nơi chương trình ghi lại lỗi và log. Trang web bấm <kbd class="key">F12</kbd> → tab Console, còn Python chính là cửa sổ Terminal nơi bạn chạy lệnh.</p>
+          </div>
+          <div class="term autoshow">
+            <div class="tt">🔤 Encoding <span class="mono">encoding</span></div>
+            <p>Quy tắc lưu chữ viết thành con số. File CSV xuất từ Excel trên Windows thường dùng <span class="mono">CP949</span> (hoặc mã cục bộ), còn công cụ hiện đại mặc định <span class="mono">UTF-8</span>.</p>
+            <p>Đọc sai quy tắc so với lúc lưu sẽ bị lỗi font như <span class="mono accent3">�� · ÇÑ±Û</span>.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Không cần học thuộc lòng, chỉ cần khi AI nói "Port đang được sử dụng" thì hiểu đại ý là gì.
+          localhost là chỗ hay gây nhầm nhất: AI bảo "mở http://localhost:8000 để xem", hôm nay mở được nhưng hôm sau không vào được nữa → do đã đóng cửa sổ Terminal đang chạy server.
+          Gửi link localhost cho đồng nghiệp họ cũng không mở được. Muốn chia sẻ thì dùng GitHub Pages trong bộ slide Git & GitHub tối thiểu cho Vibe Coding. Tài liệu công việc chỉ đẩy lên GitHub nội bộ và nhớ kiểm tra quyền công khai trước.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 18. Xử lý lỗi thường gặp ① ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip warn">CH 5 · Xử lý lỗi thường gặp trong doanh nghiệp ①</div>
+        <h2>Bốn lỗi dữ liệu &amp; môi trường — thấy tên lỗi là nhắn ngay câu này</h2>
+        <div class="err-grid" style="margin-top:.3rem;">
+          <div class="err autoshow">
+            <span class="en">🔤 Lỗi font CSV · Excel</span>
+            <span class="em">UnicodeDecodeError: 'utf-8' codec can't decode … · hiển thị ���</span>
+            <p class="ew"><b>Nguyên nhân</b>CSV của Excel lưu bằng CP949 nhưng code lại đọc bằng UTF-8</p>
+            <p class="ef"><b>Cách xử lý</b>"Hãy kiểm tra encoding và đọc cho đúng. File cần mở lại bằng Excel thì lưu dạng utf-8-sig"</p>
+          </div>
+          <div class="err autoshow">
+            <span class="en">📦 Thiếu module</span>
+            <span class="em">ModuleNotFoundError: No module named 'pandas'</span>
+            <p class="ew"><b>Nguyên nhân</b>Chưa cài đặt, hoặc bản Python lúc cài khác với bản Python đang chạy</p>
+            <p class="ef"><b>Cách xử lý</b>"Kiểm tra xem hiện đang chạy bản Python nào, rồi cài đúng vào bản Python đó"</p>
+          </div>
+          <div class="err autoshow">
+            <span class="en">🔌 Port đang được sử dụng</span>
+            <span class="em">Address already in use · EADDRINUSE</span>
+            <p class="ew"><b>Nguyên nhân</b>Server bật từ trước vẫn đang chạy ở một Terminal khác</p>
+            <p class="ef"><b>Cách xử lý</b>Bấm <kbd class="key">Ctrl</kbd>+<kbd class="key">C</kbd> ở Terminal cũ, hoặc bảo "Chạy sang Port khác giúp tôi"</p>
+          </div>
+          <div class="err autoshow">
+            <span class="en">📁 Không tìm thấy file</span>
+            <span class="em">FileNotFoundError · No such file or directory · ERR_FILE_NOT_FOUND</span>
+            <p class="ew"><b>Nguyên nhân</b>Sai thư mục gốc của đường dẫn tương đối · Gõ nhầm · Thư mục có dấu hoặc khoảng trắng</p>
+            <p class="ef"><b>Cách xử lý</b>"In ra cả thư mục đang chạy lệnh lẫn vị trí thực tế của file để so sánh"</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Không cần tự dịch tên lỗi — chỉ cần tìm thẻ có dạng giống lỗi trên màn hình rồi gửi kèm câu xử lý cho AI.
+          Lỗi font: Khi lưu "CSV (Comma delimited)" trên Excel Windows tiếng Hàn thường ra CP949. Excel cũng có tùy chọn lưu riêng "CSV UTF-8".
+          Thiếu module: Máy tính cài nhiều bản Python rất phổ biến. Trong mạng nội bộ, bản thân việc cài đặt có thể bị proxy chặn → xem slide sau.
+          Các lỗi ở bước cài đặt ban đầu (như không tìm thấy lệnh claude) nằm trong TOP 5 lỗi cài đặt của Tiết 0 — Cài đặt & Thao tác cơ bản.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 19. Xử lý lỗi thường gặp ② ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip warn">CH 5 · Xử lý lỗi thường gặp trong doanh nghiệp ②</div>
+        <h2>Lỗi mạng công ty · Phân quyền · DRM — đừng lách luật, đi đúng đường</h2>
+        <div class="err-grid three" style="margin-top:.3rem;">
+          <div class="err autoshow">
+            <span class="en">🛡 Proxy · Chứng chỉ</span>
+            <span class="em">CERTIFICATE_VERIFY_FAILED · UNABLE_TO_GET_ISSUER_CERT_LOCALLY · SELF_SIGNED_CERT_IN_CHAIN</span>
+            <p class="ew"><b>Nguyên nhân</b>Thiết bị bảo mật mạng công ty trung chuyển kết nối nên công cụ không nhận ra chứng chỉ nội bộ</p>
+            <p class="ef"><b>Cách xử lý</b>Áp dụng cấu hình chứng chỉ · proxy theo hướng dẫn của IT nội bộ. Không rõ thì mang nguyên văn lỗi hỏi Helpdesk</p>
+          </div>
+          <div class="err autoshow">
+            <span class="en">🔒 Từ chối quyền truy cập</span>
+            <span class="em">PermissionError: [Errno 13] · EACCES · Access is denied</span>
+            <p class="ew"><b>Nguyên nhân</b>File đó đang mở trong Excel · Thư mục được bảo vệ · Vị trí yêu cầu quyền quản trị</p>
+            <p class="ef"><b>Cách xử lý</b>Đóng file rồi chạy lại. Vẫn không được thì sao chép sang thư mục làm việc của mình</p>
+          </div>
+          <div class="err autoshow">
+            <span class="en">🔐 Tài liệu DRM</span>
+            <span class="em">File is not a zip file · File bị hỏng · Ký tự lạ</span>
+            <p class="ew"><b>Nguyên nhân</b>File mã hóa bằng DRM nội bộ nên chương trình không thể đọc trực tiếp</p>
+            <p class="ef"><b>Cách xử lý</b>Dùng cách mở trực tiếp ứng dụng Excel·PPT để đọc (xlwings · win32com) → <a href="../agent-skills/">../agent-skills/</a></p>
+          </div>
+        </div>
+        <div class="warn-line autoshow">⚠ Nếu AI gợi ý <strong>"tắt xác minh chứng chỉ đi"</strong> (<span class="mono">verify=False</span>, <span class="mono">NODE_TLS_REJECT_UNAUTHORIZED=0</span>) hoặc <strong>"chạy ép bằng quyền quản trị viên"</strong> thì hãy dừng lại ngay. Lỗi biến mất nhưng lỗ hổng bảo mật sẽ ở lại.</div>
+        <p class="tiny muted autoshow" style="margin-top:.6rem;">Khi dán nguyên văn lỗi cũng giữ nguyên cam kết bảo mật — kiểm tra kỹ xem có lẫn dữ liệu thật·API key không · Chính sách công ty luôn ưu tiên hơn tài liệu này → <a href="../security/">../security/</a></p>
+        <aside class="notes">
+          Cả 3 lỗi này đều là vấn đề môi trường công ty chứ không phải lỗi code, nên là ví dụ kinh điển của việc AI sửa code mãi vẫn lặp lại cùng một lỗi.
+          Proxy·Chứng chỉ: AI rất hay đề xuất cách lách là tắt kiểm tra chứng chỉ. Chạy được ngay lúc đó nhưng có thể vi phạm chính sách bảo mật — cấu hình chứng chỉ nội bộ đúng chuẩn mới là đáp án.
+          Từ chối quyền: Trên Windows, nếu Excel đang mở file thì chương trình khác sẽ không ghi vào được. Đây là nguyên nhân phổ biến nhất.
+          DRM: Mở trực tiếp sẽ báo các lỗi khó hiểu như "không phải file zip". Trong bộ slide Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills có ví dụ xử lý Excel DRM bằng xlwings.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 20. Hướng dẫn thực hành ============= -->
+    <section style="--fit: 1.12">
+      <div class="vfill">
+        <div class="chip live">🖐 Thực hành · 15 phút</div>
+        <h2>Cùng cứu báo cáo tỷ lệ đạt lô (Lot) bị lỗi theo đúng vòng lặp</h2>
+        <div class="dl-row">
+          <a class="dl-chip" href="lab.zip" download>📦 Tải lab.zip</a>
+          <a class="dl-chip plain" href="lab/lot_report.html" download>lot_report.html</a>
+          <a class="dl-chip plain" href="lab/csv.js" download>csv.js</a>
+          <a class="dl-chip plain" href="lab/lots.csv" download>lots.csv</a>
+          <span class="tiny muted">Toàn bộ là dữ liệu giả lập · Ẩn sẵn 3 bug bên trong</span>
+        </div>
+        <div class="lab-cols">
+          <ol class="lab-steps">
+            <li class="autoshow">Mở Claude Code trong thư mục vừa giải nén. Mở <span class="mono">lot_report.html</span> bằng trình duyệt rồi chọn file <span class="mono">lots.csv</span>.</li>
+            <li class="autoshow"><strong>① Tái hiện ② Truyền đạt</strong> — Xem Console (<kbd class="key">F12</kbd>) và màn hình, viết câu tái hiện + nguyên văn lỗi + kỳ vọng vs thực tế gửi cho AI.</li>
+            <li class="autoshow"><strong>③ Giả thuyết</strong> — Hỏi "Đừng sửa vội. Cho tôi 3 nguyên nhân có thể và cách kiểm tra", rồi dựa vào kết quả kiểm tra để chốt nguyên nhân.</li>
+            <li class="autoshow"><strong>④ Từng bước ⑤ Kiểm chứng</strong> — Mỗi lần sửa xong một thứ thì tải lại trang → chọn lại <span class="mono">lots.csv</span> để kiểm tra. Nếu triệu chứng đổi sang lỗi khác thì quay lại ①.</li>
+          </ol>
+          <div>
+            <div class="panel learn autoshow">
+              <div class="pt">Học được gì</div>
+              <ul>
+                <li>Thứ tự bóc tách từng bug một khi có nhiều bug cùng lúc</li>
+                <li>Thói quen kiểm tra xem sau mỗi lần sửa điều gì đã đổi và điều gì còn sót</li>
+              </ul>
+            </div>
+            <div class="prompt-card good autoshow" style="margin-top:.7rem;">
+              <div class="pc-label">💬 Câu mở đầu</div>
+              <pre class="code">Khi chọn lots.csv trong lot_report.html thì bảng không hiện ra. Lỗi Console là: (dán vào đây). Đừng sửa vội, hãy đọc các file trong thư mục này rồi cho tôi biết 3 nguyên nhân có thể và cách kiểm tra trước nhé.</pre>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          File thực hành: debugging/lab/ (lot_report.html · csv.js · lots.csv) hoặc debugging/lab.zip. Mở trực tiếp bằng trình duyệt nên không cần chạy server.
+          3 bug ẩn sẵn (không tiết lộ trước cho học viên):
+          (1) Đường dẫn — HTML gọi lib/csv.js nhưng file thực tế nằm cùng thư mục. Triệu chứng: chọn file không có phản ứng gì, Console báo ERR_FILE_NOT_FOUND và "parseCSV is not defined".
+          (2) Encoding — lots.csv lưu dạng CP949 kiểu Excel nhưng code đọc bằng UTF-8. Triệu chứng: chữ tiếng Hàn ở cột công đoạn · người phụ trách · ghi chú bị lỗi thành � (số không bị ảnh hưởng).
+          (3) Định dạng dữ liệu — số chip từ 1.000 trở lên được lưu kiểu "1,120" có ngoặc kép và dấu phẩy, nhưng code chỉ tách theo dấu phẩy nên bị lệch cột. Triệu chứng: riêng các lô số 3 · 7 · 10 hiện NaN, tổng tỷ lệ đạt NaN%, số lô tỷ lệ thấp chỉ đếm được 2 (thiếu).
+          (1) đang che khuất hai lỗi còn lại. Sửa xong (1) thì triệu chứng của (2) và (3) cùng lộ ra. Lúc này không cho sửa cả hai cùng lúc mà yêu cầu sửa từng thứ một.
+          Lời giải nằm ở slide giải thích cách 2 trang nữa. Không chuyển sang đó trước khi hết giờ thực hành.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 21. Tiêu chí hoàn thành thực hành ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">🖐 Thực hành · Tiêu chí hoàn thành &amp; Khi bị kẹt</div>
+        <h2>Thấy đủ bốn điều này trên màn hình là xong</h2>
+        <div class="grid-2" style="margin-top:.3rem; align-items:stretch;">
+          <div class="panel done autoshow">
+            <div class="pt">Tiêu chí hoàn thành — Kiểm tra trên màn hình</div>
+            <ul>
+              <li>Bảng có đủ <strong>12 dòng lô (Lot)</strong>, chữ ở cột công đoạn · người phụ trách · ghi chú hiển thị bình thường</li>
+              <li>Tổng tỷ lệ đạt <strong>92.8%</strong></li>
+              <li><strong>3 lô</strong> tỷ lệ đạt thấp — LOT-2611-05 · 07 · 11 được tô đỏ</li>
+              <li>Console (<kbd class="key">F12</kbd>) có <strong>0</strong> dòng lỗi đỏ</li>
+            </ul>
+            <p class="small" style="margin:.8rem 0 0;">Phần thưởng thêm — "Hãy tổng hợp nguyên nhân · triệu chứng · cách sửa của từng bug vào file debug-notes.md"</p>
+          </div>
+          <div class="panel stuck autoshow">
+            <div class="pt">Khi bị kẹt</div>
+            <ul>
+              <li><strong>Chọn file mà không có phản ứng gì</strong> → Dán nguyên văn dòng đỏ đầu tiên trong Console</li>
+              <li><strong>Chữ bị lỗi font</strong> → Bổ sung một dòng "Đây là file CSV xuất từ Excel"</li>
+              <li><strong>Chỉ vài dòng có số bất thường</strong> → Dán 1 dòng lỗi và 1 dòng bình thường cạnh nhau rồi hỏi "Khác nhau ở đâu?"</li>
+              <li><strong>Luẩn quẩn 3 lần</strong> → Tóm tắt ra debug-notes.md rồi mở phiên mới</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote autoshow">Đừng tiết lộ trước con số kết quả cho AI. Bảo "làm sao cho ra 92.8%" có thể khiến AI viết code chỉ để khớp con số → <a href="../verification/#/fake-green">Bộ slide Kiểm chứng</a></div>
+        <aside class="notes">
+          Các giá trị đáp án (92.8%, 3 lô tỷ lệ thấp) là tiêu chuẩn để con người tự kiểm chứng. Nếu đưa con số mục tiêu cho AI, nó có thể sửa gượng ép cho khớp số — cùng bối cảnh với hiện tượng reward hacking trong bộ slide Cách tin tưởng code AI viết — Kiểm chứng & Testing.
+          Bốn dòng xử lý khi bị kẹt tương ứng với các công cụ của bài hôm nay: gửi nguyên văn, bổ sung bối cảnh, thu nhỏ đầu vào (so sánh dòng), reset phiên mới.
+          Nếu còn thời gian thì làm phần thưởng thêm: tổng hợp debug-notes.md → lần sau gặp lỗi tương tự chỉ cần cho AI đọc file này trước.
+          Cho những ai kiểm tra xong đủ 4 mục giơ tay; khi đa số đã xong thì chuyển sang slide giải thích tiếp theo.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 22. Giải thích thực hành ============= -->
+    <section id="lab-answer" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">🖐 Thực hành · Giải thích — Xem sau khi tự làm</div>
+        <h2>Có 3 bug thì vòng lặp cũng quay 3 vòng</h2>
+        <table class="dtable autoshow" style="margin-top:.3rem;">
+          <thead><tr><th>Vòng</th><th>Triệu chứng thấy được</th><th>Nguyên nhân</th><th>Kiểm tra lại sau khi sửa</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Chọn file không có phản ứng. Console báo <span class="mono">parseCSV is not defined</span></td><td><strong class="accent4">Đường dẫn</strong> — tìm csv.js ở lib/csv.js dù file nằm ngay cùng thư mục</td><td>Hiện ra 12 dòng. Lúc này chữ lỗi font và NaN <strong class="accent3">cùng lộ ra</strong></td></tr>
+            <tr><td>2</td><td>Chữ ở cột công đoạn · người phụ trách · ghi chú bị lỗi font</td><td><strong class="accent4">Encoding</strong> — đọc file CP949 bằng UTF-8</td><td>Chữ hiển thị bình thường. NaN vẫn còn</td></tr>
+            <tr><td>3</td><td>Tỷ lệ đạt của lô 03·07·10 là NaN, lô tỷ lệ thấp chỉ hiện 2</td><td><strong class="accent4">Định dạng dữ liệu</strong> — tách cột ngay cả ở dấu phẩy bên trong "1,120"</td><td class="accent2">Tổng tỷ lệ đạt 92.8%, 3 lô tỷ lệ thấp</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow">Sửa xong một lần mà thấy hiện ra triệu chứng khác không có nghĩa là thất bại. Rất có thể bug bị che khuất trước đó vừa mới lộ diện.</div>
+        <aside class="notes">
+          Đọc từng dòng theo mạch "Triệu chứng → Nguyên nhân → Sau khi sửa". Hỏi học viên sau khi sửa vòng 1 thấy lộ ra 2 triệu chứng thì họ chọn xử lý cái nào trước. Vòng 2 và 3 có thể đổi thứ tự cho nhau.
+          Cách quyết định có nên hoàn tác ngay không: nếu triệu chứng ban đầu đã biến mất thì giữ bản sửa đó rồi quay lại ①. Nếu triệu chứng cũ vẫn y nguyên thì hoàn tác.
+          Ví dụ cách sửa: (1) đổi đường dẫn script thành csv.js, (2) chỉ định encoding bằng readAsText(file, 'EUC-KR'), (3) xử lý dấu phẩy trong ngoặc kép khi đọc CSV và bỏ dấu phẩy trong chuỗi số.
+          Slide tiếp theo là bộ sưu tập câu lệnh đã dùng hôm nay để sao chép nhanh.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 23. Prompt Debug sao chép nhanh ============= -->
+    <section style="--fit: 1.06">
+      <div class="vfill">
+        <div class="chip">Sao chép nhanh · Prompt Debug</div>
+        <h2>Bảy câu dán thẳng cho AI khi bị kẹt</h2>
+        <div class="pc-grid" style="margin-top:.2rem;">
+          <div class="prompt-card autoshow"><div class="pc-label">① Tái hiện · ② Truyền đạt</div><pre class="code">Khi dùng [file] và thực hiện [thao tác] thì ra [kết quả]. Kỳ vọng: … / Thực tế: … / Nguyên văn lỗi: (dán vào đây)</pre></div>
+          <div class="prompt-card autoshow"><div class="pc-label">③ Giả thuyết trước</div><pre class="code">Đừng sửa vội. Hãy liệt kê 3 nguyên nhân có thể theo thứ tự khả năng cao nhất, kèm cách kiểm tra từng cái.</pre></div>
+          <div class="prompt-card autoshow"><div class="pc-label">④ Chỉ một thứ</div><pre class="code">Chỉ sửa nguyên nhân số 1 thôi. Đừng đụng vào chỗ khác, và tóm tắt những gì đã đổi trong 3 dòng.</pre></div>
+          <div class="prompt-card autoshow"><div class="pc-label">🪵 Chèn log</div><pre class="code">Đừng sửa vội, hãy chèn log in giá trị ở từng bước. Dựa vào kết quả chạy hãy chỉ ra chỗ bắt đầu sai lệch.</pre></div>
+          <div class="prompt-card autoshow"><div class="pc-label">✂️ Thu nhỏ đầu vào</div><pre class="code">Hãy thu gọn tối đa cả dữ liệu chạy được lẫn dữ liệu bị lỗi, rồi tìm xem hai bên khác nhau ở điểm nào.</pre></div>
+          <div class="prompt-card autoshow"><div class="pc-label">🧼 Tóm tắt trước reset</div><pre class="code">Hãy tóm tắt mọi thứ từ nãy đến giờ vào debug-notes.md: triệu chứng · cách tái hiện · đã thử &amp; kết quả · giả thuyết còn lại.</pre></div>
+          <div class="prompt-card autoshow" style="grid-column: 1 / -1;"><div class="pc-label">🧠 Chỉ phân tích</div><pre class="code">Đừng sửa code. Chỉ phân tích vì sao các lần sửa trước thất bại, nguyên nhân gốc rễ là gì, và cách kiểm chứng nó.</pre></div>
+        </div>
+        <aside class="notes">
+          Mỗi thẻ đều có nút sao chép ở góc trên bên phải. Sắp xếp theo đúng thứ tự vòng lặp (①~④) và các công cụ đổi bàn cờ.
+          Điểm chung: hầu hết đều bắt đầu bằng "Đừng sửa vội". Tách bạch quan sát·phân tích khỏi việc sửa code chính là bí quyết xuyên suốt bộ slide này.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 24. 📸 Chỉ cần chụp slide này (Tổng kết) ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">📸 Chỉ cần chụp lại slide này</div>
+        <h2>Cùng một lỗi lặp lại hai lần — làm đúng thứ tự này</h2>
+        <div class="grid-2" style="margin-top:.3rem; grid-template-columns: 1.15fr 1fr;">
+          <ul class="checklist">
+            <li class="autoshow"><strong>Câu tái hiện</strong> — Khi nào · Làm gì · Ra kết quả gì</li>
+            <li class="autoshow"><strong>Toàn bộ nguyên văn lỗi</strong> + Ảnh chụp màn hình + Kỳ vọng vs Thực tế</li>
+            <li class="autoshow">"Đừng sửa vội. Cho tôi <strong>3 nguyên nhân có thể và cách kiểm tra</strong>"</li>
+            <li class="autoshow"><strong>Từng thứ một</strong> → Kiểm tra lại y hệt → Ổn thì Commit, không ổn thì hoàn tác</li>
+            <li class="autoshow">Luẩn quẩn 3 lần thì <strong>đổi bàn cờ</strong> — Log · Thu nhỏ đầu vào · Quay lại · Phiên mới · Tăng độ sâu</li>
+          </ul>
+          <div class="card autoshow" style="padding:.8rem 1rem;">
+            <h3 style="font-size:1.12rem;">Từ khóa trong lỗi → Nghĩa là gì</h3>
+            <table class="gloss">
+              <tr><td>No such file</td><td>Sai đường dẫn — kiểm tra thư mục gốc</td></tr>
+              <tr><td>No module named</td><td>Thiếu thư viện — kiểm tra bản Python đang chạy</td></tr>
+              <tr><td>already in use</td><td>Server đã bật sẵn ở chỗ khác</td></tr>
+              <tr><td>codec · decode</td><td>Lỗi Encoding — CP949 vs UTF-8</td></tr>
+              <tr><td>CERTIFICATE</td><td>Chứng chỉ mạng công ty — đừng tắt, hỏi IT</td></tr>
+              <tr><td>Permission · EACCES</td><td>File đang mở hoặc nằm ở thư mục bị chặn</td></tr>
+            </table>
+          </div>
+        </div>
+        <aside class="notes">
+          Slide tổng kết của buổi hôm nay. Bên trái là vòng lặp debug và đổi bàn cờ, bên phải là từ điển mini các từ khóa trong thông báo lỗi. Dành chút thời gian cho mọi người chụp ảnh.
+          Khép lại bằng cách ghép đôi với "3 lý do luẩn quẩn" ở đầu bài: thiếu thông tin → dòng 1 & 2, sửa đoán chồng chất → dòng 3 & 4, hội thoại bị nhiễu → phiên mới ở dòng 5.
+          Chốt bằng 3 câu: AI chỉ sửa được những gì nó thấy. Trước khi sửa phải nhìn rõ nguyên nhân. Luẩn quẩn 3 lần thì đổi bàn cờ.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 25. Bước tiếp theo ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Bước tiếp theo</div>
+        <h2>Sửa xong thì lấy bằng chứng kiểm chứng và tạo điểm lưu Commit</h2>
+        <div class="link-grid" style="margin-top:.3rem;">
+          <a class="link-card autoshow" href="../verification/"><b>Cách tin tưởng code AI viết — Kiểm chứng &amp; Testing →</b><span>Cách nhận bằng chứng thay vì chỉ nghe "đã sửa xong"</span></a>
+          <a class="link-card autoshow" href="../context/"><b>Context — Bàn làm việc của AI Agent →</b><span>Nguyên lý hội thoại bị nhiễu · /clear và /compact</span></a>
+          <a class="link-card autoshow" href="../github/"><b>Git &amp; GitHub tối thiểu cho Vibe Coding →</b><span>Điểm lưu Commit và cách quay lại phiên bản trước</span></a>
+          <a class="link-card autoshow" href="../setup/"><b>Tiết 0 — Cài đặt &amp; Thao tác cơ bản →</b><span>Chọn model · TOP 5 lỗi cài đặt</span></a>
+          <a class="link-card autoshow" href="../agent-skills/"><b>Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills →</b><span>Xử lý tài liệu DRM · Đưa hướng dẫn lặp lại vào file</span></a>
+          <a class="link-card autoshow" href="../security/"><b>AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị →</b><span>Trước khi dán dữ liệu thật vào log lỗi</span></a>
+        </div>
+        <div class="card autoshow" style="margin-top:.9rem; padding:.8rem 1.2rem;">
+          <p style="font-weight:800; color:#FFE08A !important;">🔒 3 Cam kết bảo mật</p>
+          <p>1. Thông tin mật và dữ liệu thật của công ty chỉ dùng trong công cụ nội bộ được phê duyệt — phân vân thì không đưa vào.</p>
+          <p>2. Không để lại API key hay mật khẩu trong code, hội thoại hay Commit — nếu lỡ lộ thì phải cấp lại mới chứ không chỉ xóa.</p>
+          <p>3. Chính sách công ty luôn được ưu tiên hơn tài liệu này. &nbsp;Xem chi tiết → <a href="../security/">../security/</a></p>
+        </div>
+        <aside class="notes">
+          Bộ slide nối tiếp tự nhiên nhất sau Debug là Cách tin tưởng code AI viết — Kiểm chứng & Testing (làm sao tin được là đã sửa đúng). Nếu hay gặp tình trạng hội thoại bị nhiễu thì xem Context — Bàn làm việc của AI Agent.
+          3 dòng cam kết bảo mật là nội dung chung của cả chuỗi bài. Khi debug đặc biệt hay vướng điều 1 (log lỗi · dữ liệu mẫu) và điều 2 (key trong file cấu hình).
+          Mở phần hỏi đáp.
+        </aside>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chế độ chỉ xem cốt lõi: ẩn các slide data-depth="extra" + Tóm tắt 3 phút (đặt trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: Mục lục · Trang chủ chuỗi bài · Giao diện · Toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+
+  // ===== Nút sao chép cho thẻ Prompt =====
+  (function () {
+    document.querySelectorAll('.prompt-card').forEach((card) => {
+      const pre = card.querySelector('pre');
+      if (!pre) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Sao chép';
+      btn.setAttribute('aria-label', 'Sao chép Prompt');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.trim());
+          btn.textContent = 'Đã chép ✓';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = 'Nhấn Ctrl+C để chép';
+        }
+        setTimeout(() => { btn.textContent = 'Sao chép'; }, 1600);
+      });
+      card.appendChild(btn);
+    });
+  })();
+</script>
+
+<!-- Nền tảng thuyết trình hợp nhất: Q&A · biểu cảm · đồng bộ slide do một file assets/qa.js dùng chung đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

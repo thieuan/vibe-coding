@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="vi" data-deck-chrome="own" data-keep-in="body">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tự làm 2 game của riêng mình — Vibe Coding cùng AI cho trẻ em</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Workshop Vibe Coding cùng AI dành cho học sinh tiểu học: tự tay làm và chơi thử game hành động Mèo Hứng Táo và game Đố Vui Vũ Trụ bằng các Prompt từng bước dễ sao chép." />
+  <meta name="keywords" content="lập trình cho trẻ em, Vibe Coding, AI, tự làm game, claude.ai, ChatGPT, Prompt, hướng dẫn cho phụ huynh" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/forChildren/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vibe Coding cho trẻ em" />
+  <meta property="og:title" content="Tự làm game của riêng mình — Vibe Coding cùng AI" />
+  <meta property="og:description" content="Workshop Vibe Coding cho trẻ em: sao chép và dán 8 Prompt từng bước để tự tay hoàn thành trọn vẹn 1 game hành động và 1 game đố vui." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/forChildren/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/forChildren.png?v=4" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tự làm game của riêng mình — Trẻ em × Bố mẹ, đồng hành cùng AI" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tự làm game của riêng mình — Vibe Coding cùng AI" />
+  <meta name="twitter:description" content="Workshop Vibe Coding cho trẻ em: sao chép và dán 8 Prompt từng bước để tự tay hoàn thành trọn vẹn 1 game hành động và 1 game đố vui." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/forChildren.png?v=4" />
+  <meta name="theme-color" content="#17113A" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+
+  <!-- ↓↓↓ Tái sử dụng CSS reset + font nhúng (Pretendard/JetBrains Mono) từ index.html gốc -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <!-- Fonts inlined & subsetted for a fully self-contained offline deck. -->
+  <!-- Pretendard v1.3.9 (variable, OFL) + JetBrains Mono v5.2.8 (OFL), subset to the glyphs used. -->
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+  <!-- ↓↓↓ Theme hội thảo — vì đây là sách tranh nền sáng nên giữ nguyên, ở chế độ sáng chỉ đổi bầu trời thành ban ngày -->
+  <style data-theme-skip>
+    :root {
+      --night-1: #1B1740;
+      --night-2: #342567;
+      --night-3: #4A2E86;
+      --paper: #FFF9ED;
+      --paper-edge: #E8D7B8;
+      --ink: #4B3A28;
+      --ink-soft: #8A7458;
+      --coral: #FF6F61;
+      --sunny: #FFB93D;
+      --mint: #2EC59B;
+      --lav: #8E7BFF;
+      --skyb: #4FA8FF;
+    }
+
+    html, body { height: 100%; }
+    html, body {
+      background: linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 55%, var(--night-3) 100%);
+    }
+    body { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; }
+    .reveal-viewport { background: transparent !important; }
+
+    /* ===== Nền bầu trời đêm (sao · trăng · mây) ===== */
+    #sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .star {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      background: #FFF; opacity: .5;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: .12; transform: scale(.7); }
+      50%      { opacity: .95; transform: scale(1.2); }
+    }
+    .moon {
+      position: absolute; top: 34px; right: 66px; width: 96px; height: 96px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF7D6, #FFE9A8 60%, #F2D178);
+      box-shadow: 0 0 70px 20px rgba(255, 233, 168, 0.32);
+    }
+    .moon::before, .moon::after { content: ""; position: absolute; border-radius: 50%; background: rgba(210, 176, 105, 0.4); }
+    .moon::before { width: 19px; height: 19px; left: 23px; top: 42px; }
+    .moon::after  { width: 12px; height: 12px; left: 55px; top: 22px; }
+    .cloud { position: absolute; font-size: 62px; opacity: .35; }
+
+    /* ===== Giao diện sáng: Trời đêm → Trời ngày (trăng thành mặt trời và ẩn các vì sao) ===== */
+    html[data-theme="light"] { --night-1: #8FD0FF; --night-2: #C4E7FF; --night-3: #FFF1D6; }
+    html[data-theme="light"] :is(.star, .shooting-star) { display: none; }
+    html[data-theme="light"] .moon {
+      background: radial-gradient(circle at 40% 40%, #FFF6C2, #FFD95A 60%, #FFC233);
+      box-shadow: 0 0 80px 30px rgba(255, 214, 90, .5);
+    }
+    html[data-theme="light"] .moon::before, html[data-theme="light"] .moon::after { display: none; }
+    html[data-theme="light"] .cloud { opacity: .9; }
+    html[data-theme="light"] .page { box-shadow: 0 22px 46px -20px rgba(40, 80, 130, .45), inset 0 2px 0 #FFFFFF; }
+    html[data-theme="light"] .sky-page :is(h1, h2, p) { color: #1C3B66 !important; text-shadow: none; }
+    html[data-theme="light"] .sky-page h2 span { color: #B45309 !important; }
+    html[data-theme="light"] .sky-page p b { color: #0B6B4F !important; }
+    html[data-theme="light"] .sky-page .hint { color: #8A4B00 !important; }
+    html[data-theme="light"] .final-actions a { background: rgba(255,255,255,.8); border-color: #9CC4E8; color: #1C4E85 !important; }
+    html[data-theme="light"] .final-actions a:hover { background: #FFF; }
+    html[data-theme="light"] .reveal .slide-number { color: #2F4C73; }
+    html[data-theme="light"] .reveal :is(.controls, .progress) { color: #E07B00; }
+
+    /* ===== Hiệu ứng động chung ===== */
+    @keyframes floaty  { 0%,100% { transform: translateY(0); }  50% { transform: translateY(-13px); } }
+    @keyframes bouncy  { 0%,100% { transform: translateY(0); }  40% { transform: translateY(-16px); } 62% { transform: translateY(-6px); } }
+    @keyframes wiggle  { 0%,100% { transform: rotate(-4deg); }  50% { transform: rotate(4deg); } }
+    @keyframes pulseHint { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.06); opacity: 1; } }
+    .floaty { display: inline-block; }
+    .bouncy { animation: bouncy 1.2s ease-out 2; display: inline-block; }
+    .wiggly { display: inline-block; }
+
+    /* ===== Kiểu chữ ===== */
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section { height: 100%; padding: 20px 30px; box-sizing: border-box; }
+    .reveal h1 { font-size: 3.9rem; font-weight: 900; line-height: 1.22; }
+    .reveal h2 { font-size: 2.4rem; font-weight: 900; line-height: 1.28; color: var(--ink); }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; color: var(--ink); font-weight: 500; }
+    .reveal b, .reveal strong { font-weight: 800; }
+    .reveal a { color: #2E7BC9 !important; }
+    .c-coral { color: #E85B4C !important; }
+    .c-sunny { color: #D98A00 !important; }
+    .c-mint  { color: #0E8F63 !important; }
+    .c-lav   { color: #6C57E8 !important; }
+    .c-sky   { color: #2E7BC9 !important; }
+    .center { text-align: center; }
+    .soft { color: var(--ink-soft) !important; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* ===== Trang giấy ===== */
+    .page {
+      position: relative; height: 100%; box-sizing: border-box;
+      background:
+        radial-gradient(1100px 480px at 18% -12%, #FFFEF8, transparent 60%),
+        var(--paper);
+      border-radius: 28px;
+      border: 4px solid var(--paper-edge);
+      box-shadow: 0 26px 60px -18px rgba(10, 8, 40, 0.55), inset 0 2px 0 #FFFFFF;
+      padding: 1.8rem 2.6rem 2rem;
+      display: flex; flex-direction: column;
+    }
+    .page::before { /* Ruy-băng đánh dấu trang */
+      content: ""; position: absolute; top: -5px; right: 60px; width: 32px; height: 66px;
+      background: linear-gradient(180deg, var(--coral), #E4574A);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      border-radius: 4px 4px 0 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,.15);
+    }
+
+    .tag {
+      display: inline-block; align-self: flex-start;
+      padding: .3em 1.05em; border-radius: 999px;
+      background: var(--lav); color: #FFF !important;
+      font-weight: 800; font-size: .98rem; letter-spacing: .02em;
+      margin-bottom: .8rem; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+    }
+    .tag.mint  { background: var(--mint); }
+    .tag.coral { background: var(--coral); }
+    .tag.sky   { background: var(--skyb); }
+
+    /* ===== Bong bóng hội thoại ===== */
+    .say {
+      position: relative; background: #FFF;
+      border: 3px solid #E4D3B4; border-radius: 20px;
+      padding: .85rem 1.3rem; font-size: 1.4rem; line-height: 1.55; color: var(--ink);
+      box-shadow: 0 10px 22px -12px rgba(60, 40, 10, 0.3);
+    }
+    .say .who { display: block; font-size: .92rem; font-weight: 800; margin-bottom: .2rem; }
+    .say.robot { border-color: #B9D7FF; background: #F2F8FF; }
+    .say.robot .who { color: #3E7BD6 !important; }
+    .say.me { border-color: #D9CDFF; background: #F4F0FF; }
+    .say.me .who { color: #6C57E8 !important; }
+
+    /* ===== Thẻ ===== */
+    .scard {
+      background: #FFF; border: 3px solid #EADFC8; border-radius: 20px;
+      padding: 1.15rem 1.05rem; text-align: center;
+      box-shadow: 0 12px 26px -14px rgba(70, 45, 10, 0.35);
+    }
+    .scard .em { font-size: 3.4rem; display: block; line-height: 1.15; margin-bottom: .4rem; }
+    .scard p { font-size: 1.25rem; line-height: 1.5; }
+
+    /* ===== Thẻ Prompt ===== */
+    .spell {
+      background: linear-gradient(180deg, #FFF7E0, #FBEBC4);
+      border: 3px dashed #D9A94E; border-radius: 16px;
+      padding: 1.1rem 1.5rem; font-size: 1.35rem; line-height: 1.65; color: #6A4E14 !important;
+      box-shadow: 0 12px 26px -14px rgba(120, 80, 10, 0.35);
+    }
+    .spell .lbl {
+      display: block; font-weight: 900; color: #B77A16 !important;
+      font-size: .98rem; margin-bottom: .4rem; letter-spacing: .03em;
+    }
+    .spell.sm { font-size: 1.18rem; padding: .8rem 1.1rem; }
+
+    /* ===== Hướng dẫn cho bố mẹ (Giấy note) ===== */
+    .note-page {
+      position: relative; height: 100%; box-sizing: border-box;
+      background: linear-gradient(180deg, #FFF8C4, #FFF0A6);
+      border-radius: 16px; border: 1px solid #EDDD8E;
+      transform: rotate(-.4deg);
+      box-shadow: 0 26px 55px -16px rgba(10, 8, 40, 0.6);
+      padding: 1.9rem 2.6rem; display: flex; flex-direction: column;
+    }
+    .note-page::before, .note-page::after { /* Băng dính */
+      content: ""; position: absolute; top: -14px; width: 110px; height: 32px;
+      background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+    .note-page::before { left: 12%; transform: rotate(-6deg); }
+    .note-page::after  { right: 12%; transform: rotate(5deg); }
+    .note-page h2 { color: #5B4200; }
+    .note-page p, .note-page li { color: #5F4C13 !important; font-size: 1.28rem; line-height: 1.6; }
+    .note-page ul { margin-left: 1.3rem; list-style: disc; }
+    .note-page li { margin-bottom: .35rem; }
+    .note-tag {
+      display: inline-block; align-self: flex-start;
+      background: #5B4200; color: #FFE79A !important;
+      font-weight: 800; font-size: .98rem; padding: .3em 1em; border-radius: 999px;
+      margin-bottom: .85rem;
+    }
+    .mini-note {
+      background: linear-gradient(180deg, #FFF8C4, #FFF0A6);
+      border: 1px solid #EDDD8E; border-radius: 12px;
+      padding: .85rem 1.15rem;
+      box-shadow: 0 8px 18px -10px rgba(120, 90, 10, 0.4);
+    }
+    .mini-note p { color: #5F4C13 !important; font-size: 1.12rem; line-height: 1.55; }
+    .cmd {
+      font-family: 'JetBrains Mono', monospace;
+      background: #3A2F55; color: #FFE9A8 !important;
+      border-radius: 8px; padding: .12em .5em; font-size: .88em; white-space: nowrap;
+    }
+
+    /* ===== Trang bầu trời (Trang bìa · Trang cuối) ===== */
+    .sky-page { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .sky-page h1 { color: #FFF; text-shadow: 0 8px 34px rgba(0, 0, 0, 0.45); }
+    .sky-page p { color: #EAE5FF; }
+    .hint {
+      display: inline-block; margin-top: 1.4rem; font-size: 1.15rem !important;
+      color: #FFE79A !important; font-weight: 800;
+      border: 0; background: transparent; cursor: pointer; font-family: inherit;
+      animation: pulseHint 1.6s ease-in-out 3;
+    }
+    .hint:focus-visible { outline: 4px solid #FFD86B; outline-offset: 4px; border-radius: 8px; }
+
+    /* ===== Demo trực tiếp: Yêu cầu → Game tiến hóa ===== */
+    .demo-wrap {
+      flex: 1; min-height: 0; margin-top: .4rem;
+      display: grid; grid-template-columns: 430px 1fr; gap: 1.2rem;
+    }
+    .chat-col { display: flex; flex-direction: column; min-height: 0; }
+    .chat-log {
+      flex: 1; min-height: 0; overflow-y: auto;
+      display: flex; flex-direction: column; gap: .5rem; padding-right: .35rem;
+    }
+    .chat-log .say { font-size: 1.06rem; line-height: 1.45; padding: .5rem .85rem; border-radius: 15px; }
+    .chat-log .say .who { font-size: .8rem; margin-bottom: .12rem; }
+    .chat-log .say.me { align-self: flex-end; max-width: 92%; }
+    .chat-log .say.robot { align-self: flex-start; max-width: 92%; }
+    .send-btn {
+      margin-top: .7rem; font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif;
+      font-size: 1.18rem; font-weight: 900; color: #FFF;
+      background: linear-gradient(135deg, var(--lav), var(--skyb));
+      border: none; border-radius: 999px; padding: .6em 1.1em; cursor: pointer;
+      box-shadow: 0 6px 0 rgba(60, 40, 140, 0.35);
+      transition: transform .1s ease;
+    }
+    .send-btn:hover { filter: brightness(1.07); }
+    .send-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(60, 40, 140, 0.35); }
+
+    .demo-stage {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 4px solid #7FBE63;
+      background: linear-gradient(180deg, #BFE7FF 0%, #E8F9E3 100%);
+      cursor: crosshair;
+    }
+    .demo-stage .ground {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
+      background: linear-gradient(180deg, #A5DE8C, #8FCF74);
+      z-index: 1;
+    }
+    .demo-stage.night { background: linear-gradient(180deg, #141130 0%, #2E2160 100%); border-color: #4A3E8C; }
+    .demo-stage.night .ground { background: linear-gradient(180deg, #2E4B2A, #223B20); }
+    .demo-stage.off::after {
+      content: "Chưa có gì ở đây cả.\AGửi yêu cầu đầu tiên ở bên trái để tạo game nhé!";
+      white-space: pre-line; text-align: center;
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; font-weight: 700; color: #7C97AA; line-height: 1.7; padding: 0 2rem;
+    }
+    .demo-stage.off > * { opacity: 0 !important; }
+    .n-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #FFF; opacity: 0; transition: opacity .4s; z-index: 0; }
+    .demo-stage.night .n-star { opacity: .9; }
+    .demo-apple {
+      position: absolute; top: 0; font-size: 2.7rem; line-height: 1;
+      cursor: pointer; user-select: none; z-index: 2;
+      transform: translateY(-70px);
+      animation: fallDemo linear forwards;
+    }
+    .demo-apple:hover { filter: brightness(1.15) drop-shadow(0 0 6px rgba(255,255,255,.8)); }
+    @keyframes fallDemo { from { transform: translateY(-70px); } to { transform: translateY(560px); } }
+    .demo-cat {
+      position: absolute; bottom: 10%; left: 45%; font-size: 2.5rem; z-index: 2;
+      transition: left .25s ease, opacity .4s;
+    }
+    .hud-chip {
+      position: absolute; top: 10px; left: 12px; z-index: 3;
+      background: rgba(255, 255, 255, 0.88); border-radius: 999px;
+      padding: .14em .75em; font-weight: 900; font-size: 1.12rem; color: #2E6B1E !important;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      opacity: 0; transition: opacity .5s;
+    }
+    .hud-chip.right { left: auto; right: 12px; color: #C23B3B !important; }
+    .hud-chip.on { opacity: 1; }
+    .go-overlay {
+      position: absolute; inset: 0; z-index: 5;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 900; color: #FFF;
+      background: rgba(20, 10, 30, 0.55); text-shadow: 0 4px 12px rgba(0,0,0,.5);
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .go-overlay.show { opacity: 1; }
+    .pop-fx {
+      position: absolute; z-index: 4; font-size: 1.7rem; font-weight: 900; pointer-events: none;
+      color: #FFF; text-shadow: 0 2px 8px rgba(0,0,0,.4);
+      animation: fxUp .65s ease-out forwards;
+    }
+    @keyframes fxUp {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to   { opacity: 0; transform: translateY(-44px) scale(1.5); }
+    }
+
+    /* Hiệu ứng lấp lánh khi bấm vào màn hình */
+    .spark {
+      position: fixed; z-index: 99; pointer-events: none; font-size: 1.7rem;
+      animation: sparkFly .9s ease-out forwards;
+    }
+    @keyframes sparkFly {
+      from { opacity: 1; transform: translate(0, 0) scale(.5) rotate(0deg); }
+      to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.5) rotate(40deg); }
+    }
+
+    /* ===== Thanh công cụ · Thanh tiến trình ===== */
+    .reveal .progress { color: var(--sunny); height: 6px; }
+    .reveal .slide-number {
+      background: transparent; font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif;
+      color: #D9CFFF; font-size: 15px; font-weight: 700;
+      right: auto; left: 50%; transform: translateX(-50%); bottom: 8px;
+    }
+    .reveal .controls { color: var(--sunny); }
+
+    /* ===== Thiết kế lại cho workshop trẻ em 2026 ===== */
+    * { box-sizing: border-box; }
+    button, select, a { touch-action: manipulation; }
+    button, select { -webkit-tap-highlight-color: rgba(142, 123, 255, .2); }
+    section[id] { scroll-margin-top: 64px; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+
+    .skip-link {
+      position: fixed; top: 10px; left: 50%; z-index: 200;
+      transform: translate(-50%, -160%); padding: .65rem 1rem;
+      border-radius: 12px; background: #FFF; color: #201947;
+      font-weight: 900; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+    .skip-link:focus { transform: translate(-50%, 0); }
+
+    .reveal h2 { letter-spacing: -.025em; }
+    .reveal h3 { color: var(--ink); font-size: 1.22rem; font-weight: 900; line-height: 1.35; }
+    .page-kicker {
+      margin-top: .3rem; max-width: 980px; color: var(--ink-soft) !important;
+      font-size: 1.2rem !important; line-height: 1.5 !important;
+    }
+    .key {
+      display: inline-grid; place-items: center; min-width: 1.8em;
+      padding: .08em .38em; border: 2px solid #D6C7AA; border-bottom-width: 4px;
+      border-radius: 8px; background: #FFF; color: #4B3A28;
+      font-family: 'JetBrains Mono', monospace; font-size: .88em; font-weight: 800;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem; width: fit-content;
+      padding: .38rem .78rem; border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px; color: #DCD5FF; background: rgba(20,14,55,.55);
+      backdrop-filter: blur(10px); font-size: .95rem; font-weight: 800;
+    }
+
+    .hero-page {
+      position: relative; height: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,.16);
+      border-radius: 30px; background: #100C31; box-shadow: 0 30px 80px rgba(5,3,24,.5);
+    }
+    .hero-art { position: absolute; inset: 0; margin: 0; transition: transform .35s ease; will-change: transform; }
+    .hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-art::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(13,10,48,.98) 0%, rgba(13,10,48,.9) 31%, rgba(13,10,48,.22) 63%, rgba(13,10,48,.08) 100%);
+    }
+    .hero-copy {
+      position: relative; z-index: 2; width: 56%; height: 100%; padding: 3.8rem 2.6rem 2.6rem;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    }
+    .hero-copy h1 { margin-top: 1rem; color: #FFF; font-size: 4.2rem; line-height: 1.08; letter-spacing: -.045em; }
+    .hero-copy .lead { margin-top: 1.1rem; color: #E6E0FF !important; font-size: 1.38rem; line-height: 1.55; }
+    .start-cue {
+      display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.5rem;
+      color: #FFF; font-size: 1rem; font-weight: 800;
+      border: 0; padding: 0; background: transparent; cursor: pointer; font-family: inherit;
+    }
+    .start-cue .key { background: #FFD86B; border-color: #B98215; }
+    .start-cue:hover .key { transform: translateX(4px); }
+    .start-cue .key { transition: transform .16s ease; }
+
+    .mission-grid, .role-grid, .safety-grid, .finish-grid {
+      flex: 1; display: grid; gap: 1rem; align-items: stretch; margin-top: 1rem;
+    }
+    .mission-grid { grid-template-columns: repeat(3, 1fr); }
+    .mission-card {
+      position: relative; overflow: hidden; padding: 1.25rem; border: 3px solid #EADFC8;
+      border-radius: 22px; background: #FFF; box-shadow: 0 12px 28px -18px rgba(70,45,10,.45);
+      color: var(--ink); cursor: pointer; font-family: inherit; text-align: left;
+      transition: transform .16s ease;
+    }
+    .mission-card:hover { transform: translateY(-5px); }
+    .mission-card::after {
+      content: "✓"; position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center;
+      width: 2rem; height: 2rem; border-radius: 50%; background: var(--mint); color: #FFF;
+      font-size: 1rem; font-weight: 900; opacity: 0; transform: scale(.5);
+    }
+    .mission-card.is-done { border-color: #69D7B8; background: #F0FCF8; }
+    .mission-card.is-done::after { opacity: 1; transform: scale(1); }
+    .mission-card.is-done .icon { animation: cardPop .35s ease both; }
+    .mission-card .num {
+      display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: .85rem;
+      border-radius: 50%; color: #FFF; background: var(--lav); font-size: 1rem; font-weight: 900;
+    }
+    .mission-card:nth-child(2) .num { background: var(--coral); }
+    .mission-card:nth-child(3) .num { background: var(--mint); }
+    .mission-card .icon { display: block; margin-bottom: .55rem; font-size: 2.3rem; }
+    .mission-card .mission-title { display: block; color: var(--ink); font-size: 1.22rem; font-weight: 900; line-height: 1.35; }
+    .mission-card .mission-copy { display: block; margin-top: .45rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.5; font-weight: 500; }
+    .ready-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      margin-top: .85rem; padding: .75rem 1rem; border-radius: 16px; background: #F1ECFF;
+      color: #55448F; font-size: 1.02rem; font-weight: 750;
+    }
+    .mission-progress { color: #6C57E8; font-variant-numeric: tabular-nums; }
+
+    .role-grid { grid-template-columns: 1fr 1fr; }
+    .role-card { padding: 1.3rem 1.5rem; border-radius: 22px; border: 3px solid; background: #FFF; transition: transform .16s ease; }
+    .role-card.is-active { transform: translateY(-4px); }
+    .role-card.you { border-color: #CFC2FF; background: #F6F3FF; }
+    .role-card.ai { border-color: #B6EBDD; background: #F0FCF8; }
+    .role-card h3 { display: flex; align-items: center; gap: .65rem; font-size: 1.45rem; }
+    .role-card ul { margin: .7rem 0 0 1.2rem; }
+    .role-card li { margin: .38rem 0; font-size: 1.08rem; line-height: 1.45; }
+    .role-reveal-btn, .safety-reveal, .parent-tip-btn {
+      margin-top: .6rem; border: 0; border-radius: 10px; padding: .45rem .68rem;
+      background: #2F2650; color: #FFF; font: 800 .88rem 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; cursor: pointer;
+    }
+    .role-reveal-btn:hover, .safety-reveal:hover, .parent-tip-btn:hover { transform: translateY(-2px); }
+    .role-secret {
+      margin-top: .55rem !important; padding: .5rem .65rem; border-radius: 10px; background: rgba(255,255,255,.72);
+      color: #5C4A8D !important; font-size: .92rem !important; line-height: 1.45 !important;
+    }
+    .role-secret:not([hidden]) { animation: slideRise .28s ease both; }
+    .loop-line {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem; margin-top: .9rem;
+    }
+    .loop-step { padding: .62rem .75rem; border-radius: 14px; background: #FFF4D7; color: #72551B; text-align: center; font-weight: 850; font-size: 1rem; }
+
+    .safety-grid { grid-template-columns: repeat(3, 1fr); }
+    .safety-card { padding: 1.2rem; border-radius: 20px; border: 3px solid #EADFC8; background: #FFF; }
+    .safety-card .shield { display: block; margin-bottom: .55rem; font-size: 2.5rem; }
+    .safety-card p { margin-top: .5rem; font-size: 1.05rem; line-height: 1.5; color: var(--ink-soft); }
+    .safety-card.is-active { border-color: var(--coral); transform: translateY(-4px); }
+    .safety-card { transition: transform .16s ease; }
+    .safety-reveal { background: #A64035; }
+    .stop-line {
+      display: flex; align-items: center; justify-content: center; gap: .6rem; margin-top: .85rem;
+      padding: .7rem 1rem; border-radius: 14px; background: #FFE9E5; color: #A64035; font-size: 1.08rem; font-weight: 900;
+    }
+    .stop-line.is-speaking { animation: cardPop .32s ease both; }
+
+    .demo-wrap { grid-template-columns: 420px 1fr; }
+    .chat-log { scrollbar-color: #C8BDF3 transparent; scrollbar-width: thin; }
+    .send-btn:disabled { cursor: wait; opacity: .68; box-shadow: 0 3px 0 rgba(60,40,140,.22); }
+    .send-btn:focus-visible,
+    .choice-btn:focus-visible, .copy-btn:focus-visible,
+    .upgrade-card:focus-visible, .demo-stage:focus-visible, .demo-apple:focus-visible,
+    .reveal .controls button:focus-visible {
+      outline: 4px solid #FFD86B; outline-offset: 3px;
+    }
+    .demo-stage { cursor: default; }
+    .demo-stage:focus-visible { border-color: #FFD052; }
+    .demo-apple { appearance: none; padding: 0; border: 0; background: transparent; }
+    .demo-help {
+      position: absolute; left: 50%; bottom: 12px; z-index: 4; transform: translateX(-50%);
+      width: max-content; max-width: 90%; padding: .35rem .7rem; border-radius: 999px;
+      background: rgba(22,16,56,.78); color: #FFF; font-size: .82rem; font-weight: 800;
+      opacity: 0; transition: opacity .25s ease;
+    }
+    .demo-stage:not(.off) .demo-help { opacity: 1; }
+    .game-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    .prompt-lab {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: .88fr 1.12fr; gap: 1rem; margin-top: .9rem;
+    }
+    .choice-panel { display: flex; flex-direction: column; gap: .75rem; padding: 1rem; border-radius: 20px; background: #F2EEFF; }
+    .choice-group h3 { margin-bottom: .42rem; color: #5F4EB0; font-size: .98rem; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .choice-btn {
+      border: 2px solid #D8CEFA; border-radius: 999px; padding: .45rem .75rem;
+      background: #FFF; color: #4B3A70; font: 800 .92rem 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; cursor: pointer;
+      transition: transform .14s ease;
+    }
+    .choice-btn:hover { transform: translateY(-2px); border-color: #9D89EB; }
+    .choice-btn[aria-pressed="true"] { border-color: #6C57E8; background: #6C57E8; color: #FFF; }
+    .prompt-output {
+      display: flex; flex-direction: column; justify-content: center; gap: .8rem;
+      padding: 1.2rem 1.35rem; border: 3px dashed #D9A94E; border-radius: 20px; background: #FFF7E1;
+    }
+    .prompt-output .lab-label { color: #9C6816; font-size: .92rem; font-weight: 900; }
+    .prompt-output blockquote { color: #5B430F; font-size: 1.2rem; line-height: 1.55; font-weight: 750; }
+    .prompt-output.is-refreshing { animation: cardPop .28s ease both; }
+    .copy-btn {
+      align-self: flex-start; border: 0; border-radius: 12px; padding: .62rem .95rem;
+      background: #2F2650; color: #FFF; font: 850 .98rem 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; cursor: pointer;
+    }
+    .copy-btn:hover { background: #4A3D79; }
+    .copy-status { min-height: 1.2em; color: #0E805D; font-size: .9rem; font-weight: 800; }
+
+    .upgrade-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; align-content: center; margin-top: .8rem; }
+    .upgrade-card {
+      min-height: 112px; padding: .85rem; border: 3px solid #EADFC8; border-radius: 18px;
+      background: #FFF; color: var(--ink); text-align: left; font: 750 1rem/1.45 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif;
+      cursor: pointer; transition: transform .14s ease;
+    }
+    .upgrade-card:hover { transform: translateY(-3px); border-color: #B7A6F5; box-shadow: 0 10px 22px -14px rgba(70,45,130,.6); }
+    .upgrade-card b { display: block; margin-bottom: .25rem; color: #6C57E8; }
+    .upgrade-card.is-selected { border-color: #6C57E8; background: #F3EFFF; }
+    .upgrade-card.is-selected::after { content: "✓ Đã chọn"; float: right; color: #0E8F63; font-size: .82rem; font-weight: 900; }
+
+    .debug-flow { flex: 1; display: grid; grid-template-columns: .8fr 1.2fr; gap: 1rem; align-items: center; margin-top: 1rem; }
+    .debug-steps { display: grid; gap: .65rem; }
+    .debug-step { display: grid; grid-template-columns: 2.1rem 1fr; gap: .7rem; align-items: start; padding: .78rem; border-radius: 16px; background: #FFF; border: 2px solid #EADFC8; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; transition: transform .16s ease; }
+    .debug-step:hover { transform: translateX(5px); }
+    .debug-step.is-checked { border-color: #2EC59B; background: #F0FCF8; }
+    .debug-step.is-checked .num { animation: cardPop .3s ease both; }
+    .debug-step .num { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #2EC59B; color: #FFF; font-weight: 900; }
+    .debug-step .debug-copy { display: block; font-size: 1rem; line-height: 1.45; }
+    .debug-step .debug-copy b { display: block; }
+    .debug-template { padding: 1.1rem; border-radius: 20px; background: #22203C; color: #F4F0FF; }
+    .debug-template .lab-label { display: block; margin-bottom: .65rem; color: #B8ADF4; font-size: .9rem; font-weight: 850; }
+    .debug-template blockquote { font-size: 1.12rem; line-height: 1.6; font-weight: 700; }
+    .debug-template .copy-btn { margin-top: .9rem; background: #FFD86B; color: #3A2B08; }
+
+    .finish-grid { grid-template-columns: 1.15fr .85fr; align-items: center; }
+    .test-list { display: grid; gap: .55rem; }
+    .test-item { display: flex; align-items: center; gap: .7rem; padding: .7rem .9rem; border-radius: 15px; background: #FFF; border: 2px solid #EADFC8; color: var(--ink); font: 750 1.04rem 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; text-align: left; cursor: pointer; transition: transform .16s ease; }
+    .test-item:hover { transform: translateX(5px); }
+    .test-item[aria-pressed="false"] .check { opacity: .28; }
+    .test-item[aria-pressed="true"] { border-color: #2EC59B; background: #F0FCF8; }
+    .test-item[aria-pressed="true"] .check { animation: cardPop .3s ease both; }
+    .test-item .check { color: #0E8F63; font-size: 1.35rem; }
+    .badge-card { padding: 1.35rem; border-radius: 24px; background: linear-gradient(145deg,#3B2E78,#6C57E8); color: #FFF; text-align: center; box-shadow: 0 16px 35px -20px #2D1E70; }
+    .badge-card .badge-icon { display: block; font-size: 4.2rem; }
+    .badge-card h3 { margin-top: .5rem; color: #FFF; font-size: 1.45rem; }
+    .badge-card p { margin-top: .45rem; color: #E9E4FF; font-size: .98rem; line-height: 1.5; }
+    .badge-card.is-earned { animation: badgeEarned .65s cubic-bezier(.2,.8,.2,1) both; }
+    .finish-progress { display: block; margin-top: .65rem; color: #D9D1FF; font-size: .9rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+
+    /* ===== Workshop làm 2 game · Từng bước ===== */
+    .setup-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      align-items: stretch; margin-top: 1rem;
+    }
+    .setup-check {
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      gap: .55rem; padding: 1.25rem; border: 3px solid #EADFC8; border-radius: 22px;
+      background: #FFF; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
+      transition: transform .16s ease;
+    }
+    .setup-check:hover { transform: translateY(-4px); }
+    .setup-check[aria-pressed="true"] { border-color: #2EC59B; background: #F0FCF8; }
+    .setup-check .setup-icon { font-size: 2.7rem; line-height: 1; }
+    .setup-check b { font-size: 1.2rem; }
+    .setup-check small { color: var(--ink-soft); font-size: .98rem; line-height: 1.45; font-weight: 650; }
+
+    .build-slide .page { padding: 1.25rem 2rem 1.55rem; }
+    .build-slide .tag { margin-bottom: .42rem; }
+    .build-slide h2 { font-size: 2rem; line-height: 1.15; }
+    .build-slide .page-kicker { margin-top: .32rem; font-size: 1.02rem !important; line-height: 1.35 !important; }
+    .build-progress {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem;
+      margin-top: .65rem; padding: .5rem .65rem; border-radius: 15px; background: #EEE9FF;
+    }
+    .build-dot {
+      display: flex; align-items: center; justify-content: center; gap: .36rem;
+      min-height: 36px; border-radius: 10px; color: #68579C; background: rgba(255,255,255,.6);
+      font-size: .84rem; line-height: 1.15; font-weight: 850;
+    }
+    .build-dot::before {
+      content: attr(data-progress-step); display: grid; place-items: center; width: 1.45rem; height: 1.45rem;
+      flex: 0 0 auto; border-radius: 50%; color: #FFF; background: #9988DA; font-size: .76rem;
+    }
+    .build-dot.is-current { color: #4F3DA7; background: #FFF; box-shadow: inset 0 0 0 2px #8E7BFF; }
+    .build-dot.is-complete { color: #176C54; background: #E0F8F0; }
+    .build-dot.is-complete::before { content: "✓"; background: #20AD82; }
+    .build-layout {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 250px;
+      gap: .8rem; margin-top: .65rem;
+    }
+    .build-prompt-card {
+      min-height: 0; display: flex; flex-direction: column; padding: .8rem .9rem;
+      border: 3px solid #3D3560; border-radius: 18px; background: #22203C; color: #F7F3FF;
+      box-shadow: 0 14px 30px -20px rgba(20,10,55,.85);
+    }
+    .build-prompt-card.is-copied { border-color: #54D8B2; }
+    .build-prompt-label { color: #BEB4F7; font-size: .84rem; font-weight: 900; letter-spacing: .03em; }
+    .build-prompt-text {
+      flex: 1; min-height: 0; overflow: auto; margin: .42rem 0 .55rem; padding: 0 .3rem 0 0;
+      white-space: pre-wrap; color: #FFF; font: 650 .95rem/1.42 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif;
+      text-align: left; scrollbar-color: #7569A6 transparent; scrollbar-width: thin;
+    }
+    .build-copy-btn {
+      width: 100%; border: 0; border-radius: 12px; padding: .62rem .8rem;
+      background: #FFD86B; color: #3B2B07; font: 900 .92rem 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif;
+      cursor: pointer; transition: transform .14s ease;
+    }
+    .build-copy-btn:hover { transform: translateY(-2px); }
+    .build-copy-btn.is-copied { background: #54D8B2; color: #173C32; }
+    .build-side { display: flex; flex-direction: column; gap: .58rem; min-height: 0; }
+    .step-callout {
+      padding: .8rem; border: 2px solid #D9CEF9; border-radius: 16px; background: #F5F1FF;
+      color: #584991; font-size: .98rem; line-height: 1.42; font-weight: 750;
+    }
+    .step-callout b { display: block; margin-bottom: .22rem; color: #4B399A; font-size: 1.02rem; }
+    .step-callout.new-chat { border-color: #F2B7AE; background: #FFF0ED; color: #9B4238; }
+    .step-callout.new-chat b { color: #9B4238; }
+    .step-checks { display: grid; gap: .42rem; }
+    .step-check {
+      display: flex; gap: .45rem; align-items: flex-start; padding: .55rem .62rem;
+      border-radius: 12px; background: #FFF; border: 2px solid #EADFC8; color: var(--ink-soft);
+      font-size: .9rem; line-height: 1.35; font-weight: 750;
+    }
+    .step-check::before { content: "□"; color: #6C57E8; font-size: 1.05rem; line-height: 1; }
+    .build-side .copy-status { margin-top: auto; padding: .5rem; border-radius: 11px; background: #EAF8F3; line-height: 1.35; }
+
+    .project-cover {
+      flex: 1; display: grid; grid-template-columns: .8fr 1.2fr; gap: 1.2rem;
+      align-items: center; margin-top: .9rem;
+    }
+    .project-visual {
+      display: grid; place-items: center; min-height: 360px; border-radius: 28px;
+      background: radial-gradient(circle at 50% 45%, #5A4DB1, #20194C 68%); color: #FFF;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,.12);
+    }
+    .project-visual .project-emoji { font-size: 7.6rem; filter: drop-shadow(0 12px 20px rgba(0,0,0,.35)); }
+    .project-info { text-align: left; }
+    .project-info h3 { color: var(--ink); font-size: 2rem; }
+    .project-info p { margin-top: .6rem; color: var(--ink-soft); font-size: 1.12rem; line-height: 1.55; }
+    .project-skills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+    .project-skills span { padding: .38rem .68rem; border-radius: 999px; background: #EEE9FF; color: #59479E; font-size: .9rem; font-weight: 850; }
+    .project-start-btn {
+      margin-top: 1rem; border: 0; border-radius: 14px; padding: .72rem 1rem;
+      background: #6C57E8; color: #FFF; font: 900 1rem 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; cursor: pointer;
+    }
+
+    .rescue-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem;
+      min-height: 0; margin-top: .75rem;
+    }
+    .rescue-card {
+      min-height: 0; display: flex; flex-direction: column; padding: .8rem;
+      border: 3px solid #EADFC8; border-radius: 18px; background: #FFF;
+    }
+    .rescue-card h3 { font-size: 1.03rem; }
+    .rescue-card pre {
+      flex: 1; min-height: 0; overflow: auto; margin: .48rem 0; padding: .65rem;
+      border-radius: 12px; background: #292544; color: #F7F3FF;
+      white-space: pre-wrap; text-align: left; font: 650 .84rem/1.42 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif;
+      scrollbar-width: thin;
+    }
+    .rescue-card .copy-btn { width: 100%; align-self: stretch; }
+    .rescue-card .copy-status { margin-top: .35rem; text-align: center; }
+
+    .compare-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: stretch; margin-top: 1rem; }
+    .compare-card {
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .45rem;
+      border: 3px solid #EADFC8; border-radius: 24px; background: #FFF; color: var(--ink);
+      font-family: inherit; cursor: pointer; transition: transform .16s ease;
+    }
+    .compare-card:hover { transform: translateY(-5px); }
+    .compare-card[aria-pressed="true"] { border-color: #2EC59B; background: #F0FCF8; }
+    .compare-card .compare-icon { font-size: 4rem; }
+    .compare-card b { font-size: 1.35rem; }
+    .compare-card small { color: var(--ink-soft); font-size: .98rem; font-weight: 700; }
+
+    /* ===== Cải thiện khả năng đọc & luồng thực hành cho học sinh tiểu học ===== */
+    .mission-definition {
+      display: flex; align-items: center; gap: .8rem; margin-top: .75rem; padding: .72rem 1rem;
+      border: 2px solid #CFC2FF; border-radius: 15px; background: #F3EFFF; color: #51418E;
+      font-size: 1.08rem; line-height: 1.4; font-weight: 750;
+    }
+    .mission-definition b { flex: 0 0 auto; color: #FFF; background: #6C57E8; border-radius: 999px; padding: .35rem .65rem; }
+    .safety-mini-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; margin-top: .75rem; }
+    .safety-mini {
+      display: flex; align-items: center; gap: .55rem; min-height: 60px; padding: .55rem .68rem;
+      border: 2px solid #F1C6BF; border-radius: 14px; background: #FFF0ED; color: #8F3E35;
+      font-size: .98rem; line-height: 1.3; font-weight: 800;
+    }
+    .safety-mini span { font-size: 1.4rem; }
+
+    .build-slide .page { padding: 1rem 1.7rem .9rem; }
+    .build-slide h2 { font-size: 2.05rem; }
+    .build-slide .page-kicker { font-size: 1.13rem !important; line-height: 1.4 !important; }
+    .build-progress { min-height: 48px; margin-top: .35rem; padding: .3rem .5rem; }
+    .build-dot { min-height: 38px; font-size: 1.1rem; }
+    .build-dot::before { width: 1.7rem; height: 1.7rem; font-size: .9rem; }
+    .build-layout { grid-template-columns: minmax(0,1fr) 300px; gap: .85rem; margin-top: .4rem; }
+    .build-prompt-card { padding: .9rem 1rem; }
+    .build-prompt-label { font-size: .95rem; }
+    .prompt-summary {
+      flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; padding: .7rem; text-align: center;
+    }
+    .prompt-summary .prompt-icon { font-size: 3.7rem; line-height: 1; }
+    .prompt-summary strong { margin-top: .55rem; color: #FFF; font-size: 1.42rem; line-height: 1.25; }
+    .prompt-summary p { margin-top: .35rem; max-width: 620px; color: #DAD3F7; font-size: 1.12rem; line-height: 1.45; }
+    .prompt-details, .rescue-details {
+      margin: .4rem 0 .55rem; border: 1px solid #5A507D; border-radius: 12px;
+      background: rgba(255,255,255,.06); overflow: hidden;
+    }
+    .prompt-details summary, .rescue-details summary {
+      display: flex; align-items: center; min-height: 46px; padding: .5rem .72rem;
+      color: #E6E0FF; font-size: 1rem; font-weight: 850; cursor: pointer; list-style: none;
+    }
+    .prompt-details summary::-webkit-details-marker, .rescue-details summary::-webkit-details-marker { display: none; }
+    .prompt-details summary::before, .rescue-details summary::before { content: "＋"; margin-right: .45rem; color: #FFD86B; font-size: 1.25rem; }
+    .prompt-details[open] summary::before, .rescue-details[open] summary::before { content: "−"; }
+    .prompt-details[open] { display: flex; flex-direction: column; min-height: 0; }
+    .build-prompt-text {
+      flex: none; max-height: 230px; margin: 0; padding: .72rem; border-top: 1px solid #5A507D;
+      font-size: 1.15rem; line-height: 1.5; overflow: auto; overscroll-behavior: contain;
+    }
+    .build-copy-btn { min-height: 52px; font-size: 1.1rem; }
+    .step-callout { font-size: 1.05rem; padding: .7rem .75rem; }
+    .step-callout b { font-size: 1.12rem; }
+    .maker-choices { padding: .62rem; border: 2px solid #D9CEF9; border-radius: 14px; background: #F7F4FF; }
+    .maker-choices strong { display: block; color: #4B399A; font-size: 1rem; }
+    .maker-choice-row { display: flex; gap: .35rem; margin-top: .4rem; }
+    .maker-choice {
+      flex: 1; min-height: 44px; padding: .35rem .42rem; border: 2px solid #D7CDF7;
+      border-radius: 10px; background: #FFF; color: #55448F; font: 850 .94rem 'Be Vietnam Pro', 'Inter', 'Pretendard',sans-serif;
+      cursor: pointer;
+    }
+    .maker-choice:hover { border-color: #8E7BFF; }
+    .maker-choice[aria-pressed="true"] { border-color: #6C57E8; background: #6C57E8; color: #FFF; }
+    .step-checks { gap: .38rem; }
+    .step-check {
+      width: 100%; min-height: 50px; padding: .5rem .58rem; color: var(--ink-soft);
+      font: 800 1.1rem/1.3 'Be Vietnam Pro', 'Inter', 'Pretendard',sans-serif; text-align: left; cursor: pointer;
+    }
+    .step-check:hover { border-color: #9D89EB; transform: translateX(3px); }
+    .step-check[aria-pressed="true"] { border-color: #2EC59B; background: #E7FAF4; color: #176C54; }
+    .step-check::before { content: "□"; flex: 0 0 auto; font-size: 1.25rem; }
+    .step-check[aria-pressed="true"]::before { content: "✓"; }
+    .build-side .copy-status { min-height: 56px; font-size: .98rem; }
+
+    .rescue-card { padding: .85rem; }
+    .rescue-card h3 { font-size: 1.15rem; }
+    .rescue-card > p { margin-top: .4rem; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.4; }
+    .rescue-details { margin-top: auto; border-color: #D9CEF9; background: #F6F2FF; }
+    .rescue-details summary { color: #55448F; }
+    .rescue-card pre { max-height: 210px; margin: 0; font-size: 1.03rem; line-height: 1.5; }
+    .rescue-card .copy-btn { min-height: 50px; font-size: 1.05rem; }
+
+    .maker-choice:focus-visible, .step-check:focus-visible,
+    .prompt-details summary:focus-visible, .rescue-details summary:focus-visible {
+      outline: 4px solid #FFD86B; outline-offset: 2px;
+    }
+
+    .parent-grid { flex: 1; display: grid; grid-template-columns: repeat(2,1fr); gap: .75rem; align-content: center; margin-top: .75rem; }
+    .parent-tip { padding: .9rem 1rem; border-radius: 16px; background: rgba(255,255,255,.56); border: 1px solid #E4CF72; }
+    .parent-tip h3 { color: #604B0D; font-size: 1.08rem; }
+    .parent-tip p { margin-top: .35rem; color: #5F4C13 !important; font-size: .98rem !important; line-height: 1.5 !important; }
+    .parent-tip.is-active { border-color: #9E7A09; background: rgba(255,255,255,.82); }
+    .parent-tip-btn { background: #6E5310; }
+    .parent-coach {
+      display: block; min-height: 2.6rem; margin-top: .65rem; padding: .55rem .75rem;
+      border-radius: 12px; background: rgba(255,255,255,.46); color: #5B4200;
+      font-size: .94rem; line-height: 1.45; font-weight: 800;
+    }
+    .parent-coach.is-speaking { animation: cardPop .32s ease both; }
+
+    .summary-grid { flex: 1; display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; align-items: center; margin-top: 1rem; }
+    .summary-card { color: var(--ink); font-family: inherit; cursor: pointer; transition: transform .16s ease; }
+    .summary-card:hover { transform: translateY(-5px); }
+    .summary-card[aria-pressed="true"] { border-color: #8E7BFF; background: #F3EFFF; }
+    .summary-copy { display: block; font-size: 1.25rem; line-height: 1.5; }
+    .summary-copy small { display: block; margin-top: .15rem; color: var(--ink-soft); font-size: 1rem; font-weight: 650; }
+    .summary-status { min-height: 1.5em; margin-top: .55rem; color: #6C57E8; font-size: 1.05rem; font-weight: 850; text-align: center; }
+
+    .activity-status { min-height: 1.4em; font-size: .92rem; font-weight: 850; }
+
+    /* Hiệu ứng vào trang phát lại mỗi khi quay lại slide */
+    @keyframes slideRise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slidePop {
+      0% { opacity: .7; transform: scale(.95); }
+      70% { opacity: 1; transform: scale(1.025); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes badgeEarned {
+      0% { opacity: .8; transform: scale(.92) rotate(-2deg); }
+      65% { opacity: 1; transform: scale(1.05) rotate(1deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    .reveal .slides section.present .page > .tag,
+    .reveal .slides section.present .note-page > .note-tag,
+    .reveal .slides section.present .hero-copy > .eyebrow { animation: slideRise .42s ease both; }
+    .reveal .slides section.present .page > h2,
+    .reveal .slides section.present .note-page > h2,
+    .reveal .slides section.present .hero-copy > h1,
+    .reveal .slides section.present .sky-page > h1 { animation: slideRise .5s .08s ease both; }
+    .reveal .slides section.present .page > .page-kicker,
+    .reveal .slides section.present .hero-copy > .lead,
+    .reveal .slides section.present .sky-page > p { animation: slideRise .5s .16s ease both; }
+    .reveal .slides section.present .page > :is(.role-grid,.demo-wrap,.prompt-lab,.upgrade-grid,.debug-flow,.finish-grid,.setup-grid,.project-cover,.build-layout,.rescue-grid,.compare-grid),
+    .reveal .slides section.present .note-page > .parent-grid { animation: slideRise .55s .24s ease both; }
+    .reveal .slides section.present .page > :is(.ready-strip,.loop-line,.stop-line,.copy-status,.summary-status),
+    .reveal .slides section.present .note-page > :is(.parent-coach,p),
+    .reveal .slides section.present .hero-copy > .start-cue,
+    .reveal .slides section.present .sky-page > :is(.hint,.final-actions) { animation: slideRise .5s .34s ease both; }
+    .reveal .slides section.present .mission-card:nth-child(1),
+    .reveal .slides section.present .safety-card:nth-child(1),
+    .reveal .slides section.present .summary-card:nth-child(1) { animation-delay: .24s; }
+    .reveal .slides section.present .mission-card:nth-child(2),
+    .reveal .slides section.present .safety-card:nth-child(2),
+    .reveal .slides section.present .summary-card:nth-child(2) { animation-delay: .34s; }
+    .reveal .slides section.present .mission-card:nth-child(3),
+    .reveal .slides section.present .safety-card:nth-child(3),
+    .reveal .slides section.present .summary-card:nth-child(3) { animation-delay: .44s; }
+    .reveal .slides section.present :is(.mission-card,.safety-card,.summary-card) { animation-name: slideRise; animation-duration: .5s; animation-timing-function: ease; animation-fill-mode: both; }
+
+    .start-cue:focus-visible, .mission-card:focus-visible, .role-reveal-btn:focus-visible,
+    .safety-reveal:focus-visible, .debug-step:focus-visible, .test-item:focus-visible,
+    .parent-tip-btn:focus-visible, .summary-card:focus-visible, .setup-check:focus-visible,
+    .build-copy-btn:focus-visible, .project-start-btn:focus-visible, .compare-card:focus-visible {
+      outline: 4px solid #FFD86B; outline-offset: 3px;
+    }
+
+    .final-actions { display: flex; gap: .65rem; margin-top: 1.3rem; }
+    .final-actions a { padding: .62rem .9rem; border-radius: 12px; background: rgba(255,255,255,.12); color: #FFF !important; border: 1px solid rgba(255,255,255,.24); font-size: .92rem; font-weight: 800; text-decoration: none; }
+    .final-actions a:hover { background: rgba(255,255,255,.2); }
+
+    /* ===== Sưu tầm sticker ngôi sao ===== */
+    .star-chip {
+      display: inline-flex; align-items: center; gap: .3em;
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; font-weight: 800; font-size: .95rem;
+      background: linear-gradient(135deg, #FFF3CC, #FFE49A); color: #7A5A00;
+      border: 2px solid #E8C86B; border-radius: 999px; padding: .38em 1em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes starPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28) rotate(-4deg); }
+      100% { transform: scale(1); }
+    }
+    .star-chip.star-pop { animation: starPop .55s cubic-bezier(.2,.8,.2,1) both; }
+
+    /* ===== Mưa pháo giấy emoji ===== */
+    .confetti {
+      position: fixed; top: -6vh; z-index: 98; pointer-events: none;
+      font-size: 1.5rem; animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      from { opacity: 1; transform: translateY(0) rotate(0deg); }
+      85%  { opacity: 1; }
+      to   { opacity: 0; transform: translateY(110vh) rotate(var(--spin, 360deg)); }
+    }
+
+    /* ===== Sao băng trên bầu trời đêm ===== */
+    .shooting-star {
+      position: absolute; width: 130px; height: 2px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,255,255,0));
+      transform: rotate(28deg); opacity: 0;
+      animation: shoot 1.25s ease-out forwards;
+    }
+    @keyframes shoot {
+      0%   { opacity: 0; transform: rotate(28deg) translateX(0); }
+      12%  { opacity: .95; }
+      100% { opacity: 0; transform: rotate(28deg) translateX(46vw); }
+    }
+
+    /* ===== Bạn đồng hành cổ vũ (Linh vật) ===== */
+    #buddy {
+      position: fixed; left: 14px; bottom: 14px; z-index: 70;
+      display: flex; align-items: flex-end; gap: .5rem; pointer-events: none;
+    }
+    #buddyChar {
+      pointer-events: auto; border: 0; background: transparent; cursor: pointer;
+      font-size: 2.6rem; line-height: 1; padding: .1em; font-family: inherit;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    }
+    #buddyChar:focus-visible { outline: 4px solid #FFD86B; outline-offset: 3px; border-radius: 12px; }
+    @keyframes buddyJump {
+      0% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-20px) rotate(-8deg); }
+      60% { transform: translateY(0) rotate(5deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+    #buddyChar.jump { animation: buddyJump .55s ease both; }
+    .buddy-bubble {
+      position: relative; max-width: 300px; margin-bottom: .9rem;
+      background: #FFF; border: 3px solid #D9CDFF; border-radius: 16px;
+      padding: .5rem .8rem; font-size: .98rem; line-height: 1.45; font-weight: 750; color: #4B3A70;
+      box-shadow: 0 10px 24px -10px rgba(20, 10, 60, 0.55);
+      opacity: 0; transform: translateY(8px) scale(.94); transform-origin: left bottom;
+      transition: opacity .28s ease, transform .28s ease;
+    }
+    .buddy-bubble::after {
+      content: ""; position: absolute; left: -12px; bottom: 10px;
+      border: 7px solid transparent; border-right-color: #D9CDFF;
+    }
+    .buddy-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+
+
+    /* Chương thực hành: Tiêu đề tiêu chí kiểm tra · Lối tắt khi gặp khó */
+    .check-head { display: block; margin-top: .1rem; color: #4B399A; font-size: .95rem; font-weight: 850; }
+    .parent-foot { display: flex; align-items: center; gap: 1rem; }
+    .parent-foot .parent-coach { flex: 1; }
+    .reveal a.parent-go { flex: none; padding: .7em 1.2em; border-radius: 14px; background: #6B5310; color: #FFF !important; font-size: 1.1rem; font-weight: 800; text-decoration: none; }
+    .reveal a.parent-go:hover { background: #4F3D0B; }
+    .reveal a.parent-first { align-self: flex-start; margin-top: 1rem; color: #D9CFFF !important; font-size: 1.05rem; font-weight: 700; text-underline-offset: 4px; }
+    .reveal a:is(.parent-go, .parent-first):focus-visible { outline: 4px solid #FFD86B; outline-offset: 3px; border-radius: 10px; }
+    .stuck-link { align-self: flex-end; font-size: .88rem; font-weight: 800; color: #C2473B !important; text-decoration: none; }
+    .stuck-link:hover, .stuck-link:focus-visible { text-decoration: underline; }
+    .parent-lead { margin: .5rem 0 0; font-size: 1.05rem; font-weight: 700; color: #6B5310; }
+
+    @media (max-width: 720px) {
+      .buddy-bubble { max-width: 190px; font-size: .84rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Tự làm game của riêng mình — Vibe Coding cùng AI cho trẻ em",
+    "headline": "Tự làm 2 game của riêng mình — Vibe Coding cùng AI cho trẻ em",
+    "description": "Workshop Vibe Coding cùng AI dành cho học sinh tiểu học: tự tay làm và chơi thử game hành động Mèo Hứng Táo và game Đố Vui Vũ Trụ bằng các Prompt từng bước dễ sao chép.",
+    "url": "https://vibe-coding.euiyun.com/forChildren/",
+    "image": "https://vibe-coding.euiyun.com/og/forChildren.png?v=4",
+    "inLanguage": "vi",
+    "audience": { "@type": "PeopleAudience", "audienceType": "Trẻ em và phụ huynh" },
+    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "isPartOf": { "@type": "WebSite", "name": "Hội thảo Vibe Coding", "url": "https://vibe-coding.euiyun.com/" }
+  }
+  </script>
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng đọc từ thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<!-- Nền bầu trời đêm: các vì sao sẽ được script rải lên -->
+<div id="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="cloud" style="top: 16%; left: 6%;">☁️</div>
+  <div class="cloud" style="top: 64%; left: 84%; font-size: 44px;">☁️</div>
+</div>
+
+<a class="skip-link" href="#presentation">Đi thẳng tới bài thuyết trình</a>
+
+<!-- Công cụ riêng của bộ slide này gắn vào thanh công cụ chung (assets/deck.js) -->
+<template id="deckTools">
+  <a class="dl-btn dl-optional" href="#/parentSlide" title="Chuyển tới hướng dẫn dành cho bố mẹ">Hướng dẫn cho bố mẹ</a>
+  <output id="starChip" class="star-chip dl-optional" title="Tích lũy ngôi sao sau mỗi bước hoàn thành" aria-label="Số ngôi sao các bước đã hoàn thành">⭐ 0/8</output>
+</template>
+
+<!-- Bạn đồng hành cổ vũ: động viên bé qua từng slide -->
+<div id="buddy">
+  <button id="buddyChar" type="button" aria-label="Bạn đồng hành Miu (bấm vào để chào bạn ấy nhé)">🐱</button>
+  <p id="buddyBubble" class="buddy-bubble" aria-live="polite"></p>
+</div>
+
+<main class="reveal" id="presentation" tabindex="-1" aria-label="Tài liệu hướng dẫn Vibe Coding cho trẻ em">
+  <div class="slides">
+
+    <!-- 1. Trang bìa -->
+    <section id="cover" aria-labelledby="cover-title">
+      <div class="hero-page">
+        <figure class="hero-art">
+          <img src="assets/hero-ai-game.webp" width="1568" height="1003" fetchpriority="high" alt="Tranh minh họa em bé đang làm game trên laptop cùng robot AI" />
+        </figure>
+        <div class="hero-copy">
+          <span class="eyebrow">AI × GAME × MY IDEA</span>
+          <h1 id="cover-title">Tự làm <b style="color:#FFD86B;">2 game</b> riêng,<br><span style="color:#AEEEDC;">hoàn thành từng bước!</span></h1>
+          <p class="lead">Mỗi lần làm xong chỉ 1 game cũng đã là thành công lớn rồi.<br>Hãy cùng tự chơi và chỉnh sửa <b style="color:#FFD86B;">Game hành động + Game đố vui</b> nhé.</p>
+          <button class="start-cue" id="missionStartBtn" type="button"><span class="key">→</span> Bấm để bắt đầu nhiệm vụ</button>
+          <a class="parent-first" href="#/parentSlide">Bố mẹ đọc trước nhé (1 phút) →</a>
+        </div>
+      </div>
+      <aside class="notes">Hãy hỏi bé muốn làm game nào trước. Bố mẹ mới đồng hành lần đầu nên đọc trang tiếp theo trước, còn bé có thể bấm nút bắt đầu để vào thẳng nhiệm vụ.</aside>
+    </section>
+
+    <!-- 15. Hướng dẫn cho bố mẹ -->
+    <section id="parentSlide" aria-labelledby="parent-title">
+      <div class="note-page">
+        <span class="note-tag">Dành cho bố mẹ · Đọc nhanh 1 phút</span>
+        <h2 id="parent-title">Thay vì chỉ ngay đáp án, hãy chờ <b>câu hỏi tiếp theo của con</b></h2>
+        <p class="parent-lead">Hầu hết các dịch vụ AI đều có quy định độ tuổi. Bố mẹ hãy đăng nhập bằng tài khoản người lớn và ngồi dùng cùng con nhé.</p>
+        <div class="parent-foot"><output class="parent-coach" aria-live="polite">Bấm ‘Gợi ý cách nói’ trên từng thẻ để xem câu mẫu dùng được ngay.</output><a class="parent-go" href="#/missionSlide">Bắt đầu nhiệm vụ cùng con →</a></div>
+        <div class="parent-grid">
+          <article class="parent-tip"><h3>Chuẩn bị</h3><p>Mở riêng mỗi game một cuộc trò chuyện mới và tìm sẵn nút xem trước (preview). Người lớn phụ trách tài khoản, thanh toán và tải xuống.</p><button class="parent-tip-btn" type="button" data-parent-message="Gợi ý cách nói: ‘Bố/mẹ mở sẵn hai khung chat cho Game 1 và Game 2 rồi nhé. Con bấm nút sao chép thử xem nào?’">Gợi ý cách nói</button></article>
+          <article class="parent-tip"><h3>Chuột và bàn phím giao cho con</h3><p>Hãy kiên nhẫn để con tự sao chép, dán Prompt và chơi thử. Bé không cần phải tự gõ những đoạn chữ dài đâu ạ.</p><button class="parent-tip-btn" type="button" data-parent-message="Gợi ý cách nói: ‘Sao chép xong rồi thì dán vào ô nhập nhé. Trong màn hình xem trước, con muốn bấm thử chỗ nào trước?’">Gợi ý cách nói</button></article>
+          <article class="parent-tip"><h3>Khi bị kẹt</h3><p>Hãy hỏi “Chuyện gì vừa xảy ra thế?”, “Lẽ ra con muốn nó chạy như thế nào?” để giúp con tự mô tả vấn đề.</p><button class="parent-tip-btn" type="button" data-parent-message="Gợi ý cách hỏi: ‘Con vừa bấm phím nào, và trên màn hình đã hiện ra điều gì?’">Gợi ý cách hỏi</button></article>
+          <article class="parent-tip"><h3>Tiêu chuẩn hoàn thành</h3><p>Mỗi game mất khoảng 35~45 phút. Bật đủ 3 dấu tích kiểm tra là xong một bước. Với các bé nhỏ, có thể chia 2 game sang 2 ngày khác nhau và kết thúc bằng buổi trình diễn cho cả nhà xem.</p><button class="parent-tip-btn" type="button" data-parent-message="Gợi ý lời khen: ‘Hôm nay con làm xong hẳn một game rồi này! Con muốn khoe tính năng nào nhất?’">Gợi ý cách nói</button></article>
+        </div>
+      </div>
+      <aside class="notes">Nếu là lớp học, chỉ chiếu trang này cho phụ huynh xem trước khi bắt đầu. Kiểm tra xem đã đăng nhập tài khoản, có tính năng xem trước và mở sẵn hai khung chat mới chưa. Bố mẹ nên bấm thử các câu gợi ý trên từng thẻ trước khi vào bài.</aside>
+    </section>
+
+    <!-- 2. Nhiệm vụ hôm nay -->
+    <section id="missionSlide" aria-labelledby="mission-title">
+      <div class="page">
+        <span class="tag">Nhiệm vụ hôm nay</span>
+        <h2 id="mission-title">Cùng làm với AI, rồi <b class="c-coral">tự tay kiểm tra</b></h2>
+        <p class="page-kicker">AI là bạn đồng hành viết code, còn mình là đạo diễn quyết định luật chơi và niềm vui.</p>
+        <div class="mission-definition"><b>Prompt</b><span>Là <strong>lời nhờ vả</strong> gửi cho AI. Không cần đọc hết đoạn chữ dài đâu, chỉ cần bấm nút sao chép màu vàng là được nhé.</span></div>
+        <div class="mission-grid">
+          <button class="mission-card" type="button" aria-pressed="false"><span class="num">1</span><span class="icon" aria-hidden="true">📋</span><span class="mission-title">Sao chép và dán</span><span class="mission-copy">Sao chép Prompt rồi dán vào khung chat AI.</span></button>
+          <button class="mission-card" type="button" aria-pressed="false"><span class="num">2</span><span class="icon" aria-hidden="true">🎮</span><span class="mission-title">Tự tay chơi thử</span><span class="mission-copy">Dù AI bảo “Xong rồi”, mình vẫn phải tự chơi kiểm tra.</span></button>
+          <button class="mission-card" type="button" aria-pressed="false"><span class="num">3</span><span class="icon" aria-hidden="true">✅</span><span class="mission-title">Kiểm tra 3 điều</span><span class="mission-copy">Chắc chắn chạy tốt cả 3 điều mới hoàn thành 1 bước.</span></button>
+        </div>
+        <div class="ready-strip"><span>Chỉ cần làm xong 1 game trong một buổi cũng siêu đỉnh rồi!</span><output class="mission-progress" aria-live="polite">0/3 Đã xem cách làm</output></div>
+      </div>
+      <aside class="notes">Cho bé tự bấm vào cả ba thẻ. Hỏi bé: “Nếu AI bảo xong rồi mà bấm vào không chạy thì sao nhỉ?”. Nhấn mạnh để bé nhớ người tự chơi và kiểm tra mới là đạo diễn thực sự.</aside>
+    </section>
+
+    <!-- 3. Chuẩn bị và an toàn -->
+    <section id="setupSlide" aria-labelledby="setup-title">
+      <div class="page">
+        <span class="tag mint">1 phút trước giờ xuất phát</span>
+        <h2 id="setup-title">Mở sẵn hai cửa sổ rồi <b class="c-mint">bắt đầu ngay</b></h2>
+        <p class="page-kicker">Đặt tài liệu này và khung chat AI cạnh nhau, hoặc chuyển qua lại giữa hai tab nhé.</p>
+        <div class="setup-grid">
+          <button class="setup-check" type="button" aria-pressed="false"><span class="setup-icon" aria-hidden="true">💬</span><b>Mở chat AI</b><small>Dùng tài khoản người lớn mở khung chat AI có hiển thị game ngay bên trong (chế độ xem trước / Canvas).</small></button>
+          <button class="setup-check" type="button" aria-pressed="false"><span class="setup-icon" aria-hidden="true">🪟</span><b>Chuẩn bị 2 cửa sổ</b><small>Một bên để tài liệu này, bên kia để chat AI sẽ rất tiện thao tác.</small></button>
+          <button class="setup-check" type="button" aria-pressed="false"><span class="setup-icon" aria-hidden="true">📋</span><b>Tập dán chữ</b><small>Sau khi bấm nút sao chép, vào ô chat nhấn <span class="key">Ctrl/⌘</span> + <span class="key">V</span></small></button>
+        </div>
+        <div class="safety-mini-grid" aria-label="Quy tắc an toàn">
+          <div class="safety-mini"><span aria-hidden="true">🔐</span>Không gõ tên thật, trường học, địa chỉ</div>
+          <div class="safety-mini"><span aria-hidden="true">🛑</span>Cài đặt hay thanh toán phải hỏi người lớn</div>
+          <div class="safety-mini"><span aria-hidden="true">🔎</span>Lời AI nói cũng phải tự kiểm tra lại</div>
+        </div>
+        <div class="ready-strip"><span>Từ trang sau là bắt tay vào làm game ngay!</span><output class="setup-progress" aria-live="polite">0/3 Sẵn sàng</output></div>
+      </div>
+      <aside class="notes">Tập sao chép và dán bằng một câu ngắn. Hỏi bé tự giải thích tại sao không nên viết tên, trường học hay địa chỉ lên AI. Bật đủ 3 thẻ là sang trang tiếp theo.</aside>
+    </section>
+
+    <!-- 4. Game 1 · Step 1 -->
+    <section id="catStep1" class="build-slide" aria-labelledby="cat-step1-title">
+      <div class="page">
+        <span class="tag coral">Game 1 · Mèo Hứng Táo</span>
+        <h2 id="cat-step1-title">Step 1. Làm <b class="c-coral">game cơ bản biết di chuyển</b></h2>
+        <p class="page-kicker">Mở một cuộc trò chuyện mới và dán nguyên vẹn Prompt bên dưới vào nhé.</p>
+        <div class="build-progress" data-project="cat" aria-label="Tiến trình làm game Mèo Hứng Táo">
+          <span class="build-dot is-current" data-progress-step="1">Game cơ bản</span><span class="build-dot" data-progress-step="2">Mạng·Kết thúc</span><span class="build-dot" data-progress-step="3">Độ khó</span><span class="build-dot" data-progress-step="4">Hoàn thiện</span>
+        </div>
+        <div class="build-layout">
+          <article class="build-prompt-card"><span class="build-prompt-label">Lời nhờ vả gửi cho AI</span><div class="prompt-summary"><span class="prompt-icon" aria-hidden="true">🐱🧺</span><strong>Game đầu tiên biết di chuyển và tính điểm</strong><p>Không cần đọc hết đoạn chữ dài đâu. Bấm nút màu vàng bên dưới để sao chép một lần nhé.</p></div><details class="prompt-details"><summary>Xem nội dung Prompt</summary><pre id="catPrompt1" class="build-prompt-text" tabindex="0">Hãy tạo cho mình một game HTML gói gọn trong một file, chạy ngay trên trình duyệt.
+
+Tên game: Mèo Hứng Táo
+- Tên chú mèo là ‘Miu’ nhé.
+- Chú mèo cầm chiếc giỏ ở phía dưới màn hình.
+- Di chuyển bằng phím mũi tên ← →.
+- Từ trên cao có những quả táo liên tục rơi xuống.
+- Hứng được táo thì tăng 1 điểm.
+- Hiển thị bảng điểm ở phía trên màn hình.
+- Thêm nút Bắt đầu và nút Chơi lại.
+
+Hãy gộp HTML, CSS, JavaScript vào một file để chơi được ngay trong màn hình xem trước của khung chat này. Ưu tiên hoàn thành game chơi được trước khi giải thích nhé.</pre></details><button class="build-copy-btn" type="button" aria-describedby="catStatus1" data-project="cat" data-step="1" data-copy-target="catPrompt1">Sao chép Prompt Step 1</button></article>
+          <aside class="build-side"><div class="maker-choices"><strong>Chọn tên cho chú mèo của mình</strong><div class="maker-choice-row" data-choice-group="catName"><button class="maker-choice" type="button" aria-pressed="true" data-choice-value="Miu" data-prompt-target="catPrompt1">Miu</button><button class="maker-choice" type="button" aria-pressed="false" data-choice-value="Bông" data-prompt-target="catPrompt1">Bông</button><button class="maker-choice" type="button" aria-pressed="false" data-choice-value="Mun" data-prompt-target="catPrompt1">Mun</button></div></div><div class="step-callout new-chat"><b>① Bắt đầu ở khung chat mới</b>Sao chép → Dán → Chờ AI làm xong</div><strong class="check-head">Tự chơi kiểm tra — Đủ 3 điều nhận ⭐</strong><div class="step-checks" aria-label="Chơi thử Step 1"><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="1" data-test-index="0">Thấy nút Bắt đầu</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="1" data-test-index="1">Di chuyển bằng phím mũi tên</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="1" data-test-index="2">Hứng được táo thì lên điểm</button></div><output id="catStatus1" class="copy-status" aria-live="polite">Hãy sao chép Prompt trước nhé.</output><a class="stuck-link" href="#/rescueSlide">Không chạy được? Thẻ cầu cứu →</a></aside>
+        </div>
+      </div>
+      <aside class="notes">Khi bé chọn tên mèo, tên đó cũng tự cập nhật vào Prompt. Trong lúc chờ AI tạo game, hãy hỏi bé đoán xem màn hình sẽ trông như thế nào. Tự kiểm tra đủ 3 mục trong màn hình xem trước rồi mới đi tiếp.</aside>
+    </section>
+
+    <!-- 5. Game 1 · Step 2 -->
+    <section id="catStep2" class="build-slide" aria-labelledby="cat-step2-title">
+      <div class="page">
+        <span class="tag coral">Game 1 · Mèo Hứng Táo</span>
+        <h2 id="cat-step2-title">Step 2. Thêm <b class="c-coral">mạng và màn hình kết thúc</b></h2>
+        <p class="page-kicker">Dán nối tiếp vào <b>cùng khung chat</b> đã dùng ở Step 1 nhé.</p>
+        <div class="build-progress" data-project="cat" aria-label="Tiến trình làm game Mèo Hứng Táo">
+          <span class="build-dot" data-progress-step="1">Game cơ bản</span><span class="build-dot is-current" data-progress-step="2">Mạng·Kết thúc</span><span class="build-dot" data-progress-step="3">Độ khó</span><span class="build-dot" data-progress-step="4">Hoàn thiện</span>
+        </div>
+        <div class="build-layout">
+          <article class="build-prompt-card"><span class="build-prompt-label">Lời nhờ vả gửi cho AI</span><div class="prompt-summary"><span class="prompt-icon" aria-hidden="true">❤️❤️❤️</span><strong>Luật chơi trừ mạng khi để rơi táo</strong><p>Lần này không mở chat mới, mà dán tiếp vào khung chat vừa dùng nhé.</p></div><details class="prompt-details"><summary>Xem nội dung Prompt</summary><pre id="catPrompt2" class="build-prompt-text" tabindex="0">Hãy sửa tiếp game ‘Mèo Hứng Táo’ vừa tạo. Giữ nguyên các tính năng hiện có nhé.
+
+- Bắt đầu với 3 mạng.
+- Để rơi mất 1 quả táo thì bị trừ 1 mạng.
+- Khi còn 0 mạng thì hiện màn hình ‘Kết thúc’.
+- Trên màn hình Kết thúc hiển thị tổng điểm và nút Chơi lại.
+- Khi bấm Chơi lại thì điểm, số mạng và tốc độ táo quay về trạng thái ban đầu.
+
+Cập nhật toàn bộ kết quả đã sửa vào màn hình xem trước ngay nhé.</pre></details><button class="build-copy-btn" type="button" aria-describedby="catStatus2" data-project="cat" data-step="2" data-copy-target="catPrompt2">Sao chép Prompt Step 2</button></article>
+          <aside class="build-side"><div class="step-callout"><b>② Tiếp tục ở cùng khung chat</b>Thử cố tình để rơi táo 3 lần để kiểm tra luật chơi.</div><strong class="check-head">Tự chơi kiểm tra — Đủ 3 điều nhận ⭐</strong><div class="step-checks" aria-label="Chơi thử Step 2"><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="2" data-test-index="0">Để rơi táo bị trừ mạng</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="2" data-test-index="1">0 mạng thì kết thúc game</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="2" data-test-index="2">Chơi lại thì về ban đầu</button></div><output id="catStatus2" class="copy-status" aria-live="polite">Hãy sao chép Prompt Step 2 trước nhé.</output><a class="stuck-link" href="#/rescueSlide">Không chạy được? Thẻ cầu cứu →</a></aside>
+        </div>
+      </div>
+      <aside class="notes">Nhất định phải dán vào cùng khung chat với bước 1. Cho bé cố tình để rơi táo 3 lần. Cũng kiểm tra xem khi bấm Chơi lại thì điểm số và mạng có trở về ban đầu không.</aside>
+    </section>
+
+    <!-- 6. Game 1 · Step 3 -->
+    <section id="catStep3" class="build-slide" aria-labelledby="cat-step3-title">
+      <div class="page">
+        <span class="tag coral">Game 1 · Mèo Hứng Táo</span>
+        <h2 id="cat-step3-title">Step 3. Thêm <b class="c-coral">độ khó và Táo Vàng</b></h2>
+        <p class="page-kicker">Game khó dần lên một chút và thỉnh thoảng có phần thưởng lớn sẽ vui hơn nhiều.</p>
+        <div class="build-progress" data-project="cat" aria-label="Tiến trình làm game Mèo Hứng Táo">
+          <span class="build-dot" data-progress-step="1">Game cơ bản</span><span class="build-dot" data-progress-step="2">Mạng·Kết thúc</span><span class="build-dot is-current" data-progress-step="3">Độ khó</span><span class="build-dot" data-progress-step="4">Hoàn thiện</span>
+        </div>
+        <div class="build-layout">
+          <article class="build-prompt-card"><span class="build-prompt-label">Lời nhờ vả gửi cho AI</span><div class="prompt-summary"><span class="prompt-icon" aria-hidden="true">🍎✨</span><strong>Táo Vàng 5 điểm và độ khó nhanh dần</strong><p>Chỉ thêm vật phẩm đặc biệt và luật tốc độ liên quan đến nhau.</p></div><details class="prompt-details"><summary>Xem nội dung Prompt</summary><pre id="catPrompt3" class="build-prompt-text" tabindex="0">Hãy thêm độ khó và vật phẩm đặc biệt vào game vừa rồi. Giữ nguyên tất cả tính năng đã làm nhé.
+
+- Cứ mỗi khi tăng thêm 5 điểm, táo sẽ rơi nhanh hơn một chút.
+- Đặt tốc độ tối đa để game không bị nhanh quá mức không thể chơi được.
+- Thỉnh thoảng sẽ có quả Táo Vàng rơi xuống.
+- Hứng được Táo Vàng sẽ được 5 điểm và có hiệu ứng lấp lánh khác với táo thường.
+- Nếu lỡ làm rơi Táo Vàng thì không bị trừ mạng.
+
+Sau khi sửa hãy cập nhật màn hình xem trước để chơi thử ngay nhé.</pre></details><button class="build-copy-btn" type="button" aria-describedby="catStatus3" data-project="cat" data-step="3" data-copy-target="catPrompt3">Sao chép Prompt Step 3</button></article>
+          <aside class="build-side"><div class="step-callout"><b>③ Tìm điểm khác biệt</b>So sánh táo thường và Táo Vàng nhé.</div><strong class="check-head">Tự chơi kiểm tra — Đủ 3 điều nhận ⭐</strong><div class="step-checks" aria-label="Chơi thử Step 3"><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="3" data-test-index="0">Mỗi 5 điểm táo rơi nhanh hơn</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="3" data-test-index="1">Táo Vàng được 5 điểm</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="3" data-test-index="2">Rơi Táo Vàng không mất mạng</button></div><output id="catStatus3" class="copy-status" aria-live="polite">Hãy sao chép Prompt Step 3 trước nhé.</output><a class="stuck-link" href="#/rescueSlide">Không chạy được? Thẻ cầu cứu →</a></aside>
+        </div>
+      </div>
+      <aside class="notes">Cho bé so sánh tốc độ trước và sau khi đạt 5 điểm. Nếu Táo Vàng ít xuất hiện quá, có thể nhờ AI “Cho Táo Vàng ra nhiều hơn một chút để mình thử”, kiểm tra xong rồi bảo AI chỉnh lại bình thường.</aside>
+    </section>
+
+    <!-- 7. Game 1 · Step 4 -->
+    <section id="catStep4" class="build-slide" aria-labelledby="cat-step4-title">
+      <div class="page">
+        <span class="tag coral">Game 1 · Mèo Hứng Táo</span>
+        <h2 id="cat-step4-title">Step 4. Trau chuốt <b class="c-coral">như game hoàn chỉnh</b></h2>
+        <p class="page-kicker">Không chỉ trang trí đẹp, mình còn kiểm tra cách điều khiển, kỷ lục và nút Chơi lại lần cuối.</p>
+        <div class="build-progress" data-project="cat" aria-label="Tiến trình làm game Mèo Hứng Táo">
+          <span class="build-dot" data-progress-step="1">Game cơ bản</span><span class="build-dot" data-progress-step="2">Mạng·Kết thúc</span><span class="build-dot" data-progress-step="3">Độ khó</span><span class="build-dot is-current" data-progress-step="4">Hoàn thiện</span>
+        </div>
+        <div class="build-layout">
+          <article class="build-prompt-card"><span class="build-prompt-label">Lời nhờ vả gửi cho AI</span><div class="prompt-summary"><span class="prompt-icon" aria-hidden="true">🌙🏆</span><strong>Hoàn thiện với bầu trời đêm sao và điểm cao nhất</strong><p>Tập trung vào trang trí, lưu kỷ lục và kiểm tra nút Chơi lại.</p></div><details class="prompt-details"><summary>Xem nội dung Prompt</summary><pre id="catPrompt4" class="build-prompt-text" tabindex="0">Hãy trau chuốt game ‘Mèo Hứng Táo’ như một sản phẩm hoàn chỉnh. Giữ nguyên các tính năng cũ nhé.
+
+- Ở màn hình bắt đầu, hiển thị tên game và hướng dẫn điều khiển bằng phím ← →.
+- Trang trí nền thành bầu trời đêm có các ngôi sao lấp lánh.
+- Lưu điểm cao nhất (Best Score) trên trình duyệt và hiển thị lên màn hình.
+- Dù kích thước cửa sổ thay đổi cũng không để màn hình game bị cắt mất góc.
+- Thử nghiệm Bắt đầu, Kết thúc, Chơi lại nhiều lần, nếu có lỗi thì sửa luôn nhé.
+
+Hiển thị toàn bộ game hoàn chỉnh trong màn hình xem trước.</pre></details><button class="build-copy-btn" type="button" aria-describedby="catStatus4" data-project="cat" data-step="4" data-copy-target="catPrompt4">Sao chép Prompt Step 4</button></article>
+          <aside class="build-side"><div class="step-callout"><b>④ Hoàn thành game đầu tiên!</b>Chơi hết một ván rồi bấm Chơi lại nhé.</div><strong class="check-head">Tự chơi kiểm tra — Đủ 3 điều nhận ⭐</strong><div class="step-checks" aria-label="Chơi thử Step 4"><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="4" data-test-index="0">Màn hình đầu có hướng dẫn phím</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="4" data-test-index="1">Lưu được điểm cao nhất</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="4" data-test-index="2">Chơi lại 2 lần vẫn chạy mượt</button></div><output id="catStatus4" class="copy-status" aria-live="polite">Hãy sao chép Prompt Step 4 trước nhé.</output><a class="stuck-link" href="#/rescueSlide">Không chạy được? Thẻ cầu cứu →</a></aside>
+        </div>
+      </div>
+      <aside class="notes">Xem điểm cao nhất có được giữ lại không và thử bấm Chơi lại hai lần. Tùy môi trường xem trước mà kỷ lục có thể không lưu khi tải lại trang, lúc đó chỉ cần kiểm tra nó còn giữ khi bấm Chơi lại trong cùng khung chat là được. Nghỉ tại đây cho buổi hôm nay cũng rất tốt rồi.</aside>
+    </section>
+
+    <!-- 8. Giới thiệu Game 2 -->
+    <section id="game2Intro" aria-labelledby="game2-intro-title">
+      <div class="page">
+        <span class="tag sky">Game 2 · Dự án mới</span>
+        <h2 id="game2-intro-title">Lần này là <b class="c-sky">Đội Thám Hiểm Đố Vui Vũ Trụ</b> chơi bằng chuột</h2>
+        <p class="page-kicker">Nghỉ giải lao một chút rồi bắt đầu cũng được nhé. Lần này mình sẽ tạo câu hỏi, đáp án và gợi ý.</p>
+        <div class="project-cover">
+          <div class="project-visual" aria-hidden="true"><span class="project-emoji">🚀🪐</span></div>
+          <div class="project-info"><h3>Giải 5 câu đố và thám hiểm các hành tinh nào!</h3><p>Bấm vào nút đáp án lớn để chọn câu trả lời đúng, giữ lấy trái tim và tích điểm combo. <b>Game 2 nhất định phải bắt đầu ở khung chat mới</b> nhé.</p><div class="project-skills"><span>Bấm chuột chọn</span><span>Câu hỏi chuẩn xác</span><span>Gợi ý 50:50</span><span>Thưởng Combo</span></div><button class="project-start-btn" type="button">Mở chat mới và bắt đầu Game 2 →</button></div>
+        </div>
+      </div>
+      <aside class="notes">Nghỉ giải lao một chút rồi mới bắt đầu. Hỏi bé xem game lần này có điểm gì khác với game đầu tiên. Nhớ kiểm tra chắc chắn đã mở khung chat mới.</aside>
+    </section>
+
+    <!-- 9. Game 2 · Step 1 -->
+    <section id="quizStep1" class="build-slide" aria-labelledby="quiz-step1-title">
+      <div class="page">
+        <span class="tag sky">Game 2 · Đội Thám Hiểm Đố Vui Vũ Trụ</span>
+        <h2 id="quiz-step1-title">Step 1. Làm <b class="c-sky">game đố vui 5 câu hỏi</b></h2>
+        <p class="page-kicker">Mở khung chat mới và bắt đầu với <b>12 câu hỏi đã kiểm chứng</b> dưới đây nhé.</p>
+        <div class="build-progress" data-project="quiz" aria-label="Tiến trình làm game Đội Thám Hiểm Đố Vui Vũ Trụ">
+          <span class="build-dot is-current" data-progress-step="1">Đố vui cơ bản</span><span class="build-dot" data-progress-step="2">Trái tim·Giải thích</span><span class="build-dot" data-progress-step="3">Tính năng thử thách</span><span class="build-dot" data-progress-step="4">Hoàn thiện</span>
+        </div>
+        <div class="build-layout">
+          <article class="build-prompt-card"><span class="build-prompt-label">Lời nhờ vả gửi cho AI</span><div class="prompt-summary"><span class="prompt-icon" aria-hidden="true">🚀❓</span><strong>Game đố vui đầu tiên với các câu hỏi chuẩn xác</strong><p>12 câu hỏi đã có sẵn trong Prompt. Mỗi lượt chơi sẽ chọn ra 5 câu.</p></div><details class="prompt-details"><summary>Xem nội dung Prompt</summary><pre id="quizPrompt1" class="build-prompt-text" tabindex="0">Hãy tạo một game đố vui gói gọn trong một file, mở khung chat mới và chơi ngay trên trình duyệt nhé.
+
+Tên game: Đội Thám Hiểm Đố Vui Vũ Trụ
+- Tên phi thuyền là ‘Sao Sáng’ nhé.
+- Sử dụng nguyên vẹn ngân hàng 12 câu hỏi dưới đây, không tự ý thay đổi câu hỏi, lựa chọn, đáp án hay lời giải thích.
+- Mỗi lượt chơi chọn ngẫu nhiên 5 câu không trùng lặp.
+- Mỗi câu hỏi hiển thị 3 lựa chọn bằng các nút bấm thật to.
+- Khi chọn đáp án, báo ngay là đúng hay sai và cộng 1 điểm nếu đúng.
+- Hiển thị số thứ tự câu hỏi hiện tại và điểm số ở phía trên màn hình.
+- Thêm nút Bắt đầu và nút Chơi lại.
+
+Ngân hàng câu hỏi:
+1. Hành tinh chúng ta đang sống tên là gì? / Lựa chọn: Trái Đất, Sao Hỏa, Sao Kim / Đáp án: Trái Đất / Giải thích: Chúng ta đang sống trên Trái Đất.
+2. Hành tinh nào được gọi là ‘Hành tinh Đỏ’? / Lựa chọn: Sao Hỏa, Sao Mộc, Sao Thủy / Đáp án: Sao Hỏa / Giải thích: Bề mặt của Sao Hỏa trông có màu đỏ.
+3. Vệ tinh tự nhiên quay quanh Trái Đất là gì? / Lựa chọn: Mặt Trăng, Mặt Trời, Sao Thổ / Đáp án: Mặt Trăng / Giải thích: Mặt Trăng quay xung quanh Trái Đất.
+4. Hành tinh nào ở gần Mặt Trời nhất? / Lựa chọn: Sao Thủy, Sao Kim, Trái Đất / Đáp án: Sao Thủy / Giải thích: Sao Thủy là hành tinh gần Mặt Trời nhất.
+5. Mặt Trời là gì nhỉ? / Lựa chọn: Ngôi sao, Hành tinh, Vệ tinh / Đáp án: Ngôi sao / Giải thích: Mặt Trời là một ngôi sao tự phát sáng.
+6. Hành tinh nào nổi tiếng với vành đai to và rõ nét? / Lựa chọn: Sao Thổ, Trái Đất, Sao Hỏa / Đáp án: Sao Thổ / Giải thích: Sao Thổ có vành đai rất lớn và dễ nhìn thấy.
+7. Con nhện có mấy cái chân? / Lựa chọn: 8 chân, 6 chân, 4 chân / Đáp án: 8 chân / Giải thích: Con nhện có 8 cái chân.
+8. Ếch con mới nở được gọi là gì? / Lựa chọn: Nòng nọc, Sâu bướm, Bê con / Đáp án: Nòng nọc / Giải thích: Nòng nọc lớn lên sẽ biến thành ếch.
+9. Loài động vật có vú nào biết bay trên bầu trời? / Lựa chọn: Dơi, Chim cánh cụt, Đà điểu / Đáp án: Dơi / Giải thích: Dơi là loài động vật có vú biết bay bằng đôi cánh.
+10. Loài động vật nào có kích thước lớn nhất trên Trái Đất? / Lựa chọn: Cá voi xanh, Voi, Hươu cao cổ / Đáp án: Cá voi xanh / Giải thích: Cá voi xanh là loài động vật lớn nhất trên Trái Đất.
+11. Bạch tuộc có mấy chiếc xúc tu (tay)? / Lựa chọn: 8 cái, 6 cái, 10 cái / Đáp án: 8 cái / Giải thích: Bạch tuộc có 8 chiếc xúc tu.
+12. Chim cánh cụt thuộc nhóm động vật nào? / Lựa chọn: Chim, Cá, Động vật có vú / Đáp án: Chim / Giải thích: Chim cánh cụt tuy không biết bay nhưng vẫn là loài chim.
+
+Gộp HTML, CSS, JavaScript vào một file để chơi được ngay trong màn hình xem trước của khung chat này nhé.</pre></details><button class="build-copy-btn" type="button" aria-describedby="quizStatus1" data-project="quiz" data-step="1" data-copy-target="quizPrompt1">Sao chép Prompt Step 1</button></article>
+          <aside class="build-side"><div class="maker-choices"><strong>Chọn tên cho phi thuyền của mình</strong><div class="maker-choice-row" data-choice-group="quizShip"><button class="maker-choice" type="button" aria-pressed="true" data-choice-value="Sao Sáng" data-prompt-target="quizPrompt1">Sao Sáng</button><button class="maker-choice" type="button" aria-pressed="false" data-choice-value="Thỏ Trăng" data-prompt-target="quizPrompt1">Thỏ Trăng</button><button class="maker-choice" type="button" aria-pressed="false" data-choice-value="Cầu Vồng" data-prompt-target="quizPrompt1">Cầu Vồng</button></div></div><div class="step-callout new-chat"><b>① Mở chat mới cho Game 2</b>Tách riêng để không bị lẫn với cuộc trò chuyện Game 1.</div><strong class="check-head">Tự chơi kiểm tra — Đủ 3 điều nhận ⭐</strong><div class="step-checks" aria-label="Chơi thử Đố vui Step 1"><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="1" data-test-index="0">Có 3 nút lựa chọn</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="1" data-test-index="1">Mỗi ván có 5 câu hỏi</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="1" data-test-index="2">Các câu hỏi không bị trùng</button></div><output id="quizStatus1" class="copy-status" aria-live="polite">Hãy sao chép Prompt Step 1 trước nhé.</output><a class="stuck-link" href="#/rescueSlide">Không chạy được? Thẻ cầu cứu →</a></aside>
+        </div>
+      </div>
+      <aside class="notes">Ngân hàng câu hỏi là nội dung đã được kiểm tra trước nên AI không được tự ý thay đổi. Chơi lại 2-3 lần để xem các câu hỏi có bị lặp không. Cũng trò chuyện với bé rằng câu đố do AI tự nghĩ ra đôi khi có thể bị sai đáp án.</aside>
+    </section>
+
+    <!-- 10. Game 2 · Step 2 -->
+    <section id="quizStep2" class="build-slide" aria-labelledby="quiz-step2-title">
+      <div class="page">
+        <span class="tag sky">Game 2 · Đội Thám Hiểm Đố Vui Vũ Trụ</span>
+        <h2 id="quiz-step2-title">Step 2. Thêm <b class="c-sky">trái tim và lời giải thích</b></h2>
+        <p class="page-kicker">Biến game từ chỉ báo đúng/sai thành game học tập giải thích vì sao lại thế.</p>
+        <div class="build-progress" data-project="quiz" aria-label="Tiến trình làm game Đội Thám Hiểm Đố Vui Vũ Trụ">
+          <span class="build-dot" data-progress-step="1">Đố vui cơ bản</span><span class="build-dot is-current" data-progress-step="2">Trái tim·Giải thích</span><span class="build-dot" data-progress-step="3">Tính năng thử thách</span><span class="build-dot" data-progress-step="4">Hoàn thiện</span>
+        </div>
+        <div class="build-layout">
+          <article class="build-prompt-card"><span class="build-prompt-label">Lời nhờ vả gửi cho AI</span><div class="prompt-summary"><span class="prompt-icon" aria-hidden="true">💗💡</span><strong>Game đố vui biết giải thích ngay cả khi chọn sai</strong><p>Thêm trái tim và lời giải thích một câu để thành game vừa chơi vừa học.</p></div><details class="prompt-details"><summary>Xem nội dung Prompt</summary><pre id="quizPrompt2" class="build-prompt-text" tabindex="0">Hãy sửa tiếp game ‘Đội Thám Hiểm Đố Vui Vũ Trụ’ vừa tạo. Giữ nguyên các tính năng cũ nhé.
+
+- Bắt đầu với 3 trái tim.
+- Chọn sai đáp án thì bị trừ 1 trái tim.
+- Sau khi chọn đúng hoặc sai, giải thích ngắn gọn trong 1 câu vì sao lại như vậy.
+- Đọc xong lời giải thích, phải bấm nút ‘Câu tiếp theo’ thì mới chuyển sang câu mới.
+- Khi hết trái tim (còn 0) hoặc trả lời xong cả 5 câu thì hiện màn hình kết quả.
+- Trên màn hình kết quả hiển thị số câu đúng, tổng điểm và nút Chơi lại.
+
+Cập nhật kết quả đã sửa vào màn hình xem trước nhé.</pre></details><button class="build-copy-btn" type="button" aria-describedby="quizStatus2" data-project="quiz" data-step="2" data-copy-target="quizPrompt2">Sao chép Prompt Step 2</button></article>
+          <aside class="build-side"><div class="step-callout"><b>② Tiếp tục ở cùng khung chat</b>Thử bấm cả đáp án đúng và đáp án sai một lần nhé.</div><strong class="check-head">Tự chơi kiểm tra — Đủ 3 điều nhận ⭐</strong><div class="step-checks" aria-label="Chơi thử Đố vui Step 2"><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="2" data-test-index="0">Trả lời sai bị trừ trái tim</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="2" data-test-index="1">Hiện lời giải thích 1 câu</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="2" data-test-index="2">Chờ bấm nút Câu tiếp theo</button></div><output id="quizStatus2" class="copy-status" aria-live="polite">Hãy sao chép Prompt Step 2 trước nhé.</output><a class="stuck-link" href="#/rescueSlide">Không chạy được? Thẻ cầu cứu →</a></aside>
+        </div>
+      </div>
+      <aside class="notes">Thử chọn cả đáp án đúng lẫn đáp án sai. Hỏi bé xem lời giải thích hiện ra khi chọn sai có dễ hiểu không. Kiểm tra xem game có đợi bé bấm nút Câu tiếp theo rồi mới chuyển câu không.</aside>
+    </section>
+
+    <!-- 11. Game 2 · Step 3 -->
+    <section id="quizStep3" class="build-slide" aria-labelledby="quiz-step3-title">
+      <div class="page">
+        <span class="tag sky">Game 2 · Đội Thám Hiểm Đố Vui Vũ Trụ</span>
+        <h2 id="quiz-step3-title">Step 3. Thêm <b class="c-sky">Combo và Gợi ý</b></h2>
+        <p class="page-kicker">Trả lời giỏi được thưởng, gặp câu khó có một lần trợ giúp! Tập trung vào đúng 2 tính năng này nhé.</p>
+        <div class="build-progress" data-project="quiz" aria-label="Tiến trình làm game Đội Thám Hiểm Đố Vui Vũ Trụ">
+          <span class="build-dot" data-progress-step="1">Đố vui cơ bản</span><span class="build-dot" data-progress-step="2">Trái tim·Giải thích</span><span class="build-dot is-current" data-progress-step="3">Tính năng thử thách</span><span class="build-dot" data-progress-step="4">Hoàn thiện</span>
+        </div>
+        <div class="build-layout">
+          <article class="build-prompt-card"><span class="build-prompt-label">Lời nhờ vả gửi cho AI</span><div class="prompt-summary"><span class="prompt-icon" aria-hidden="true">🔥➕2</span><strong>Combo 3 câu liên tiếp và Gợi ý 50:50</strong><p>Thử nghiệm lần lượt từng tính năng thưởng và trợ giúp.</p></div><details class="prompt-details"><summary>Xem nội dung Prompt</summary><pre id="quizPrompt3" class="build-prompt-text" tabindex="0">Hãy thêm tính năng thử thách vào game đố vui vừa rồi. Giữ nguyên tất cả tính năng hiện có nhé.
+
+- Trả lời đúng 3 câu liên tiếp thì thưởng thêm 2 điểm Combo.
+- Hiển thị số câu trả lời đúng liên tiếp trên màn hình.
+- Thêm nút ‘Gợi ý 50:50’ chỉ được dùng 1 lần trong mỗi lượt chơi.
+- Khi bấm Gợi ý, ẩn đi 1 lựa chọn sai.
+- Khi bấm Chơi lại thì đặt lại cả Combo và lượt dùng Gợi ý.
+
+Cập nhật để chơi thử game đã sửa trong màn hình xem trước nhé.</pre></details><button class="build-copy-btn" type="button" aria-describedby="quizStatus3" data-project="quiz" data-step="3" data-copy-target="quizPrompt3">Sao chép Prompt Step 3</button></article>
+          <aside class="build-side"><div class="step-callout"><b>③ Chỉ thử 2 tính năng mới</b>Kiểm tra Combo trước rồi chơi lại để thử nút Gợi ý.</div><strong class="check-head">Tự chơi kiểm tra — Đủ 3 điều nhận ⭐</strong><div class="step-checks" aria-label="Chơi thử Đố vui Step 3"><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="3" data-test-index="0">Đúng 3 câu liên tiếp cộng 2 điểm</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="3" data-test-index="1">Gợi ý ẩn đi 1 đáp án sai</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="3" data-test-index="2">Gợi ý chỉ dùng được 1 lần/ván</button></div><output id="quizStatus3" class="copy-status" aria-live="polite">Hãy sao chép Prompt Step 3 trước nhé.</output><a class="stuck-link" href="#/rescueSlide">Không chạy được? Thẻ cầu cứu →</a></aside>
+        </div>
+      </div>
+      <aside class="notes">Kiểm tra từng tính năng một. Trước tiên trả lời đúng 3 câu liên tiếp để xem Combo, sau đó bấm Chơi lại để dùng thử nút Gợi ý. Vì có 3 lựa chọn nên khi dùng Gợi ý sẽ còn lại 2 lựa chọn.</aside>
+    </section>
+
+    <!-- 12. Game 2 · Step 4 -->
+    <section id="quizStep4" class="build-slide" aria-labelledby="quiz-step4-title">
+      <div class="page">
+        <span class="tag sky">Game 2 · Đội Thám Hiểm Đố Vui Vũ Trụ</span>
+        <h2 id="quiz-step4-title">Step 4. Hoàn thiện <b class="c-sky">ai cũng chơi được</b></h2>
+        <p class="page-kicker">Hoàn tất phần trang trí, điểm cao nhất, điều khiển bằng bàn phím và nút Chơi lại.</p>
+        <div class="build-progress" data-project="quiz" aria-label="Tiến trình làm game Đội Thám Hiểm Đố Vui Vũ Trụ">
+          <span class="build-dot" data-progress-step="1">Đố vui cơ bản</span><span class="build-dot" data-progress-step="2">Trái tim·Giải thích</span><span class="build-dot" data-progress-step="3">Tính năng thử thách</span><span class="build-dot is-current" data-progress-step="4">Hoàn thiện</span>
+        </div>
+        <div class="build-layout">
+          <article class="build-prompt-card"><span class="build-prompt-label">Lời nhờ vả gửi cho AI</span><div class="prompt-summary"><span class="prompt-icon" aria-hidden="true">🪐🏆</span><strong>Màn hình du hành vũ trụ và điều khiển bằng bàn phím</strong><p>Kiểm tra lần cuối xem ai cũng thao tác dễ dàng chưa.</p></div><details class="prompt-details"><summary>Xem nội dung Prompt</summary><pre id="quizPrompt4" class="build-prompt-text" tabindex="0">Hãy trau chuốt game ‘Đội Thám Hiểm Đố Vui Vũ Trụ’ như một sản phẩm hoàn chỉnh. Giữ nguyên các tính năng cũ nhé.
+
+- Trang trí màn hình theo chủ đề phi thuyền đang du hành qua các hành tinh.
+- Khi trả lời đúng có hiệu ứng ngôi sao bung nở, khi sai thì rung nhẹ nhàng.
+- Lưu điểm cao nhất trên trình duyệt và hiển thị lên màn hình.
+- Cho phép dùng phím Tab và Enter trên bàn phím để chọn tất cả đáp án và nút bấm.
+- Không thay đổi ngân hàng 12 câu hỏi đã đưa ở Step 1.
+- Kiểm tra xem chơi lại 2 lần liên tiếp có bị lỗi gì không nhé.
+
+Hiển thị toàn bộ game hoàn chỉnh trong màn hình xem trước.</pre></details><button class="build-copy-btn" type="button" aria-describedby="quizStatus4" data-project="quiz" data-step="4" data-copy-target="quizPrompt4">Sao chép Prompt Step 4</button></article>
+          <aside class="build-side"><div class="step-callout"><b>④ Hoàn thành game thứ hai!</b>Lần này thử chơi mà không dùng chuột nhé.</div><strong class="check-head">Tự chơi kiểm tra — Đủ 3 điều nhận ⭐</strong><div class="step-checks" aria-label="Chơi thử Đố vui Step 4"><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="4" data-test-index="0">Điều khiển được bằng Tab·Enter</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="4" data-test-index="1">Lưu được điểm cao nhất</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="4" data-test-index="2">Chơi lại 2 lần vẫn chạy mượt</button></div><output id="quizStatus4" class="copy-status" aria-live="polite">Hãy sao chép Prompt Step 4 trước nhé.</output><a class="stuck-link" href="#/rescueSlide">Không chạy được? Thẻ cầu cứu →</a></aside>
+        </div>
+      </div>
+      <aside class="notes">Bỏ tay khỏi chuột và thử chơi từ đầu đến cuối chỉ bằng phím Tab và Enter. Trò chuyện với bé xem các bạn gặp khó khăn khi dùng chuột có thể cùng chơi vui vẻ không. Kiểm tra lại một lần nữa xem ngân hàng câu hỏi có bị thay đổi không.</aside>
+    </section>
+
+    <!-- 13. Cầu cứu khi gặp sự cố -->
+    <section id="rescueSlide" aria-labelledby="rescue-title">
+      <div class="page">
+        <span class="tag coral">Cầu cứu khi bị kẹt</span>
+        <h2 id="rescue-title">Gặp rắc rối cũng đừng lo, dùng <b class="c-coral">Prompt này</b> là chạy tiếp!</h2>
+        <p class="page-kicker">Bấm nút sao chép ở thẻ đúng với tình huống của bạn, rồi dán vào đúng khung chat của game bị lỗi.</p>
+        <div class="rescue-grid">
+          <article class="rescue-card"><h3>🖥️ Không thấy màn hình xem trước</h3><p>Dùng khi AI chỉ hiện toàn chữ code mà không có màn hình chơi game.</p><details class="rescue-details"><summary>Xem nội dung sẽ gửi</summary><pre id="rescuePrompt1" tabindex="0">Đừng chỉ giải thích bằng chữ code, hãy chạy game vừa tạo trong màn hình xem trước để chơi được ngay trong khung chat này. Gộp HTML, CSS, JavaScript vào chung một file cho chạy mượt nhé.</pre></details><button class="copy-btn" type="button" aria-describedby="rescueStatus1" data-copy-target="rescuePrompt1">Sao chép Prompt mở xem trước</button><output id="rescueStatus1" class="copy-status" aria-live="polite"></output></article>
+          <article class="rescue-card"><h3>🧩 Sửa xong thì game bị đơ</h3><p>Dùng khi trước đó chơi được nhưng thêm tính năng mới xong lại đứng hình.</p><details class="rescue-details"><summary>Xem nội dung sẽ gửi</summary><pre id="rescuePrompt2" tabindex="0">Sau khi sửa vừa rồi thì game không chạy nữa. Hãy giữ nguyên các tính năng đã chạy tốt trước đó, tìm nguyên nhân lỗi và sửa giúp mình. Tự kiểm tra lại nút Bắt đầu, điều khiển, điểm số, Chơi lại rồi cập nhật bản chạy ngon lành vào màn hình xem trước nhé.</pre></details><button class="copy-btn" type="button" aria-describedby="rescueStatus2" data-copy-target="rescuePrompt2">Sao chép Prompt khôi phục game</button><output id="rescueStatus2" class="copy-status" aria-live="polite"></output></article>
+          <article class="rescue-card"><h3>🔎 Không biết bị lỗi chỗ nào</h3><p>AI sẽ hỏi từng câu ngắn để giúp bạn mô tả vấn đề.</p><details class="rescue-details"><summary>Xem nội dung sẽ gửi</summary><pre id="rescuePrompt3" tabindex="0">Game của mình có chỗ lạ nhưng mình chưa biết tả thế nào. Trước khi tìm lỗi, bạn hãy hỏi mình lần lượt từng câu ngắn theo 3 ý dưới đây nhé:
+
+1. Mình đã bấm phím hay nút nào
+2. Lẽ ra mình muốn điều gì xảy ra
+3. Trên màn hình thực tế lại hiện ra điều gì
+
+Sau khi mình trả lời 3 câu hỏi đó, hãy tìm nguyên nhân và sửa giúp mình. Sửa xong thì nói cho mình biết trong 1 câu là bạn đã đổi gì nhé.</pre></details><button class="copy-btn" type="button" aria-describedby="rescueStatus3" data-copy-target="rescuePrompt3">Sao chép Prompt nhờ Thám tử AI</button><output id="rescueStatus3" class="copy-status" aria-live="polite"></output></article>
+        </div>
+      </div>
+      <aside class="notes">Đây là trang chỉ cần mở khi gặp sự cố. Thay vì chỉ ngay đáp án, hãy hỏi lần lượt: con đã bấm gì, con muốn gì xảy ra và thực tế đã thấy gì. Chọn thẻ phù hợp rồi dán vào khung chat của game đang bị lỗi.</aside>
+    </section>
+
+    <!-- 14. Xác nhận hoàn thành 2 game -->
+    <section id="compareSlide" aria-labelledby="compare-title">
+      <div class="page">
+        <span class="tag mint">Xác nhận hoàn thành 2 game</span>
+        <h2 id="compare-title">Bạn đã <b class="c-mint">tự chơi thử</b> game mình làm chưa?</h2>
+        <p class="page-kicker">Chơi mỗi game từ đầu đến cuối rồi bấm vào thẻ tương ứng. Sáng cả hai thẻ là hoàn thành buổi hôm nay!</p>
+        <div class="compare-grid">
+          <button class="compare-card" type="button" aria-pressed="false"><span class="compare-icon" aria-hidden="true">🐱🧺</span><b>Mèo Hứng Táo</b><small>Phím mũi tên · Mạng · Táo Vàng · Điểm cao nhất</small></button>
+          <button class="compare-card" type="button" aria-pressed="false"><span class="compare-icon" aria-hidden="true">🚀🪐</span><b>Đội Thám Hiểm Đố Vui Vũ Trụ</b><small>Bấm chọn · Trái tim · Gợi ý · Combo</small></button>
+        </div>
+        <output class="summary-status compare-status" aria-live="polite">0/2 Đã chơi thử game</output>
+      </div>
+      <aside class="notes">Chơi cả hai game từ đầu đến cuối rồi bấm vào thẻ. Nếu chỉ làm xong 1 game thì xác nhận game đó thôi cũng đã thành công rồi. Hãy để bé kể cho cả nhà nghe phần nào khó sửa nhất.</aside>
+    </section>
+
+    <!-- 16. Tổng kết cốt lõi -->
+    <section id="summarySlide" aria-labelledby="summary-title">
+      <div class="page">
+        <span class="tag">Tổng kết nhiệm vụ</span>
+        <h2 id="summary-title"><b class="c-sunny">3 bí quyết</b> nhà làm game giỏi cần nhớ</h2>
+        <div class="summary-grid">
+          <button class="scard summary-card" type="button" aria-pressed="false" data-summary="Mỗi game một khung chat mới: Tách riêng các cuộc trò chuyện để các dự án không bị trộn lẫn với nhau."><span class="em" aria-hidden="true">💬</span><span class="summary-copy"><b>Mỗi game một chat mới</b><small>1 dự án = 1 khung chat</small></span></button>
+          <button class="scard summary-card" type="button" aria-pressed="false" data-summary="Cùng một game thì làm nối tiếp: Dán lần lượt 4 Prompt vào chung một khung chat."><span class="em" aria-hidden="true">🔁</span><span class="summary-copy"><b>4 bước theo đúng thứ tự</b><small>Sao chép → Dán → Chơi → Kiểm tra</small></span></button>
+          <button class="scard summary-card" type="button" aria-pressed="false" data-summary="Tự kiểm tra ở mọi bước: Dù AI bảo xong rồi, mình vẫn tự chơi để kiểm chứng tính năng."><span class="em" aria-hidden="true">🧪</span><span class="summary-copy"><b>Tự kiểm tra từng bước</b><small>Vì AI cũng có thể nhầm lẫn</small></span></button>
+        </div>
+        <output class="summary-status" aria-live="polite">Bấm vào cả 3 thẻ để hoàn thành bộ quy tắc hôm nay.</output>
+      </div>
+      <aside class="notes">Trước khi bấm thẻ, hãy gợi ý cho bé tự nhớ lại 3 quy tắc vừa học. Kết thúc bằng câu hỏi: “Lần sau nếu làm tiếp món gì đó với AI, con sẽ bắt đầu từ bước nào đầu tiên?”.</aside>
+    </section>
+
+    <!-- 17. Kết thúc -->
+    <section id="finale" aria-labelledby="finale-title">
+      <div class="sky-page">
+        <span class="bouncy" style="font-size:5.3rem;" aria-hidden="true">🚀</span>
+        <h2 id="finale-title" style="font-size:3.9rem; margin-top:.6rem; color:#FFF;">Bạn đã tự tay hoàn thành game!<br><span style="color:#FFD86B;">Vừa là người chơi, vừa là nhà sáng tạo</span></h2>
+        <p style="font-size:1.4rem; margin-top:1rem; max-width:820px;">Chỉ cần làm xong một game thôi cũng đã rất tuyệt vời rồi. Người đánh giá xem game có vui không và tìm ra lỗi chính là bạn đấy.<br><b style="color:#B5F5E3;">Lần tới hãy thử nhờ AI thêm một luật chơi của riêng bạn nhé.</b></p>
+        <button class="hint" id="celebrateBtn" type="button">Bấm để ăn mừng hoàn thành <span aria-hidden="true">✨</span></button>
+        <div class="final-actions"><a href="#/1">Xem lại từ đầu</a><a href="../use-cases/">Dành cho bố mẹ · Vibe Coding làm được cả việc này →</a><a href="../setup/">Dành cho bố mẹ · Tiết 0 — Cài đặt & Thao tác cơ bản →</a></div>
+      </div>
+      <aside class="notes">Bấm nút ăn mừng rồi khoe game đã làm cho bố mẹ hoặc bạn bè xem. Chọn một luật chơi muốn tự nghĩ thêm cho lần sau rồi kết thúc buổi học nhé.</aside>
+    </section>
+
+  </div>
+</main>
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Thanh công cụ chung: Mục lục · Trang chủ chuỗi bài · Giao diện · Toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'none',
+    backgroundTransition: 'none',
+    width: 1280,
+    height: 720,
+    margin: 0.03,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+
+  // Không để tiêu điểm bàn phím kẹt lại trong slide sắp ẩn khi chuyển sang trang khác.
+  function releaseSlideFocus() {
+    const active = document.activeElement;
+    if (active && active.closest('.reveal .slides') && typeof active.blur === 'function') active.blur();
+  }
+  Reveal.on('beforeslidechange', releaseSlideFocus);
+  document.addEventListener('keydown', (event) => {
+    const navigationKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', 'n', 'N', 'p', 'P'];
+    if (navigationKeys.includes(event.key)) releaseSlideFocus();
+  }, true);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== Ngôi sao trên bầu trời đêm =====
+  (function () {
+    const sky = document.getElementById('sky');
+    if (!sky) return;
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.top = (Math.random() * 100) + 'vh';
+      const size = 2 + Math.random() * 3;
+      s.style.width = s.style.height = size + 'px';
+      s.style.opacity = (.2 + Math.random() * .6).toFixed(2);
+      sky.appendChild(s);
+    }
+  })();
+
+  // ===== Hiệu ứng âm thanh (Web Audio) =====
+  let audioCtx = null;
+  function ding(freq) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = freq || 880;
+      g.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+      o.connect(g).connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + 0.35);
+    } catch (e) { /* Vẫn hoạt động bình thường nếu không có âm thanh */ }
+  }
+
+  // ===== Lấp lánh khi bấm chuột =====
+  const SPARKS = ['✨', '⭐', '💫', '🌟'];
+  function sparkleBurst(x, y, n) {
+    if (reducedMotion) return;
+    for (let i = 0; i < (n || 8); i++) {
+      const sp = document.createElement('span');
+      sp.className = 'spark';
+      sp.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 40 + Math.random() * 90;
+      sp.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+      sp.style.setProperty('--dy', (Math.sin(ang) * dist - 30) + 'px');
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 950);
+    }
+  }
+  // ===== Mưa pháo giấy emoji =====
+  const CONFETTI = ['🎉', '⭐', '🍎', '🌟', '💜', '🚀', '✨', '🎈'];
+  function confettiRain(count) {
+    if (reducedMotion) return;
+    for (let i = 0; i < (count || 30); i++) {
+      const c = document.createElement('span');
+      c.className = 'confetti';
+      c.textContent = CONFETTI[Math.floor(Math.random() * CONFETTI.length)];
+      c.style.left = (Math.random() * 100) + 'vw';
+      c.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+      c.style.setProperty('--spin', (Math.random() < .5 ? -1 : 1) * (240 + Math.random() * 420) + 'deg');
+      const dur = 1900 + Math.random() * 1700;
+      c.style.animationDuration = dur + 'ms';
+      c.style.animationDelay = (Math.random() * 500) + 'ms';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), dur + 600);
+    }
+  }
+
+  const celebrateBtn = document.getElementById('celebrateBtn');
+  if (celebrateBtn) {
+    celebrateBtn.addEventListener('click', (e) => {
+      const rect = celebrateBtn.getBoundingClientRect();
+      const x = e.clientX || (rect.left + rect.width / 2);
+      const y = e.clientY || (rect.top + rect.height / 2);
+      sparkleBurst(x, y, 10);
+      confettiRain(70);
+      ding(700 + Math.random() * 500);
+    });
+  }
+
+  // ===== Tương tác nhỏ theo từng trang =====
+  (function () {
+    // Không cho phím Space/Enter dùng để bấm nút truyền ra làm chuyển trang Reveal.
+    ['keydown', 'keyup'].forEach((eventName) => {
+      [document.querySelector('.reveal'), document.querySelector('.dl-toolbar')].forEach((container) => {
+        if (!container) return;
+        container.addEventListener(eventName, (event) => {
+          if ((event.key === ' ' || event.key === 'Enter') && event.target.closest('button, select')) {
+            event.stopPropagation();
+          }
+        });
+      });
+    });
+
+    function sparkElement(element, count) {
+      const rect = element.getBoundingClientRect();
+      sparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, count || 5);
+    }
+
+    function replayClass(element, className) {
+      element.classList.remove(className);
+      requestAnimationFrame(() => element.classList.add(className));
+    }
+
+    // 1. Trang bìa: Tranh minh họa phản hồi theo con trỏ + nút Bắt đầu
+    const cover = document.getElementById('cover');
+    const heroPage = cover && cover.querySelector('.hero-page');
+    const heroArt = cover && cover.querySelector('.hero-art');
+    const startButton = document.getElementById('missionStartBtn');
+    let heroFrame = null;
+    if (heroPage && heroArt && !reducedMotion) {
+      heroPage.addEventListener('pointermove', (event) => {
+        const rect = heroPage.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - .5) * -12;
+        const y = ((event.clientY - rect.top) / rect.height - .5) * -8;
+        cancelAnimationFrame(heroFrame);
+        heroFrame = requestAnimationFrame(() => {
+          heroArt.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(1.018)';
+        });
+      });
+      heroPage.addEventListener('pointerleave', () => { heroArt.style.transform = ''; });
+    }
+    if (startButton) {
+      startButton.addEventListener('click', () => {
+        ding(880);
+        location.hash = '#/missionSlide'; // Bỏ qua trang tiếp theo (hướng dẫn dành cho bố mẹ)
+      });
+    }
+
+    // 2. Nhiệm vụ hôm nay: Xác nhận 3 thẻ
+    const missionSlide = document.getElementById('missionSlide');
+    if (missionSlide) {
+      const cards = Array.from(missionSlide.querySelectorAll('.mission-card'));
+      const progress = missionSlide.querySelector('.mission-progress');
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const done = card.getAttribute('aria-pressed') !== 'true';
+          card.setAttribute('aria-pressed', String(done));
+          card.classList.toggle('is-done', done);
+          const count = cards.filter((item) => item.getAttribute('aria-pressed') === 'true').length;
+          progress.textContent = count === cards.length ? '3/3 Đã xem xong cách làm!' : count + '/3 Đã xem cách làm';
+          ding(done ? 820 + count * 90 : 520);
+          if (count === cards.length) sparkElement(progress, 9);
+        });
+      });
+    }
+
+    // 3. Vai trò: Mở rộng phần giải thích bổ sung trên hai thẻ
+    const rolesSlide = document.getElementById('rolesSlide');
+    if (rolesSlide) {
+      const revealButtons = Array.from(rolesSlide.querySelectorAll('.role-reveal-btn'));
+      revealButtons.forEach((button) => {
+        button.dataset.closedLabel = button.textContent;
+        button.addEventListener('click', () => {
+          const card = button.closest('.role-card');
+          const secret = card.querySelector('.role-secret');
+          const opening = button.getAttribute('aria-expanded') !== 'true';
+          revealButtons.forEach((other) => {
+            if (other === button) return;
+            other.setAttribute('aria-expanded', 'false');
+            other.textContent = other.dataset.closedLabel;
+            other.closest('.role-card').classList.remove('is-active');
+            other.closest('.role-card').querySelector('.role-secret').hidden = true;
+          });
+          button.setAttribute('aria-expanded', String(opening));
+          button.textContent = opening ? 'Đóng giải thích' : button.dataset.closedLabel;
+          card.classList.toggle('is-active', opening);
+          secret.hidden = !opening;
+          if (opening) { ding(920); sparkElement(button, 4); }
+        });
+      });
+    }
+
+    // 4. Quy tắc an toàn: Ví dụ tình huống theo từng thẻ
+    const safetySlide = document.getElementById('safetySlide');
+    if (safetySlide) {
+      const status = safetySlide.querySelector('.stop-line');
+      safetySlide.querySelectorAll('.safety-reveal').forEach((button) => {
+        button.addEventListener('click', () => {
+          safetySlide.querySelectorAll('.safety-card').forEach((card) => card.classList.remove('is-active'));
+          button.closest('.safety-card').classList.add('is-active');
+          status.textContent = button.dataset.safetyMessage;
+          replayClass(status, 'is-speaking');
+          ding(640);
+        });
+      });
+    }
+
+    // 5. Chuẩn bị làm việc: Kiểm tra 3 món đồ cần thiết
+    const setupSlide = document.getElementById('setupSlide');
+    if (setupSlide) {
+      const checks = Array.from(setupSlide.querySelectorAll('.setup-check'));
+      const progress = setupSlide.querySelector('.setup-progress');
+      checks.forEach((check) => {
+        check.addEventListener('click', () => {
+          const ready = check.getAttribute('aria-pressed') !== 'true';
+          check.setAttribute('aria-pressed', String(ready));
+          const count = checks.filter((item) => item.getAttribute('aria-pressed') === 'true').length;
+          progress.textContent = count === checks.length ? '3/3 Sẵn sàng — Bắt tay làm game thôi!' : count + '/3 Sẵn sàng';
+          ding(ready ? 760 + count * 70 : 480);
+          if (count === checks.length) sparkElement(progress, 9);
+        });
+      });
+    }
+
+    // 11. Giới thiệu Game 2: Đi thẳng tới bước làm tiếp theo
+    const game2Intro = document.getElementById('game2Intro');
+    const game2Start = game2Intro && game2Intro.querySelector('.project-start-btn');
+    if (game2Start) {
+      game2Start.addEventListener('click', () => {
+        ding(900);
+        Reveal.next();
+      });
+    }
+
+    // 17. Xác nhận đã chơi thử cả hai game chưa
+    const compareSlide = document.getElementById('compareSlide');
+    if (compareSlide) {
+      const cards = Array.from(compareSlide.querySelectorAll('.compare-card'));
+      const status = compareSlide.querySelector('.compare-status');
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const checked = card.getAttribute('aria-pressed') !== 'true';
+          card.setAttribute('aria-pressed', String(checked));
+          const count = cards.filter((item) => item.getAttribute('aria-pressed') === 'true').length;
+          status.textContent = count === cards.length ? '2/2 Game đã xong — Hôm nay mình là nhà làm game thực thụ!' : count + '/2 Đã chơi thử game';
+          ding(checked ? 820 + count * 100 : 500);
+          if (count === cards.length) sparkElement(status, 12);
+        });
+      });
+    }
+
+    // 8. Debug: Kiểm tra manh mối cần thiết khi báo lỗi
+    const debugSlide = document.getElementById('debugSlide');
+    if (debugSlide) {
+      const steps = Array.from(debugSlide.querySelectorAll('.debug-step'));
+      const status = debugSlide.querySelector('.debug-status');
+      steps.forEach((step) => {
+        step.addEventListener('click', () => {
+          const checked = step.getAttribute('aria-pressed') !== 'true';
+          step.setAttribute('aria-pressed', String(checked));
+          step.classList.toggle('is-checked', checked);
+          const count = steps.filter((item) => item.getAttribute('aria-pressed') === 'true').length;
+          status.textContent = count === steps.length ? '3/3 Đủ manh mối — Giờ có thể báo lỗi rồi!' : count + '/3 Đã kiểm tra manh mối';
+          ding(checked ? 760 + count * 70 : 500);
+          if (count === steps.length) sparkElement(debugSlide.querySelector('.debug-template'), 8);
+        });
+      });
+    }
+
+    // 9. Kiểm tra trước khi ra mắt: Danh sách kiểm tra thực tế + Huy hiệu
+    const finishSlide = document.getElementById('finishSlide');
+    if (finishSlide) {
+      const items = Array.from(finishSlide.querySelectorAll('.test-item'));
+      const badge = finishSlide.querySelector('.badge-card');
+      const title = badge.querySelector('h3');
+      const copy = badge.querySelector('p');
+      const progress = badge.querySelector('.finish-progress');
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          const checked = item.getAttribute('aria-pressed') !== 'true';
+          item.setAttribute('aria-pressed', String(checked));
+          const count = items.filter((button) => button.getAttribute('aria-pressed') === 'true').length;
+          progress.textContent = count + '/4 Đã kiểm tra xong';
+          title.textContent = count === items.length ? 'Đạt Huy hiệu Nhà Sáng Tạo!' : 'Đang chuẩn bị ra mắt';
+          copy.textContent = count === items.length ? 'Đã vượt qua mọi bài kiểm tra. Hãy đặt tên cho game và trình diễn cho cả nhà xem nhé.' : 'Hãy kiểm tra ' + (items.length - count) + ' mục còn lại nhé.';
+          badge.classList.toggle('is-earned', count === items.length);
+          ding(checked ? 800 + count * 80 : 500);
+          if (count === items.length) sparkElement(badge, 12);
+        });
+      });
+    }
+
+    // 10. Hướng dẫn cho bố mẹ: Câu mẫu nói được ngay
+    const parentSlide = document.getElementById('parentSlide');
+    if (parentSlide) {
+      const coach = parentSlide.querySelector('.parent-coach');
+      parentSlide.querySelectorAll('.parent-tip-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          parentSlide.querySelectorAll('.parent-tip').forEach((tip) => tip.classList.remove('is-active'));
+          button.closest('.parent-tip').classList.add('is-active');
+          coach.textContent = button.dataset.parentMessage;
+          replayClass(coach, 'is-speaking');
+          ding(720);
+        });
+      });
+    }
+
+    // 11. Tổng kết cốt lõi: Kiểm tra trí nhớ với 3 thẻ
+    const summarySlide = document.getElementById('summarySlide');
+    if (summarySlide) {
+      const cards = Array.from(summarySlide.querySelectorAll('.summary-card'));
+      const status = summarySlide.querySelector('.summary-status');
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.setAttribute('aria-pressed', 'true');
+          const count = cards.filter((item) => item.getAttribute('aria-pressed') === 'true').length;
+          status.textContent = count === cards.length ? 'Hoàn thành 3 bí quyết! Mình chính là nhà làm game.' : card.dataset.summary + ' (' + count + '/3)';
+          ding(860 + count * 90);
+          if (count === cards.length) sparkElement(status, 10);
+        });
+      });
+    }
+  })();
+
+  // ===== Demo trực tiếp: Một dòng yêu cầu → Game tiến hóa =====
+  (function () {
+    const sec = document.getElementById('demo');
+    if (!sec) return;
+    const log = sec.querySelector('.chat-log');
+    const btn = sec.querySelector('.send-btn');
+    const stage = sec.querySelector('.demo-stage');
+    const cat = sec.querySelector('.demo-cat');
+    const scoreChip = sec.querySelector('.chip-score');
+    const scoreEl = scoreChip.querySelector('b');
+    const heartsChip = sec.querySelector('.chip-hearts');
+    const heartsEl = heartsChip.querySelector('b');
+    const overlay = sec.querySelector('.go-overlay');
+    const gameStatus = sec.querySelector('.game-status');
+
+    // Trồng sẵn các ngôi sao cho chế độ ban đêm (bình thường sẽ ẩn)
+    for (let i = 0; i < 14; i++) {
+      const st_ = document.createElement('span');
+      st_.className = 'n-star';
+      st_.style.left = (Math.random() * 96 + 2) + '%';
+      st_.style.top = (Math.random() * 55 + 3) + '%';
+      st_.style.animationDelay = (Math.random() * 3) + 's';
+      stage.appendChild(st_);
+    }
+
+    const st = { step: 0, on: false, score: 0, hearts: null, speedup: false, night: false, timer: null, catX: 45 };
+
+    const STEPS = [
+      {
+        ask: 'Làm cho mình một game dùng giỏ hứng táo đang rơi xuống nhé',
+        reply: 'Mình tạo xong game rồi. Hãy bấm vào màn hình game và dùng phím ← → để di chuyển chú mèo nhé! 🍎',
+        apply() { st.on = true; stage.classList.remove('off'); gameStatus.textContent = 'Game đã bắt đầu.'; },
+      },
+      {
+        ask: 'Hiển thị số táo hứng được thành điểm số nhé',
+        reply: 'Mình đã thêm bảng điểm ở góc trên bên trái rồi.',
+        apply() { st.score = 0; renderScore(); scoreChip.classList.add('on'); },
+      },
+      {
+        ask: 'Nếu làm rơi táo thì trừ 1 mạng nhé. Có tất cả 3 mạng',
+        reply: 'Đã thêm 3 mạng. Để rơi sẽ bị trừ, mất hết mạng là Game Over!',
+        apply() { st.hearts = 3; renderHearts(); heartsChip.classList.add('on'); },
+      },
+      {
+        ask: 'Điểm càng cao thì táo rơi càng nhanh dần nhé',
+        reply: 'Mình đã chỉnh tốc độ rơi tăng dần theo điểm số rồi ⚡',
+        apply() { st.speedup = true; },
+      },
+      {
+        ask: 'Đổi nền thành bầu trời đêm và thỉnh thoảng có Táo Vàng rơi xuống nhé',
+        reply: 'Hoàn thành chế độ đêm + Táo Vàng (+5 điểm) 🌟 — Chỉ với 5 dòng yêu cầu đã thành một game hoàn chỉnh!',
+        apply() { st.night = true; stage.classList.add('night'); },
+      },
+    ];
+
+    function bubble(cls, who, text) {
+      const d = document.createElement('div');
+      d.className = 'say ' + cls;
+      const label = document.createElement('span');
+      label.className = 'who';
+      label.textContent = who;
+      d.append(label, document.createTextNode(text));
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+    function renderScore() { scoreEl.textContent = st.score; }
+    function renderHearts() {
+      const h = Math.max(0, st.hearts);
+      heartsEl.textContent = '❤️'.repeat(h) + '🖤'.repeat(3 - h);
+    }
+
+    function moveCat(delta) {
+      if (!st.on) return;
+      st.catX = Math.max(4, Math.min(88, st.catX + delta));
+      cat.style.left = st.catX + '%';
+    }
+
+    stage.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      e.stopPropagation();
+      moveCat(e.key === 'ArrowLeft' ? -7 : 7);
+    });
+
+    btn.addEventListener('click', () => {
+      if (st.step >= STEPS.length) { resetAll(); return; }
+      const s = STEPS[st.step++];
+      bubble('me', '🧑 Mình', s.ask);
+      ding(760);
+      btn.disabled = true;
+      setTimeout(() => {
+        bubble('robot', '🤖 AI', s.reply);
+        s.apply();
+        ding(1046);
+        ensureSpawner();
+        btn.disabled = false;
+        btn.textContent = st.step >= STEPS.length
+          ? 'Thử lại từ đầu'
+          : 'Gửi yêu cầu tiếp theo (' + (st.step + 1) + '/' + STEPS.length + ')';
+      }, 550);
+    });
+
+    function resetAll() {
+      st.step = 0; st.on = false; st.score = 0; st.hearts = null; st.speedup = false; st.night = false; st.catX = 45;
+      stopSpawner();
+      stage.classList.add('off');
+      stage.classList.remove('night');
+      scoreChip.classList.remove('on');
+      heartsChip.classList.remove('on');
+      cat.style.left = st.catX + '%';
+      gameStatus.textContent = '';
+      log.innerHTML = '';
+      bubble('robot', '🤖 AI', 'Chúng ta cùng làm game gì nào? Hãy bấm nút bên dưới để gửi từng dòng yêu cầu nhé.');
+      btn.textContent = 'Gửi yêu cầu đầu tiên (1/5)';
+    }
+
+    function spawn() {
+      const golden = st.night && Math.random() < 0.18;
+      const a = document.createElement('button');
+      a.type = 'button';
+      a.className = 'demo-apple';
+      a.textContent = golden ? '🌟' : '🍎';
+      a.setAttribute('aria-label', golden ? 'Hứng quả Táo Vàng đang rơi' : 'Hứng quả táo đang rơi');
+      const appleX = 4 + Math.random() * 86;
+      a.style.left = appleX + '%';
+      const base = 4300;
+      const dur = st.speedup ? Math.max(1500, base - st.score * 130) : base;
+      a.style.animationDuration = dur + 'ms';
+      const collect = (e) => {
+        e.stopPropagation();
+        st.score += golden ? 5 : 1;
+        if (scoreChip.classList.contains('on')) renderScore();
+        fx(a, golden ? '+5' : '+1');
+        ding(golden ? 1318 : 988);
+        gameStatus.textContent = (golden ? 'Đã hứng được Táo Vàng. ' : 'Đã hứng được táo. ') + st.score + ' điểm';
+        a.remove();
+      };
+      a.addEventListener('click', collect);
+      a.addEventListener('animationend', () => {
+        if (!a.isConnected) return;
+        if (Math.abs(appleX - st.catX) <= 10) {
+          collect(new Event('catch'));
+          return;
+        }
+        a.remove();
+        if (st.hearts !== null) {
+          st.hearts--;
+          renderHearts();
+          gameStatus.textContent = 'Đã để rơi táo. Còn ' + Math.max(0, st.hearts) + ' mạng';
+          if (st.hearts <= 0) gameOver();
+        }
+      });
+      stage.appendChild(a);
+    }
+    function fx(a, text) {
+      const f = document.createElement('span');
+      f.className = 'pop-fx';
+      f.textContent = text + ' ✨';
+      const sr = stage.getBoundingClientRect();
+      const ar = a.getBoundingClientRect();
+      f.style.left = (ar.left - sr.left) + 'px';
+      f.style.top = (ar.top - sr.top) + 'px';
+      stage.appendChild(f);
+      setTimeout(() => f.remove(), 700);
+    }
+    function gameOver() {
+      overlay.classList.add('show');
+      gameStatus.textContent = 'Game đã kết thúc. Sẽ tự chơi lại sau giây lát.';
+      ding(220);
+      stopSpawner();
+      setTimeout(() => {
+        overlay.classList.remove('show');
+        st.hearts = 3; st.score = 0;
+        renderScore(); renderHearts();
+        gameStatus.textContent = 'Trò chơi mới đã bắt đầu.';
+        ensureSpawner();
+      }, 1400);
+    }
+
+    function isActive() {
+      const cur = Reveal.getCurrentSlide();
+      return cur === sec || sec.contains(cur);
+    }
+    function ensureSpawner() {
+      if (st.on && !st.timer && isActive() && !reducedMotion) {
+        spawn();
+        st.timer = setInterval(spawn, 950);
+      }
+    }
+    function stopSpawner() {
+      clearInterval(st.timer);
+      st.timer = null;
+      stage.querySelectorAll('.demo-apple').forEach((a) => a.remove());
+    }
+
+    Reveal.on('slidechanged', () => { if (isActive()) ensureSpawner(); else stopSpawner(); });
+    Reveal.on('ready', () => { if (isActive()) ensureSpawner(); });
+    resetAll();
+  })();
+
+  // ===== Sao chép Prompt · Chơi thử thực tế · Lưu tiến trình =====
+  (function () {
+    const STORAGE_KEY = 'children-game-workshop-progress-v2';
+    const state = { copied: {}, tests: {}, choices: { catName: 'Miu', quizShip: 'Sao Sáng' } };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        Object.assign(state.copied, saved.copied || {});
+        Object.assign(state.tests, saved.tests || {});
+        Object.assign(state.choices, saved.choices || {});
+      }
+    } catch (e) { /* Ngay cả khi không lưu được, phần thực hành vẫn tiếp tục bình thường. */ }
+
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { /* Tiếp tục trên màn hình hiện tại mà không cần lưu */ }
+    }
+
+    function stepKey(project, step) { return project + '-' + step; }
+    function testValues(project, step) {
+      const key = stepKey(project, step);
+      if (!Array.isArray(state.tests[key])) state.tests[key] = [false, false, false];
+      return state.tests[key];
+    }
+
+    function report(button, message) {
+      const scope = button.closest('.rescue-card, .build-layout, section');
+      const status = scope && scope.querySelector('.copy-status');
+      if (status) status.textContent = message;
+    }
+
+    function syncStep(project, step) {
+      const key = stepKey(project, step);
+      const copied = Boolean(state.copied[key]);
+      const tests = testValues(project, step);
+      const count = tests.filter(Boolean).length;
+      const complete = count === tests.length;
+      const copyButton = document.querySelector('.build-copy-btn[data-project="' + project + '"][data-step="' + step + '"]');
+      const slide = copyButton && copyButton.closest('.build-slide');
+      if (copyButton) {
+        copyButton.classList.toggle('is-copied', copied);
+        copyButton.textContent = copied ? 'Sao chép lại Step ' + step : 'Sao chép Prompt Step ' + step;
+        const card = copyButton.closest('.build-prompt-card');
+        if (card) card.classList.toggle('is-copied', copied);
+      }
+      if (slide) {
+        slide.querySelectorAll('.step-check').forEach((button) => {
+          const checked = Boolean(tests[Number(button.dataset.testIndex)]);
+          button.setAttribute('aria-pressed', String(checked));
+        });
+        const status = slide.querySelector('.copy-status');
+        if (status) {
+          if (complete) status.textContent = '3/3 Kiểm tra xong — Hoàn thành Step ' + step + '!';
+          else if (copied) status.textContent = count + '/3 Đã kiểm tra — Hãy tự chơi thử trong game nhé.';
+          else status.textContent = 'Hãy sao chép Prompt Step ' + step + ' trước nhé.';
+        }
+      }
+      document.querySelectorAll('.build-progress[data-project="' + project + '"] .build-dot[data-progress-step="' + step + '"]').forEach((dot) => {
+        dot.classList.toggle('is-complete', complete);
+      });
+      refreshStars();
+    }
+
+    // Mỗi bước hoàn thành (3/3 kiểm tra), thanh công cụ sẽ sáng thêm một ngôi sao.
+    const starChip = document.getElementById('starChip');
+    const TOTAL_STARS = 8;
+    let starCount = -1;
+    function countCompletedSteps() {
+      let done = 0;
+      ['cat', 'quiz'].forEach((project) => {
+        ['1', '2', '3', '4'].forEach((step) => {
+          const tests = state.tests[stepKey(project, step)];
+          if (Array.isArray(tests) && tests.length && tests.every(Boolean)) done++;
+        });
+      });
+      return done;
+    }
+    function refreshStars() {
+      if (!starChip) return;
+      const count = countCompletedSteps();
+      const previous = starCount;
+      starCount = count;
+      starChip.textContent = '⭐ ' + count + '/' + TOTAL_STARS;
+      if (previous >= 0 && count > previous) {
+        starChip.classList.remove('star-pop');
+        requestAnimationFrame(() => starChip.classList.add('star-pop'));
+        confettiRain(count >= TOTAL_STARS ? 80 : 24);
+        if (count >= TOTAL_STARS) {
+          starChip.textContent = '⭐ 8/8 Bậc thầy Ngôi Sao!';
+          ding(1318);
+        }
+      }
+    }
+
+    function syncAllSteps() {
+      ['cat', 'quiz'].forEach((project) => {
+        ['1', '2', '3', '4'].forEach((step) => syncStep(project, step));
+      });
+    }
+
+    function updateChoice(groupName, value, target, resetProgress) {
+      if (!target) return;
+      if (groupName === 'catName') target.textContent = target.textContent.replace(/- Tên chú mèo là ‘[^’]+’ nhé\./, '- Tên chú mèo là ‘' + value + '’ nhé.');
+      if (groupName === 'quizShip') target.textContent = target.textContent.replace(/- Tên phi thuyền là ‘[^’]+’ nhé\./, '- Tên phi thuyền là ‘' + value + '’ nhé.');
+      state.choices[groupName] = value;
+      if (resetProgress) {
+        const project = groupName === 'catName' ? 'cat' : 'quiz';
+        state.copied[stepKey(project, '1')] = false;
+        state.tests[stepKey(project, '1')] = [false, false, false];
+        syncStep(project, '1');
+      }
+      persist();
+    }
+
+    document.querySelectorAll('[data-choice-group]').forEach((group) => {
+      const groupName = group.dataset.choiceGroup;
+      const savedValue = state.choices[groupName];
+      const buttons = Array.from(group.querySelectorAll('.maker-choice'));
+      const selected = buttons.find((button) => button.dataset.choiceValue === savedValue) || buttons[0];
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === selected)));
+      if (selected) updateChoice(groupName, selected.dataset.choiceValue, document.getElementById(selected.dataset.promptTarget), false);
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          const target = document.getElementById(button.dataset.promptTarget);
+          updateChoice(groupName, button.dataset.choiceValue, target, true);
+          const project = groupName === 'catName' ? 'cat' : 'quiz';
+          const copyButton = document.querySelector('.build-copy-btn[data-project="' + project + '"][data-step="1"]');
+          report(copyButton, 'Đã đổi tên thành “' + button.dataset.choiceValue + '”. Hãy sao chép Prompt mới nhé.');
+          ding(840);
+        });
+      });
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.left = '-9999px';
+      document.body.appendChild(helper);
+      helper.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); }
+      finally { helper.remove(); }
+      if (!copied) throw new Error('copy command failed');
+      return true;
+    }
+
+    function selectPrompt(target) {
+      const details = target.closest('details');
+      if (details) details.open = true;
+      target.focus();
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+
+    document.querySelectorAll('[data-copy-target]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const target = document.getElementById(button.dataset.copyTarget);
+        if (!target) return;
+        try {
+          await copyText(target.textContent.trim());
+          if (button.classList.contains('build-copy-btn')) {
+            const project = button.dataset.project;
+            const step = button.dataset.step;
+            state.copied[stepKey(project, step)] = true;
+            persist();
+            syncStep(project, step);
+            const alreadyComplete = testValues(project, step).every(Boolean);
+            report(button, alreadyComplete
+              ? 'Đã sao chép lại Prompt. 3/3 Kiểm tra xong — Hoàn thành Step ' + step + '!'
+              : 'Đã sao chép xong! Dán vào khung chat AI rồi kiểm tra 3 điều bên dưới nhé.');
+            const rect = button.getBoundingClientRect();
+            sparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 4);
+            ding(780 + Number(step) * 60);
+          } else {
+            report(button, 'Đã sao chép xong! Hãy dán vào đúng khung chat của game đang bị lỗi.');
+            const rect = button.getBoundingClientRect();
+            sparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 4);
+            ding(820);
+          }
+        } catch (e) {
+          selectPrompt(target);
+          report(button, 'Không tự động sao chép được. Đã bôi đen nội dung, bạn nhấn Ctrl/⌘ + C nhé.');
+        }
+      });
+    });
+
+    document.querySelectorAll('.step-check').forEach((button) => {
+      button.addEventListener('click', () => {
+        const project = button.dataset.project;
+        const step = button.dataset.step;
+        const key = stepKey(project, step);
+        const copyButton = document.querySelector('.build-copy-btn[data-project="' + project + '"][data-step="' + step + '"]');
+        if (!state.copied[key]) {
+          report(copyButton, 'Hãy bấm nút sao chép màu vàng để tạo game trước rồi mới kiểm tra nhé.');
+          copyButton.focus();
+          ding(420);
+          return;
+        }
+        const tests = testValues(project, step);
+        const index = Number(button.dataset.testIndex);
+        tests[index] = !tests[index];
+        persist();
+        syncStep(project, step);
+        const complete = tests.every(Boolean);
+        ding(tests[index] ? 760 + (index * 70) : 500);
+        if (complete) {
+          const status = button.closest('.build-side').querySelector('.copy-status');
+          const rect = status.getBoundingClientRect();
+          sparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+        }
+      });
+    });
+
+    syncAllSteps();
+  })();
+
+  // ===== Bạn đồng hành Miu: Động viên một câu ở mỗi slide =====
+  (function () {
+    const buddy = document.getElementById('buddyChar');
+    const bubble = document.getElementById('buddyBubble');
+    if (!buddy || !bubble) return;
+
+    const CHEERS = {
+      cover: 'Xin chào! Mình là Miu đây 🐾 Hôm nay cùng tự làm game của riêng mình nhé!',
+      missionSlide: 'Bấm vào 3 chiếc thẻ để xem cách làm hôm nay trước nào!',
+      setupSlide: 'Chuẩn bị xong 3 bước là mình xuất phát làm game thật luôn~! 🏁',
+      catStep1: 'Game đầu tiên nè! Bấm nút sao chép màu vàng thử xem 🍎',
+      catStep2: 'Cố tình để rơi táo thử cũng là một cách kiểm tra rất giỏi đấy!',
+      catStep3: 'Táo Vàng 🌟 được 5 điểm! Để rơi cũng không mất mạng đâu.',
+      catStep4: 'Sắp xong rồi! Thử chinh phục điểm cao nhất xem nào 🏆',
+      game2Intro: 'Lần này bay vào vũ trụ thôi 🚀 Đừng quên mở khung chat mới nhé!',
+      quizStep1: 'Chọn tên cho phi thuyền đi nào. Mình thích tàu Sao Sáng nhất! ✨',
+      quizStep2: 'Trả lời sai cũng không sao. Biết được lý do là mình thông minh hơn rồi!',
+      quizStep3: 'Thử thách trả lời đúng 3 câu liên tiếp để ăn Combo nhé! 🔥',
+      quizStep4: 'Lần này thử chơi không cần chuột, chỉ dùng Tab và Enter xem sao!',
+      rescueSlide: 'Bị kẹt cũng đừng lo! Các thẻ cầu cứu sẽ giúp bạn ngay 🛟',
+      compareSlide: 'Chơi thử cả hai game chưa? Bấm vào thẻ để xác nhận nhé!',
+      parentSlide: 'Bố mẹ ơi, hãy kiên nhẫn chờ câu hỏi tiếp theo của con nhé 😊',
+      summarySlide: '3 bí quyết hôm nay, bạn nhớ hết cả chưa?',
+      finale: 'Chúc mừng nhé!! 🎉 Từ hôm nay bạn chính thức là nhà làm game rồi!',
+    };
+    const CLICK_LINES = ['Meo meo! Rất vui được gặp bạn 🐾', 'Bạn làm giỏi lắm đấy!', 'Meo meo~ Cố lên nào!', 'Cùng gom thật nhiều ngôi sao nhé ⭐', 'Mình cũng muốn tự làm game nữa meo!'];
+
+    let hideTimer = null;
+    function speak(text, holdMs) {
+      if (!text) { bubble.classList.remove('show'); return; }
+      bubble.textContent = text;
+      bubble.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => bubble.classList.remove('show'), holdMs || 5000);
+    }
+
+    function cheerFor(slide) {
+      speak(slide && CHEERS[slide.id]);
+    }
+    Reveal.on('slidechanged', (event) => cheerFor(event.currentSlide));
+    Reveal.on('ready', (event) => cheerFor(event.currentSlide));
+
+    let clicks = 0;
+    buddy.addEventListener('click', () => {
+      clicks++;
+      buddy.classList.remove('jump');
+      requestAnimationFrame(() => buddy.classList.add('jump'));
+      const rect = buddy.getBoundingClientRect();
+      sparkleBurst(rect.left + rect.width / 2, rect.top, 5);
+      if (clicks % 7 === 0) {
+        speak('Oa! Bạn vuốt ve mình tận 7 lần rồi đấy! Cảm ơn nha 💜', 5000);
+        confettiRain(40);
+        ding(1175);
+      } else {
+        speak(CLICK_LINES[clicks % CLICK_LINES.length], 3500);
+        ding(880 + Math.random() * 300);
+      }
+    });
+  })();
+
+  // ===== Sao băng trên bầu trời đêm =====
+  (function () {
+    const sky = document.getElementById('sky');
+    if (!sky || reducedMotion) return;
+    function shoot() {
+      const s = document.createElement('span');
+      s.className = 'shooting-star';
+      s.style.left = (5 + Math.random() * 55) + 'vw';
+      s.style.top = (4 + Math.random() * 38) + 'vh';
+      sky.appendChild(s);
+      setTimeout(() => s.remove(), 1500);
+    }
+    setTimeout(shoot, 3500);
+  })();
+</script>
+
+<!-- Nền tảng thuyết trình hợp nhất: phần hỏi đáp, biểu tượng cảm xúc và đồng bộ slide do một file assets/qa.js dùng chung cho tất cả các bộ slide phụ trách. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

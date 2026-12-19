@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cách giao việc cho AI — Prompt Engineering | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Hội thảo Prompt Engineering dành cho người không chuyên lập trình. Khung 3 yếu tố Mục tiêu · Ngữ cảnh · Ràng buộc, 8 mẫu Prompt dùng ngay, và vòng lặp tinh chỉnh bằng phản hồi tọa độ + triệu chứng cùng câu lệnh khôi phục." />
+  <meta name="keywords" content="Prompt Engineering, kỹ thuật viết prompt, Vibe Coding, mẫu prompt, giao việc cho AI, Claude Code, người không chuyên lập trình, LLM" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/prompt/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Cách giao việc cho AI — Prompt Engineering" />
+  <meta property="og:description" content="Không phải câu thần chú mà là bản mô tả giao việc. Khung 3 yếu tố + 8 mẫu Prompt + vòng lặp tinh chỉnh giúp nâng tầm chất lượng kết quả." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/prompt/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/prompt.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cách giao việc cho AI — Prompt Engineering" />
+  <meta name="twitter:description" content="Khung 3 yếu tố Mục tiêu · Ngữ cảnh · Ràng buộc, 8 mẫu dùng ngay, vòng lặp tinh chỉnh — cách giao việc cho AI như giao cho nhân viên mới." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/prompt.png?v=3" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Cách giao việc cho AI — Prompt Engineering",
+    "headline": "Cách giao việc cho AI — Prompt Engineering | Hội thảo Vibe Coding",
+    "description": "Prompt Engineering cho người không chuyên lập trình. Khung 3 yếu tố Mục tiêu · Ngữ cảnh · Ràng buộc, 8 mẫu Prompt, vòng lặp tinh chỉnh (công thức phản hồi · câu khôi phục).",
+    "url": "https://vibe-coding.euiyun.com/prompt/",
+    "image": "https://vibe-coding.euiyun.com/og/prompt.png?v=3",
+    "inLanguage": "vi",
+    "author": { "@type": "Person", "name": "geniuskey" },
+    "isPartOf": { "@type": "WebSite", "name": "Hội thảo Vibe Coding", "url": "https://vibe-coding.euiyun.com/" }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- Hệ thống thiết kế dùng chung — cùng ngôn ngữ thị giác với bộ slide github/ (giữ inline vì mỗi bộ slide là tệp độc lập) -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    /* HARD RULE: every text descendant defaults to pure white. */
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* Đổ bóng trên background-clip:text sẽ làm đục hiệu ứng gradient */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+    .small { font-size: 1.18rem; }
+    .tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* gradient text — tĩnh (bỏ hiệu ứng chuyển động vô hạn) */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
+      background-size: 100% 100% !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+    .chip.live { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .chip.warn { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    /* card — glassmorphism */
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+      transition: transform .25s ease-out, border-color .25s ease-out;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(155,130,255,0.9); }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* code / chat block */
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Auto-sequential reveal ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow.fade-up    { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.fade-in    { animation: asFadeIn .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.fade-left  { animation: asFadeLeft .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.fade-right { animation: asFadeRight .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.zoom-in    { animation: asZoomIn .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes asFadeUp    { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-14px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeRight { from { opacity:0; transform: translateX(14px); } to { opacity:1; transform:none; } }
+    @keyframes asZoomIn    { from { opacity:0; transform: scale(.96); } to { opacity:1; transform:scale(1); } }
+    .autoshow:nth-child(1) { animation-delay: .03s; }
+    .autoshow:nth-child(2) { animation-delay: .1s; }
+    .autoshow:nth-child(3) { animation-delay: .17s; }
+    .autoshow:nth-child(4) { animation-delay: .24s; }
+    .autoshow:nth-child(5) { animation-delay: .31s; }
+    .autoshow:nth-child(6) { animation-delay: .38s; }
+    .autoshow:nth-child(7) { animation-delay: .45s; }
+    .autoshow:nth-child(8) { animation-delay: .52s; }
+
+    /* ========= fallbacks: overview / print / reduced-motion ========= */
+    .reveal.overview .autoshow {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    .reveal.overview .slides section {
+      display: block !important;
+      cursor: pointer;
+      outline: 1px solid rgba(181, 161, 255, 0.28);
+      outline-offset: -1px;
+      border-radius: 6px;
+    }
+    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
+    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
+    @media print {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .fragment.custom {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        max-height: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .grad { animation: none !important; }
+      body::before { animation: none !important; }
+    }
+  </style>
+  <!-- Component riêng cho hội thảo Prompt Engineering -->
+  <style>
+    /* ===== Thẻ Prompt ===== */
+    .prompt-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
+      border: 1.5px solid rgba(155,130,255,0.65);
+      border-radius: 16px;
+      padding: 1.0rem 1.25rem 1.1rem;
+      margin: .7rem 0;
+      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
+    }
+    .prompt-card .pc-label {
+      display: flex; align-items: center; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .92rem; font-weight: 800; letter-spacing: .06em;
+      color: #CBBDFF !important;
+      margin-bottom: .5rem;
+    }
+    .prompt-card pre.code {
+      margin: 0;
+      border: 0;
+      background: rgba(6,8,15,0.55);
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+    .prompt-card.mini pre.code { font-size: 1.08rem; padding: .8rem 1rem; }
+    .prompt-card.mini { padding: .75rem 1rem .85rem; margin: .45rem 0; }
+    .prompt-card.good { border-color: rgba(43,234,208,0.7); }
+    .prompt-card.bad  { border-color: rgba(255,122,149,0.65); }
+    .prompt-card.bad .pc-label { color: #FFB9C7 !important; }
+    .prompt-card.good .pc-label { color: #A9FFF0 !important; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 12px;
+      border: 1px solid rgba(155,130,255,0.55);
+      background: rgba(20,22,44,0.85);
+      color: #E1D9FF; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem; font-weight: 700;
+      padding: 4px 12px; cursor: pointer;
+      opacity: .7; transition: opacity .25s ease, transform .25s ease;
+    }
+    .copy-btn:hover { opacity: 1; transform: translateY(-1px); }
+
+    /* ===== Khung 3 yếu tố ===== */
+    .tri-frame { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .tri-frame .tf {
+      display: flex; flex-direction: column; gap: .4rem;
+      border-radius: 16px; padding: 1rem 1.2rem;
+      border: 1.5px solid rgba(155,130,255,0.5);
+      background: rgba(20,22,44,0.6);
+    }
+    .tri-frame .tf .tf-ico { font-size: 2rem; }
+    .tri-frame .tf b { font-size: 1.4rem; }
+    .tri-frame .tf p { font-size: 1.02rem !important; margin: 0; color: #C9D2E4 !important; line-height: 1.5; }
+    .tri-frame .tf .tf-ex {
+      font-size: .98rem; color: #E8ECF5 !important;
+      background: rgba(6,8,15,0.5); border-radius: 9px; padding: .35rem .7rem;
+      border: 1px dashed rgba(255,255,255,0.2);
+    }
+    .tri-frame .tf.t1 { border-color: rgba(155,130,255,0.75); }
+    .tri-frame .tf.t2 { border-color: rgba(43,234,208,0.6); }
+    .tri-frame .tf.t3 { border-color: rgba(255,212,107,0.6); }
+
+    /* ===== Thẻ mẫu (Pattern) ===== */
+    .pat-head {
+      display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; margin-bottom: .2rem;
+    }
+    .pat-head h2 { font-size: 2.35rem; line-height: 1.2; }
+    .pat-no {
+      font-family: 'JetBrains Mono', monospace; font-weight: 900;
+      font-size: 1.15rem; letter-spacing: .08em;
+      color: #B5A1FF !important;
+      border: 1.5px solid rgba(155,130,255,0.7); border-radius: 10px;
+      padding: .15em .6em; background: rgba(42,33,80,0.8);
+    }
+    .pat-why {
+      display: flex; gap: .7rem; align-items: baseline;
+      font-size: 1.08rem; color: #C9D2E4 !important;
+      padding: .45rem .9rem; border-radius: 10px;
+      background: rgba(230,236,249,0.06); border: 1px solid rgba(190,200,224,0.25);
+    }
+    .pat-why b { color: #FFE08A !important; white-space: nowrap; }
+
+    /* ===== Cặp Before → After ===== */
+    .ba-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: center; }
+    .ba-pair .ba-arr { font-size: 1.8rem; font-weight: 900; color: #5BFFE0 !important; }
+
+    /* ===== Bảng tóm tắt (Cheat sheet) ===== */
+    .cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; }
+    .cheat {
+      display: flex; align-items: baseline; gap: .7rem;
+      font-size: .98rem; line-height: 1.4;
+      padding: .42rem .8rem; border-radius: 10px;
+      background: rgba(20,22,44,0.5);
+      border: 1px solid rgba(155,130,255,0.28);
+    }
+    .cheat .ct { flex: 0 0 8.5em; font-weight: 800; color: #CBBDFF !important; font-size: .9rem; }
+    .cheat .cp { color: #E8ECF5 !important; }
+    .cheat .cp::before { content: "💬 "; }
+
+    /* ===== Biểu ngữ cảnh báo ===== */
+    .warn-banner {
+      display: flex; gap: .9rem; align-items: center;
+      background: linear-gradient(90deg, rgba(120,20,35,0.5), rgba(70,18,40,0.35));
+      border: 1.5px solid rgba(255,77,94,0.7);
+      border-radius: 14px;
+      padding: .7rem 1.1rem;
+      font-size: 1.22rem; font-weight: 700;
+    }
+    .warn-banner .wb-icon { font-size: 1.8rem; flex: 0 0 auto; }
+
+    /* ===== Luồng từng bước ===== */
+    .step-flow { display: flex; align-items: stretch; gap: .55rem; margin: .6rem 0; }
+    .step-flow .sf-step {
+      flex: 1; display: flex; flex-direction: column; gap: .3rem;
+      background: rgba(14,18,32,0.72);
+      border: 1px solid rgba(155,130,255,0.4);
+      border-radius: 14px;
+      padding: .75rem .9rem;
+    }
+    .step-flow .sf-step.hot { border-color: rgba(43,234,208,0.7); background: rgba(15,60,55,0.35); }
+    .step-flow .sf-no {
+      display: inline-grid; place-items: center;
+      width: 1.65rem; height: 1.65rem; border-radius: 50%;
+      background: var(--accent); color: #06080F;
+      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: .95rem;
+    }
+    .step-flow .sf-step.hot .sf-no { background: var(--accent-2); }
+    .step-flow .sf-step b { font-size: 1.08rem; line-height: 1.35; }
+    .step-flow .sf-step p { font-size: .95rem !important; line-height: 1.45; margin: 0; color: #C9D2E4 !important; }
+    .step-flow .sf-arrow { align-self: center; color: #B5A1FF !important; font-size: 1.5rem; flex: 0 0 auto; }
+
+    /* ===== Danh sách đơn thuốc / khắc phục ===== */
+    .rx-list { display: flex; flex-direction: column; gap: .5rem; }
+    .rx-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .55rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(155,130,255,0.3);
+      background: rgba(20,22,44,0.55);
+    }
+    .rx-item .rx-q { font-weight: 800; font-size: 1.08rem; flex: 0 0 15.5em; }
+    .rx-item .rx-a {
+      font-size: 1.05rem; color: #E8ECF5 !important;
+      background: rgba(6,8,15,0.5);
+      border: 1px solid rgba(155,130,255,0.35);
+      border-radius: 10px; padding: .3rem .8rem; flex: 1;
+    }
+    .rx-item .rx-a::before { content: "💬 "; }
+    .rx-item.sick .rx-q { color: #FF94AC !important; }
+    .rx-item.sick .rx-a::before { content: "🔧 "; }
+
+    /* ===== Bản đồ lộ trình học tập ===== */
+    .path-map { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+    .path-map .pm-node {
+      display: flex; flex-direction: column; gap: .15rem;
+      padding: .6rem 1rem; border-radius: 12px;
+      border: 1px solid rgba(155,130,255,0.45);
+      background: rgba(20,22,44,0.6);
+      text-decoration: none !important;
+    }
+    .path-map .pm-node b { font-size: 1.05rem; color: #FFFFFF !important; }
+    .path-map .pm-node span { font-size: .82rem; color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; }
+    .path-map .pm-node.here { border-color: rgba(43,234,208,0.85); background: rgba(15,60,55,0.4); box-shadow: 0 0 22px rgba(43,234,208,0.18); }
+    .path-map .pm-arrow { color: #8A93B2 !important; font-size: 1.4rem; font-weight: 800; }
+
+    /* ===== Bảng so sánh ===== */
+    .gh-table { width: 100%; border-collapse: collapse; }
+    .gh-table th, .gh-table td {
+      padding: .5rem .9rem; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 1.08rem; line-height: 1.45;
+    }
+    .gh-table th { font-family: 'JetBrains Mono', monospace; font-size: .9rem; letter-spacing: .05em; color: #B5A1FF !important; }
+
+    /* ===== Công thức phản hồi ===== */
+    .fb-formula { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .6rem; align-items: stretch; margin-top: .5rem; }
+    .fb-slot { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1.1rem; border-radius: 14px; background: rgba(20,22,44,0.7); border: 1.5px solid rgba(155,130,255,0.6); }
+    .fb-slot b { font-size: 1.35rem; }
+    .fb-slot span { font-size: 1rem; color: #B8BFD0 !important; }
+    .fb-slot em { font-style: normal; font-size: 1.05rem; color: #E8ECF5 !important; margin-top: .2rem; }
+    .fb-slot.f2 { border-color: rgba(255,122,149,0.65); }
+    .fb-slot.f3 { border-color: rgba(43,234,208,0.7); }
+    .fb-plus { align-self: center; font-size: 1.6rem; font-weight: 900; color: #B5A1FF !important; }
+    .fb-rows { display: flex; flex-direction: column; gap: .55rem; margin-top: 1rem; }
+    .fb-row { display: grid; grid-template-columns: 4em 10em auto 1fr; gap: .8rem; align-items: center; padding: .65rem 1rem; border-radius: 12px; background: rgba(20,22,44,0.55); border: 1px solid rgba(155,130,255,0.25); }
+    .fb-row .fb-k { font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800; color: #CBBDFF !important; }
+    .fb-row .fb-bad { font-size: 1.1rem; color: #FFB9C7 !important; text-decoration: line-through; text-decoration-color: rgba(255,122,149,.6); }
+    .fb-row .fb-arr { color: #5BFFE0 !important; font-weight: 900; }
+    .fb-row .fb-good { font-size: 1.14rem; line-height: 1.45; color: #FFFFFF !important; }
+
+    /* ===== Thẻ liên kết sang bộ slide khác ===== */
+    .next-card { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding: .8rem 1.2rem; border-radius: 14px;
+      background: rgba(15,60,55,0.35); border: 1.5px solid rgba(43,234,208,0.6); text-decoration: none !important;
+      transition: border-color .2s ease-out, background .2s ease-out; }
+    .next-card:hover { border-color: rgba(91,255,224,0.95); background: rgba(15,60,55,0.55); }
+    .next-card .nc-ico { font-size: 1.8rem; }
+    .next-card b { display: block; font-size: 1.15rem; color: #FFFFFF !important; }
+    .next-card small { display: block; font-size: .95rem; color: #C9D2E4 !important; margin-top: .15rem; }
+    .next-card .nc-go { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: .9rem; font-weight: 800; color: #5BFFE0 !important; white-space: nowrap; }
+    .reveal a.card.nx { display: block; text-decoration: none !important; padding: 1rem 1.2rem; }
+    .reveal a.card.nx h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+    .reveal a.card.nx p { font-size: 1rem; }
+
+    /* ===== Thực hành ===== */
+    .lab-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 1rem; margin-top: .5rem; }
+    .lab-col { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1.1rem; border-radius: 14px; background: rgba(20,22,44,0.6); border: 1px solid rgba(155,130,255,0.4); }
+    .lab-col.done { border-color: rgba(43,234,208,0.65); background: rgba(15,60,55,0.3); }
+    .lab-col b { font-size: 1.1rem; }
+    .lab-col p, .lab-col li { font-size: 1rem !important; line-height: 1.5; margin: 0; color: #E2E6F0 !important; }
+    .lab-col ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: .35rem; }
+
+    /* ===== Cam kết bảo mật ===== */
+    .sec-promise { margin-top: 1rem; padding: .7rem 1.1rem; border-radius: 12px; background: rgba(70,56,23,0.35); border: 1px solid rgba(255,212,107,0.55); }
+    .sec-promise b { font-size: 1rem; color: #FFE08A !important; }
+    .sec-promise ol { margin: .3rem 0 0; padding-left: 1.3em; }
+    .sec-promise li { font-size: .95rem !important; line-height: 1.5; }
+
+    /* ===== So sánh kết quả: điều AI thực sự trả về theo chỉ dẫn ===== */
+    .out-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .7rem; align-items: stretch; }
+    .out { padding: .75rem 1.1rem .85rem; border-radius: 14px; background: rgba(20,22,44,0.6); border: 1.5px dashed rgba(255,122,149,0.6); }
+    .out.good { border-color: rgba(43,234,208,0.65); }
+    .out > b { display: block; font-size: 1rem; margin-bottom: .3rem; color: #FFB9C7 !important; }
+    .out.good > b { color: #A9FFF0 !important; }
+    .out p, .out li { font-size: 1.1rem !important; line-height: 1.55; margin: 0; color: #E8ECF5 !important; }
+    .out ol { margin: 0; padding-left: 1.3em; }
+    .out s { color: #FFB9C7 !important; }
+    .gh-table td:first-child { font-weight: 700; }
+    .prompt-card.bad .copy-btn { display: none; } /* Ví dụ chưa tốt thì không cần sao chép */
+
+    /* Tài liệu tham khảo */
+    .ref-col h3 { font-size: 1.3rem; }
+    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
+    .ref-col li a { font-weight: 700; }
+    .ref-col li .rd { display: block; font-size: .88rem; color: #9BA6C0 !important; }
+  </style>
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng được tạo bằng cách đọc thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center; gap:3rem;">
+          <div>
+            <div class="chip">SEMINAR · PROMPT ENGINEERING · FOR EVERYONE</div>
+            <h1 style="font-size:3.9rem;">
+              Cách giao việc<br/><span class="grad">cho AI</span>
+            </h1>
+            <p style="font-size:1.5rem; margin-top:1.1rem; max-width:560px;">
+              Prompt không phải câu thần chú mà là <em>bản mô tả giao việc</em>.<br/>
+              Giống hệt cách bạn giao việc cho nhân viên mới.
+            </p>
+            <p class="small muted" style="margin-top:1.4rem;">
+              1 khung câu + 8 mẫu Prompt + 1 vòng lặp tinh chỉnh — 60 phút.
+            </p>
+          </div>
+          <div>
+            <div class="ba-pair">
+              <div class="prompt-card mini bad" style="margin:0;">
+                <div class="pc-label">😕 Trước hôm nay</div>
+                <pre class="code">Tóm tắt giúp tôi báo cáo này</pre>
+              </div>
+              <span class="ba-arr">→</span>
+              <div class="prompt-card mini good" style="margin:0;">
+                <div class="pc-label">😎 Sau hôm nay</div>
+                <pre class="code">Tóm tắt biên bản họp này thành 5 dòng
+để báo cáo trưởng nhóm. Đưa kết luận lên đầu,
+các đầu việc cần làm trình bày dạng bảng kèm người phụ trách.</pre>
+              </div>
+            </div>
+            <p class="center tiny muted" style="margin-top:.7rem;">Cùng một AI nhưng chỉ dẫn khác đi thì kết quả sẽ khác hẳn.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Chào hỏi + đối tượng: người đã nghe bài nhập môn Vibe Coding hoặc đã dùng thử công cụ AI một chút. Áp dụng cho cả công việc lập trình lẫn phi lập trình.
+        Hé lộ thông điệp chính: không có câu thần chú kỳ diệu nào — chỉ có nguyên lý của một chỉ dẫn tốt.
+      </aside>
+    </section>
+
+    <!-- ============= 2. Những gì bạn sẽ mang về hôm nay ============= -->
+    <!-- ============= Tóm tắt 3 phút (chỉ dùng cho chế độ cốt lõi — assets/core.js) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Đi thẳng vào kết luận — chỉ cần ba dòng này</h2>
+      <p class="tldr-lede">Prompt là phiếu đặt hàng. AI chỉ biết những gì được viết ra, còn các ô bỏ trống sẽ bị lấp bằng "mức trung bình".</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Mục tiêu · Ngữ cảnh · Ràng buộc — điền đủ ba ô, kết quả sẽ khác hẳn</strong><span class="sub">Làm gì / Ai dùng·dùng ở đâu / Điều cần tuân thủ. Cứ viết như giao việc cho nhân viên mới.</span></div></li>
+        <li><span class="n">2</span><div><strong>Đừng bắt làm ngay, hãy nhận kế hoạch trước và cho phép hỏi nếu chưa rõ</strong><span class="sub">"Trước khi bắt đầu hãy cho xem kế hoạch 3 dòng, chỗ nào chưa rõ thì hỏi tôi trước" — hai mẫu hiệu quả nhất.</span></div></li>
+        <li><span class="n">3</span><div><strong>Nếu kết quả đầu chưa ưng — sửa từng điểm một theo tọa độ + triệu chứng + trạng thái mong muốn</strong><span class="sub">"Tiêu đề trang 3 bị tràn xuống 2 dòng. Rút gọn còn 1 dòng" · Khó diễn đạt bằng lời thì gửi ảnh chụp màn hình · Tệ hơn thì nói "Khôi phục về phiên bản ngay trước đó".</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng thử ngay bây giờ</div>
+          <pre>[Mục tiêu] Hãy tạo giúp tôi ○○.
+[Ngữ cảnh] Tôi làm công việc ○○ và sẽ dùng cái này khi ○○.
+[Ràng buộc] Nhất định phải tuân thủ ○○, và không được làm ○○.
+Trước khi bắt đầu, hãy cho tôi xem kế hoạch 3 dòng và hỏi lại những chỗ chưa rõ.</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Mở lại bộ slide này khi</div>
+          <ul>
+            <li>Kết quả lần nào cũng lạc đề hoặc nhạt nhòa</li>
+            <li>Cứ lặp đi lặp lại câu "làm cho tốt hơn chút"</li>
+            <li>Càng sửa càng rối khiến cuộc trò chuyện đi vào ngõ cụt</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Hành trình hôm nay</div>
+        <h2>Hôm nay bạn chỉ cần mang về ba thứ</h2>
+        <div class="grid-3" style="margin-top:.4rem;">
+          <div class="card autoshow zoom-in">
+            <h3>🧭 1 khung câu</h3>
+            <p><strong>Mục tiêu · Ngữ cảnh · Ràng buộc</strong> — bất kỳ yêu cầu nào điền đủ ba ô này đều thành chỉ dẫn rõ ràng.</p>
+            <p class="tiny muted">CH 1</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>🃏 8 mẫu Prompt</h3>
+            <p>Các mẫu Prompt sao chép dùng ngay. Kế hoạch trước · Chỉ định định dạng · Đưa ví dụ · Tự kiểm chứng…</p>
+            <p class="tiny muted">CH 2</p>
+          </div>
+          <div class="card good autoshow zoom-in">
+            <h3>🔁 Vòng lặp tinh chỉnh</h3>
+            <p>Kỹ thuật trao đổi để sửa lỗi bằng <strong>tọa độ và triệu chứng</strong> khi kết quả đầu chưa ưng, cùng các câu khôi phục khi bế tắc.</p>
+            <p class="tiny muted">CH 3</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.2rem;">
+          Kỹ năng viết Prompt chính là <strong class="accent2">kỹ năng giao việc</strong>.
+          Dù AI có giỏi đến đâu thì <strong class="accent">viết ra điều mình muốn</strong> vẫn là việc của bạn.
+        </div>
+      </div>
+      <aside class="notes">
+        Giới thiệu bố cục. Trong cả series, đây là tài liệu chuẩn về "cách viết chỉ dẫn, xem kết quả và yêu cầu chỉnh sửa".
+        Tổng hợp lại kèm nguyên lý những nội dung đã lướt qua ở intro, workshop và making-slides.
+        Hỏi khán giả: "Có ai từng bỏ cuộc vì kết quả AI không ưng ý chưa?" — nếu lỗi ở chỉ dẫn đầu thì xem CH 1·2, nếu lỗi ở cách yêu cầu sửa thì CH 3 là câu trả lời.
+      </aside>
+    </section>
+
+    <!-- ============= 3. Vì sao kết quả lại khác nhau ============= -->
+    <section style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip">CH 1 · Nguyên lý</div>
+        <h2>AI chỉ biết những gì được viết ra — <span class="accent3">ô trống sẽ bị lấp bằng mức trung bình</span></h2>
+        <p class="small" style="margin:0 0 .5rem;">Câu <strong>"Tóm tắt biên bản họp giúp tôi"</strong> đang thiếu bốn thông tin. AI thường không hỏi lại mà tự điền bằng <strong class="accent3">đáp án phổ biến nhất</strong>.</p>
+        <table class="gh-table autoshow fade-up">
+          <thead><tr><th>Điều bạn không ghi</th><th>Đáp án phổ biến AI tự điền (ví dụ)</th><th>Điều bạn thực sự muốn</th></tr></thead>
+          <tbody>
+            <tr><td>Ai sẽ đọc</td><td>Bất kỳ ai</td><td class="accent2">Trưởng nhóm</td></tr>
+            <tr><td>Độ dài</td><td>Dài vừa phải</td><td class="accent2">5 dòng</td></tr>
+            <tr><td>Thứ tự</td><td>Theo trình tự diễn biến cuộc họp</td><td class="accent2">Đưa kết luận lên đầu</td></tr>
+            <tr><td>Hình thức</td><td>Đoạn văn xuôi</td><td class="accent2">Các đầu việc cần làm trình bày dạng bảng kèm người phụ trách</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:1.1rem;">
+          Prompt tốt không phải câu văn hoa mỹ, mà là
+          <strong class="accent2">văn bản chuyển thông tin trong đầu bạn lên bàn làm việc của AI</strong>.
+        </div>
+        <p class="tiny muted autoshow fade-up" style="margin-top:.6rem;">
+          Bản chất của "bàn làm việc" này (cửa sổ Context) được phân tích sâu ở bài <a href="../context/" target="_blank" rel="noopener">Context — Bàn làm việc của AI Agent</a>.
+        </p>
+      </div>
+      <aside class="notes">
+        Nguyên lý gói gọn trong trang này — câu "ô trống bị lấp bằng mức trung bình" xuyên suốt cả buổi hôm nay.
+        Cột bên phải của bảng khớp với chỉ dẫn "Sau hôm nay" ở trang đầu — có thể quay lại trang 1 để so sánh trực tiếp.
+        Cột ở giữa chỉ là ví dụ minh họa, thực tế mỗi lần AI sẽ điền một kiểu khác nhau. Vì vậy kết quả của câu "tóm tắt giúp tôi" mỗi lần một khác.
+        Cùng khái niệm "hồi quy về trung bình" trong bài making-slides. Từ trang sau trở đi đều là kỹ thuật "lấp đầy các ô trống".
+      </aside>
+    </section>
+
+    <!-- ============= 4. Ví dụ nhân viên mới ============= -->
+    <section data-depth="extra" style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">CH 1 · Nguyên lý</div>
+        <h2>Bạn vốn <span class="grad">đã biết cách giao việc cho nhân viên mới</span></h2>
+        <div class="grid-2" style="align-items:center; gap:2.5rem; margin-top:.3rem;">
+          <div class="prompt-card autoshow fade-left" style="margin:0;">
+            <div class="pc-label">🧑‍💼 Cách giao việc của đàn anh giỏi</div>
+            <pre class="code">"Minh ơi, tổng hợp giúp anh bộ dữ liệu này
+cho buổi họp khách hàng tuần sau nhé.
+Dùng đúng mẫu báo cáo công ty A lần trước vì mẫu đó ổn,
+trang kết luận là quan trọng nhất,
+thứ Tư có bản nháp là được.
+Chỗ nào vướng thì cứ hỏi giữa chừng nhé."</pre>
+          </div>
+          <div class="stack autoshow fade-right">
+            <p style="margin:0;">Trong chỉ dẫn này đã có đủ mọi thứ:</p>
+            <ul class="small" style="margin:0;">
+              <li>🎯 <strong>Mục tiêu</strong> — Tổng hợp dữ liệu cho buổi họp</li>
+              <li>🗺️ <strong>Ngữ cảnh</strong> — Buổi họp khách hàng tuần sau</li>
+              <li>📏 <strong>Ràng buộc</strong> — Có bản nháp trước thứ Tư</li>
+              <li>🃏 <strong>Ví dụ mẫu</strong> — Như báo cáo công ty A lần trước</li>
+              <li>⭐ <strong>Ưu tiên</strong> — Trang kết luận là trọng tâm</li>
+              <li>🙋 <strong>Cho phép hỏi</strong> — Vướng đâu cứ hỏi</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Viết Prompt chỉ đơn giản là <strong class="accent2">viết những chỉ dẫn như thế này thành chữ gửi cho AI</strong>. Thứ phải học mới thực ra ít hơn bạn nghĩ.
+        </div>
+      </div>
+      <aside class="notes">
+        Slide gỡ bỏ rào cản tâm lý. Xóa cảm giác nặng nề của cụm từ "Prompt Engineering" —
+        người đi làm vốn đã quen giao việc, chỉ là đối tượng đổi từ con người sang AI.
+        Có thể để khán giả tự tìm 6 yếu tố bên phải từ đoạn giao việc bên trái trước khi mở đáp án. Trang sau sẽ chắt lọc còn 3 yếu tố thiết yếu nhất.
+      </aside>
+    </section>
+
+    <!-- ============= 5. Khung 3 yếu tố ============= -->
+    <section style="--fit: 1.28">
+      <div class="vfill">
+        <div class="chip">CH 1 · Khung câu</div>
+        <h2>Điền đủ ba ô là thành chỉ dẫn — <span class="accent">Mục tiêu · Ngữ cảnh · Ràng buộc</span></h2>
+        <div class="tri-frame" style="margin-top:.5rem;">
+          <div class="tf t1 autoshow fade-up">
+            <span class="tf-ico">🎯</span>
+            <b>Mục tiêu</b>
+            <p>Muốn tạo ra hoặc thu được gì. Dùng động từ thật rõ ràng.</p>
+            <span class="tf-ex">"Tạo trang biểu đồ từ danh sách lỗi này"</span>
+          </div>
+          <div class="tf t2 autoshow fade-up">
+            <span class="tf-ico">🗺️</span>
+            <b>Ngữ cảnh</b>
+            <p>Ai dùng, dùng ở đâu, dùng để làm gì. Thông tin nền.</p>
+            <span class="tf-ex">"Sẽ chiếu lên màn hình trong cuộc họp nhóm thứ Hai"</span>
+          </div>
+          <div class="tf t3 autoshow fade-up">
+            <span class="tf-ico">📏</span>
+            <b>Ràng buộc</b>
+            <p>Hình thức · điều kiện · sở thích · điều không được làm.</p>
+            <span class="tf-ex">"Gói trong 1 tệp HTML, biểu đồ cột theo từng thiết bị"</span>
+          </div>
+        </div>
+        <div class="ba-pair" style="margin-top:1.1rem;">
+          <div class="prompt-card mini bad" style="margin:0;">
+            <div class="pc-label">😕 Chỉ có mục tiêu</div>
+            <pre class="code">Tạo biểu đồ lỗi giúp tôi</pre>
+          </div>
+          <span class="ba-arr">→</span>
+          <div class="prompt-card mini good" style="margin:0;">
+            <div class="pc-label">😎 Điền đủ 3 ô</div>
+            <pre class="code">Hãy tạo trang biểu đồ cột theo từng thiết bị từ danh sách lỗi
+trong file Excel này. Tôi sẽ chiếu lên màn hình ở cuộc họp thứ Hai.
+Gói gọn trong 1 tệp HTML, cỡ chữ thật lớn để ngồi cuối phòng vẫn thấy.</pre>
+          </div>
+        </div>
+        <p class="tiny muted autoshow fade-up" style="margin-top:.7rem;">
+          Tuy nhiên, <strong>đừng mất 5 phút cố viết câu đầu tiên thật hoàn hảo.</strong> Bắt đầu ngắn gọn rồi bổ sung qua hội thoại sẽ nhanh hơn — xem ở CH 3.
+        </p>
+      </div>
+      <aside class="notes">
+        Cùng khung "3 yếu tố của chỉ dẫn tốt" trong workshop — bộ slide này là bản chuẩn nên đi sâu hơn một chút.
+        Hướng dẫn người nghe: mục đích không phải lúc nào cũng điền đủ 3 ô ngay, mà dùng nó làm công cụ chẩn đoán "đang thiếu ô nào" khi kết quả ra không như ý.
+      </aside>
+    </section>
+
+    <!-- ============= 6. Mục lục mẫu Prompt ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 2 · Mẫu Prompt</div>
+        <h2>Chỉ cần chọn <span class="grad">một mẫu</span> hợp với tình huống hiện tại</h2>
+        <div class="grid-2" style="align-items:start; gap:2rem; margin-top:.4rem;">
+          <table class="gh-table autoshow fade-left">
+            <thead><tr><th>Khi gặp tình huống</th><th>Dùng mẫu này</th></tr></thead>
+            <tbody>
+              <tr><td>Việc tốn thời gian hoặc liên quan nhiều tệp</td><td class="accent">① Kế hoạch trước</td></tr>
+              <tr><td>Hình thức kết quả mỗi lần một kiểu</td><td class="accent">② Chỉ định định dạng</td></tr>
+              <tr><td>Có nhiều yêu cầu cần nhờ cùng lúc</td><td class="accent">③ Danh sách đánh số</td></tr>
+              <tr><td>Phong cách khó diễn đạt bằng lời</td><td class="accent">④ Đưa ví dụ mẫu</td></tr>
+            </tbody>
+          </table>
+          <table class="gh-table autoshow fade-right">
+            <thead><tr><th>Khi gặp tình huống</th><th>Dùng mẫu này</th></tr></thead>
+            <tbody>
+              <tr><td>Đã xác định rõ người đọc</td><td class="accent">⑤ Vai trò · Độc giả</td></tr>
+              <tr><td>Số liệu hoặc công cụ không được phép sai</td><td class="accent">⑥ Tự kiểm chứng</td></tr>
+              <tr><td>Bản thân mình cũng chưa sắp xếp rõ ý</td><td class="accent">⑦ Không rõ thì hỏi</td></tr>
+              <tr><td>Việc quá lớn để giao hết trong một lần</td><td class="accent">⑧ Chia nhỏ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:1rem;">
+          Không cần học thuộc hết — cuối buổi sẽ có <strong class="accent2">một trang tóm tắt (cheat sheet)</strong>. Bây giờ chỉ cần biết "có những cách này".
+        </p>
+      </div>
+      <aside class="notes">
+        Mục lục phần mẫu Prompt. Đề nghị khán giả nghĩ về một công việc sắp giao cho AI rồi chọn từ cột "Khi gặp tình huống" — họ sẽ tập trung hơn khi đến trang đó.
+        Mỗi mẫu dài 1 slide theo trình tự: "Vì sao hiệu quả → Prompt để sao chép → Kết quả thay đổi thế nào". Tất cả ví dụ kết quả đều là giả định.
+        Nếu thiếu thời gian, chỉ cần giảng ①②④⑥ rồi lướt phần còn lại ở trang tóm tắt.
+      </aside>
+    </section>
+
+    <!-- ============= 7. Mẫu 1: Kế hoạch trước ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="pat-head"><span class="pat-no">CH 2 · Mẫu 1/8</span><h2 style="margin:0;">Nhận kế hoạch trước để chặn lệch hướng ngay từ đầu</h2></div>
+        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
+          <b>Vì sao hiệu quả</b>
+          <span>Làm xong hết rồi mới phát hiện lệch hướng thì sửa lại rất tốn công. Ở bước lập kế hoạch chỉ cần sửa đúng một dòng.</span>
+        </div>
+        <div class="prompt-card autoshow fade-up">
+          <div class="pc-label">💬 Sao chép để dùng ngay</div>
+          <pre class="code">Đừng làm ngay, hãy trình bày từng bước kế hoạch
+thực hiện trước. Tôi xác nhận xong hãy bắt đầu.</pre>
+        </div>
+        <div class="out-pair">
+          <div class="out autoshow fade-left">
+            <b>Kế hoạch AI đưa ra (ví dụ giả định)</b>
+            <ol>
+              <li>Gộp 3 tệp Excel danh sách lỗi theo tháng thành một</li>
+              <li>Đếm số lượng lỗi theo từng thiết bị</li>
+              <li><s>Lưu kết quả ra tệp Excel</s></li>
+            </ol>
+          </div>
+          <div class="out good autoshow fade-right">
+            <b>Chỉ cần sửa đúng một dòng bị lệch</b>
+            <p>"Sửa bước 3 thôi. Không xuất Excel, hãy làm trang web để chiếu lên màn hình lúc họp."</p>
+            <p style="margin-top:.4rem;">Nếu làm xong hết mới phát hiện thì đã phải làm lại từ đầu.</p>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin:.8rem 0 0;">
+          💡 Dùng cho việc tốn thời gian hoặc tạo nhiều tệp. <strong>Plan Mode</strong> trong Claude Code cũng làm đúng việc này → <a href="../setup/" target="_blank" rel="noopener">Tiết 0 — Cài đặt &amp; Thao tác cơ bản</a>
+        </p>
+      </div>
+      <aside class="notes">
+        Nếu chỉ mang về một mẫu duy nhất, hãy chọn mẫu này. Nên kể thêm một trải nghiệm thực tế từng không hỏi kế hoạch mà để AI làm ra kết quả trớt quớt.
+        Cho xem kế hoạch bên trái trước rồi hỏi "Dòng nào bị lệch?" sau đó mới đọc bên phải.
+        Thao tác Plan Mode (Shift+Tab) đã nói ở bài setup — ở đây chỉ nhấn mạnh thói quen "nhận kế hoạch rồi sửa dòng lệch".
+      </aside>
+    </section>
+
+    <!-- ============= 8. Mẫu 2: Chỉ định định dạng ============= -->
+    <section style="--fit: 1.14">
+      <div class="vfill">
+        <div class="pat-head"><span class="pat-no">CH 2 · Mẫu 2/8</span><h2 style="margin:0;">Chốt định dạng trước để AI tập trung hoàn toàn vào nội dung</h2></div>
+        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
+          <b>Vì sao hiệu quả</b>
+          <span>Thiếu định dạng thì AI sẽ tự sáng tác cả bố cục. Khóa chặt khuôn mẫu sẽ giúp AI dồn sức vào nội dung.</span>
+        </div>
+        <div class="grid-2" style="align-items:stretch; gap:1rem; margin-top:.7rem;">
+          <div class="stack" style="gap:.7rem;">
+            <div class="prompt-card autoshow fade-left" style="margin:0;">
+              <div class="pc-label">💬 Với công việc tài liệu</div>
+              <pre class="code">3 dòng kết luận trước → căn cứ trình bày dạng bảng
+(cột Hạng mục / Số liệu / Nguồn) → cuối cùng là
+2 rủi ro. Gói gọn trong 1 trang A4.</pre>
+            </div>
+            <div class="prompt-card autoshow fade-left" style="margin:0;">
+              <div class="pc-label">💬 Với công việc lập trình</div>
+              <pre class="code">Tạo gọn trong 1 tệp HTML duy nhất.
+Chỉ cần nhấp đúp là mở được ngay,
+không cần cài đặt hay phần mềm riêng.</pre>
+            </div>
+          </div>
+          <div class="stack" style="gap:.7rem;">
+            <div class="out autoshow fade-right">
+              <b>Khi không có định dạng (ví dụ giả định)</b>
+              <p>"Trong tháng 9, nhìn chung số lỗi có xu hướng gia tăng và dường như có nhiều nguyên nhân cùng tác động…"</p>
+            </div>
+            <div class="out good autoshow fade-right" style="flex:1;">
+              <b>Khi chốt định dạng — lộ ngay ô bị thiếu</b>
+              <p><strong>Kết luận</strong> · Tháng 9 có 12 lỗi, tăng 4 lỗi so với tháng 8. …</p>
+              <table class="gh-table" style="margin:.3rem 0;">
+                <thead><tr><th>Hạng mục</th><th>Số liệu</th><th>Nguồn</th></tr></thead>
+                <tbody>
+                  <tr><td>Lỗi tháng 8</td><td>8 vụ</td><td>Sheet tháng 8</td></tr>
+                  <tr><td>Lỗi tháng 9</td><td>12 vụ</td><td class="accent3">Đang trống ← Kiểm tra</td></tr>
+                </tbody>
+              </table>
+              <p><strong>Rủi ro</strong> · Dữ liệu tuần cuối tháng 9 vẫn chưa cập nhật. …</p>
+            </div>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:.9rem;">
+          Cụm từ chỉ định dạng hay dùng: <span class="pill">Dạng bảng</span> <span class="pill">Tối đa 5 dòng</span> <span class="pill">Danh sách đánh số</span>
+          <span class="pill green">Trong 1 tệp duy nhất</span> <span class="pill amber">Không dùng thuật ngữ chuyên ngành</span>
+        </p>
+      </div>
+      <aside class="notes">
+        Đọc song song hai kết quả bên phải và hỏi "Bên nào dễ rà soát hơn?".
+        Chốt định dạng không chỉ để đẹp mắt. Khi cột Nguồn bị bỏ trống, ta lập tức biết cần kiểm tra lại chỗ nào. Mọi con số đều là giả định.
+      </aside>
+    </section>
+
+    <!-- ============= 9. Mẫu 3: Danh sách đánh số ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="pat-head"><span class="pat-no">CH 2 · Mẫu 3/8</span><h2 style="margin:0;">Đánh số yêu cầu để thấy ngay mục nào bị sót</h2></div>
+        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
+          <b>Vì sao hiệu quả</b>
+          <span>Yêu cầu trộn lẫn trong đoạn văn rất dễ bị bỏ sót. Có đánh số thì AI xử lý từng mục, còn bạn kiểm tra từng mục.</span>
+        </div>
+        <div class="ba-pair" style="margin-top:.5rem;">
+          <div class="prompt-card mini bad" style="margin:0;">
+            <div class="pc-label">😕 Yêu cầu chìm trong câu văn</div>
+            <pre class="code">Phóng to tiêu đề chút rồi đổi sang tông xanh dương
+à mà nút lưu hình như bấm không ăn thì phải
+kiểm tra giúp tôi rồi sắp xếp lại bảng luôn…</pre>
+          </div>
+          <span class="ba-arr">→</span>
+          <div class="prompt-card mini good" style="margin:0;">
+            <div class="pc-label">😎 Kiểm tra được từng mục</div>
+            <pre class="code">Hãy sửa giúp tôi 4 điểm sau:
+1. Phóng to cỡ chữ tiêu đề
+2. Đổi toàn bộ màu sang tông xanh dương
+3. Khắc phục lỗi nút Lưu không bấm được
+4. Sắp xếp bảng theo thứ tự ngày</pre>
+          </div>
+        </div>
+        <div class="out good autoshow fade-up" style="margin-top:.9rem;">
+          <b>Nếu thêm câu "Làm xong hãy báo lại đã làm gì theo từng số" ở cuối (ví dụ giả định)</b>
+          <p>1 ✅ Đã phóng to tiêu đề · 2 ✅ Đã đổi sang tông xanh dương · 3 ✅ Đã sửa nút Lưu</p>
+          <p>4 <strong class="accent4">⚠️ Chưa sắp xếp được — có 2 dòng bị trống ngày. Bạn muốn đẩy chúng xuống cuối bảng không?</strong></p>
+        </div>
+      </div>
+      <aside class="notes">
+        Danh sách đánh số vốn cũng là cách làm việc hiệu quả giữa người với người nên ai cũng dễ tiếp thu. Nhớ nhắc gắn thêm câu "báo lại theo từng số".
+        Chỉ vào mục số 4 trong ví dụ bên dưới: nếu viết thành đoạn văn xuôi thì có khi đã bỏ sót mà không hề hay biết.
+      </aside>
+    </section>
+
+    <!-- ============= 10. Mẫu 4: Đưa ví dụ mẫu ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="pat-head"><span class="pat-no">CH 2 · Mẫu 4/8</span><h2 style="margin:0;">Thay vì giải thích dài dòng, hãy đính kèm một bản mẫu</h2></div>
+        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
+          <b>Vì sao hiệu quả</b>
+          <span>Định dạng, giọng điệu và phong cách rất khó mô tả hết bằng lời. Đưa bản mẫu vào, AI sẽ tự rút ra quy tắc.</span>
+        </div>
+        <div class="prompt-card autoshow fade-up">
+          <div class="pc-label">💬 Sao chép để dùng ngay</div>
+          <pre class="code">Hãy tạo bản của tuần này theo đúng định dạng và giọng điệu như ví dụ dưới đây:
+
+[Dán sản phẩm làm tốt của tuần trước vào đây]</pre>
+        </div>
+        <div class="grid-3" style="margin-top:.5rem;">
+          <div class="card autoshow zoom-in" style="padding:.9rem 1.1rem;"><p style="font-size:1rem;">📄 <strong>Báo cáo tuần</strong> — dán báo cáo tuần trước và nói "đúng khuôn này"</p></div>
+          <div class="card autoshow zoom-in" style="padding:.9rem 1.1rem;"><p style="font-size:1rem;">📧 <strong>Email</strong> — lấy một email viết khéo làm mẫu rồi bảo "viết theo giọng này"</p></div>
+          <div class="card autoshow zoom-in" style="padding:.9rem 1.1rem;"><p style="font-size:1rem;">🎨 <strong>Giao diện</strong> — đính kèm trang hoặc ảnh chụp ưng ý và nói "làm theo phong cách này"</p></div>
+        </div>
+        <p class="tiny muted autoshow fade-up" style="margin-top:.7rem;">
+          ⚠️ Nếu bản mẫu có thông tin mật hoặc dữ liệu thật thì phải xóa hoặc che đi trước khi dán. Ứng dụng chuyển toàn bộ thiết kế từ một bản mẫu xem ở kỹ thuật "Neo tham chiếu" trong bài <a href="../making-slides/" target="_blank" rel="noopener">Làm slide thuyết trình bằng Vibe Coding</a>.
+        </p>
+      </div>
+      <aside class="notes">
+        Diễn đạt kỹ thuật few-shot prompting bằng ngôn ngữ cho người không chuyên lập trình. Điểm thực chiến là "bạn đã có sẵn bản mẫu rồi (chính là sản phẩm tuần trước)".
+        Khi dán bản mẫu nhớ xóa hoặc che dữ liệu mật/thật — nếu không phải công cụ được công ty phê duyệt thì tuyệt đối không đưa vào.
+      </aside>
+    </section>
+
+    <!-- ============= 11. Mẫu 5: Vai trò · Độc giả ============= -->
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="pat-head"><span class="pat-no">CH 2 · Mẫu 5/8</span><h2 style="margin:0;">Xác định người đọc sẽ tự động căn chỉnh từ vựng và độ sâu</h2></div>
+        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
+          <b>Vì sao hiệu quả</b>
+          <span>Cùng một nội dung nhưng tùy người đọc sẽ thành hai văn bản hoàn toàn khác. Chỉ định độc giả giúp AI điều chỉnh trọn bộ từ vựng, độ sâu và giọng điệu.</span>
+        </div>
+        <div class="grid-2" style="align-items:start; gap:1rem; margin-top:.7rem;">
+          <div class="prompt-card autoshow fade-left" style="margin:0;">
+            <div class="pc-label">💬 Chỉ định độc giả</div>
+            <pre class="code">Hãy giải thích kết quả phân tích lỗi thiết bị này
+sao cho bộ phận thu mua (không phải kỹ sư)
+có thể hiểu được. Kèm 1 dòng giải thích cho mỗi thuật ngữ chuyên ngành.</pre>
+          </div>
+          <div class="prompt-card autoshow fade-right" style="margin:0;">
+            <div class="pc-label">💬 Chỉ định vai trò</div>
+            <pre class="code">Bạn là một kiểm toán viên chất lượng khó tính.
+Hãy tìm và chỉ ra toàn bộ những lập luận
+thiếu căn cứ trong báo cáo này.</pre>
+          </div>
+        </div>
+        <div class="out-pair">
+          <div class="out autoshow fade-left">
+            <b>Khi không chỉ định độc giả (ví dụ giả định)</b>
+            <p>"Sóng phản xạ RF tăng làm độ phân tán tốc độ khắc (etch rate) lớn hơn. Cần thay thế bộ khớp trở kháng (matcher)."</p>
+          </div>
+          <div class="out good autoshow fade-right">
+            <b>Khi nói rõ bộ phận thu mua sẽ đọc</b>
+            <p>"Nguồn điện cấp cho thiết bị không ổn định nên tốc độ khắc wafer bị lúc nhanh lúc chậm. Cần thay linh kiện điều chỉnh dòng điện (matcher)."</p>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin:.8rem 0 0;">
+          💡 Chỉ định vai trò đặc biệt hữu ích khi giao <strong class="accent2">vai phản biện</strong> —
+          "Hãy tìm lỗ hổng trong kế hoạch của tôi", "Chỉ ra chỗ có thể gây khó chịu dưới góc nhìn người nhận email".
+        </p>
+      </div>
+      <aside class="notes">
+        "Bạn là ~" không phải câu thần chú kỳ diệu. Chỉ rõ rằng nó giúp định hình từ vựng, độ sâu và góc nhìn.
+        Hai kết quả có cùng nội dung, chỉ khác cách diễn đạt. Đọc bằng thuật ngữ của chính nhóm mình thì người nghe sẽ thấm hơn.
+        Khi diễn đạt lại bằng ngôn ngữ dễ hiểu đôi lúc nghĩa có thể bị lệch, nên người nắm chuyên môn cần rà lại trước khi gửi. Nếu còn thời gian hãy demo vai phản biện.
+      </aside>
+    </section>
+
+    <!-- ============= 12. Mẫu 6: Tự kiểm chứng ============= -->
+    <section style="--fit: 1.28">
+      <div class="vfill">
+        <div class="pat-head"><span class="pat-no">CH 2 · Mẫu 6/8</span><h2 style="margin:0;">Muốn tin câu "đã xong", hãy yêu cầu AI tự kiểm tra luôn</h2></div>
+        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
+          <b>Vì sao hiệu quả</b>
+          <span>Đôi khi AI báo "đã xong" mà chưa hề kiểm tra. Đưa bước kiểm chứng vào chỉ dẫn sẽ lọc bớt lỗi phổ biến trước khi kết quả tới tay bạn.</span>
+        </div>
+        <div class="grid-2" style="align-items:start; gap:1rem; margin-top:.7rem;">
+          <div class="prompt-card autoshow fade-left" style="margin:0;">
+            <div class="pc-label">💬 Với công việc lập trình</div>
+            <pre class="code">Làm xong hãy tự chạy thử để kiểm tra
+xem có lỗi nào không, rồi gửi cho tôi
+xem kết quả kiểm tra đó.</pre>
+          </div>
+          <div class="prompt-card autoshow fade-right" style="margin:0;">
+            <div class="pc-label">💬 Với công việc dữ liệu</div>
+            <pre class="code">Tổng hợp xong hãy đối chiếu số dòng dữ liệu gốc
+với tổng số ở kết quả xem có khớp không,
+và trình bày kèm quá trình đối chiếu.</pre>
+          </div>
+        </div>
+        <div class="out-pair">
+          <div class="out autoshow fade-left">
+            <b>Khi không yêu cầu kiểm tra (ví dụ giả định)</b>
+            <p>"Đã hoàn tất tổng hợp. Toàn bộ dữ liệu đã được phản ánh đầy đủ."</p>
+          </div>
+          <div class="out good autoshow fade-right">
+            <b>Khi yêu cầu kiểm tra luôn</b>
+            <p>"Bản gốc 1.240 dòng = Đã tổng hợp 1.228 dòng + Loại trừ 12 dòng (trống giá trị đo). Kèm theo danh sách các dòng bị loại."</p>
+          </div>
+        </div>
+        <div class="warn-banner autoshow fade-up" style="margin-top:.8rem;">
+          <span class="wb-icon">⚠️</span>
+          <span>Việc AI tự kiểm tra chỉ là <strong>bộ lọc vòng 1</strong>. Kiểm chứng cuối cùng về số liệu và sự thật vẫn thuộc về con người — hãy bắt đầu từ cách "cấy đáp án biết trước". <a href="../verification/#/numbers" target="_blank" rel="noopener">Cách tin tưởng code AI viết — Kiểm chứng &amp; Testing ↗</a></span>
+        </div>
+      </div>
+      <aside class="notes">
+        So sánh hai kết quả ở giữa. Bên phải có những con số ta tự cộng nhẩm kiểm chứng được — 1.228 + 12 = 1.240.
+        Kết nối với thói quen kiểm chứng ở workshop (cấy đáp án biết trước · đếm số lượng). Nhớ nhấn mạnh AI tự kiểm tra vẫn có thể sai.
+        Nội dung chuyên sâu hơn (nấc thang kiểm chứng · kiểm thử) nằm ở bài verification.
+      </aside>
+    </section>
+
+    <!-- ============= 13. Mẫu 7: Không rõ thì hỏi ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="pat-head"><span class="pat-no">CH 2 · Mẫu 7/8</span><h2 style="margin:0;">Cho phép hỏi khi chưa rõ để nhận câu hỏi thay vì suy đoán</h2></div>
+        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
+          <b>Vì sao hiệu quả</b>
+          <span>Khi nhận chỉ dẫn mơ hồ, AI thường <strong>tự đoán</strong> thay vì hỏi lại. Nói rõ cho phép hỏi sẽ giúp AI xác nhận trước khi bắt tay vào làm.</span>
+        </div>
+        <div class="prompt-card autoshow fade-up">
+          <div class="pc-label">💬 Sao chép dùng ngay — thêm 1 dòng cuối chỉ dẫn dài</div>
+          <pre class="code">Trước khi bắt đầu, nếu có điểm nào chưa rõ
+hoặc cần tôi quyết định thì hãy hỏi tôi trước.</pre>
+        </div>
+        <div class="out-pair">
+          <div class="out autoshow fade-left">
+            <b>Nếu chỉ nói "Tóm tắt cảnh báo thiết bị theo tuần" (ví dụ giả định)</b>
+            <p>"Đã tóm tắt các cảnh báo 7 ngày gần nhất theo thứ tự số lần xuất hiện nhiều nhất."</p>
+            <p style="margin-top:.4rem;">Khoảng thời gian lẫn cách đếm đều do AI tự quyết.</p>
+          </div>
+          <div class="out good autoshow fade-right">
+            <b>Khi cho phép hỏi — lộ ngay ô trống trong chỉ dẫn của bạn</b>
+            <ol>
+              <li>Một tuần tính từ Thứ Hai–Chủ Nhật hay Thứ Năm–Thứ Tư?</li>
+              <li>Cùng một cảnh báo kêu liên tiếp thì tính là 1 lần hay nhiều lần?</li>
+              <li>Bản tóm tắt này dành cho ai đọc?</li>
+            </ol>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin:.8rem 0 0;">
+          💡 Dùng khi điều kiện phức tạp, khi chính bạn chưa sắp xếp xong ý tưởng, hoặc với sản phẩm lớn khó làm lại.
+        </p>
+      </div>
+      <aside class="notes">
+        Giải thích bằng hình ảnh nhân viên mới: nhân viên giỏi gặp chỗ mơ hồ sẽ hỏi lại. Với AI cũng cần nói rõ rằng nó được phép hỏi.
+        Đọc thẳng 3 câu hỏi bên phải cho khán giả trả lời thử. Nếu mỗi nhóm trả lời một kiểu thì đó chính là chỗ AI thường tự đoán.
+        Với việc lớn nên dùng kết hợp với mẫu ① (Kế hoạch trước).
+      </aside>
+    </section>
+
+    <!-- ============= 14. Mẫu 8: Chia nhỏ ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="pat-head"><span class="pat-no">CH 2 · Mẫu 8/8</span><h2 style="margin:0;">Chia việc lớn thành từng phần có thể kiểm tra bằng mắt</h2></div>
+        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
+          <b>Vì sao hiệu quả</b>
+          <span>Yêu cầu "làm trọn bộ dashboard" rất khó tìm xem sai từ đâu. Kiểm tra bằng mắt sau mỗi bước sẽ giữ cho sai sót luôn nhỏ gọn.</span>
+        </div>
+        <div class="step-flow" style="margin-top:.6rem;">
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">1</span><b>Chỉ khung giao diện</b>
+            <p>"Làm trước phần bố cục chưa cần dữ liệu" → Kiểm tra bằng mắt</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">2</span><b>Nối dữ liệu</b>
+            <p>"Giờ hãy đọc file CSV và điền vào bảng" → Kiểm chứng vài con số</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">3</span><b>Thêm biểu đồ</b>
+            <p>"Đặt biểu đồ xu hướng lên phía trên bảng" → Kiểm tra hình thức</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up">
+            <span class="sf-no">4</span><b>Tinh chỉnh</b>
+            <p>Màu sắc · sắp xếp · xử lý ngoại lệ → Sửa và kiểm tra từng mục</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem;">
+          Tiêu chí chia nhỏ không phải là kỹ thuật, mà là <strong class="accent2">"đơn vị mà chính mắt mình kiểm tra được"</strong>.
+        </div>
+      </div>
+      <aside class="notes">
+        Hỏi khán giả: "Bước đầu tiên của công việc bạn định giao là gì, và nhìn thấy gì thì bạn biết bước đó đã xong?"
+        Mỗi lần kiểm tra bằng mắt thấy ổn chính là lúc lưu điểm mốc (Commit) — liên kết với bài github.
+        Đến đây là hết phần viết chỉ dẫn đầu tiên. Tuy vậy kết quả đầu vẫn có thể chưa ưng — từ trang sau là cách sửa.
+      </aside>
+    </section>
+
+    <!-- ============= 15. CH3 Vòng lặp tinh chỉnh ============= -->
+    <section id="loop" style="--fit: 1.2">
+      <div class="vfill">
+        <div class="chip">CH 3 · Vòng lặp tinh chỉnh</div>
+        <h2>Kết quả đầu chưa ưng là bình thường — <span class="grad">chỉ cần xoay thêm vài vòng</span></h2>
+        <div class="step-flow" style="margin-top:.6rem;">
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">1</span><b>🤖 AI tạo bản nháp</b>
+            <p>AI đưa ra bản đầu tiên. Đến bước này chỉ mất vài phút.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">2</span><b>👀 Tự mở ra xem</b>
+            <p>Trực tiếp mở sản phẩm và lướt từ đầu đến cuối.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up">
+            <span class="sf-no">3</span><b>🗣️ Chỉ đúng chỗ cần sửa</b>
+            <p><strong>Ở đâu · bất thường thế nào · cần thành ra sao.</strong> Công thức ở trang sau.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">4</span><b>🔁 AI làm lại</b>
+            <p>Thường chỉ 2–4 vòng là dùng tốt ngay.</p>
+          </div>
+        </div>
+        <table class="gh-table autoshow fade-up" style="margin-top:.8rem;">
+          <thead><tr><th>Tổng hợp biên bản họp (ví dụ giả định)</th><th>Khi mở ra xem</th><th>Tôi đã nói thế này</th></tr></thead>
+          <tbody>
+            <tr><td>Vòng 1</td><td>Đoạn văn dài 12 dòng, không thấy rõ ai phải làm gì</td><td>"Chỉ trích xuất các đầu việc thành bảng gồm Người phụ trách · Đầu việc · Hạn chót."</td></tr>
+            <tr><td>Vòng 2</td><td>Dòng thứ ba của bảng bị thiếu hạn chót</td><td>"Hạn chót ở dòng thứ ba đang trống. Nếu biên bản không ghi thì điền 'Chưa xác định'."</td></tr>
+            <tr><td>Vòng 3</td><td class="accent2">Khớp với biên bản, không còn ô trống</td><td class="accent2">Không còn chỗ cần sửa nên gửi chia sẻ luôn.</td></tr>
+          </tbody>
+        </table>
+        <p class="small autoshow fade-up" style="margin:.8rem 0 0;">
+          Câu "làm cho tốt hơn đi" không hề chỉ ra chỗ cần sửa. Khi đó AI lại lấp đầy bằng <strong class="accent3">mức trung bình</strong>.
+        </p>
+      </div>
+      <aside class="notes">
+        Kỳ vọng kết quả đầu tiên phải hoàn hảo ngay sẽ rất dễ thất vọng. Làm việc với designer thật cũng phải đi qua vòng bản nháp → góp ý → chỉnh sửa — chỉ là mỗi vòng giờ rút ngắn còn vài phút.
+        Đọc từng dòng trong bảng theo trình tự "Khi mở ra xem → Tôi đã nói thế này". Nhấn mạnh mỗi vòng chỉ sửa đúng một vấn đề.
+        Vì sao "làm tốt hơn đi" thất bại cũng giống câu chuyện "ô trống lấp bằng trung bình" ở CH 1. Vậy cần nói gì — xem công thức ở trang tiếp theo.
+      </aside>
+    </section>
+
+    <!-- ============= 16. Tọa độ + Triệu chứng + Trạng thái mong muốn ============= -->
+    <section id="feedback" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Công thức phản hồi</div>
+        <h2>Phản hồi theo công thức <span class="accent2">Tọa độ + Triệu chứng + Trạng thái mong muốn</span></h2>
+        <div class="fb-formula autoshow fade-up">
+          <div class="fb-slot f1"><b>📍 Tọa độ</b><span>Ở đâu</span><em>Trang 3 · biểu đồ bên phải · cột thứ hai của bảng</em></div>
+          <span class="fb-plus">+</span>
+          <div class="fb-slot f2"><b>🤒 Triệu chứng</b><span>Bất thường ra sao</span><em>Tràn xuống 2 dòng · bị đè chữ · số lệch so với bản gốc</em></div>
+          <span class="fb-plus">+</span>
+          <div class="fb-slot f3"><b>🎯 Trạng thái mong muốn</b><span>Cần thành thế nào</span><em>Gọn trong 1 dòng · căn bằng chiều cao · khớp tổng bản gốc</em></div>
+        </div>
+        <div class="fb-rows">
+          <div class="fb-row autoshow fade-up"><span class="fb-k">Màn hình</span><span class="fb-bad">Làm gọn gàng hơn đi</span><span class="fb-arr">→</span><span class="fb-good">Tiêu đề trang 3 đang tràn xuống 2 dòng. Thu gọn lại để nằm trọn trong 1 dòng.</span></div>
+          <div class="fb-row autoshow fade-up"><span class="fb-k">Tài liệu</span><span class="fb-bad">Dài quá</span><span class="fb-arr">→</span><span class="fb-good">Mục 2 "Bối cảnh" đang chiếm nửa trang. Rút gọn lại còn 3 dòng.</span></div>
+          <div class="fb-row autoshow fade-up"><span class="fb-k">Dữ liệu</span><span class="fb-bad">Số liệu bị sai rồi</span><span class="fb-arr">→</span><span class="fb-good">Tổng tháng 9 của thiết bị B-07 đang là 1.284 trong khi file Excel gốc là 1.302. Tìm dòng bị sót và sửa cho khớp.</span></div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:.8rem;">
+          💡 Sửa từng điểm một và chốt chặt phạm vi — <em>"Chỉ sửa tiêu đề thôi. Đừng đụng vào phần còn lại."</em>
+          Nếu bí tên gọi các thành phần giao diện (tọa độ) → <a href="../ui-ux/" target="_blank" rel="noopener">Từ điển thuật ngữ UI/UX cho Vibe Coder</a>
+        </p>
+      </div>
+      <aside class="notes">
+        Đây là trang cốt lõi của CH 3. Giống như ngồi cạnh designer rồi lấy ngón tay chỉ lên màn hình — tọa độ là ngón tay chỉ, triệu chứng là "chỗ này đang bị lỗi", trạng thái mong muốn là "sửa thành thế này".
+        Có thể đổi 3 ví dụ cho sát công việc của khán giả. Nhấn mạnh rằng nếu thiếu trạng thái mong muốn thì AI lại phải tự đoán hướng sửa.
+      </aside>
+    </section>
+
+    <!-- ============= 17. Ảnh chụp màn hình · Cho AI tự nhìn ============= -->
+    <section id="screenshot" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Cho AI nhìn trực tiếp</div>
+        <h2>Khó tả bằng lời thì gửi <span class="accent2">ảnh chụp màn hình</span>, bước nữa là để AI tự xem</h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem; gap:1.6rem;">
+          <div class="stack" style="gap:.6rem;">
+            <div class="prompt-card autoshow fade-left" style="margin:0;">
+              <div class="pc-label">📸 ① Chụp ảnh dán vào kèm một dòng</div>
+              <pre class="code">[Dán ảnh chụp màn hình]
+Chỗ tôi khoanh tròn đỏ, phần chú giải (legend)
+đang che mất biểu đồ. Hãy chuyển chú giải xuống dưới biểu đồ.</pre>
+            </div>
+            <p class="small muted autoshow fade-left" style="margin:0;">
+              Vẽ thêm <strong>vòng tròn hoặc đánh số</strong> lên ảnh chụp sẽ giúp tọa độ chính xác hơn nữa. Đa số công cụ AI hiện nay đều đọc được hình ảnh.
+            </p>
+          </div>
+          <div class="stack" style="gap:.6rem;">
+            <div class="prompt-card good autoshow fade-right" style="margin:0;">
+              <div class="pc-label">🔍 ② Để AI tự xem và tự sửa</div>
+              <pre class="code">Làm xong hãy mở bằng trình duyệt rồi chụp ảnh
+từng trang để tự kiểm tra. Tìm lỗi tràn chữ, chồng chéo,
+bị cắt khung rồi sửa lại, sau đó chụp lại để xác nhận.</pre>
+            </div>
+            <p class="small muted autoshow fade-right" style="margin:0;">
+              Các Agent như Claude Code có thể tự mở trình duyệt để quan sát. Giao công đoạn kiểm tra lặp đi lặp lại vào trong vòng lặp — bạn chỉ cần duyệt lần cuối bằng mắt.
+            </p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Phản hồi bằng ảnh chụp màn hình thường nhận được hưởng ứng rất tốt nếu demo trực tiếp: chụp màn hình → khoanh đỏ bằng công cụ vẽ → dán vào.
+        Cách ② áp dụng cho môi trường Agent (như Claude Code). Nếu môi trường không có công cụ tự động hóa trình duyệt thì chỉ cần hướng dẫn cách ①.
+        Khi chụp màn hình nội bộ cần kiểm tra xem có lọt thông tin mật/dữ liệu thật không, và chỉ dùng trên công cụ được công ty phê duyệt.
+      </aside>
+    </section>
+
+    <!-- ============= 18. Từ điển câu khôi phục ============= -->
+    <section id="rescue" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip warn">CH 3 · Câu khôi phục</div>
+        <h2>Khi gặp bế tắc — <span class="accent3">câu khôi phục theo từng triệu chứng</span>, chỉ việc dán vào</h2>
+        <div class="rx-list" style="margin-top:.4rem;">
+          <div class="rx-item sick autoshow fade-left"><span class="rx-q">😵 Hiện lỗi chữ đỏ</span><span class="rx-a">Nguyên văn thông báo lỗi như sau: [dán vào]. Giải thích nguyên nhân trong 1 dòng rồi sửa giúp tôi.</span></div>
+          <div class="rx-item sick autoshow fade-left"><span class="rx-q">⬜ Màn hình trắng xóa</span><span class="rx-a">Màn hình đang trống trơn. Hãy kiểm tra lỗi trong Console của trình duyệt và sửa giúp tôi.</span></div>
+          <div class="rx-item sick autoshow fade-left"><span class="rx-q">🎯 Sửa lan sang chỗ khác</span><span class="rx-a">Chỉ sửa phần sắp xếp bảng thôi. Không được đụng một chữ nào ở các phần khác.</span></div>
+          <div class="rx-item sick autoshow fade-left"><span class="rx-q">↩️ Càng sửa càng tệ hơn</span><span class="rx-a">Hủy thay đổi vừa rồi và khôi phục về phiên bản ngay trước đó.</span></div>
+          <div class="rx-item sick autoshow fade-left"><span class="rx-q">🔁 Lặp lại đúng một lỗi cũ</span><span class="rx-a">Cách này đã thất bại hai lần rồi. Khoan sửa vội, hãy đề xuất 2 hướng tiếp cận hoàn toàn khác.</span></div>
+          <div class="rx-item sick autoshow fade-left"><span class="rx-q">🧶 Hội thoại quá dài làm AI rối</span><span class="rx-a">Hãy tóm tắt tình hình đến hiện tại trong 5 dòng. → Mở cuộc trò chuyện mới và dán bản tóm tắt đó vào đầu.</span></div>
+        </div>
+        <p class="tiny muted autoshow fade-up" style="margin-top:.7rem;">
+          🔧 Cách mở Console: nhấn <kbd class="key">F12</kbd> → chọn tab Console → sao chép dòng chữ đỏ &nbsp;·&nbsp;
+          🛟 Muốn câu "khôi phục lại" hoạt động chắc chắn thì cần có điểm lưu (Commit) → <a href="../github/" target="_blank" rel="noopener">Git &amp; GitHub tối thiểu cho Vibe Coding</a>
+        </p>
+      </div>
+      <aside class="notes">
+        Việc của bạn không phải tự chẩn đoán mà là truyền đạt chính xác — chỉ cần chuyển đúng triệu chứng thì AI sẽ tìm nguyên nhân. Những câu như "không chạy, bị lỗi, lạ lắm" không chứa thông tin nào cả.
+        Câu "kiểm tra lỗi Console rồi sửa" hiệu quả nhất khi màn hình trắng xóa (lỗi script). Nhiều người chưa biết phím F12 nên hãy demo thử một lần.
+        Dòng thứ năm dùng khi đã thất bại 2 lần. Nếu lần thứ ba vẫn lặp lại cùng triệu chứng thì chuyển sang trang tiếp theo.
+        Vì sao "mở cuộc trò chuyện mới" lại hiệu quả sẽ được giải thích kỹ trong bài context (cửa sổ Context).
+      </aside>
+    </section>
+
+    <!-- ============= 19. Khi vòng lặp đi vào ngõ cụt ============= -->
+    <section id="stuck" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip warn">CH 3 · Khi vòng lặp đi vào ngõ cụt</div>
+        <h2>Đến vòng thứ ba vẫn lỗi cũ — <span class="accent3">hãy dừng lại và đổi cách làm</span></h2>
+        <div class="grid-2" style="align-items:stretch; margin-top:.4rem; gap:1.4rem;">
+          <div class="card bad autoshow fade-left">
+            <h3>🚨 Dấu hiệu đang quay cuồng</h3>
+            <ul class="small" style="margin:.2rem 0 0; padding-left:1.1em;">
+              <li>Cùng một lỗi lặp lại đến lần thứ ba</li>
+              <li>Sửa chỗ này thì lại hỏng chỗ khác</li>
+              <li>AI cứ lặp đi lặp lại câu "Giờ đã khắc phục xong"</li>
+            </ul>
+          </div>
+          <div class="card good autoshow fade-right">
+            <h3>🧭 Thoát ra theo thứ tự này</h3>
+            <ol class="small" style="margin:.2rem 0 0; padding-left:1.2em;">
+              <li><strong>Quay lui</strong> — khôi phục về phiên bản chạy ổn gần nhất</li>
+              <li><strong>Mở hội thoại mới</strong> — chỉ mang theo bản tóm tắt tình hình + tệp cần thiết</li>
+              <li><strong>Tìm nguyên nhân trước</strong> — "Khoan sửa, hãy liệt kê 3 nguyên nhân có thể xảy ra và cách kiểm tra"</li>
+            </ol>
+          </div>
+        </div>
+        <a class="next-card autoshow fade-up" href="../debugging/#/loop" target="_blank" rel="noopener">
+          <span class="nc-ico">🐞</span>
+          <span><b>Càng sửa càng rối — Debug cùng AI</b><small>Cách khoanh vùng nguyên nhân qua tái hiện → giả thuyết → log được trình bày chi tiết ở bộ slide debugging.</small></span>
+          <span class="nc-go">debugging/ ↗</span>
+        </a>
+      </div>
+      <aside class="notes">
+        Vòng lặp tinh chỉnh phát huy tác dụng khi vấn đề nằm ở "mình muốn gì". Khi cùng một triệu chứng lặp đi lặp lại, vấn đề không còn ở chỉ dẫn mà ở nguyên nhân — từ lúc đó chuyển sang debug.
+        Ở đây chỉ chốt trình tự thoát bế tắc, còn kỹ thuật tái hiện · giả thuyết · log sẽ chuyển sang bài debugging.
+      </aside>
+    </section>
+
+    <!-- ============= 20. Phòng khám Prompt chưa tốt ============= -->
+    <section style="--fit: 1.28">
+      <div class="vfill">
+        <div class="chip live">CLINIC · Cùng thực hành</div>
+        <h2>Phòng khám <span class="accent3">Prompt chưa tốt</span> — thử đoán chẩn đoán trước nhé</h2>
+        <div class="stack" style="margin-top:.4rem; gap:.7rem;">
+          <div class="grid-2" style="gap:1.2rem; align-items:center;">
+            <div class="prompt-card mini bad" style="margin:0;">
+              <div class="pc-label">Ca bệnh 1</div>
+              <pre class="code">Đừng làm kiểu đó, sửa cái đó lại như lúc nãy đi</pre>
+            </div>
+            <p class="small fragment fade-in" style="margin:0;">💊 <strong>Thiếu tọa độ</strong> — "cái đó · kiểu đó · lúc nãy" khiến AI không biết chỉ vào đâu. Nói rõ tên và trạng thái: <em>"Đổi màu biểu đồ về màu xanh dương của bản đầu tiên"</em></p>
+          </div>
+          <div class="grid-2" style="gap:1.2rem; align-items:center;">
+            <div class="prompt-card mini bad" style="margin:0;">
+              <div class="pc-label">Ca bệnh 2</div>
+              <pre class="code">Tuyệt đối không dùng bảng, không dùng danh sách,
+đừng viết dài quá, cũng đừng viết khô khan</pre>
+            </div>
+            <p class="small fragment fade-in" style="margin:0;">💊 <strong>Liệt kê toàn điều cấm</strong> — chỉ nói thứ không được làm thì AI không biết nên làm gì. Nêu thẳng điều mong muốn: <em>"Viết thành 2 đoạn văn ngắn với giọng điệu thân thiện"</em></p>
+          </div>
+          <div class="grid-2" style="gap:1.2rem; align-items:center;">
+            <div class="prompt-card mini bad" style="margin:0;">
+              <div class="pc-label">Ca bệnh 3</div>
+              <pre class="code">Viết nháp báo cáo, trích lại dữ liệu mới,
+vẽ lại biểu đồ, soạn luôn email để gửi,
+à thêm cả kế hoạch quý tới nữa…</pre>
+            </div>
+            <p class="small fragment fade-in" style="margin:0;">💊 <strong>Nhồi năm việc vào một lần</strong> — gộp chung thì việc nào cũng hời hợt. Dùng mẫu ⑧: chia nhỏ từng việc và kiểm tra qua từng bước.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Phần tương tác — hiển thị từng ca bệnh để khán giả tự chẩn đoán trước rồi mới bấm phím tiếp theo để mở đáp án.
+        Cả ba ca bệnh đều có thể sửa bằng khung, mẫu và công thức phản hồi vừa học hôm nay. Sau khi sửa câu mẫu xong, ở phần thực hành tiếp theo sẽ tự viết chỉ dẫn cho công việc của chính mình.
+      </aside>
+    </section>
+
+    <!-- ============= 21. Thực hành ============= -->
+    <section id="lab" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">LAB · 15 phút</div>
+        <h2>Chọn một việc của bạn — <span class="accent2">1 lần giao việc, 2 vòng tinh chỉnh</span></h2>
+        <div class="lab-grid">
+          <div class="lab-col autoshow fade-up">
+            <b>🎯 Mục tiêu học tập</b>
+            <p>Áp dụng trọn bộ chỉ dẫn 3 ô + kế hoạch trước + phản hồi tọa độ · triệu chứng trong một lần thực hành.</p>
+            <b style="margin-top:.5rem;">📂 Chọn 1 công việc</b>
+            <p>Biên bản họp → Bảng đầu việc theo người phụ trách<br/>Log cảnh báo thiết bị → Tóm tắt tuần 5 dòng<br/>File Excel danh sách lỗi → Trang biểu đồ theo thiết bị</p>
+          </div>
+          <div class="lab-col autoshow fade-up">
+            <b>🪜 Trình tự</b>
+            <ol>
+              <li>Viết chỉ dẫn theo Mục tiêu · Ngữ cảnh · Ràng buộc, thêm cuối câu: "Cho xem kế hoạch trước và hỏi lại những chỗ chưa rõ"</li>
+              <li>Chỉ sửa dòng bị lệch trong kế hoạch rồi cho chạy</li>
+              <li>Mở kết quả ra xem và tinh chỉnh 2 vòng theo <strong>Tọa độ + Triệu chứng + Trạng thái mong muốn</strong></li>
+            </ol>
+          </div>
+          <div class="lab-col done autoshow fade-up">
+            <b>✅ Tiêu chí hoàn thành</b>
+            <p>☐ Chỉ dẫn đầu có đủ Mục tiêu · Ngữ cảnh · Ràng buộc<br/>☐ Cả 2 lần phản hồi đều có đủ Tọa độ · Triệu chứng · Trạng thái mong muốn<br/>☐ Đã đối chiếu ít nhất 1 con số hoặc tên với bản gốc<br/>☐ Đã lưu lại câu Prompt dùng tốt vào ghi chú</p>
+            <b style="margin-top:.5rem;">🆘 Nếu bị bí</b>
+            <p>Dùng <a href="#/rescue">câu khôi phục theo triệu chứng</a> hoặc đổi chỉ dẫn cho người bên cạnh đọc góp ý.<br/>Chưa có tài liệu thì gõ: "Tạo giúp tôi một biên bản họp giả lập để luyện tập"</p>
+          </div>
+        </div>
+        <p class="tiny muted autoshow fade-up" style="margin-top:.7rem;">🔒 Nếu tài liệu thực hành có thông tin mật hoặc dữ liệu thật thì chỉ làm trên công cụ được công ty phê duyệt — nếu không chắc chắn hãy thay bằng dữ liệu giả.</p>
+      </div>
+      <aside class="notes">
+        Tiến độ: 5 phút viết chỉ dẫn → 5 phút duyệt kế hoạch và tạo kết quả → 5 phút tinh chỉnh 2 vòng. Kết thúc mời 2–3 người đọc to "chỉ dẫn đầu tiên và phản hồi lần thứ hai".
+        Giảng viên chỉ cần kiểm tra xem câu phản hồi có đủ tọa độ · triệu chứng · trạng thái mong muốn hay không. Mục tiêu là thói quen diễn đạt chứ không phải độ hoàn hảo của sản phẩm.
+        Cho giơ tay kiểm tra từng tiêu chí hoàn thành. Câu Prompt vừa lưu sẽ dùng tiếp ở trang sau.
+      </aside>
+    </section>
+
+    <!-- ============= 22. Chỉ dẫn lặp lại → Tệp (bản chuẩn: agent-skills) ============= -->
+    <section id="promote" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Sau thực hành · Lưu trữ</div>
+        <h2>Chỉ dẫn lặp lại ba lần thì <span class="grad">chuyển thành tệp</span></h2>
+        <div class="step-flow" style="margin-top:.5rem;">
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">1</span>
+            <b>💬 Lần nào cũng nhắc</b>
+            <p>"Kết luận trước, trình bày dạng bảng, bỏ thuật ngữ chuyên ngành…" — chỉ dẫn hay nhưng lần nào cũng phải gõ lại.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">2</span>
+            <b>📄 CLAUDE.md</b>
+            <p>Tệp quy tắc đặt trong thư mục. Làm việc trong thư mục đó thì không cần nhắc lại vẫn luôn được áp dụng.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up">
+            <span class="sf-no">3</span>
+            <b>🧬 Agent Skill</b>
+            <p>Sổ tay nghiệp vụ chứa cả quy trình lẫn cách kiểm chứng. Chỉ cần gõ một dòng "Làm báo cáo tuần giúp tôi" là xong.</p>
+          </div>
+        </div>
+        <a class="next-card autoshow fade-up" href="../agent-skills/" target="_blank" rel="noopener">
+          <span class="nc-ico">🧬</span>
+          <span><b>Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills</b><small>Tự tay tạo tệp quy tắc với ví dụ thực tế ngành bán dẫn: nên viết gì và phân chia thế nào.</small></span>
+          <span class="nc-go">agent-skills/ ↗</span>
+        </a>
+      </div>
+      <aside class="notes">
+        Câu Prompt vừa lưu trong bài thực hành chính là điểm khởi đầu — nhắc mọi người đừng bỏ đi mà hãy gom lại. Hỏi xem có câu chỉ dẫn nào tuần nào cũng dùng lại không. Chỉ cần đọng lại quy tắc "lặp lại 3 lần thì đưa vào tệp", còn cách viết chi tiết chuyển sang bài agent-skills (bản chuẩn).
+      </aside>
+    </section>
+
+    <!-- ============= 23. Bảng tóm tắt ============= -->
+    <section id="cheat" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">📸 Chụp lại đúng trang này là đủ</div>
+        <h2>Giao việc bằng ba ô, <span class="accent2">chỉ đúng chỗ</span> để tinh chỉnh</h2>
+        <p class="small muted" style="margin:.1rem 0 .5rem;">Khung câu: <strong class="accent">🎯 Mục tiêu</strong> + <strong class="accent2">🗺️ Ngữ cảnh</strong> + <strong class="accent4">📏 Ràng buộc</strong> — cùng 8 mẫu Prompt:</p>
+        <div class="cheat-grid">
+          <div class="cheat"><span class="ct">① Kế hoạch trước</span><span class="cp">Đừng làm ngay, hãy cho xem kế hoạch trước</span></div>
+          <div class="cheat"><span class="ct">② Chỉ định định dạng</span><span class="cp">3 dòng kết luận → căn cứ dạng bảng → gọn 1 trang A4</span></div>
+          <div class="cheat"><span class="ct">③ Danh sách đánh số</span><span class="cp">Sửa 4 điểm sau: 1… 2… 3… 4…</span></div>
+          <div class="cheat"><span class="ct">④ Đưa ví dụ mẫu</span><span class="cp">Làm theo đúng định dạng và giọng điệu của bản mẫu này</span></div>
+          <div class="cheat"><span class="ct">⑤ Vai trò · Độc giả</span><span class="cp">Giải thích sao cho người không phải kỹ sư cũng hiểu được</span></div>
+          <div class="cheat"><span class="ct">⑥ Tự kiểm chứng</span><span class="cp">Làm xong hãy tự mở kiểm tra và báo lại kết quả</span></div>
+          <div class="cheat"><span class="ct">⑦ Không rõ thì hỏi</span><span class="cp">Nếu có chỗ chưa rõ hãy hỏi tôi trước khi bắt đầu</span></div>
+          <div class="cheat"><span class="ct">⑧ Chia nhỏ</span><span class="cp">Làm khung trước → kiểm tra → qua bước tiếp theo</span></div>
+        </div>
+        <div class="cheat-grid" style="margin-top:.5rem; grid-template-columns:1fr 1fr 1fr;">
+          <div class="cheat" style="border-color:rgba(43,234,208,.5);"><span class="ct" style="flex-basis:4.8em;">🗣️ Phản hồi</span><span class="cp">Tọa độ + Triệu chứng + Trạng thái mong muốn</span></div>
+          <div class="cheat" style="border-color:rgba(255,122,149,.5);"><span class="ct" style="flex-basis:4.8em;">🛟 Khôi phục</span><span class="cp">Khôi phục về phiên bản ngay trước đó</span></div>
+          <div class="cheat" style="border-color:rgba(255,212,107,.5);"><span class="ct" style="flex-basis:4.8em;">📄 Lặp lại</span><span class="cp">Nhắc đến lần thứ ba thì đưa vào tệp</span></div>
+        </div>
+      </div>
+      <aside class="notes">
+        Dành thời gian thực tế cho mọi người chụp ảnh màn hình. Nhấn mạnh lần cuối rằng các mẫu này dùng kết hợp với nhau (Kế hoạch trước + Không rõ thì hỏi, Chỉ định định dạng + Đưa ví dụ mẫu).
+      </aside>
+    </section>
+
+    <!-- ============= 24. Bước tiếp theo ============= -->
+    <section id="next" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">NEXT</div>
+        <h2>Bước tiếp theo — <span class="grad">mở rộng kỹ năng làm việc bằng lời</span></h2>
+        <div class="path-map" style="margin-top:.5rem;">
+          <a class="pm-node" href="../setup/"><b>🧰 Tiết 0 — Cài đặt &amp; Thao tác cơ bản</b><span>Lộ trình cốt lõi 1</span></a>
+          <span class="pm-arrow">→</span>
+          <a class="pm-node" href="../intro/"><b>🚀 Vibe Coding là gì?</b><span>Lộ trình cốt lõi 2</span></a>
+          <span class="pm-arrow">→</span>
+          <a class="pm-node" href="../workshop/"><b>🛠️ Workshop thực hành Vibe Coding</b><span>Lộ trình cốt lõi 3</span></a>
+          <span class="pm-arrow" style="margin:0 .4rem;">·</span>
+          <span class="pm-node here"><b>🗣️ Cách giao việc cho AI</b><span>01 Kiến thức cơ bản · Đang ở đây</span></span>
+        </div>
+        <div class="grid-3" style="margin-top:1rem;">
+          <a class="card nx autoshow fade-up" href="../ui-ux/"><h3>🎨 Từ điển thuật ngữ UI/UX cho Vibe Coder</h3><p>Thay vì "cái đó", hãy gọi đúng sidebar · modal · toast — gọi tên tọa độ màn hình.</p></a>
+          <a class="card nx autoshow fade-up" href="../debugging/"><h3>🐞 Càng sửa càng rối — Debug cùng AI</h3><p>Khi cùng một lỗi lặp lại, bắt đầu từ nguyên nhân bằng tái hiện · giả thuyết · log.</p></a>
+          <a class="card nx autoshow fade-up" href="../agent-skills/"><h3>🧬 CLAUDE.md · Agent Skills</h3><p>Cách biến những câu chỉ dẫn hiệu quả thành tài sản chung của cả nhóm.</p></a>
+        </div>
+        <div class="sec-promise autoshow fade-up">
+          <b>🔒 Ba cam kết bảo mật</b>
+          <ol>
+            <li>Thông tin mật và dữ liệu thật của công ty chỉ dùng trên công cụ nội bộ được phê duyệt — phân vân thì không đưa vào.</li>
+            <li>Không để lộ API key hay mật khẩu trong code, hội thoại hay Commit — nếu lỡ lộ thì phải cấp mới chứ không chỉ xóa.</li>
+            <li>Chính sách bảo mật của công ty luôn được ưu tiên hơn tài liệu này. <a href="../security/">Xem chi tiết → security/</a></li>
+          </ol>
+        </div>
+      </div>
+      <aside class="notes">
+        Bài tập về nhà chỉ có một: áp dụng khung hôm nay cho một công việc lặp lại hằng tuần và lưu lại câu Prompt tốt — dùng đến lần thứ ba thì chuyển sang bài agent-skills.
+        Cam kết bảo mật là nội dung chung của cả series. Do kỹ thuật hôm nay có bước dán bản mẫu và ảnh chụp màn hình nên nhất định phải đọc kỹ trước khi kết thúc.
+      </aside>
+    </section>
+
+    <!-- ============= 25. Q&A ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill center">
+        <div class="chip" style="align-self:center;">Q&amp;A</div>
+        <h2 style="font-size:3.4rem;">Bạn có câu hỏi nào không?</h2>
+        <p class="small muted" style="max-width:800px; margin:0 auto;">
+          Ở chế độ thuyết trình cục bộ, bạn có thể gửi câu hỏi trực tiếp qua khung nhập liệu bên dưới màn hình.<br/>
+          Rất hoan nghênh các <strong class="accent2">câu hỏi thực chiến</strong> như "Với công việc này của nhóm tôi thì nên dùng mẫu nào?".
+        </p>
+        <div class="grid-2" style="margin-top:1.6rem; text-align:left; align-items:start;">
+          <div class="ref-col autoshow fade-left">
+            <h3>📚 Đọc thêm</h3>
+            <ul>
+              <li><a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Anthropic Engineering Blog</a><span class="rd">Tài liệu gốc về thiết kế Prompt và Agent</span></li>
+              <li><a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code Docs</a><span class="rd">Plan Mode · Bộ nhớ (CLAUDE.md) · Cách dùng công cụ</span></li>
+              <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Hướng dẫn Prompt Engineering của Anthropic</a><span class="rd">Nguyên tắc và ví dụ từ tài liệu chính thức</span></li>
+            </ul>
+          </div>
+          <div class="ref-col autoshow fade-right">
+            <h3>🎓 Trong chuỗi hội thảo này</h3>
+            <ul>
+              <li><a href="../../index.html">Trung tâm Hội thảo Vibe Coding</a><span class="rd">Danh sách toàn bộ bài giảng và lộ trình đề xuất</span></li>
+              <li><a href="../workshop/">Workshop thực hành Vibe Coding</a><span class="rd">Biến các mẫu vừa học hôm nay thành sản phẩm thực tế</span></li>
+              <li><a href="../context/">Context — Bàn làm việc của AI Agent</a><span class="rd">Hiểu từ gốc vì sao mở cuộc trò chuyện mới lại hiệu quả</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Kết thúc. Tính năng hỏi đáp trực tiếp chỉ hoạt động ở chế độ thuyết trình cục bộ (npm run dev).
+        Nếu có thông báo lịch hội thảo tiếp theo thì chia sẻ tại đây.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chỉ xem phần cốt lõi: thu gọn các slide data-depth="extra" + tóm tắt 3 phút (đặt trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: mục lục · trang chủ series · giao diện · toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+
+  // ===== Nút sao chép cho thẻ Prompt =====
+  (function () {
+    document.querySelectorAll('.prompt-card').forEach((card) => {
+      const pre = card.querySelector('pre');
+      if (!pre) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Sao chép';
+      btn.setAttribute('aria-label', 'Sao chép Prompt');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.trim());
+          btn.textContent = 'Đã chép ✓';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = 'Nhấn Ctrl+C để chép';
+        }
+        setTimeout(() => { btn.textContent = 'Sao chép'; }, 1600);
+      });
+      card.appendChild(btn);
+    });
+  })();
+</script>
+
+
+<!-- Nền tảng thuyết trình tích hợp: câu hỏi · biểu cảm · đồng bộ slide đều do một tệp assets/qa.js dùng chung xử lý. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

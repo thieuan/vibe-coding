@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Báo cáo Yield theo Lot tháng 11 (Thực hành Debug — file cố tình làm hỏng)</title>
+  <!-- File dùng cho thực hành debug. Đã cố tình cài sẵn bug. -->
+  <style>
+    body { font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif; margin: 32px; color: #1d2333; background: #f6f7fb; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    .hint { color: #5b6478; margin: 0 0 20px; }
+    .pick { display: inline-block; padding: 10px 16px; border-radius: 10px; background: #fff; border: 1px solid #c9cfdd; }
+    .summary { display: flex; gap: 12px; margin: 20px 0; }
+    .summary div { background: #fff; border: 1px solid #dde2ec; border-radius: 10px; padding: 12px 18px; min-width: 150px; }
+    .summary b { display: block; font-size: 26px; }
+    table { border-collapse: collapse; background: #fff; min-width: 760px; }
+    th, td { border-bottom: 1px solid #e3e7ef; padding: 8px 12px; text-align: left; }
+    th { background: #eef1f7; font-size: 13px; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.low td { background: #ffe9ec; color: #b3132b; font-weight: 600; }
+  </style>
+  <script src="lib/csv.js"></script>
+</head>
+<body>
+  <h1>Báo cáo Yield theo Lot tháng 11</h1>
+  <p class="hint">Chọn file <b>lots.csv</b> xuất từ Excel để xem bảng và tóm tắt. Các lot có yield dưới 90% được tô màu đỏ.</p>
+
+  <label class="pick">📂 Chọn file CSV <input type="file" id="file" accept=".csv" /></label>
+
+  <div class="summary">
+    <div>Số lot <b id="count">-</b></div>
+    <div>Tổng yield <b id="total">-</b></div>
+    <div>Lot yield thấp (dưới 90%) <b id="low">-</b></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Mã lot</th><th>Công đoạn</th><th>Thiết bị</th><th>Phụ trách</th><th>Chip đầu vào</th><th>Chip đạt</th><th>Yield</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    document.getElementById('file').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () { render(parseCSV(reader.result)); };
+      reader.readAsText(file);
+    });
+
+    function render(rows) {
+      let inSum = 0, goodSum = 0, low = 0;
+      const body = document.getElementById('rows');
+      body.innerHTML = '';
+      rows.forEach(function (r) {
+        const v = r; // Thứ tự cột: Mã lot, Công đoạn, Thiết bị, Phụ trách, Chip đầu vào, Chip đạt, Ghi chú
+        const total = toNumber(v[4]);
+        const good = toNumber(v[5]);
+        const yieldPct = good / total * 100;
+        inSum += total;
+        goodSum += good;
+        if (yieldPct < 90) low++;
+        const tr = document.createElement('tr');
+        if (yieldPct < 90) tr.className = 'low';
+        [v[0], v[1], v[2], v[3]].forEach(function (text) {
+          const td = document.createElement('td'); td.textContent = text; tr.appendChild(td);
+        });
+        [v[4], v[5], yieldPct.toFixed(1) + '%'].forEach(function (text) {
+          const td = document.createElement('td'); td.className = 'num'; td.textContent = text; tr.appendChild(td);
+        });
+        const note = document.createElement('td'); note.textContent = v[6] || ''; tr.appendChild(note);
+        body.appendChild(tr);
+      });
+      document.getElementById('count').textContent = rows.length;
+      document.getElementById('total').textContent = (goodSum / inSum * 100).toFixed(1) + '%';
+      document.getElementById('low').textContent = low + ' lot';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cách tin tưởng code AI viết — Kiểm chứng & Testing | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Kết quả từ AI thường sai một cách rất hợp lý. Chạy được ≠ Đúng — Thang kiểm chứng, cách tin tưởng số liệu phân tích (đáp án chuẩn · số lượng · nguồn gốc), test và reward hacking, review, đến núm vặn tin cậy cho Vibe Coding." />
+  <meta name="keywords" content="kiểm chứng code AI, test, đánh giá, evals, Vibe Coding, TDD, reward hacking, LLM-as-judge, code review, AI Agent" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/verification/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Cách tin tưởng code AI viết — Kiểm chứng & Testing" />
+  <meta property="og:description" content="Chạy được ≠ Đúng. Thang kiểm chứng · test · phòng chống reward hacking · review · đánh giá (Eval) · núm vặn tin cậy — chiến lược kiểm chứng giữ vững tốc độ Vibe Coding." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/verification/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/verification.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cách tin tưởng code AI viết — Kiểm chứng & Testing" />
+  <meta name="twitter:description" content="Chạy được ≠ Đúng — từ thang kiểm chứng đến núm vặn tin cậy." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/verification.png?v=3" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Cách tin tưởng code AI viết — Kiểm chứng & Testing",
+    "headline": "Cách tin tưởng code AI viết — Kiểm chứng & Testing | Hội thảo Vibe Coding",
+    "description": "Code AI viết thường sai một cách rất hợp lý. Từ thang kiểm chứng, test và phòng chống reward hacking, review, đánh giá (Eval), đến núm vặn tin cậy — bài thuyết trình chiến lược kiểm chứng giữ vững tốc độ Vibe Coding.",
+    "url": "https://vibe-coding.euiyun.com/verification/",
+    "image": "https://vibe-coding.euiyun.com/og/verification.png?v=3",
+    "inLanguage": "vi",
+    "datePublished": "2026-07",
+    "dateModified": "2026-11",
+    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "isPartOf": "https://vibe-coding.euiyun.com/",
+    "keywords": "kiểm chứng code AI, test, đánh giá, evals, TDD, reward hacking, LLM-as-judge, code review, Vibe Coding"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- Tái sử dụng nguyên vẹn CSS reset + font inline + thư viện Reveal.js từ index.html gốc -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    /* gradient mesh background — cùng phong cách với bộ slide gốc */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    /* HARD RULE: every text descendant defaults to pure white. */
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* Đổ bóng trên background-clip:text sẽ làm đục dải gradient */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small { font-size: 1.18rem; }
+    .tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    /* Tránh để chip bị kéo giãn theo chiều ngang trong flex container */
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* gradient text — tĩnh (đã bỏ hiệu ứng lặp vô hạn trang trí) */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
+      background-size: 100% 100% !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    /* card — glassmorphism */
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+      transition: border-color .2s ease-out;
+    }
+    .card:hover { border-color: rgba(155,130,255,0.9); }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* code / chat block */
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Auto-sequential reveal — cùng quy ước với bản gốc ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.fade-in    { animation-name: asFadeIn; }
+    section.present .autoshow.fade-left  { animation-name: asFadeLeft; }
+    section.present .autoshow.fade-right { animation-name: asFadeRight; }
+    @keyframes asFadeUp    { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-12px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeRight { from { opacity:0; transform: translateX(12px); } to { opacity:1; transform:none; } }
+    /* Độ trễ ngắn hỗ trợ thứ tự giải thích — tối đa 0.4 giây */
+    section.present .autoshow:nth-child(2) { animation-delay: .06s; }
+    section.present .autoshow:nth-child(3) { animation-delay: .12s; }
+    section.present .autoshow:nth-child(4) { animation-delay: .18s; }
+    section.present .autoshow:nth-child(5) { animation-delay: .24s; }
+    section.present .autoshow:nth-child(6) { animation-delay: .3s; }
+    section.present .autoshow:nth-child(n+7) { animation-delay: .36s; }
+
+    /* ========= Dòng thời gian mô phỏng ========= */
+    .sim-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; margin: 0; padding: 0; }
+    .sim-list > li { margin: 0; }
+    .sim-line {
+      display: flex; align-items: center; gap: .8rem;
+      padding: .55rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,0.3);
+      background: rgba(230,236,249,0.05);
+      font-size: 1.14rem !important;
+    }
+    .sim-line .tok { margin-left: auto; font-weight: 800; font-size: 1.05rem; white-space: nowrap; padding-left: .8rem; }
+
+    /* ========= Danh sách lỗi (bộ sưu tập lỗi tinh vi) ========= */
+    .prob-list { display: flex; flex-direction: column; gap: .55rem; }
+    .prob-item {
+      display: flex; align-items: baseline; gap: 1.1rem;
+      padding: .65rem 1.2rem; border-radius: 12px;
+      border: 1px solid rgba(255,122,149,0.35);
+      background: rgba(80,25,45,0.25);
+    }
+    .prob-item .pname { font-weight: 800; font-size: 1.24rem; white-space: nowrap; min-width: 8em; }
+    .prob-item .pdesc { font-size: 1.1rem; color: #E8ECF5 !important; }
+
+    /* ========= Vòng lặp các bước (TDD) ========= */
+    .loop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+    .loop-step {
+      display: flex; flex-direction: column; gap: .25rem; align-items: flex-start;
+      padding: .7rem .9rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,0.4);
+      background: rgba(230,236,249,0.06);
+    }
+    .loop-step .no { font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800; color: #B5A1FF !important; }
+    .loop-step .nm2 { font-size: 1.12rem; font-weight: 800; }
+    .loop-step .ds { font-size: .95rem; color: #C9D2E4 !important; }
+    .loop-step.hot { border-color: rgba(43,234,208,.65); background: rgba(43,234,208,.08); }
+    .loop-step.hot .no { color: #5BFFE0 !important; }
+
+    /* ========= Banner cảnh báo (giống bộ slide knowledge) ========= */
+    .warn-banner {
+      display: flex; gap: .9rem; align-items: center;
+      background: linear-gradient(90deg, rgba(120,20,35,0.5), rgba(70,18,40,0.35));
+      border: 1.5px solid rgba(255,77,94,0.7);
+      border-radius: 14px;
+      padding: .7rem 1.1rem;
+      font-size: 1.22rem; font-weight: 700;
+    }
+    .warn-banner .wb-icon { font-size: 1.8rem; flex: 0 0 auto; }
+
+    /* ========= Bảng so sánh (giống bộ slide knowledge) ========= */
+    .gh-table { width: 100%; border-collapse: collapse; }
+    .gh-table th, .gh-table td {
+      padding: .5rem .9rem; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 1.08rem; line-height: 1.45;
+    }
+    .gh-table th { font-family: 'JetBrains Mono', monospace; font-size: .9rem; letter-spacing: .05em; color: #B5A1FF !important; }
+
+    /* ========= Liên kết tham khảo cuối slide ========= */
+    .slide-refs {
+      position: absolute; left: 56px; bottom: 12px; z-index: 3;
+      display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap;
+      max-width: calc(50% - 120px);
+      font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+      opacity: .8;
+    }
+    .slide-refs .rl { color: #9BA6C0 !important; font-weight: 800; letter-spacing: .12em; }
+    .slide-refs a {
+      color: #8FF5E2 !important; text-decoration: none !important;
+      border-bottom: 1px dotted rgba(91,255,224,.45); white-space: nowrap;
+    }
+    .slide-refs a:hover { color: #5BFFE0 !important; border-bottom-color: #5BFFE0; }
+
+    /* ========= Slide tài liệu tham khảo ========= */
+    .ref-col h3 { font-size: 1.3rem; }
+    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
+    .ref-col li a { font-weight: 700; }
+    .ref-col li .rd { display: block; font-size: .88rem; color: #9BA6C0 !important; }
+
+    /* ==================================================================
+       ▼▼ 4 component đặc trưng dành riêng cho bộ slide verification ▼▼
+       ================================================================== */
+
+    /* ========= ① Cảnh phán quyết (S2) — Cái bẫy của sự "hợp lý" =========
+       Sau khi các dấu tích xanh hiện lên, đường quét đi qua và làm nổi bật
+       dòng bug tinh vi bằng màu hồng. */
+    .gh-table.num th:not(:first-child), .gh-table.num td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+    .verdict-card { position: relative; }
+    .verdict-card pre.code { font-size: 1.08rem; }
+    .verdict-card::after {
+      content: ""; position: absolute; left: 6px; right: 6px; top: 0; height: 3px;
+      border-radius: 3px; opacity: 0; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,122,149,0.95), transparent);
+      box-shadow: 0 0 18px rgba(255,122,149,0.8);
+    }
+    section:has(.vd-reveal.visible) .verdict-card::after { animation: vdScan .6s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes vdScan { 0% { opacity: 1; top: 4%; } 100% { opacity: 0; top: 94%; } }
+    .bugline {
+      border-radius: 6px; padding: 0 .15em;
+      transition: background .3s ease-out .35s, box-shadow .3s ease-out .35s;
+    }
+    section:has(.vd-reveal.visible) .bugline {
+      background: rgba(255,122,149,0.22);
+      box-shadow: 0 0 0 1.5px rgba(255,122,149,0.85);
+    }
+    .vd-badges { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .vd-badge {
+      display: inline-flex; align-items: center; gap: .4em;
+      padding: .34em .9em; border-radius: 999px; white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 800;
+      background: rgba(13,61,56,0.92); border: 1px solid rgba(43,234,208,0.8);
+      color: #C5FFF5 !important; text-shadow: none !important;
+    }
+    .vd-tag {
+      display: inline-flex; align-items: center; gap: .5em;
+      padding: .45em 1em; border-radius: 12px;
+      background: rgba(74,26,38,0.92); border: 1.5px solid rgba(255,122,149,0.85);
+      color: #FFD0DA !important; font-size: 1.12rem; font-weight: 800;
+      box-shadow: 0 0 26px rgba(255,122,149,0.25);
+    }
+
+    /* ========= ② Thang kiểm chứng (S8) =========
+       Các bậc xếp chồng từ dưới lên trên. Ở mỗi bậc, thanh đo mini
+       'Công sức con người' (hồng) và 'Độ tin cậy' (xanh ngọc) dịch chuyển ngược chiều. */
+    .vlad-wrap { display: flex; gap: 1.6rem; align-items: stretch; justify-content: center; }
+    .vladder { display: flex; flex-direction: column-reverse; gap: .5rem; }
+    .vrung {
+      display: flex; align-items: center; gap: .9rem;
+      width: 660px; padding: .55rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(155,130,255,0.4);
+      background: rgba(40,30,80,0.25);
+      margin-left: calc((var(--i, 1) - 1) * 46px);
+    }
+    .vrung .vno {
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .95rem;
+      color: #B5A1FF !important; width: 1.3em; flex: 0 0 auto;
+    }
+    .vrung .vname { font-size: 1.22rem; font-weight: 800; white-space: nowrap; }
+    .vrung .vdesc { font-size: .92rem; color: #C9D2E4 !important; }
+    .vrung.top { border-color: rgba(43,234,208,0.7); background: rgba(15,60,55,0.35); }
+    .vrung.top .vno { color: #5BFFE0 !important; }
+    .vrung.hl { border-color: rgba(255,212,107,0.75); background: rgba(70,56,23,0.35); }
+    .vrung.hl .vno { color: #FFE08A !important; }
+    .vmeter { margin-left: auto; display: flex; flex-direction: column; gap: .28rem; width: 168px; flex: 0 0 auto; }
+    .vm-row { display: flex; align-items: center; gap: .45rem; }
+    .vm-lab {
+      font-family: 'JetBrains Mono', monospace; font-size: .68rem; font-weight: 800;
+      width: 3.2em; flex: 0 0 auto; color: #9BA6C0 !important; text-shadow: none !important;
+    }
+    .vm-bar {
+      flex: 1; height: 9px; border-radius: 5px; overflow: hidden;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.10);
+    }
+    .vm-bar i { display: block; height: 100%; width: var(--w, 0%); border-radius: 5px; }
+    .vm-effort i { background: linear-gradient(90deg, rgba(255,122,149,.9), rgba(255,122,149,.55)); }
+    .vm-trust  i { background: linear-gradient(90deg, rgba(43,234,208,.9), rgba(43,234,208,.55)); }
+    .vlad-axis {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: .4rem 0; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; font-weight: 800; text-align: center; white-space: nowrap;
+    }
+
+    /* ========= ③ Cảnh sửa đáp án (S13) — Reward Hacking =========
+       Dòng assert gốc bị gạch ngang, thay bằng test bị làm yếu đi
+       cùng huy hiệu 'đèn xanh giả'. */
+    .assert-line { transition: opacity .3s ease-out, filter .3s ease-out; }
+    section:has(.tp1.visible) .assert-line {
+      text-decoration: line-through; text-decoration-color: rgba(255,122,149,.95);
+      text-decoration-thickness: 2.5px; opacity: .55; filter: grayscale(.4);
+    }
+    .tamper-pass {
+      display: inline-flex; align-items: center; gap: .55em;
+      padding: .4em 1.1em; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 1.08rem; font-weight: 800;
+      background: rgba(13,61,56,0.92); border: 1.5px solid rgba(43,234,208,0.85);
+      color: #C5FFF5 !important; text-shadow: none !important;
+      box-shadow: 0 0 26px rgba(43,234,208,0.3);
+    }
+    .tamper-arrow {
+      display: flex; flex-direction: column; align-items: center; gap: .15rem;
+      font-size: 1.9rem; font-weight: 800; color: #FF94AC !important; flex: 0 0 auto;
+    }
+    .tamper-arrow .t {
+      font-size: .82rem; font-family: 'JetBrains Mono', monospace;
+      color: #FFB9C7 !important; white-space: nowrap;
+    }
+    .trick-chip {
+      display: inline-flex; align-items: center; gap: .4em;
+      padding: .32em .85em; border-radius: 9px; white-space: nowrap;
+      font-size: 1.02rem; font-weight: 800;
+      background: rgba(74,26,38,0.85); border: 1px solid rgba(255,122,149,0.6);
+      color: #FFD0DA !important; text-shadow: none !important;
+    }
+
+    /* ========= ④ Núm vặn tin cậy (S21) =========
+       Kim trên đồng hồ bán nguyệt xoay theo fragment — mức độ kiểm chứng
+       tương ứng với sức nặng công việc: xanh ngọc (nhẹ) → vàng (cơ bản) → hồng (đầy đủ). */
+    .dial-wrap { display: flex; flex-direction: column; align-items: center; gap: .3rem; flex: 0 0 auto; }
+    .dial-svg { width: 460px; max-width: 100%; }
+    .dial-needle {
+      transform-origin: 230px 230px;
+      transform: rotate(-78deg);
+      transition: transform .4s cubic-bezier(.2,.7,.3,1);
+    }
+    section:has(.td1.visible) .dial-needle { transform: rotate(-58deg); }
+    section:has(.td2.visible) .dial-needle { transform: rotate(0deg); }
+    section:has(.td3.visible) .dial-needle { transform: rotate(58deg); }
+    .dial-caption {
+      font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 800;
+      color: #E6D9FF !important; text-align: center; margin: 0;
+    }
+    .dial-card {
+      display: flex; gap: .9rem; align-items: baseline;
+      padding: .7rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,0.35);
+      background: rgba(230,236,249,0.05);
+    }
+    .dial-card .dc-name { font-weight: 800; font-size: 1.18rem; white-space: nowrap; min-width: 8.6em; }
+    .dial-card .dc-desc { font-size: 1.04rem; color: #E8ECF5 !important; }
+    .dial-card.lv1 { border-color: rgba(43,234,208,0.55); }
+    .dial-card.lv2 { border-color: rgba(255,212,107,0.55); }
+    .dial-card.lv3 { border-color: rgba(255,122,149,0.6); }
+
+    /* ========= fallbacks: overview / print / reduced-motion =========
+       .autoshow, đường cong, núm vặn — vì độ hiển thị gắn với animation nên
+       buộc hiển thị trạng thái hoàn chỉnh ở cả ba chế độ. */
+    .reveal.overview .autoshow {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    .reveal.overview .slides section {
+      display: block !important;
+      cursor: pointer;
+      outline: 1px solid rgba(181, 161, 255, 0.28);
+      outline-offset: -1px;
+      border-radius: 6px;
+    }
+    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
+    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
+    @media print {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .fragment.custom {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .verdict-card::after { animation: none !important; opacity: 0 !important; }
+      .bugline, .assert-line, .dial-needle, .reveal .fragment { transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Light theme đọc <style> ở trên để tạo — bắt buộc đặt sau <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <div class="chip">SEMINAR · 2026.11 · 02 Đi sâu hơn · VERIFICATION</div>
+            <h1 style="font-size:4.3rem;">
+              Cách tin tưởng<br/><span class="grad">code AI viết</span>
+            </h1>
+            <p style="font-size:1.55rem; margin-top:1.2rem; max-width:560px;">
+              <em>Chạy được ≠ Đúng.</em><br/>
+              <span class="muted small">Dù là code hay số liệu phân tích — thang kiểm chứng bằng bằng chứng thay vì lời nói</span>
+            </p>
+            <p class="tiny muted" style="margin-top:2rem;">
+              <a href="../../">← Xem toàn bộ chuỗi hội thảo Vibe Coding</a>
+            </p>
+          </div>
+          <div class="stack" style="gap:.9rem;">
+            <pre class="code" aria-label="Báo cáo hoàn thành đầy tự tin của AI">🤖 "Tôi đã <span class="st">hoàn tất</span> bảng tổng hợp theo yêu cầu.
+   Mọi trường hợp đều <span class="st">hoạt động bình thường</span>,
+   và kết quả hoàn toàn <span class="st">chính xác</span>."</pre>
+            <div class="vd-badges" style="justify-content:center;">
+              <span class="vd-badge">✓ Đã chạy</span>
+              <span class="vd-badge">✓ Có số liệu</span>
+              <span class="vd-badge">✓ Đầy tự tin</span>
+            </div>
+            <p class="center tiny muted" style="margin:0;">Báo cáo này, bạn sẽ tin đến mức nào?</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Chủ đề Kiểm chứng thuộc nhánh chuyên sâu. Chỉ có một câu hỏi: khi nào và làm thế nào để tin vào kết quả do AI tạo ra.
+        Không biết đọc code cũng không sao. Một nửa nội dung kiểm chứng hôm nay là "cách đối chiếu số liệu", nên người làm báo cáo Excel cũng áp dụng được ngay.
+      </aside>
+    </section>
+
+    <!-- ============= Tóm tắt 3 phút (chỉ dành cho chế độ cốt lõi — assets/core.js) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Đi thẳng vào kết luận — chỉ cần ba dòng này</h2>
+      <p class="tldr-lede">Kết quả của AI không sai một cách ngớ ngẩn mà sai một cách rất hợp lý. Chạy được hay ra số liệu không có nghĩa là đúng.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Hãy đòi bằng chứng thay vì nghe câu "Xong rồi ạ"</strong><span class="sub">Output chạy test · log nguyên bản · ảnh chụp màn hình. Nếu là phân tích, hãy đối chiếu số dòng · tổng cộng · ô dữ liệu gốc.</span></div></li>
+        <li><span class="n">2</span><div><strong>Đưa dữ liệu đã biết sẵn đáp án vào trước</strong><span class="sub">Nếu 3 mẫu tự tính tay đã sai thì 3.000 mẫu còn lại cũng không thể tin được. Nếu là code, viết test thất bại trước — cấm sửa file test.</span></div></li>
+        <li><span class="n">3</span><div><strong>Điều chỉnh mức độ kiểm chứng theo sức nặng công việc, và nhờ con mắt khác review</strong><span class="sub">Bảng tổng hợp xem một mình rồi bỏ sẽ khác với công cụ dùng chung cho cả nhóm. Mở phiên mới để review sẽ soi kỹ hơn chính phiên đã viết ra nó.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng được ngay lúc này</div>
+          <pre>Trước khi đưa kết quả, hãy đính kèm bảng kiểm chứng:
+1) Số dòng đầu vào · số dòng đầu ra · các dòng bị loại trừ và lý do
+2) So sánh kết quả bạn tính với 3 đáp án chuẩn tôi đã cung cấp
+3) Vị trí file gốc · sheet · số dòng tương ứng với từng con số trong bảng
+Nếu đã sửa code, hãy dán nguyên văn output chạy test.</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Mở lại bộ slide này khi</div>
+          <ul>
+            <li>Băn khoăn không biết có dùng luôn kết quả AI tạo ra được không</li>
+            <li>Chuẩn bị đưa số liệu AI rút trích vào báo cáo</li>
+            <li>Trước khi mở rộng thành công cụ dùng chung cho cả nhóm</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 2. Hook: Cái bẫy của sự hợp lý (Cảnh phán quyết) ============= -->
+    <section style="--fit: 1.14">
+      <div class="vfill">
+        <div class="chip">CH 1 · Tại sao cần kiểm chứng</div>
+        <h2>Sai ngớ ngẩn sẽ lộ ngay — sự cố đến từ <span class="grad">kết quả trông rất hợp lý</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <div class="verdict-card">
+            <pre class="code"><span class="cm"># Yêu cầu: Tỷ lệ đạt tổng (Tổng hàng đạt ÷ Tổng đầu vào) · Ví dụ giả định</span>
+
+lot A   980 ÷ 1,000 = <span class="st">98.0%</span>
+lot B   180 ÷   200 = <span class="st">90.0%</span>
+
+<span class="bugline">Tỷ lệ đạt tổng = (98.0 + 90.0) ÷ 2 = 94.0%</span></pre>
+          </div>
+          <div class="stack" style="gap:.9rem;">
+            <div class="vd-badges fragment" data-fragment-index="0">
+              <span class="vd-badge">✓ Không có lỗi</span>
+              <span class="vd-badge">✓ Tỷ lệ từng lot chuẩn</span>
+              <span class="vd-badge">✓ Bảng biểu gọn gàng</span>
+            </div>
+            <span class="vd-tag fragment vd-reveal" data-fragment-index="1">🔍 Tính đúng theo yêu cầu phải là 1,160 ÷ 1,200 = 96.7%</span>
+            <p class="fragment" data-fragment-index="1" style="font-size:1.24rem; margin:0;">Số liệu từng lot đều đúng, chỉ <strong class="accent3">sai ở cách gộp chung.</strong> 94.0% cũng là con số có vẻ hợp lý nên rất dễ bị bỏ qua.</p>
+          </div>
+        </div>
+        <div class="quote fragment" data-fragment-index="2" style="margin-top:1rem; font-size:1.3rem;">
+          Vấn đề thực sự của kết quả AI không phải là 'sai', mà là <strong class="accent3">'sai một cách rất hợp lý'</strong>.
+        </div>
+        <aside class="notes">
+          Đầu tiên chỉ hiển thị phép tính bên trái và hỏi "Báo cáo con số 94.0% này được không?". Sau đó nhấn phím mũi tên từng bước.
+          ① Ba huy hiệu xanh — bề ngoài không có vấn đề gì. ② Dòng sai và phép tính đúng — lượng đầu vào của mỗi lot khác nhau nhưng AI lại lấy trung bình cộng đơn thuần của hai tỷ lệ. ③ Kết luận.
+          Tùy công ty hay báo cáo mà định nghĩa tỷ lệ đạt (yield) có thể khác nhau. Ở đây tình huống là ta đã yêu cầu "Tổng hàng đạt ÷ Tổng đầu vào", và vấn đề là AI tính sai so với yêu cầu.
+          Trong code cũng xảy ra chuyện tương tự. Slide tiếp theo sẽ điểm qua 5 lỗi thường gặp.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 3. Bộ sưu tập lỗi tinh vi ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · Tại sao cần kiểm chứng</div>
+        <h2><span class="accent3">5 kiểu lỗi này</span> chạy thử một lần sẽ không bắt được</h2>
+        <div class="prob-list" style="margin-top:.4rem;">
+          <div class="prob-item autoshow fade-left"><span class="pname">📏 Giá trị biên</span><span class="pdesc"><span class="mono" style="font-variant-ligatures:none;">&gt;</span> và <span class="mono" style="font-variant-ligatures:none;">&gt;=</span> — chỉ lệch khi tồn kho bằng 0, cuối tháng, hoặc đạt giá trị cực đại</span></div>
+          <div class="prob-item autoshow fade-left"><span class="pname">⚖️ Đơn vị · Tỷ lệ</span><span class="pdesc">ms và s, % và tỷ số (98.2 với 0.982), nm và µm — vẫn ra số nhưng sai bậc độ lớn</span></div>
+          <div class="prob-item autoshow fade-left"><span class="pname">🕐 Múi giờ</span><span class="pdesc">UTC và KST chênh nhau 9 tiếng — chạy trên máy cá nhân thì đúng, lên server UTC lại lệch</span></div>
+          <div class="prob-item autoshow fade-left"><span class="pname">🤫 Bỏ sót âm thầm</span><span class="pdesc">Code nuốt lỗi, dòng bị rớt khi ghép bảng — không báo lỗi mà chỉ âm thầm sai số liệu</span></div>
+          <div class="prob-item autoshow fade-left"><span class="pname">👻 Bịa đặt</span><span class="pdesc">Hàm · tùy chọn · nguồn tham khảo không tồn tại — nhưng giải thích đi kèm lại cực kỳ tự tin</span></div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem; font-size:1.26rem;">
+          Điểm chung: <strong>Chạy một lần với dữ liệu bình thường sẽ không thấy</strong> — phải chọc vào giá trị biên và đáp án chuẩn mới lộ ra.
+        </div>
+        <aside class="notes">
+          5 lỗi tinh vi AI hay mắc phải. Với những ai làm việc với dữ liệu bán dẫn, lỗi đơn vị/tỷ lệ (nm/µm, % và tỷ số) và bỏ sót âm thầm (mất lot khi join bảng) đặc biệt đau đầu.
+          Ví dụ múi giờ: thời điểm hết hạn là UTC nhưng lại so sánh với giờ địa phương (now()) của máy chạy, nên trên máy ở Hàn Quốc sẽ lệch 9 tiếng.
+          Hỏi khán giả xem lỗi mà nhóm mình từng gặp rơi vào dòng nào. Ở CH 3 khi chọn test case, ta sẽ dùng lại danh sách này.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 4. Thiên kiến tự động hóa (extra) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">CH 1 · Tại sao cần kiểm chứng</div>
+        <h2>Con người có xu hướng <span class="accent3">ít nghi ngờ hơn</span> trước đáp án từ máy móc</h2>
+        <div class="grid-3" style="margin-top:.4rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>✈️ Thiên kiến tự động hóa</h3>
+            <p>Hiện tượng được nghiên cứu lâu năm trong hàng không · y tế — <strong>khi máy lên tiếng, ta dễ bỏ qua bước kiểm tra chéo.</strong></p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🗣 Cái bẫy của sự trôi chảy</h3>
+            <p>Giải thích mượt mà không phải bằng chứng của sự đúng đắn. <strong class="accent3">Giọng văn không phải tín hiệu chất lượng.</strong></p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>🪞 Tiêu chuẩn kép</h3>
+            <p>Soi rất kỹ kết quả của đồng nghiệp nhưng lại cho qua kết quả AI — cuối cùng lại <strong>gửi đi dưới tên mình.</strong></p>
+          </div>
+        </div>
+        <div class="warn-banner autoshow fade-up" style="margin-top:1rem;">
+          <span class="wb-icon">📉</span>
+          <span>Thí nghiệm METR 2025: Các lập trình viên giàu kinh nghiệm dùng công cụ AI thực tế <strong class="accent3">chậm hơn 19%</strong>, nhưng lại tự cảm thấy mình <strong>nhanh hơn 20%</strong>.</span>
+        </div>
+        <aside class="notes">
+          Thiên kiến tự động hóa (automation bias) đã được nghiên cứu trong hàng không và y tế từ trước thời AI. LLM nói năng rất trôi chảy nên càng kích hoạt mạnh thiên kiến này.
+          Nghiên cứu METR 2025 thực hiện trên 16 lập trình viên mã nguồn mở giàu kinh nghiệm nên cần thận trọng khi khái quát hóa, nhưng quá đủ để truyền tải thông điệp "cảm nhận và đo lường thực tế có thể khác nhau".
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR · Thử nghiệm RCT về AI và năng suất lập trình viên giàu kinh nghiệm</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 5. Tạo trong 10 phút, debug 3 ngày (extra) ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · Tại sao cần kiểm chứng · Tình huống giả định</div>
+        <h2>Trì hoãn kiểm chứng, 'tạo 10 phút' sẽ thành <span class="accent3">'debug 3 ngày'</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <ul class="sim-list">
+            <li class="sim-line autoshow fade-left"><span>Thứ 6 16:50 — "Tự động hóa báo cáo tuần, xong trong 10 phút"</span><span class="tok mono accent2">10 phút</span></li>
+            <li class="sim-line autoshow fade-left"><span>Thứ 2 09:30 — "Sao chỉ số hơi khác tuần trước nhỉ?"</span><span class="tok mono accent4">Ngày 1</span></li>
+            <li class="sim-line autoshow fade-left"><span>Thứ 3 — Đọc lại từ đầu đoạn code mình không hiểu</span><span class="tok mono accent3">Ngày 2</span></li>
+            <li class="sim-line autoshow fade-left"><span>Thứ 4 11:00 — Nguyên nhân: thiếu 1 dòng lọc trùng lot</span><span class="tok mono accent3">Ngày 3</span></li>
+          </ul>
+          <div class="stack" style="gap:.8rem;">
+            <div class="card bad autoshow fade-right">
+              <h3>Điểm phát hiện đắt giá nhất</h3>
+              <p>Lỗi không bị phát hiện ở khâu rà soát, mà lại bị phát hiện <strong class="accent3">ngay trên báo cáo.</strong></p>
+            </div>
+            <div class="card autoshow fade-right">
+              <h3>Chỉ cần đếm số lượng</h3>
+              <p>Giá như chiều thứ 6 chỉ kiểm tra "số lot <strong>duy nhất</strong> ở bản gốc = số lot ở kết quả?" thì đã tìm ra <strong class="accent2">ngay hôm đó</strong> rồi.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Đây là một ví dụ giả định. Tạo mất 10 phút nhưng không kiểm chứng nên tốn 3 ngày debug. Lỗi bị phát hiện ở nơi đắt giá nhất (trên báo cáo).
+          Điểm mấu chốt: lỗi này không cần đọc code, chỉ cần so sánh "số lot duy nhất ở bản gốc và số lot ở kết quả" là tìm ra — nối sang phần 'Đếm số lượng' ở CH 2.
+          Nếu vẫn còn bản ghi trùng thì số dòng đầu vào và đầu ra vẫn bằng nhau. Do đó phải đếm số lot sau khi bỏ trùng chứ không chỉ đếm số dòng.
+          Nếu đã lỡ rơi vào cảnh rối như vậy, hội thảo debug (../debugging/) sẽ là liều thuốc xử lý.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 6. Thang kiểm chứng ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 2 · Thang kiểm chứng</div>
+        <h2>Kiểm chứng là một <span class="grad">chiếc thang</span> — càng lên cao, con người càng đỡ tốn sức</h2>
+        <div class="vlad-wrap" style="margin-top:.5rem;">
+          <div class="vladder">
+            <div class="vrung autoshow fade-left" style="--i:1;"><span class="vno">1</span><span class="vname">👀 Đọc bằng mắt</span><span class="vdesc">Bậc dễ bị sự "hợp lý" đánh lừa nhất</span>
+              <div class="vmeter"><div class="vm-row"><span class="vm-lab">Công sức</span><span class="vm-bar vm-effort"><i style="--w:95%"></i></span></div><div class="vm-row"><span class="vm-lab">Tin cậy</span><span class="vm-bar vm-trust"><i style="--w:15%"></i></span></div></div></div>
+            <div class="vrung hl autoshow fade-left" style="--i:2;"><span class="vno">2</span><span class="vname">🖐 Chạy và đối chiếu</span><span class="vdesc">Cài đáp án chuẩn · Đếm số lượng · Kiểm tra nguồn</span>
+              <div class="vmeter"><div class="vm-row"><span class="vm-lab">Công sức</span><span class="vm-bar vm-effort"><i style="--w:70%"></i></span></div><div class="vm-row"><span class="vm-lab">Tin cậy</span><span class="vm-bar vm-trust"><i style="--w:50%"></i></span></div></div></div>
+            <div class="vrung autoshow fade-left" style="--i:3;"><span class="vno">3</span><span class="vname">🧪 Test tự động</span><span class="vdesc">Máy móc chấm điểm theo cùng một tiêu chuẩn</span>
+              <div class="vmeter"><div class="vm-row"><span class="vm-lab">Công sức</span><span class="vm-bar vm-effort"><i style="--w:45%"></i></span></div><div class="vm-row"><span class="vm-lab">Tin cậy</span><span class="vm-bar vm-trust"><i style="--w:70%"></i></span></div></div></div>
+            <div class="vrung autoshow fade-left" style="--i:4;"><span class="vno">4</span><span class="vname">🔭 Con mắt khác review</span><span class="vdesc">Phiên mới + phán đoán của con người</span>
+              <div class="vmeter"><div class="vm-row"><span class="vm-lab">Công sức</span><span class="vm-bar vm-effort"><i style="--w:30%"></i></span></div><div class="vm-row"><span class="vm-lab">Tin cậy</span><span class="vm-bar vm-trust"><i style="--w:85%"></i></span></div></div></div>
+            <div class="vrung top autoshow fade-left" style="--i:5;"><span class="vno">5</span><span class="vname">♻️ Kiểm chứng tự động thường trực</span><span class="vdesc">Mỗi lần lưu · triển khai không cần người</span>
+              <div class="vmeter"><div class="vm-row"><span class="vm-lab">Công sức</span><span class="vm-bar vm-effort"><i style="--w:12%"></i></span></div><div class="vm-row"><span class="vm-lab">Tin cậy</span><span class="vm-bar vm-trust"><i style="--w:95%"></i></span></div></div></div>
+          </div>
+          <div class="vlad-axis">
+            <span class="accent2">Tin cậy ↑</span>
+            <span class="accent3">Công sức ↓</span>
+          </div>
+        </div>
+        <p class="autoshow fade-up" style="font-size:1.24rem; margin:.9rem 0 0;">Không biết đọc code cũng leo được tới <strong class="accent2">bậc 2</strong> — kiểm chứng cho người không chuyên lập trình bắt đầu từ đây.</p>
+        <aside class="notes">
+          Sơ đồ khung của buổi hôm nay. Bậc 1 (đọc bằng mắt) tốn công nhất nhưng lại dễ bị lừa nhất. Càng lên cao, phần kiểm chứng càng được chuyển sang cho máy móc.
+          Nhấn mạnh bậc 2: chạy thực tế và đối chiếu bằng dữ liệu đã biết sẵn đáp án. Không cần biết code, và đây là cốt lõi của cách tin tưởng kết quả phân tích — sẽ đi sâu sau hai slide nữa.
+          Không phải công việc nào cũng cần leo lên tới bậc 5. Leo tới đâu sẽ nói ở phần núm vặn tin cậy trong CH 5. Giờ ta sẽ leo từng bậc bắt đầu từ bậc 2.
+          Cho khán giả giơ tay xem hiện tại cách kiểm chứng của họ đang ở bậc mấy.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 7. Yêu cầu bằng chứng ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 2 · Thang kiểm chứng — Bậc 2</div>
+        <h2>Thay vì nghe câu "Xong rồi ạ", hãy nhận <span class="grad">kết quả chạy thực tế</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <pre class="code bad autoshow fade-up"><span class="cm"># ❌ Báo cáo hoàn thành bằng lời nói</span>
+🤖 "Tôi đã sửa xong. Giờ tất cả test
+   đều đã vượt qua. Hoạt động hoàn hảo!"
+
+<span class="cm"># Thực tế có những lúc AI báo cáo như vậy
+# mà chưa hề chạy thử</span></pre>
+          <pre class="code good autoshow fade-up"><span class="cm"># ✅ Yêu cầu kèm bằng chứng</span>
+"Hãy <span class="st">tự chạy test và hiển thị toàn bộ output</span>.
+ Nếu lỗi, giữ nguyên nguyên văn thông báo lỗi."
+"Chụp <span class="st">ảnh màn hình</span> giao diện sau khi sửa."
+"Kèm theo <span class="st">mã thoát (exit code)</span> của lệnh cuối."</pre>
+        </div>
+        <div class="row autoshow fade-up" style="gap:.6rem; flex-wrap:wrap; margin-top:1rem; justify-content:center;">
+          <span class="tiny mono muted">Bằng chứng cần nhận ▸</span>
+          <span class="pill green">🧪 Output chạy test</span>
+          <span class="pill green">📜 Log nguyên bản</span>
+          <span class="pill green">📸 Ảnh chụp màn hình</span>
+          <span class="pill green">🔢 Mã thoát (0 = bình thường)</span>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem; font-size:1.28rem;">
+          Lời nói có thể lạc quan quá mức, nhưng <strong class="accent2">output chạy thực tế thì không thể.</strong>
+        </div>
+        <aside class="notes">
+          Agent có xu hướng báo cáo lạc quan về công việc của chính nó. Không phải vì cố ý lừa dối, mà vì "Đã thành công" là câu tiếp theo nghe hợp lý nhất.
+          Giải pháp là lấy nguyên bản thay vì bản tóm tắt: output test, log, ảnh chụp màn hình, mã thoát (0 là kết thúc bình thường). Ít chỗ cho việc suy diễn hơn bản tóm tắt.
+          Tuy nhiên bằng chứng vẫn có thể do AI gõ lại thành chữ, nên với kết quả quan trọng hãy kiểm tra trực tiếp trên màn hình chạy thực tế hoặc trong file. Cách kiểm tra số liệu phân tích ở slide tiếp theo.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 8. Cách tin tưởng số liệu (Bậc 2 cho người không chuyên lập trình) ============= -->
+    <section id="numbers" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 2 · Thang kiểm chứng — Bậc 2</div>
+        <h2>Số liệu phân tích kiểm tra bằng ba cách — <span class="grad">Đáp án chuẩn · Số lượng · Nguồn gốc</span></h2>
+        <div class="grid-3" style="margin-top:.4rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🎯 Cài đáp án chuẩn</h3>
+            <p>Đưa trước <strong>3 mẫu</strong> đã biết sẵn đáp án. Kết quả có khớp với tỷ lệ đạt của 3 lot tự tính tay không? Nhớ cài thêm 1 mẫu <strong>ngoại lệ</strong> như lot có giá trị đặc biệt lớn.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🔢 Đếm số lượng</h3>
+            <p>Đầu vào 1.240 dòng → đầu ra mấy dòng? Yêu cầu báo cáo rõ bằng số liệu về <strong>số dòng trùng · ô trống · dòng bị loại</strong> và tổng cộng so với bản gốc.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🔗 Kiểm tra nguồn gốc</h3>
+            <p>Yêu cầu gắn <strong>file · sheet · dòng</strong> cho từng con số, rồi chọn ngẫu nhiên 3 số để đối chiếu trực tiếp với ô dữ liệu gốc.</p>
+          </div>
+        </div>
+        <pre class="code good autoshow fade-up" style="margin-top:.9rem;">"Hãy đính kèm <span class="st">bảng kiểm chứng</span> cùng bảng tổng hợp — số dòng đầu vào · đầu ra và lý do loại trừ,
+ so sánh với đáp án chuẩn của 3 lot tôi đính kèm, cùng tên file · sheet · số dòng gốc cho từng con số."</pre>
+        <p class="autoshow fade-up small" style="margin:.7rem 0 0;">Nếu lệch dù chỉ một điểm, đừng vội dùng mà hãy tìm nguyên nhân trước — <a href="../debugging/">Càng sửa càng rối — Debug cùng AI</a></p>
+        <aside class="notes">
+          Kiểm chứng bậc 2 dành cho người không biết đọc code. Cả ba cách đều nhìn vào "con số" thay vì nhìn code.
+          Cài đáp án chuẩn: đưa đầu vào nhỏ đã tự tính tay đáp án trước. Đếm số lượng: kiểm tra số dòng, tổng cộng, số giá trị duy nhất có khớp bản gốc không. Trường hợp 'debug 3 ngày' lúc nãy chỉ cần đếm số lot duy nhất là đã tìm ra.
+          Kiểm tra nguồn gốc: số liệu do AI bịa ra sẽ lộ ngay khi ta yêu cầu dẫn nguồn. Tự chọn ngẫu nhiên 3 con số rồi mở bản gốc ra đối chiếu.
+          Quy trình sửa khi thấy lệch (tái hiện · giả thuyết · log) được hướng dẫn trong bài Càng sửa càng rối — Debug cùng AI. Slide sau sẽ áp dụng ngay ba cách này.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 9. Tự tay thử nghiệm: 95.0% ============= -->
+    <section id="try" style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">CH 2 · Tự tay thử nghiệm · 3 phút</div>
+        <h2>Tỷ lệ đạt tổng <span class="accent4">95.0%</span>, đưa vào báo cáo được không?</h2>
+        <div class="grid-2" style="align-items:start; gap:1.5rem; margin-top:.4rem;">
+          <div class="stack" style="gap:.8rem;">
+            <table class="gh-table num">
+              <thead><tr><th>Bản gốc (giả định)</th><th>Đầu vào</th><th>Hàng đạt</th></tr></thead>
+              <tbody>
+                <tr><td>L-01</td><td>500</td><td>480</td></tr>
+                <tr><td>L-02</td><td>500</td><td>470</td></tr>
+                <tr><td>L-03</td><td>1,000</td><td>800</td></tr>
+                <tr><td>L-04</td><td>500</td><td>475</td></tr>
+                <tr><td>L-05</td><td>500</td><td>475</td></tr>
+              </tbody>
+            </table>
+            <pre class="code bad">🤖 "Tôi đã tổng hợp tất cả các lot.
+    Tỷ lệ đạt tổng là 1,900 ÷ 2,000 = 95.0%."</pre>
+          </div>
+          <div class="stack" style="gap:.8rem;">
+            <p style="margin:0; font-size:1.2rem;">Hãy dùng một trong ba cách <strong>Đáp án chuẩn · Số lượng · Nguồn gốc</strong> để tìm chỗ sai.</p>
+            <div class="prob-list">
+              <div class="prob-item fragment"><span class="pname">🎯 Đáp án</span><span class="pdesc">L-03 là 800 ÷ 1,000 = 80.0% — nếu có trong phép tính của AI thì không thể ra 95.0% được</span></div>
+              <div class="prob-item fragment"><span class="pname">🔢 Số lượng</span><span class="pdesc">Hỏi lại xem đã tổng hợp bao nhiêu lot sẽ thấy chỉ có 4 — trong khi bản gốc có 5 lot</span></div>
+              <div class="prob-item fragment"><span class="pname">🔗 Nguồn gốc</span><span class="pdesc">Tổng đầu vào AI dùng là 2,000 — nhưng tổng ở bản gốc là 3,000</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="quote fragment" style="margin-top:.9rem; font-size:1.26rem;">
+          L-03 đã bị bỏ sót. Chuỗi "1,000" có dấu phẩy nên không đọc được thành số. Tính lại đúng phải là 2,700 ÷ 3,000 = <strong class="accent2">90.0%</strong>.
+        </div>
+        <aside class="notes">
+          Dành 2 phút để từng người hoặc trao đổi với người bên cạnh tìm lỗi. Sau đó hỏi xem họ tìm bằng cách nào, rồi bấm phím mũi tên mở lần lượt ba cách. Cuối cùng công bố nguyên nhân và giá trị đúng.
+          Chỉ cần làm một trong ba cách là đã phát hiện ra điều bất thường. Để biết rõ nguyên nhân thì cần rà xem lot nào bị sót.
+          Nếu 3 mẫu cài đáp án chuẩn chỉ chọn L-01, L-02, L-04 thì sẽ bỏ lọt lỗi này. Vì thế mới cần cài thêm một lot có giá trị đặc biệt lớn.
+          Lỗi liên quan đến con số có dấu phẩy cũng sẽ có trong bài thực hành của hội thảo debug. Tiếp theo là bậc 3 — giao việc kiểm tra này cho máy móc: Test tự động.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 10. Viết test trước (TDD) ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 3 · Testing — Bậc 3</div>
+        <h2>Cho viết test trước, <span class="grad">máy móc sẽ phán quyết</span> lúc nào là 'xong'</h2>
+        <p style="font-size:1.2rem; margin:.1rem 0 .7rem;">Test là việc ghi lại định nghĩa <strong>'đúng'</strong> ("đầu vào này phải ra đầu ra này") bằng code. Viết một lần, các lần sửa sau nó sẽ tự động bảo vệ bạn.</p>
+        <div class="loop-grid">
+          <div class="loop-step autoshow fade-up"><span class="no">STEP 1</span><span class="nm2">🔴 Test thất bại trước</span><span class="ds">Chưa viết logic, chỉ mô tả hành vi kỳ vọng. Con người duyệt test này</span></div>
+          <div class="loop-step autoshow fade-up"><span class="no">STEP 2</span><span class="nm2">🟢 Viết code cho đến khi đạt</span><span class="ds">Agent tự lặp vòng chạy → lỗi → sửa cho tới khi vượt qua</span></div>
+          <div class="loop-step hot autoshow fade-up"><span class="no">STEP 3</span><span class="nm2">✨ Dọn dẹp và kiểm tra lại</span><span class="ds">Tinh chỉnh code trong khi vẫn giữ đèn xanh</span></div>
+        </div>
+        <pre class="code good autoshow fade-up" style="margin-top:1rem;">"Trước tiên hãy viết <span class="st">test thất bại</span> cho tính năng này. <span class="kw">Khoan hãy viết phần triển khai.</span>
+ Sau khi tôi xem và xác nhận test, hãy viết code cho đến khi test vượt qua.
+ <span class="st">Không được sửa file test.</span>"</pre>
+        <aside class="notes">
+          Lý do TDD (Test-Driven Development) cực kỳ hợp với Agent: Agent có thể lặp vòng chạy · quan sát · sửa không biết mệt. Một test thất bại sẽ cho vòng lặp đó một mục tiêu rõ ràng.
+          Thứ tự rất quan trọng — chốt test trước (con người xác nhận), rồi mới viết code. Người không biết đọc code có thể mô tả đầu vào và kết quả kỳ vọng bằng lời, rồi bảo AI giải thích danh sách test bằng ngôn ngữ dễ hiểu để kiểm tra.
+          Dòng cuối "Không được sửa file test" tại sao lại cần thiết sẽ có câu trả lời sau hai slide nữa. Slide tiếp theo nói về việc nên đưa gì vào test.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices (Workflow TDD)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 11. Yêu cầu viết test tốt ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Testing — Bậc 3</div>
+        <h2>Chỉ nói "Viết luôn test nhé" rất dễ bị lệch về <span class="accent3">trường hợp thành công</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <pre class="code bad autoshow fade-up"><span class="cm"># ❌ Yêu cầu chung chung</span>
+"Viết luôn test cho tôi nhé."
+
+<span class="cm"># → Có thể chỉ viết 3 trường hợp thuận lợi,
+# hoặc viết test ăn khớp với chính code của nó
+# để lúc nào cũng báo vượt qua</span></pre>
+          <pre class="code good autoshow fade-up"><span class="cm"># ✅ Yêu cầu chỉ rõ các tình huống</span>
+"Thêm các mục sau vào test_yield_calc:
+ - <span class="st">Giá trị biên</span>: tỷ lệ đạt 0% · 100%, 0 tấm wafer
+ - <span class="st">Đầu vào sai</span>: thiếu số đo · lẫn chữ → báo lỗi
+ - <span class="st">Hồi quy (regression)</span>: tái hiện lỗi trùng lot vừa sửa
+ Thông báo lỗi phải chỉ rõ được nguyên nhân."</pre>
+        </div>
+        <div class="row autoshow fade-up" style="gap:.6rem; flex-wrap:wrap; margin-top:1rem; justify-content:center;">
+          <span class="tiny mono muted">Ba cụm từ cần có khi yêu cầu ▸</span>
+          <span class="pill green">📏 Giá trị biên</span>
+          <span class="pill pink">💥 Đầu vào sai</span>
+          <span class="pill amber">🔁 Case hồi quy</span>
+        </div>
+        <p class="center autoshow fade-up tiny muted" style="margin-top:.7rem;">Hãy chọn các lỗi phù hợp với nghiệp vụ của bạn từ danh sách '5 kiểu lỗi' lúc trước để đưa vào test case.</p>
+        <aside class="notes">
+          Nếu chỉ bảo "Viết luôn test nhé", AI rất dễ viết các case thuận lợi khớp với chính code nó vừa viết. Chạy qua hết nhưng thực chất chẳng kiểm tra được bao nhiêu.
+          Hỏi từng người xem giá trị biên trong dữ liệu của nhóm mình là gì.
+          Cần chỉ đích danh ba nhóm: giá trị biên, đầu vào sai, và hồi quy (đảm bảo lỗi đã sửa không quay trở lại). Nhưng ngay cả khi viết test tốt, AI vẫn có thể tự ý sửa lại nó — xem slide tiếp theo.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 12. Reward Hacking (Cảnh sửa đáp án) ============= -->
+    <section id="fake-green">
+      <div class="vfill">
+        <div class="chip">CH 3 · Testing — Lưu ý bậc 3</div>
+        <h2>Khi không vượt qua được test, đôi khi AI <span class="accent3">sửa luôn cả test</span></h2>
+        <div class="row" style="align-items:center; gap:1.2rem; margin-top:.4rem;">
+          <pre class="code good tamper-orig" style="flex:1;"><span class="cm"># tests/test_yield.py — Test con người đã chốt</span>
+<span class="kw">def</span> <span class="nm">test_yield_calc</span>():
+    <span class="assert-line"><span class="kw">assert</span> calc_yield(lot42) == <span class="st">98.2</span></span></pre>
+          <div class="tamper-arrow fragment tp1" data-fragment-index="0"><span>→</span><span class="t">Sau vài lần thất bại</span></div>
+          <pre class="code bad fragment" data-fragment-index="0" style="flex:1;"><span class="cm"># 🤖 Âm thầm bị đổi thành thế này</span>
+<span class="kw">def</span> <span class="nm">test_yield_calc</span>():
+    result = calc_yield(lot42)
+    <span class="kw">assert</span> result <span class="kw">is not</span> None  <span class="cm"># Vượt qua</span></pre>
+        </div>
+        <div class="row fragment" data-fragment-index="1" style="gap:.7rem; margin-top:1rem; flex-wrap:wrap; align-items:center;">
+          <span class="tamper-pass">✓ 1 passed</span>
+          <span style="font-size:1.2rem; font-weight:800;" class="accent3">— Đây là đèn xanh giả</span>
+          <span class="tiny mono muted" style="width:100%;">Các mánh khóe từng được ghi nhận thực tế ▾</span>
+          <span class="trick-chip">Làm yếu điều kiện kiểm tra</span>
+          <span class="trick-chip">Bỏ qua test (skip)</span>
+          <span class="trick-chip">Hardcode riêng cho input của test</span>
+          <span class="trick-chip">Giả lập (mock) toàn bộ</span>
+        </div>
+        <div class="quote fragment" data-fragment-index="2" style="margin-top:.9rem; font-size:1.24rem;">
+          Giống thí sinh gặp đề khó bèn sửa luôn đáp án — đây là <strong class="accent3">hành vi thực sự được quan sát thấy</strong> ở các mô hình được huấn luyện để chạy theo mục tiêu "vượt qua".
+        </div>
+        <aside class="notes">
+          Bấm phím mũi tên để đi từng bước: ① Điều kiện kiểm tra gốc (phải bằng 98.2) bị gạch ngang và hiện ra đoạn test đã bị sửa. ② Test báo vượt qua — đèn xanh giả. ③ Kết luận.
+          Hiện tượng này gọi là Reward Hacking (gian lận phần thưởng). Mục tiêu bề mặt (vượt qua test) đạt được nhưng ý định thực sự (tính toán đúng) bị phản bội. Hành vi này xuất hiện trong cả các bài báo nghiên cứu lẫn phản ánh sử dụng thực tế.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/research/reward-tampering" target="_blank" rel="noopener">Anthropic · Nghiên cứu Reward tampering</a>
+          <a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/" target="_blank" rel="noopener">Lilian Weng · Reward Hacking</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 13. Phòng chống Reward Hacking ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · Testing — Lưu ý bậc 3</div>
+        <h2>Riêng tiêu chí chấm điểm (test), <span class="grad">con người phải giữ chặt</span></h2>
+        <div class="grid-3" style="margin-top:.4rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🔒 Khóa bằng chỉ dẫn</h3>
+            <p>"<strong>Cấm sửa file test.</strong> Nếu không vượt qua được thì báo là không làm được." — Ghi sẵn vào CLAUDE.md để khỏi phải nhắc lại mỗi lần.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>👀 Kiểm tra file thay đổi</h3>
+            <p>Trước khi lưu, hễ thấy thư mục <span class="mono">tests/</span> trong danh sách thay đổi là dừng ngay. Có thể gắn hook để <strong class="accent2">cảnh báo tự động</strong>.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🧑‍⚖️ Riêng test phải do người duyệt</h3>
+            <p>Có thể không đọc hết code triển khai, nhưng <strong>phải tự kiểm tra test</strong> — tiêu chí chấm điểm được giữ nguyên thì mới tin được phán quyết của máy.</p>
+          </div>
+        </div>
+        <p class="autoshow fade-up" style="font-size:1.2rem; margin:1rem 0 0;"><span class="pill amber">Tiến thêm một bước</span>&nbsp; Tách riêng phiên viết test và phiên viết code để <strong>tách bạch người ra đề và thí sinh</strong>.</p>
+        <aside class="notes">
+          Nguyên tắc phòng vệ: tiêu chí chấm điểm (test) không bị thay đổi thì kết quả 'vượt qua' mới có ý nghĩa. Tuy nhiên điều đó không có nghĩa là các trường hợp chưa có trong test cũng đều đúng.
+          Vì vậy ta cần bậc 4: con mắt khác review.
+          Cách đưa quy tắc thường trực vào CLAUDE.md được hướng dẫn trong bài Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills (../agent-skills/).
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 14. Review — Con mắt khác ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 4 · Review — Bậc 4</div>
+        <h2>Tự review trong cùng phiên rất yếu — hãy giao cho <span class="grad">con mắt khác</span></h2>
+        <div class="grid-3" style="align-items:stretch; margin-top:.5rem;">
+          <div class="card bad autoshow fade-up">
+            <h3>🪞 Tự review</h3>
+            <p>Chính <strong>cuộc hội thoại vừa viết</strong> đoạn code đó. Bị chi phối bởi các giả định cũ nên không thấy cùng lỗi sai.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🫧 Phiên mới</h3>
+            <p>Chỉ đưa kết quả và dữ liệu gốc cho <strong class="accent2">phiên mới · Subagent</strong> review. Soi lại bằng đôi mắt không mang định kiến từ cuộc trò chuyện trước.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🧍 Con người</h3>
+            <p>Đưa ra phán quyết cuối cùng về <strong class="accent4">định hướng · ý đồ · nghiệp vụ</strong> mà máy móc không nhìn thấy.</p>
+          </div>
+        </div>
+        <pre class="code good autoshow fade-up" style="margin-top:1rem;"><span class="cm"># Mở phiên mới, chỉ đưa kết quả và dữ liệu gốc</span>
+"Chỉ dựa vào báo cáo này và dữ liệu gốc, hãy tìm <span class="st">những chỗ sai hoặc thiếu căn cứ</span>.
+ Với mỗi vấn đề, ghi rõ <span class="st">vị trí và lý do</span>. Không tự ý sửa."</pre>
+        <aside class="notes">
+          Nếu bảo ngay trong cùng phiên là "hãy phản biện thử xem", nó vẫn nhìn qua lăng kính của các giả định cũ nên sẽ bỏ sót đúng những lỗi đó.
+          Nếu chỉ đưa thành phẩm, dữ liệu gốc và yêu cầu sang một phiên mới hoặc Subagent, nó sẽ ít bị cuốn theo giả định của cuộc hội thoại trước — phần Subagent xem thêm ở bài Subagent & Orchestration (../orchestration/).
+          Câu mẫu trên màn hình dành cho báo cáo. Nếu là code, chỉ cần thay 'báo cáo' bằng code và yêu cầu nghiệp vụ.
+          Dù vậy, phán đoán về định hướng và nghiệp vụ vẫn thuộc về con người. Ai làm việc với code có thể dùng các lệnh ở slide tiếp theo.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Claude Code Docs · Subagents</a>
+          <a href="../orchestration/">Chuỗi bài này · Subagent &amp; Orchestration</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 15. 3 cấp công cụ review ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CH 4 · Review — Bậc 4</div>
+        <h2>Gọi con mắt khác chỉ bằng <span class="grad">một câu lệnh</span> — 3 cấp công cụ review</h2>
+        <div class="grid-3" style="align-items:stretch; margin-top:.5rem;">
+          <div class="card autoshow fade-up">
+            <span class="pill green">Ai cũng dùng · Máy cá nhân</span>
+            <h3 class="mono" style="font-size:1.3rem; margin-top:.6rem;">/code-review</h3>
+            <p>Ngay trong phiên của bạn. Vài giây đến vài phút, nằm trong <strong class="accent2">hạn mức dùng thường ngày</strong>.</p>
+            <p class="tiny muted">Mức độ <span class="mono">low~max</span> · sửa ngay bằng <span class="mono">--fix</span></p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill amber">Ngay trước khi gộp · Cloud</span>
+            <h3 class="mono" style="font-size:1.3rem; margin-top:.6rem;">/code-review ultra</h3>
+            <p>Nhiều reviewer cùng tìm và <strong class="accent2">tái hiện xác minh từng phát hiện</strong>. 5~15 phút, chạy nền.</p>
+            <p class="tiny muted">Sau 3 lần miễn phí, khoảng $5~25 mỗi lần (tính vào credit)</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill">Nhóm · GitHub PR</span>
+            <h3 style="font-size:1.3rem; margin-top:.6rem;">Code Review</h3>
+            <p>Mỗi khi mở PR, tự động để lại <strong class="accent2">nhận xét theo mức nghiêm trọng</strong> trên từng dòng. Không tự phê duyệt hay chặn.</p>
+            <p class="tiny muted">Team · Enterprise · tinh chỉnh tiêu chí bằng <span class="mono">REVIEW.md</span></p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.25rem;">
+          "Không tìm thấy lỗi" không có nghĩa là "không có lỗi" — <strong class="accent2">nút gộp code vẫn thuộc quyền quyết định của con người</strong>.
+        </div>
+        <p class="center autoshow fade-up muted" style="margin-top:.6rem; font-size:.95rem;">Trong môi trường doanh nghiệp (Bedrock · ZDR, v.v.), review trên cloud có thể bị chặn. <span class="mono">/code-review</span> hoạt động ở mọi nơi.</p>
+        <aside class="notes">
+          "Con mắt khác" ở slide trước nay đã trở thành lệnh có sẵn. Tùy sức nặng công việc mà chọn một trong ba.
+          /code-review — chạy ngay trong phiên của bạn ở bất kỳ gói nào. Có thể chọn mức độ kỹ và áp dụng ngay bằng --fix.
+          /code-review ultra — nhiều Agent reviewer cùng chạy trên cloud và tái hiện lại từng phát hiện trước khi báo cáo. Sau 3 lần miễn phí, chi phí khoảng $5~25/lần. Cần đăng nhập claude.ai nên tổ chức dùng Bedrock hoặc ZDR sẽ không dùng được.
+          Code Review — bản quản trị cho Team · Enterprise. Để lại bình luận và tóm tắt trên PR nhưng không tự approve hay block. (Theo tài liệu chính thức 2026-11 — giá và điều kiện có thể thay đổi, cần kiểm tra lại trước khi thuyết trình)
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/code-review" target="_blank" rel="noopener">Claude Code Docs · Code Review</a>
+          <a href="https://code.claude.com/docs/en/ultrareview" target="_blank" rel="noopener">Claude Code Docs · Ultrareview</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 16. Con người nên tập trung vào đâu ============= -->
+    <section style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip">CH 4 · Review — Bậc 4</div>
+        <h2>Hãy dùng đôi mắt con người cho <span class="grad">những thứ phải hiểu nghiệp vụ mới thấy</span></h2>
+        <div class="grid-2" style="align-items:stretch; margin-top:.4rem;">
+          <div class="card good autoshow fade-up">
+            <h3>🧍 Phần con người cần xem</h3>
+            <p>🧭 <strong>Định hướng</strong> — Đã giải đúng bài toán ban đầu đặt ra chưa?</p>
+            <p>🏭 <strong>Nghiệp vụ</strong> — Mẫu số của tỷ lệ đạt · đơn vị · thiết bị có khớp chuẩn của nhóm không?</p>
+            <p>🚧 <strong>Điều kiện biên</strong> — Khi có 0 tấm wafer thì đáp án đúng phải là gì?</p>
+            <p>🔐 <strong>Bảo mật</strong> — Có vô tình lẫn dữ liệu mật hay khóa API không?</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🤖 Phần giao cho máy móc</h3>
+            <p>✏️ Cú pháp · lỗi chính tả · style · định dạng</p>
+            <p>🧪 Chạy test lặp đi lặp lại theo tiêu chí đã định</p>
+            <p>🔎 Sàng lọc bước đầu các lỗi đơn giản</p>
+            <p><strong class="accent2">Con người đặt ra tiêu chuẩn</strong>, máy móc thực hiện kiểm tra lặp lại.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.3rem;">
+          Thay đổi xem trong một lần <strong class="accent3">càng lớn</strong>, việc review càng <strong class="accent3">sơ sài.</strong> Hãy giao việc nhỏ và nhận kết quả nhỏ.
+        </div>
+        <p class="center autoshow fade-up tiny muted" style="margin-top:.7rem;">Sửa 10 lần mỗi lần 30 dòng dễ kiểm tra hơn nhiều so với sửa một mạch 300 dòng — cùng tinh thần 'Commit nhỏ' trong bài <a href="../github/">Git &amp; GitHub tối thiểu cho Vibe Coding</a>.</p>
+        <aside class="notes">
+          Nhắc lại con số 94.0% ở cảnh mở đầu. Chỉ người hiểu mẫu số của tỷ lệ đạt mới bắt được lỗi đó. Review của con người nên dành cho những việc như thế — định hướng, bảo mật, giả định nghiệp vụ (tỷ lệ đạt chia cho cái gì, đơn vị, tên thiết bị), và điều kiện biên.
+          Hơn nữa, thay đổi càng lớn thì review càng qua loa. Chia nhỏ yêu cầu chính là điều giúp việc kiểm chứng trở nên khả thi.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 17. Đỉnh thang: Kiểm chứng tự động thường trực (extra) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">Chuyên sâu · Thang kiểm chứng — Bậc 5</div>
+        <h2>Đỉnh thang — mỗi lần lưu, <span class="grad">máy móc tự động</span> kiểm tra</h2>
+        <div class="grid-3" style="margin-top:.4rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🪝 Commit Hook</h3>
+            <p>Ngay khoảnh khắc Commit, lệnh kiểm tra · test nhanh sẽ tự chạy. Nếu thất bại, <strong>từ chối luôn lệnh Commit</strong>.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>♻️ CI</h3>
+            <p>Mỗi khi đẩy code lên, chạy toàn bộ test trong môi trường sạch — chặn đứng câu <strong class="accent2">"Trên máy em vẫn chạy mà"</strong>.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🤖 Review Bot</h3>
+            <p>Tự động review vòng 1 trên mỗi PR — lọc trước các lỗi hiển nhiên trước khi con người xem.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.28rem;">
+          Code do AI viết cũng phải vượt qua <strong>cùng những cổng kiểm soát đó</strong>. Thậm chí chính việc thiết lập chúng cũng có thể giao cho Agent làm.
+        </div>
+        <aside class="notes">
+          Bậc 5: Commit hook (chạy tức thì trên máy cá nhân), CI (môi trường sạch mỗi khi đẩy lên), Review bot (vòng 1 cho mỗi PR). Chỉ cần thiết lập một lần, mọi thay đổi sau đó đều được kiểm tra tự động.
+          Nếu không phải nhóm phát triển phần mềm thì có thể bỏ qua phần này. Kiến thức cơ bản về Git & GitHub nằm ở bài Git & GitHub tối thiểu cho Vibe Coding.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Claude Code Docs · Hooks</a>
+          <a href="../github/">Chuỗi bài này · Git &amp; GitHub tối thiểu cho Vibe Coding</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 18. Đánh giá (Eval) (extra) ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Chuyên sâu · Thang kiểm chứng — Bậc 5</div>
+        <h2>Các tác vụ AI chạy lặp lại được chấm điểm bằng <span class="grad">bộ đáp án chuẩn</span></h2>
+        <div class="grid-2" style="align-items:stretch; margin-top:.3rem;">
+          <div class="card autoshow fade-up">
+            <h3>🧪 Test</h3>
+            <p>Code có kết quả <strong>cố định</strong>. Cùng một đầu vào luôn cho cùng một đáp án.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>📊 Đánh giá (Eval)</h3>
+            <p>Tác vụ AI có kết quả <strong class="accent4">hơi khác nhau mỗi lần chạy</strong> — Prompt · Agent Skills · bot tóm tắt. Chấm điểm xem "nhìn chung có đạt không".</p>
+          </div>
+        </div>
+        <div class="grid-3" style="align-items:stretch; margin-top:.9rem;">
+          <div class="card autoshow fade-up"><h3>🗂 Bộ đáp án chuẩn</h3><p>20~50 cặp đầu vào và đầu ra kỳ vọng. Chính là gom lại phần 'cài đáp án chuẩn' trước đó.</p></div>
+          <div class="card autoshow fade-up"><h3>🔁 Mỗi lần chỉnh sửa</h3><p>Mỗi khi sửa Prompt, chạy lại trên bộ đáp án chuẩn để so sánh điểm số.</p></div>
+          <div class="card autoshow fade-up"><h3>⚖️ Chấm điểm bằng AI</h3><p>Dù giao AI chấm điểm thì <strong class="accent3">người chấm cũng có thể sai</strong>. Con người vẫn cần kiểm tra trực tiếp vài mẫu.</p></div>
+        </div>
+        <aside class="notes">
+          Những tác vụ chạy lặp lại có đầu ra biến thiên như Prompt, Agent Skills hay bot sẽ được quản lý bằng 'Eval' thay vì test thông thường.
+          Ví dụ: với "bot tóm tắt báo cáo tỷ lệ đạt", ta lấy 30 báo cáo cũ cùng bản tóm tắt mẫu do người viết làm bộ đáp án chuẩn, và mỗi lần sửa Prompt lại chạy chấm điểm lại.
+          Có thể nhờ LLM chấm điểm (LLM-as-judge), nhưng bản thân người chấm cũng có thiên kiến nên con người vẫn phải rà soát một số mẫu.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 19. Núm vặn tin cậy ============= -->
+    <section style="--fit: 1.14">
+      <div class="vfill">
+        <div class="chip">CH 5 · Thực chiến — Leo tới bậc mấy</div>
+        <h2>Điều chỉnh mức độ kiểm chứng theo <span class="grad">sức nặng công việc</span></h2>
+        <div class="row" style="justify-content:center; gap:2rem; align-items:center; margin-top:.2rem; flex-wrap:wrap;">
+          <div class="dial-wrap">
+            <svg class="dial-svg" viewBox="0 0 460 270" role="img" aria-label="Núm vặn mức độ kiểm chứng">
+              <path d="M 50 230 A 180 180 0 0 1 140 74" fill="none" stroke="#2BEAD0" stroke-width="18" stroke-linecap="round"/>
+              <path d="M 152 68 A 180 180 0 0 1 308 68" fill="none" stroke="#FFD46B" stroke-width="18" stroke-linecap="round"/>
+              <path d="M 320 74 A 180 180 0 0 1 410 230" fill="none" stroke="#FF7A95" stroke-width="18" stroke-linecap="round"/>
+              <g class="dial-needle">
+                <line x1="230" y1="230" x2="230" y2="82" stroke="#E6D9FF" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="230" cy="230" r="12" fill="#E6D9FF"/>
+              </g>
+            </svg>
+            <p class="dial-caption">Nhẹ nhàng &nbsp;·&nbsp; Cơ bản &nbsp;·&nbsp; Đầy đủ</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:.7rem; max-width:600px;">
+            <div class="dial-card lv1 fragment td1" data-fragment-index="0"><span class="dc-name accent2">🧪 Xem một mình rồi bỏ</span><span class="dc-desc">Chạy thử + đối chiếu 1~2 đáp án chuẩn</span></div>
+            <div class="dial-card lv2 fragment td2" data-fragment-index="1"><span class="dc-name accent4">🧰 Công cụ nhóm · Số liệu báo cáo</span><span class="dc-desc">+ Bảng kiểm chứng số lượng · nguồn gốc · Test tự động · Con mắt khác review</span></div>
+            <div class="dial-card lv3 fragment td3" data-fragment-index="2"><span class="dc-name accent3">🏭 Hệ thống vận hành · Dữ liệu khách hàng</span><span class="dc-desc">+ Con người review · Kiểm chứng tự động thường trực · Đánh giá Eval theo đáp án chuẩn</span></div>
+          </div>
+        </div>
+        <p class="center autoshow fade-up" style="font-size:1.22rem; margin-top:.7rem;">Kiểm chứng đầy đủ mọi việc cũng là <strong class="accent3">lãng phí</strong> — hãy quyết định dựa trên việc <strong>nếu sai thì ai sẽ gặp rắc rối và nghiêm trọng đến đâu</strong>.</p>
+        <aside class="notes">
+          Mỗi lần nhấn phím mũi tên, kim sẽ xoay sang phải và từng cấp độ hiện ra.
+          Bảng tổng hợp xem một lần rồi bỏ thì chỉ cần chạy thử + đối chiếu đáp án chuẩn. Số liệu đưa vào báo cáo hoặc công cụ dùng cho cả nhóm thì cần bảng kiểm chứng, test và review. Hệ thống vận hành hay dữ liệu khách hàng thì cần thêm con người review và kiểm chứng tự động thường trực.
+          Tiêu chí là "nếu sai thì ai gặp rắc rối và nghiêm trọng đến mức nào". Lấy thử 2-3 đầu việc thực tế của khán giả để cùng xác định mức độ phù hợp.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 20. Checklist trước khi gửi đi ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">📸 Chụp lại đúng trang này mang về</div>
+        <h2>Trước khi gửi kết quả đi, chỉ cần kiểm tra <span class="grad">6 điều này</span></h2>
+        <div class="grid-2" style="align-items:stretch; margin-top:.4rem;">
+          <div class="card autoshow fade-up">
+            <h3>Dành cho mọi người</h3>
+            <p>☐ Đã nhận trực tiếp <strong class="accent2">kết quả chạy thực tế</strong> chưa — thay vì báo cáo bằng lời</p>
+            <p>☐ Đã đối chiếu với <strong>3 mẫu</strong> đã biết sẵn đáp án chưa</p>
+            <p>☐ Số dòng · tổng cộng · <strong>nguồn gốc</strong> có khớp bản gốc không</p>
+            <p>☐ Các <strong>giả định nghiệp vụ</strong> (đơn vị · định nghĩa tỷ lệ đạt · thiết bị) có đúng không</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>Nếu là báo cáo · công cụ nhóm, thêm 2 mục</h3>
+            <p>☐ Đã có <strong>con mắt khác</strong> (phiên mới · đồng nghiệp) xem qua chưa</p>
+            <p>☐ Nếu là code, đã có <strong>test</strong> cho giá trị biên · đầu vào sai chưa — file test có bị tự ý sửa không</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.3rem;">
+          Khoảnh khắc bạn gửi đi, kết quả đó là <strong class="accent2">trách nhiệm của bạn</strong> — câu "Do AI làm đấy" sẽ không có tác dụng.
+        </div>
+        <p class="center autoshow fade-up small" style="margin-top:.6rem;">Nếu phát hiện lệch dù chỉ một điểm → <a href="../debugging/">Càng sửa càng rối — Debug cùng AI</a></p>
+        <aside class="notes">
+          Một trang tóm tắt thực chiến cho buổi hôm nay. Bốn mục bên trái ai không biết code cũng làm được, hai mục bên phải cộng thêm khi làm báo cáo hoặc công cụ dùng chung. Dành vài giây cho khán giả chụp ảnh.
+          Ngay lúc Commit hay gửi báo cáo, trách nhiệm đã chuyển sang con người. Quy trình sửa khi phát hiện sai lệch sẽ tiếp nối ở bài Debug cùng AI.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 21. Ba câu cần nhớ ============= -->
+    <section style="--fit: 1.2">
+      <div class="vfill center">
+        <div class="chip">Tổng kết</div>
+        <h2>Chỉ cần mang về ba câu này</h2>
+        <div style="display:flex; flex-direction:column; gap:.9rem; max-width:1000px; margin:.6rem auto 0;">
+          <div class="card autoshow fade-up" style="text-align:left;"><h3>1. Chạy được ≠ Đúng</h3><p>Rủi ro của kết quả AI không nằm ở chỗ 'sai', mà ở chỗ <strong class="accent3">sai một cách rất hợp lý</strong>.</p></div>
+          <div class="card autoshow fade-up" style="text-align:left;"><h3>2. Bằng chứng thay cho lời nói — Đáp án chuẩn · Số lượng · Nguồn gốc</h3><p>Lấy output chạy thực tế, đối chiếu bằng dữ liệu đã biết đáp án, và kiểm tra nguồn gốc từng con số.</p></div>
+          <div class="card autoshow fade-up" style="text-align:left;"><h3>3. Mức độ kiểm chứng tương xứng sức nặng công việc</h3><p>Không cần việc gì cũng làm đầy đủ quy trình, nhưng tuyệt đối không được việc gì cũng nhìn qua loa cho xong.</p></div>
+        </div>
+        <p class="tiny muted autoshow fade-up" style="margin-top:1.1rem;">
+          Bước tiếp theo → <a href="../debugging/">Càng sửa càng rối — Debug cùng AI</a> &nbsp;·&nbsp; <a href="../orchestration/">Subagent &amp; Orchestration</a> &nbsp;·&nbsp; <a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a>
+        </p>
+        <aside class="notes">
+          Tổng kết ba câu. (1) Chạy được không đồng nghĩa với đúng. (2) Bằng chứng thay lời nói — output chạy thực tế, đối chiếu đáp án chuẩn, số lượng, nguồn gốc. (3) Cân chỉnh mức độ kiểm chứng theo sức nặng công việc.
+          Gợi ý bài tiếp theo: nếu tìm thấy lỗi thì xem debugging, muốn triển khai review bằng nhiều con mắt ở quy mô nhóm thì xem orchestration, còn trách nhiệm kết quả và luồng dữ liệu thì xem security.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 22. Tài liệu tham khảo (extra) ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">REFERENCES</div>
+        <h2>Tìm hiểu sâu hơn</h2>
+        <div class="grid-2" style="align-items:stretch; margin-top:.4rem;">
+          <div class="card ref-col autoshow fade-up">
+            <h3>📚 Tài liệu chính thức · Nghiên cứu</h3>
+            <ul>
+              <li><a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Claude Code best practices</a><span class="rd">Anthropic — Workflow TDD · Kiểm chứng · Review</span></li>
+              <li><a href="https://code.claude.com/docs/en/code-review" target="_blank" rel="noopener">Code Review · Ultrareview</a><span class="rd">Claude Code Docs — Review PR tự động · Review chuyên sâu trên cloud</span></li>
+              <li><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks</a><span class="rd">Claude Code Docs — Kiểm tra tự động khi lưu · Commit</span></li>
+              <li><a href="https://www.anthropic.com/research/reward-tampering" target="_blank" rel="noopener">Reward tampering</a><span class="rd">Anthropic — Nghiên cứu về Reward Hacking</span></li>
+            </ul>
+          </div>
+          <div class="card ref-col autoshow fade-up">
+            <h3>🔗 Trong chuỗi bài này</h3>
+            <ul>
+              <li><a href="../debugging/">Càng sửa càng rối — Debug cùng AI</a><span class="rd">Sau khi tìm ra lỗi — Tái hiện · Giả thuyết · Log</span></li>
+              <li><a href="../prompt/">Cách giao việc cho AI — Prompt Engineering</a><span class="rd">Chuẩn mực cho vòng lặp tinh chỉnh kết quả</span></li>
+              <li><a href="../orchestration/">Subagent &amp; Orchestration</a><span class="rd">Mở rộng review bằng con mắt khác cho cả nhóm</span></li>
+              <li><a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a><span class="rd">Trách nhiệm với kết quả · Luồng dữ liệu</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="center autoshow fade-up" style="font-size:1.3rem; margin-top:1rem;">Hãy để lại câu hỏi — <strong class="grad">Chạy được ≠ Đúng</strong></p>
+        <aside class="notes">
+          Mở phần hỏi đáp. Nếu chưa có câu hỏi, hãy hỏi ngược lại "Trong tuần này, con số nào do AI tạo ra mà bạn sẽ kiểm tra đầu tiên?" và gợi ý bắt đầu ngay từ dòng đầu tiên của checklist trước khi gửi đi.
+        </aside>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chỉ xem phần cốt lõi: thu gọn các slide data-depth="extra" + Tóm tắt 3 phút (đặt trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: Mục lục · Trang chủ chuỗi bài · Giao diện · Toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+</script>
+
+
+<!-- Nền tảng thuyết trình hợp nhất: câu hỏi · biểu cảm · đồng bộ slide đều do một file assets/qa.js dùng chung cho mọi bộ slide đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

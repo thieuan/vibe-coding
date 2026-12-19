@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+  Bản gốc tạo ảnh og/<id>.png (1200×630) cho từng buổi hội thảo. Mở với ?id=<deck id> để vẽ thẻ của bộ slide tương ứng.
+  Danh sách và thứ tự bộ slide lấy từ assets/decks.js; nội dung thẻ chỉnh sửa trong bảng OG bên dưới.
+  Render lại toàn bộ: node scripts/build-og.js   (chỉ một phần: node scripts/build-og.js intro ui-ux)
+  Thẻ trang chủ (root) do assets/og-image.html đảm nhiệm riêng.
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="../vendor/fonts/pretendard.css" />
+<script src="decks.js"></script>
+<style>
+  :root{
+    --bg-0:#06080F; --bg-1:#0E1220;
+    --fg:#FFFFFF; --fg-soft:#B8BFD0; --fg-dim:#E2E6F0;
+    --accent:#9B82FF; --accent-2:#2BEAD0; --accent-3:#FF7A95; --accent-4:#FFD46B;
+    --mono:"Cascadia Code","Consolas","D2Coding",monospace;
+    /* Cặp màu nhấn thay đổi theo từng track (giá trị rgb) */
+    --k1:43,234,208; --k2:155,130,255;
+  }
+  body.t2{--k1:155,130,255; --k2:255,122,149}
+  body.t3{--k1:255,212,107; --k2:43,234,208}
+  body.kids{--k1:255,122,149; --k2:255,212,107}
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{font-family:"Be Vietnam Pro","Inter",system-ui,-apple-system,"Segoe UI","Pretendard",sans-serif;background:var(--bg-0);color:var(--fg);position:relative}
+  .bg{position:absolute;inset:0;
+    background:
+      radial-gradient(760px 420px at 84% -12%, rgba(var(--k2),.30), transparent 62%),
+      radial-gradient(620px 360px at 6% 112%, rgba(var(--k1),.16), transparent 62%),
+      linear-gradient(160deg,#0E1220 0%,#06080F 60%)}
+  .grid{position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(var(--k2),.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(var(--k2),.07) 1px,transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image:radial-gradient(900px 520px at 50% 0%, rgba(0,0,0,.95), transparent 78%)}
+  .frame{position:absolute;inset:18px;border:1px solid rgba(var(--k2),.22);border-radius:22px}
+
+  .stage{position:absolute;left:18px;right:18px;top:18px;bottom:110px;display:grid;
+    grid-template-columns:1fr 372px;gap:34px;padding:44px 52px 0;align-items:center}
+
+  /* ── Bên trái ── */
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);
+    font-size:16px;letter-spacing:.16em;color:rgb(var(--k1));
+    border:1px solid rgba(var(--k1),.38);border-radius:999px;padding:7px 18px;background:rgba(var(--k1),.07)}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgb(var(--k1));box-shadow:0 0 10px rgb(var(--k1))}
+  .ep{color:var(--fg-soft);letter-spacing:.08em}
+
+  .emoji{font-size:58px;line-height:1;margin-top:26px}
+  h1{font-size:64px;font-weight:800;letter-spacing:-.025em;line-height:1.14;margin-top:16px;word-break:keep-all;text-wrap:balance}
+  .tagline{margin-top:12px;font-size:34px;font-weight:800;letter-spacing:-.01em;word-break:keep-all;
+    background:linear-gradient(90deg,rgb(var(--k2)) 0%,rgb(var(--k1)) 78%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{margin-top:16px;font-size:20px;line-height:1.5;color:var(--fg-soft);max-width:660px;word-break:keep-all}
+
+  /* ── Terminal bên phải ── */
+  .term{border:1px solid rgba(var(--k2),.28);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(22,27,48,.96),rgba(10,13,26,.96));
+    box-shadow:0 26px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02) inset}
+  .term-head{display:flex;align-items:center;gap:8px;padding:11px 14px;
+    border-bottom:1px solid rgba(var(--k2),.18);background:rgba(255,255,255,.03)}
+  .light{width:10px;height:10px;border-radius:50%}
+  .r{background:#FF6058}.y{background:#FFBD2E}.g{background:#28C93F}
+  .term-title{font-family:var(--mono);font-size:12px;color:#7C86A6;margin-left:6px}
+  .live{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent-3)}
+  .term-body{padding:16px 16px 18px;font-family:var(--mono);font-size:14.5px;line-height:1.85}
+  .term-body > div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p{color:rgb(var(--k1))}
+  .cmd{color:var(--fg-dim)}
+  .out{color:#8892AE}
+  .ok{color:rgb(var(--k1));font-family:"Be Vietnam Pro","Inter",system-ui,-apple-system,"Segoe UI","Pretendard",sans-serif;font-weight:700}
+  .hl{color:var(--accent-4)}
+  .caret{display:inline-block;width:9px;height:16px;background:rgb(var(--k1));vertical-align:-3px;margin-left:3px}
+
+  /* ── Phần chân ── */
+  .foot{position:absolute;left:70px;right:70px;bottom:46px;display:flex;align-items:flex-end;justify-content:space-between}
+  .url{font-family:var(--mono);font-size:25px;font-weight:700;color:var(--fg);letter-spacing:-.01em}
+  .url i{font-style:normal;color:rgb(var(--k1))}
+  .url .u{display:block;height:3px;margin-top:9px;border-radius:2px;
+    background:linear-gradient(90deg,rgb(var(--k2)),rgb(var(--k1)))}
+  .meta{font-size:19px;color:var(--fg-soft)}
+  .meta b{color:var(--fg);font-weight:700}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid"></div>
+<div class="frame"></div>
+
+<div class="stage">
+  <div>
+    <span class="eyebrow"><span class="dot"></span><span id="track"></span><span class="ep" id="ep"></span></span>
+    <div class="emoji" id="emoji"></div>
+    <h1 id="h1"></h1>
+    <div class="tagline" id="tagline"></div>
+    <p class="lede" id="lede"></p>
+  </div>
+
+  <div class="term">
+    <div class="term-head">
+      <span class="light r"></span><span class="light y"></span><span class="light g"></span>
+      <span class="term-title" id="term-title"></span>
+      <span class="live">LIVE</span>
+    </div>
+    <div class="term-body" id="term"></div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="url">vibe-coding.euiyun.com<i id="path"></i><span class="u"></span></div>
+  <div class="meta">Chuỗi hội thảo <b>Vibe Coding</b></div>
+</div>
+
+<script>
+/* Nội dung thẻ theo từng bộ slide — h1 (tiêu đề lớn) · tag (dòng gradient) · lede (nếu bỏ trống sẽ lấy desc trong decks.js) · ask (Prompt đầu tiên trên Terminal) · steps (3 dòng ✓) · done (dòng vàng cuối cùng) */
+const OG = {
+  'setup':         { h1: 'Tiết 0', tag: 'Cài đặt & Thao tác cơ bản',
+                     ask: 'claude', steps: ['Cài đặt 1 dòng · Đăng nhập', 'Hội thoại đầu · hello.html', 'Esc · @ · Chế độ quyền'], done: 'Welcome to Claude Code' },
+  'intro':         { h1: 'Vibe Coding là gì?', tag: 'Code để AI viết, hướng đi do mình chọn', lede: 'Từ AlphaGo đến LLM · Agent · Claude Code',
+                     ask: 'Vibe Coding là gì?', steps: ['Từ AlphaGo đến LLM', 'Vòng lặp và Agent', 'Kiến thức chuyên môn × AI'], done: 'STAGE 1 CLEAR' },
+  'use-cases':     { h1: 'Vibe Coding làm được cả việc này', tag: 'Không biết code vẫn đổi mới được công việc', lede: 'Quay số · Dashboard thời gian thực · Báo cáo tuần · Chia sẻ hoạt động',
+                     ask: 'Gom dữ liệu tuần này viết báo cáo tuần', steps: ['Đọc Email · Tin nhắn', 'Tổng hợp Confluence · Jira', 'Kết quả · Vấn đề · Kế hoạch'], done: '3 giờ → 15 phút' },
+  'prompt':        { h1: 'Cách giao việc cho AI', tag: 'Prompt Engineering',
+                     ask: 'Đưa Mục tiêu · Ngữ cảnh · Ràng buộc', steps: ['Khung 3 yếu tố', '8 mẫu Prompt', 'Vòng lặp tinh chỉnh'], done: 'Đạt kết quả mong muốn ngay lần đầu' },
+  'ui-ux':         { h1: 'Từ điển thuật ngữ UI/UX', tag: 'Mô tả chính xác giao diện bằng lời',
+                     ask: 'Thêm sidebar bên trái giúp tôi', steps: ['Layout · Khung viền', 'Từ điển thành phần UI', 'Design Token · Giao diện'], done: 'Biết tên gọi là giao việc được' },
+  'ui-ux-cheatsheet': { h1: 'Bảng tra cứu nhanh UI/UX', tag: 'Tìm thuật ngữ UI theo hình dáng',
+                     ask: 'Thành phần này tên là gì?', steps: ['Modal · Drawer', 'Toast · Snackbar', 'Tab · Segment'], done: 'Cẩm nang UI trực quan trên một trang' },
+  'github':        { h1: 'Git & GitHub tối thiểu', tag: 'Đủ dùng cho Vibe Coding', lede: 'Commit · Hoàn tác · Branch · Push',
+                     ask: 'git commit -m "chạy ổn"', steps: ['Tạo điểm lưu', 'Quay lại bản trước', 'Đẩy lên GitHub'], done: 'Làm hỏng vẫn quay lại được' },
+  'debugging':     { h1: 'Càng sửa càng rối', tag: 'Debug cùng AI', lede: 'Cách thoát khỏi vòng lặp sửa mãi một lỗi',
+                     ask: 'Đưa 3 giả thuyết trước khi sửa', steps: ['Tái hiện · Triệu chứng', 'Giả thuyết · Từng bước một', 'Log · Hoàn tác'], done: 'bug fixed — nguyên nhân: cp949' },
+  'context':       { h1: 'Context', tag: 'Bàn làm việc của AI Agent',
+                     ask: '/context', steps: ['Nguyên lý cửa sổ Context', 'CLAUDE.md', 'Nén và dọn dẹp'], done: 'Bàn gọn gàng thì câu trả lời càng tốt' },
+  'knowledge':     { h1: 'Cách dạy kiến thức cho LLM', tag: 'Không biết thì tự tra cứu để trả lời',
+                     ask: 'Trả lời dựa trên tài liệu nội bộ', steps: ['LLM Wiki', 'Tìm kiếm RAG', 'Knowledge Graph · Ontology'], done: 'Đã trả lời kèm nguồn trích dẫn' },
+  'verification':  { h1: 'Cách tin tưởng code AI viết', tag: 'Kiểm chứng · Testing · Eval',
+                     ask: 'Viết test trước giúp tôi', steps: ['Bậc thang kiểm chứng', 'TDD', 'AI Review · Eval'], done: '12 passed, 0 failed' },
+  'orchestration': { h1: 'Subagent & Orchestration', tag: 'Làm việc theo nhóm thay vì đơn lẻ',
+                     ask: 'Chia làm 3 nhánh để khảo sát', steps: ['Cô lập Context', 'Fan-out song song', 'Pipeline · Workflow'], done: 'agents 3/3 done' },
+  'security':      { h1: 'AI trong môi trường doanh nghiệp', tag: 'Bảo mật & Quản trị',
+                     ask: 'Gửi file này ra ngoài có được không?', steps: ['Luồng dữ liệu', 'Prompt Injection', 'Thiết kế phân quyền'], done: 'deny: chặn gửi dữ liệu ra ngoài' },
+  'workshop':      { h1: 'Workshop thực hành Vibe Coding', tag: 'Khóa 90 phút · 3 giờ · 8 giờ', lede: 'Thực hành theo lộ trình tự chọn cho kỹ sư bán dẫn',
+                     ask: 'Dashboard phân tích spc.csv', steps: ['Đọc dữ liệu', 'Vẽ biểu đồ', 'Hoàn thiện MY TOOL'], done: 'Tự tay xây dựng sản phẩm' },
+  'agent-skills':  { h1: 'Truyền lại bí quyết cho AI', tag: 'CLAUDE.md · Agent Skills', lede: 'Lưu hướng dẫn lặp lại thành file — 7 ví dụ thực chiến ngành bán dẫn',
+                     ask: '/weekly-ppt', steps: ['CLAUDE.md', 'SKILL.md', 'Slide báo cáo tuần PPT'], done: 'Dạy một lần, dùng mãi về sau' },
+  'making-slides': { h1: 'Làm slide thuyết trình bằng Vibe Coding', tag: 'Tham chiếu → Phản hồi → Skill', lede: 'Tạo bộ slide thuyết trình lặp lại nhanh chóng với Vibe Coding',
+                     ask: 'Làm giống bộ slide này giúp tôi', steps: ['Neo mẫu tham chiếu', 'Phản hồi tọa độ + triệu chứng', 'Đóng gói thành Skill'], done: 'Chạy Reveal.js không cần build' },
+  'automation':    { h1: 'Để công cụ tự chạy', tag: 'Kết nối · Lịch chạy · Chia sẻ nhóm', lede: 'Từ một file đơn lẻ đến ứng dụng cả nhóm cùng dùng',
+                     ask: 'Tóm tắt vào 5h chiều thứ Sáu hàng tuần', steps: ['Đọc qua Connector', 'Chạy theo lịch', 'Con người rà soát'], done: 'scheduled · Fri 17:00' },
+  'film':          { h1: 'Vibe Coding — Phim ngắn 10 phút', tag: 'Kể chuyện bằng hình ảnh chuyển động', lede: 'Từ một dòng Prompt đến phần hỏi đáp cuối buổi',
+                     ask: 'Tạo bài thuyết trình 10 phút', steps: ['Nói ý tưởng · Tạo sản phẩm', 'Chạy thử · Kiểm chứng', 'Phán đoán quan trọng hơn gõ tay'], done: '10 scenes · WebGL 2' },
+  'forChildren':   { h1: 'Tự làm game của riêng mình', tag: 'Trẻ em × Phụ huynh, cùng AI', kids: true, lede: 'Hoàn thiện 2 tựa game chỉ với 8 lần sao chép · dán',
+                     ask: 'Game mèo nhảy vượt chướng ngại vật!', steps: ['Game hành động', 'Game đố vui', '8 bước Prompt'], done: 'GAME CLEAR' },
+  'herdr':         { h1: 'herdr', tag: 'Điều khiển nhiều Agent cùng lúc', lede: 'Ai đã xong, ai đang chờ mình — tất cả trên một màn hình',
+                     ask: 'herdr', steps: ['Sắp xếp space → tab', 'Trạng thái: working · blocked · done', 'Đóng cửa sổ vẫn tiếp tục chạy'], done: '🙋 1 blocked · ✅ 2 done' },
+  'ai-map':        { h1: 'Bản đồ ngành AI', tag: '2026.11 — Chiến lược các phe', lede: '3 tháng nữa lại thay đổi',
+                     ask: 'Hiện tại ai đang dẫn đầu?', steps: ['Google · Anthropic', 'OpenAI · Các lab Trung Quốc', 'Meta · Yann LeCun'], done: 'Cập nhật tiếp theo: 2027.02' },
+};
+
+const id = new URLSearchParams(location.search).get('id') || 'intro';
+const decks = window.SEMINAR_DECKS;
+const og = OG[id];
+// Với các trang không có trong decks.js như cheatsheet, mượn track và emoji của bộ slide cha
+const deckId = id === 'ui-ux-cheatsheet' ? 'ui-ux' : id;
+const idx = decks.findIndex(d => d.id === deckId);
+const deck = decks[idx];
+
+const $ = s => document.getElementById(s);
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+// Nhóm màu: 01 Kiến thức cơ bản = mặc định (xanh bạc hà · tím), 02 Đi sâu hơn = t2, 03 Tự tay thực hành · Ngoại truyện = t3, 00 Trải nghiệm nhanh · Lộ trình cốt lõi = mặc định
+const TONE = { '02': 't2', '03': 't3', 'Ng': 't3' };
+const tone = TONE[deck.track.slice(0, 2)];
+if (tone) document.body.classList.add(tone);
+if (og.kids) document.body.classList.add('kids');
+
+$('track').textContent = /^\d/.test(deck.track) ? 'TRACK ' + deck.track : deck.track.toUpperCase();
+$('ep').textContent = id === 'ui-ux-cheatsheet' ? '· Phụ lục' : '· ' + String(idx + 1).padStart(2, '0') + '/' + decks.length;
+$('emoji').textContent = deck.emoji;
+$('h1').textContent = og.h1;
+$('tagline').textContent = og.tag;
+$('lede').textContent = og.lede || deck.desc.split(' — ')[0];
+$('term-title').textContent = 'claude-code — ' + deckId;
+$('path').textContent = id === 'ui-ux-cheatsheet' ? '/ui-ux/cheatsheet' : '/' + id;
+$('term').innerHTML =
+  `<div><span class="p">&gt;</span> <span class="cmd">${esc(og.ask)}</span></div>` +
+  og.steps.map(s => `<div class="out">· ${esc(s)} <span class="ok">✓</span></div>`).join('') +
+  `<div><span class="hl">${esc(og.done)}</span></div>` +
+  `<div><span class="p">&gt;</span><span class="caret"></span></div>`;
+
+// Nếu tiêu đề vượt quá 2 dòng thì giảm dần cỡ chữ cho đến khi vừa khung
+const h1 = $('h1');
+for (let fs = 64; fs > 40 && h1.offsetHeight > fs * 1.14 * 2 + 2; fs -= 2) h1.style.fontSize = fs + 'px';
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Máy chấm điểm Trận Boss — Giám định Wafer Map</title>
+<style>
+  :root {
+    --bg:#06080F; --panel:#0E1220; --line:rgba(147,160,190,.18);
+    --ink:#E8ECF8; --muted:#93A0BE; --violet:#9B82FF; --teal:#2BEAD0;
+    --pink:#FF7AA8; --amber:#FFC24B;
+    --grad:linear-gradient(120deg,#9B82FF,#2BEAD0);
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink); padding:34px 20px 60px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Be Vietnam Pro','Inter','Pretendard',system-ui,sans-serif;
+    letter-spacing:-.01em;
+  }
+  .wrap { max-width:760px; margin:0 auto; }
+  .kicker {
+    font-size:13px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--amber);
+  }
+  h1 { font-size:34px; font-weight:800; margin:8px 0 6px; letter-spacing:-.03em; }
+  .sub { color:var(--muted); font-size:16px; line-height:1.6; margin:0 0 22px; }
+  .sub b { color:var(--ink); }
+  a { color:var(--teal); }
+  .file {
+    display:inline-block; text-decoration:none; font-weight:700; font-size:15px;
+    border:1px solid rgba(43,234,208,.45); background:rgba(43,234,208,.1);
+    color:var(--teal); border-radius:999px; padding:7px 16px; margin-bottom:24px;
+  }
+  .q {
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:15px 18px; margin-bottom:12px;
+  }
+  .q.ok   { border-color:rgba(43,234,208,.6);  background:rgba(43,234,208,.07); }
+  .q.no   { border-color:rgba(255,122,168,.6); background:rgba(255,122,168,.07); }
+  .q-head { display:flex; align-items:baseline; gap:10px; margin-bottom:9px; }
+  .q-n {
+    font-family:ui-monospace,'JetBrains Mono',monospace; font-weight:800; font-size:13px;
+    color:#06080F; background:var(--grad); border-radius:6px; padding:3px 8px; flex:none;
+  }
+  .q-t { font-size:17.5px; font-weight:700; line-height:1.4; }
+  .q-hint { color:var(--muted); font-size:14px; margin-top:3px; font-weight:500; }
+  .q-pt { margin-left:auto; font-family:ui-monospace,monospace; font-size:13px; color:var(--amber); flex:none; }
+  input[type=text], select {
+    width:100%; font:inherit; font-size:17px; color:var(--ink);
+    background:#0A0E1A; border:1px solid rgba(147,160,190,.35);
+    border-radius:9px; padding:10px 13px;
+  }
+  input[type=text]:focus, select:focus { outline:none; border-color:var(--violet); }
+  select option { background:#0A0E1A; }
+  .mark { font-size:14px; font-weight:800; margin-top:8px; display:none; }
+  .q.ok .mark, .q.no .mark { display:block; }
+  .q.ok .mark { color:var(--teal); }
+  .q.no .mark { color:var(--pink); }
+  .actions { display:flex; gap:10px; align-items:center; margin-top:18px; flex-wrap:wrap; }
+  button {
+    font:inherit; font-weight:800; font-size:17px; cursor:pointer;
+    border-radius:11px; padding:12px 26px; border:none;
+    background:var(--grad); color:#06080F;
+  }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--muted); font-size:15px; padding:11px 18px; }
+  .result {
+    display:none; margin-top:22px; border-radius:16px; padding:22px 24px;
+    background:var(--panel); border:1px solid var(--line);
+  }
+  .result.show { display:block; }
+  .score { font-family:ui-monospace,monospace; font-size:52px; font-weight:800; line-height:1;
+    background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .rank { font-size:24px; font-weight:800; margin:8px 0 4px; }
+  .rank-desc { color:var(--muted); font-size:16px; line-height:1.55; }
+  .clear { border-color:rgba(255,194,75,.6); background:rgba(255,194,75,.07); }
+  footer { color:var(--muted); font-size:13.5px; margin-top:30px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">BOSS BATTLE · CHẤM ĐIỂM TỰ ĐỘNG</div>
+  <h1>🔬 Giám định Wafer Map</h1>
+  <p class="sub">
+    Đáp án được giấu bên trong <b>boss_wafermap.csv</b>. Đừng đọc file này bằng mắt thường,
+    hãy <b>tạo ra công cụ</b> để rút trích đáp án. Không chỉ để trả lời đúng —
+    mục tiêu thực sự là <b>một công cụ có thể hỏi lại cùng các câu hỏi đó cho những wafer tiếp theo</b>.
+  </p>
+  <a class="file" href="boss_wafermap.csv" download>📁 Tải boss_wafermap.csv</a>
+
+  <form id="f">
+    <div class="q" data-a="522744389">
+      <div class="q-head"><span class="q-n">Q1</span>
+        <div><div class="q-t">Trên wafer có tổng cộng bao nhiêu die?</div>
+          <div class="q-hint">Số nguyên. Không đếm dòng tiêu đề CSV.</div></div>
+        <span class="q-pt">20 điểm</span>
+      </div>
+      <input type="text" name="q1" inputmode="numeric" autocomplete="off" placeholder="VD: 1234" />
+      <div class="mark"></div>
+    </div>
+
+    <div class="q" data-a="3433598942">
+      <div class="q-head"><span class="q-n">Q2</span>
+        <div><div class="q-t">Yield là bao nhiêu %? (bin 1 = đạt chuẩn)</div>
+          <div class="q-hint">Làm tròn đến 1 chữ số thập phân. VD: 92.4 — chấp nhận sai số ±0.2</div></div>
+        <span class="q-pt">20 điểm</span>
+      </div>
+      <input type="text" name="q2" inputmode="decimal" autocomplete="off" placeholder="VD: 92.4" />
+      <div class="mark"></div>
+    </div>
+
+    <div class="q" data-a="822911587">
+      <div class="q-head"><span class="q-n">Q3</span>
+        <div><div class="q-t">Mã bin lỗi xuất hiện nhiều nhất là số mấy?</div>
+          <div class="q-hint">Không đếm bin 1 (đạt chuẩn).</div></div>
+        <span class="q-pt">20 điểm</span>
+      </div>
+      <input type="text" name="q3" inputmode="numeric" autocomplete="off" placeholder="VD: 5" />
+      <div class="mark"></div>
+    </div>
+
+    <div class="q" data-a="1459017788">
+      <div class="q-head"><span class="q-n">Q4</span>
+        <div><div class="q-t">Mẫu hình không gian (pattern) lỗi chủ đạo là gì?</div>
+          <div class="q-hint">Không chỉ có một mẫu hình — hãy chọn loại có <b>số lượng die nhiều nhất</b>.</div></div>
+        <span class="q-pt">20 điểm</span>
+      </div>
+      <select name="q4">
+        <!-- Các lựa chọn và thứ tự khớp với mockup 'Ứng viên pattern Q4' trên slide Trận Boss.
+             (Để người tham gia xem slide chọn đáp án không bị bối rối tìm lựa chọn không tồn tại) -->
+        <option value="">— Chọn —</option>
+        <option value="random">random — phân bố đều ngẫu nhiên</option>
+        <option value="scratch">scratch — vết xước chéo</option>
+        <option value="edge">edge ring — viền rìa ngoài</option>
+        <option value="center">center — tập trung ở trung tâm</option>
+      </select>
+      <div class="mark"></div>
+    </div>
+
+    <div class="q" data-a="2650596061">
+      <div class="q-head"><span class="q-n">Q5</span>
+        <div><div class="q-t">Góc phần tư nào có tỷ lệ lỗi cao nhất?</div>
+          <div class="q-hint">Q1: x&gt;0,y&gt;0 · Q2: x&lt;0,y&gt;0 · Q3: x&lt;0,y&lt;0 · Q4: x&gt;0,y&lt;0 (loại trừ die có x=0 hoặc y=0)</div></div>
+        <span class="q-pt">20 điểm</span>
+      </div>
+      <select name="q5">
+        <option value="">— Chọn —</option>
+        <option value="Q1">Q1 (Trên phải)</option>
+        <option value="Q2">Q2 (Trên trái)</option>
+        <option value="Q3">Q3 (Dưới trái)</option>
+        <option value="Q4">Q4 (Dưới phải)</option>
+      </select>
+      <div class="mark"></div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Chấm điểm</button>
+      <button type="button" class="ghost" id="clear-btn">Xóa làm lại</button>
+    </div>
+  </form>
+
+  <div class="result" id="result">
+    <div class="score" id="score">0</div>
+    <div class="rank" id="rank"></div>
+    <div class="rank-desc" id="rankDesc"></div>
+  </div>
+
+  <footer>
+    Việc chấm điểm chỉ diễn ra ngay trong trang này — không gửi dữ liệu đi đâu cả.<br />
+    Đáp án không nằm nguyên văn trong code. Tạo công cụ sẽ nhanh hơn là soi mã nguồn đấy. 🙂
+  </footer>
+</div>
+
+<script>
+  // Chỉ lưu hash FNV-1a thay vì đáp án dạng văn bản thuần (tránh soi mã nguồn).
+  function fnv(s) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h;
+  }
+
+  const form = document.getElementById('f');
+  const boxes = [...form.querySelectorAll('.q')];
+
+  // Q2 (yield) cho phép sai số ±0.2 — đối chiếu hash của các giá trị ứng viên.
+  function matches(idx, raw) {
+    const want = Number(boxes[idx].dataset.a);
+    const v = raw.trim();
+    if (!v) return false;
+    if (idx === 1) {
+      const n = parseFloat(v.replace('%', ''));
+      if (!isFinite(n)) return false;
+      for (let d = -2; d <= 2; d++) {
+        if (fnv((n + d * 0.1).toFixed(1)) === want) return true;
+      }
+      return false;
+    }
+    if (idx === 0 || idx === 2) {
+      const n = parseInt(v.replace(/[^0-9-]/g, ''), 10);
+      return isFinite(n) && fnv(String(n)) === want;
+    }
+    return fnv(v) === want;
+  }
+
+  const RANKS = [
+    [100, '🏆 Giám định viên trưởng', 'Trọn vẹn 5 câu. Nghĩa là công cụ đã chạy đúng — hãy ghi chú lại câu lệnh bạn đã bắt đầu. Ta sẽ dùng lại y nguyên cho wafer tiếp theo.'],
+    [80,  '🥈 Giám định viên',         'Gần xong rồi. Với câu làm sai, hãy sửa lại công cụ để trích xuất lại — đừng đếm bằng mắt.'],
+    [60,  '🥉 Giám định viên tập sự', 'Hơn một nửa rồi. Vẽ wafer map lên màn hình rồi quan sát thì các câu còn lại sẽ dễ hơn nhiều.'],
+    [40,  '🔧 Đang sửa chữa',         'Có thể công cụ vẫn chưa đọc đúng dữ liệu. Hãy quay lại bước "Đọc CSV và đếm số lượng trước".'],
+    [0,   '🚀 Vạch xuất phát',        'Không sao cả. Từng câu một — bắt đầu bằng việc dùng công cụ đếm từ Q1 (số lượng die).'],
+  ];
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const keys = ['q1', 'q2', 'q3', 'q4', 'q5'];
+    let score = 0;
+    keys.forEach((k, i) => {
+      const ok = matches(i, String(data.get(k) || ''));
+      boxes[i].classList.toggle('ok', ok);
+      boxes[i].classList.toggle('no', !ok);
+      boxes[i].querySelector('.mark').textContent = ok ? '✔ Chính xác +20' : '✘ Chưa đúng';
+      if (ok) score += 20;
+    });
+    const r = RANKS.find((x) => score >= x[0]);
+    document.getElementById('score').textContent = score;
+    document.getElementById('rank').textContent = r[1];
+    document.getElementById('rankDesc').textContent = r[2];
+    const box = document.getElementById('result');
+    box.classList.add('show');
+    box.classList.toggle('clear', score === 100);
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Nếu đặt id nút là 'reset', form.reset sẽ bị nút đó che khuất khiến việc reset thất bại.
+  document.getElementById('clear-btn').addEventListener('click', () => {
+    form.reset();
+    boxes.forEach((b) => { b.classList.remove('ok', 'no'); });
+    document.getElementById('result').classList.remove('show', 'clear');
+  });
+</script>
+</body>
+</html>

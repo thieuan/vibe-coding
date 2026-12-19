@@ -1,0 +1,15 @@
+{
+  "name": "vibe-coding-live-qa",
+  "private": true,
+  "license": "CC-BY-NC-4.0",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test",
+    "og": "node scripts/build-og.js",
+    "sitemap": "node scripts/build-sitemap.js",
+    "stats": "node scripts/build-stats.js",
+    "stats:auth": "node scripts/ga4-auth.js"
+  }
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /present/
+Disallow: /live/
+
+Sitemap: https://vibe-coding.euiyun.com/sitemap.xml

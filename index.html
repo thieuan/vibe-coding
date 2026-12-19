@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) — Tải phòng vệ để không làm bẩn console ngay cả khi bị proxy bảo mật nội bộ chặn -->
+  <script>
+    // Nếu proxy mạng nội bộ chặn yêu cầu analytics và trả về trang trung gian (ví dụ: warmup.html),
+    // script đó có thể ném Promise rejection chưa xử lý làm xuất hiện "uncaught (in promise)" trên console.
+    // Vì không liên quan đến chức năng trang, chỉ lọc và bỏ qua im lặng các rejection từ miền analytics/Google. (Lỗi khác vẫn hiển thị bình thường)
+    window.addEventListener("unhandledrejection", function (e) {
+      try {
+        var reason = e && e.reason;
+        var s = String((reason && (reason.stack || reason.message)) || reason || "");
+        if (/googletagmanager|google-analytics|gtag|\banalytics\b|warmup/i.test(s)) {
+          e.preventDefault();
+        }
+      } catch (_) {}
+    });
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-DXE9T8VSVP');
+
+    // Gắn gtag.js động và im lặng bỏ qua nếu tải thất bại (bị chặn).
+    (function () {
+      try {
+        var g = document.createElement("script");
+        g.async = true;
+        g.src = "https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP";
+        g.onerror = function () { /* Môi trường bị chặn — bỏ qua */ };
+        (document.head || document.documentElement).appendChild(g);
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Quyết định trạng thái bật/tắt hiệu ứng chuyển động trước khi render (mặc định bật + tôn trọng lựa chọn người dùng) -->
+  <script>
+    (function () {
+      try {
+        var choice = null;
+        try { choice = localStorage.getItem("vibe-motion"); } catch (_) {}
+        // Mặc định là "bật" — đảm bảo hiệu ứng vẫn hiển thị ngay cả khi mạng nội bộ/VDI ép
+        // prefers-reduced-motion. Chỉ tắt khi người dùng tự bấm nút tắt ("off")
+        // và tiếp tục ghi nhớ lựa chọn đó.
+        var on = choice !== "off";
+        document.documentElement.classList.add("js");
+        document.documentElement.classList.toggle("reduce-motion", !on);
+
+        // Chỉ phát cảnh dựng trang "Prompt → Trang web" ở lần truy cập đầu tiên (1 lần/phiên).
+        // Cần quyết định trước khi render để tránh hiện tượng màn hình hoàn chỉnh nháy lên một khung rồi biến mất.
+        // Bỏ qua nếu vào thẳng bằng hash hoặc đã xem trong phiên; có thể xem lại bất kỳ lúc nào với ?intro.
+        var seen = false;
+        try { seen = sessionStorage.getItem("vibe-intro-seen") === "1"; } catch (_) {}
+        var force = /[?&]intro(=|&|$)/.test(location.search);
+        if (on && (force || (!seen && !location.hash))) document.documentElement.classList.add("intro");
+      } catch (_) {}
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuỗi hội thảo Vibe Coding — AI &amp; Năng suất</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Tuyển tập chuỗi hội thảo Vibe Coding — từ cài đặt & nhập môn đến Prompt Engineering, thuật ngữ UI/UX, Git & GitHub, Debug, Context Engineering, kiểm chứng, bảo mật, CLAUDE.md · Agent Skills, kết nối & tự động hóa, và Workshop thực hành chọn lộ trình." />
+  <meta name="keywords" content="Vibe Coding, AI, LLM, năng suất, Claude Code, Agent, hội thảo, workshop, RAG, Context Engineering, thuật ngữ UI/UX" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Chuỗi hội thảo Vibe Coding" />
+  <meta property="og:title" content="Chuỗi hội thảo Vibe Coding — AI &amp; Năng suất" />
+  <meta property="og:description" content="Từ cài đặt & nhập môn đến Prompt, Debug, Context, kiểm chứng, bảo mật, Agent Skills, tự động hóa và Workshop thực hành — Tuyển tập chuỗi hội thảo Vibe Coding." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og-image.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Chuỗi hội thảo Vibe Coding — AI &amp; Năng suất" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chuỗi hội thảo Vibe Coding — AI &amp; Năng suất" />
+  <meta name="twitter:description" content="Từ cài đặt & nhập môn đến Debug, Context, kiểm chứng, bảo mật, Agent Skills, tự động hóa và Workshop thực hành — Tuyển tập chuỗi hội thảo Vibe Coding." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og-image.png?v=3" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Chuỗi hội thảo Vibe Coding",
+    "headline": "Chuỗi hội thảo Vibe Coding — AI & Năng suất",
+    "description": "Tuyển tập chuỗi hội thảo Vibe Coding — từ cài đặt & nhập môn đến Prompt, Debug, Context, kiểm chứng, bảo mật, Agent Skills, tự động hóa và Workshop thực hành.",
+    "url": "https://vibe-coding.euiyun.com/",
+    "image": "https://vibe-coding.euiyun.com/og-image.png?v=3",
+    "inLanguage": "vi",
+    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyrightHolder": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "hasPart": [
+      { "@type": "PresentationDigitalDocument", "name": "Vibe Coding làm được cả việc này", "url": "https://vibe-coding.euiyun.com/decks/use-cases/" },
+      { "@type": "PresentationDigitalDocument", "name": "Tiết 0 — Cài đặt & Thao tác cơ bản", "url": "https://vibe-coding.euiyun.com/decks/setup/" },
+      { "@type": "PresentationDigitalDocument", "name": "Vibe Coding là gì?", "url": "https://vibe-coding.euiyun.com/decks/intro/" },
+      { "@type": "PresentationDigitalDocument", "name": "Workshop thực hành Vibe Coding", "url": "https://vibe-coding.euiyun.com/decks/workshop/" },
+      { "@type": "PresentationDigitalDocument", "name": "Cách giao việc cho AI — Prompt Engineering", "url": "https://vibe-coding.euiyun.com/decks/prompt/" },
+      { "@type": "PresentationDigitalDocument", "name": "Từ điển thuật ngữ UI/UX cho Vibe Coder", "url": "https://vibe-coding.euiyun.com/decks/ui-ux/" },
+      { "@type": "WebPage", "name": "Bảng tra cứu trực quan UI/UX", "url": "https://vibe-coding.euiyun.com/decks/ui-ux/cheatsheet.html" },
+      { "@type": "PresentationDigitalDocument", "name": "Git & GitHub tối thiểu cho Vibe Coding", "url": "https://vibe-coding.euiyun.com/decks/github/" },
+      { "@type": "PresentationDigitalDocument", "name": "Càng sửa càng rối — Debug cùng AI", "url": "https://vibe-coding.euiyun.com/decks/debugging/" },
+      { "@type": "PresentationDigitalDocument", "name": "Context — Bàn làm việc của AI Agent", "url": "https://vibe-coding.euiyun.com/decks/context/" },
+      { "@type": "PresentationDigitalDocument", "name": "Cách dạy kiến thức cho LLM", "url": "https://vibe-coding.euiyun.com/decks/knowledge/" },
+      { "@type": "PresentationDigitalDocument", "name": "Cách tin tưởng code AI viết — Kiểm chứng & Testing", "url": "https://vibe-coding.euiyun.com/decks/verification/" },
+      { "@type": "PresentationDigitalDocument", "name": "Subagent & Orchestration", "url": "https://vibe-coding.euiyun.com/decks/orchestration/" },
+      { "@type": "PresentationDigitalDocument", "name": "AI trong môi trường doanh nghiệp — Bảo mật & Quản trị", "url": "https://vibe-coding.euiyun.com/decks/security/" },
+      { "@type": "PresentationDigitalDocument", "name": "Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills", "url": "https://vibe-coding.euiyun.com/decks/agent-skills/" },
+      { "@type": "PresentationDigitalDocument", "name": "Làm slide thuyết trình bằng Vibe Coding", "url": "https://vibe-coding.euiyun.com/decks/making-slides/" },
+      { "@type": "PresentationDigitalDocument", "name": "Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm", "url": "https://vibe-coding.euiyun.com/decks/automation/" },
+      { "@type": "PresentationDigitalDocument", "name": "herdr — Điều khiển nhiều Agent cùng lúc", "url": "https://vibe-coding.euiyun.com/decks/herdr/" },
+      { "@type": "PresentationDigitalDocument", "name": "Vibe Coding — Phim ngắn 10 phút", "url": "https://vibe-coding.euiyun.com/decks/film/" },
+      { "@type": "PresentationDigitalDocument", "name": "Tự làm game của riêng mình", "url": "https://vibe-coding.euiyun.com/decks/forChildren/" },
+      { "@type": "PresentationDigitalDocument", "name": "Bản đồ ngành AI — 2026.11", "url": "https://vibe-coding.euiyun.com/decks/ai-map/" }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+
+  <!-- Font Be Vietnam Pro cho tiếng Việt + JetBrains Mono cho Terminal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="assets/home-fonts.css" />
+
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --line: rgba(155, 130, 255, 0.18);
+      --mono: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Monaco, "Cascadia Code", "D2Coding", Consolas, "Courier New", monospace;
+      --display: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      --ease-io: cubic-bezier(.65, 0, .2, 1);
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg-0); color: var(--fg-dim); }
+    body {
+      font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(155,130,255,.45); color: var(--fg); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    kbd {
+      font-family: var(--mono);
+      font-size: .72em;
+      padding: .1em .45em;
+      border-radius: 5px;
+      border: 1px solid rgba(184,191,208,.35);
+      border-bottom-width: 2px;
+      background: rgba(22,27,48,.9);
+      color: var(--fg-dim);
+      white-space: nowrap;
+    }
+
+    /* ── Canvas hạt nền ───────────────────────────── */
+    #fx {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    /* Lưới mờ tinh tế — giấy kẻ ô của kỹ sư */
+    .gridlines {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(155,130,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(155,130,255,.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(90rem 50rem at 50% 0%, rgba(0,0,0,.9), transparent 75%);
+      -webkit-mask-image: radial-gradient(90rem 50rem at 50% 0%, rgba(0,0,0,.9), transparent 75%);
+    }
+    .page { position: relative; z-index: 1; }
+
+    /* ── Hero — "Khoảnh khắc một dòng Prompt hóa thành trang web" ─────────
+       Ở lần truy cập đầu tiên, Terminal đứng giữa sân khấu nhận Prompt, nhấn Enter là các hạt
+       tuôn ra lắp ghép thành tiêu đề (script mục 6. Cảnh dựng trang). Dựng xong sẽ dừng lại —
+       sau đó chỉ có Terminal tự chạy, còn tiêu đề chỉ phản hồi khi con trỏ chạm vào. */
+    header.hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4.6rem 0 2.8rem;
+      overflow: hidden;
+      background:
+        radial-gradient(72rem 34rem at 24% -14%, rgba(155,130,255,.16), transparent 64%),
+        radial-gradient(46rem 30rem at 96% 106%, rgba(43,234,208,.08), transparent 62%);
+      border-bottom: 1px solid var(--line);
+    }
+    /* Nhiễu hạt phim — ảnh tĩnh nên không tốn hiệu năng */
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .06;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+    .hero-inner { position: relative; z-index: 1; width: 100%; }
+
+    .hero .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .22em;
+      color: var(--accent-2);
+      margin-bottom: 1rem;
+      white-space: nowrap;
+    }
+    .eyebrow .dot {
+      width: .42rem; height: .42rem;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px rgba(43,234,208,.7);
+      flex: none;
+    }
+    .eyebrow .eb-line { flex: 0 1 6rem; height: 1px; background: linear-gradient(90deg, rgba(43,234,208,.55), transparent); }
+    .eyebrow .eb-ver { color: #6B7390; letter-spacing: .1em; }
+    @media (max-width: 420px) { .eyebrow .eb-line, .eyebrow .eb-ver { display: none; } }
+
+    /* Tiêu đề cỡ lớn — DOM định vị chữ, canvas (#title-fx) vẽ hạt trùng khớp đúng vị trí đó. */
+    .hero h1 { position: relative; z-index: 0; margin: 0; font-weight: inherit; }
+    .t-main {
+      display: block;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(3.6rem, min(15.4vw, 26vh), 15rem);
+      line-height: 1;
+      letter-spacing: -.045em;
+      white-space: nowrap;
+      margin-left: -.045em;   /* Bù khoảng đệm trái của chữ lớn — căn thẳng hàng dọc với đoạn văn bên dưới */
+      padding: .02em 0 .06em;
+      color: #fff;
+      background-image:
+        linear-gradient(100deg, transparent 38%, rgba(43,234,208,.95) 46%, #fff 50%, rgba(155,130,255,.95) 54%, transparent 62%),
+        linear-gradient(180deg, #FFFFFF 30%, #CFC6FF 100%);
+      background-size: 280% 100%, 100% 100%;
+      background-position: 150% 0, 0 0;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .t-main .w { display: inline-block; }
+    .t-main .bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+    @media (max-width: 640px) {
+      .t-main { font-size: clamp(3.4rem, 27vw, 8rem); line-height: .96; }
+      .t-main .w { display: block; }
+    }
+    /* Ánh sáng hologram lướt qua một lần ngay khi dựng xong */
+    .t-main.sheen { animation: sheen 1.3s cubic-bezier(.3, .1, .15, 1) .05s both; }
+    @keyframes sheen { from { background-position: 150% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
+    /* Thấu kính con trỏ — ẩn chữ quanh con trỏ để các hạt trên canvas lấp vào vị trí đó */
+    .t-main.lens {
+      -webkit-mask-image: radial-gradient(circle at var(--mx, -999px) var(--my, -999px), transparent calc(var(--lr, 0px) * .35), #000 var(--lr, 0px));
+              mask-image: radial-gradient(circle at var(--mx, -999px) var(--my, -999px), transparent calc(var(--lr, 0px) * .35), #000 var(--lr, 0px));
+    }
+    /* Hào quang sau tiêu đề — sáng dần khi hạt đáp xuống và giữ ánh mờ dịu khi hoàn tất */
+    .t-glow {
+      position: absolute;
+      z-index: -1;
+      left: -6%; right: 22%; top: -40%; bottom: -50%;
+      background: radial-gradient(closest-side, rgba(155,130,255,.32), rgba(43,234,208,.10) 60%, transparent);
+      filter: blur(28px);
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    #title-fx {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .hero-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
+      gap: 2.6rem;
+      align-items: start;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 900px) { .hero-row { grid-template-columns: 1fr; gap: 1.9rem; margin-top: 1.3rem; } }
+    .t-sub {
+      position: relative;
+      display: inline-block;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(1.4rem, 2.9vw, 2.35rem);
+      line-height: 1.25;
+      letter-spacing: -.03em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-right: .08em;
+      margin-bottom: .5rem;
+    }
+    .hero p.lede { max-width: 34rem; color: var(--fg-soft); font-size: 1.04rem; }
+    .hero p.lede b { color: var(--fg); }
+    .hero .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-top: 1.35rem; }
+    .hero .cta {
+      display: inline-block;
+      padding: .74rem 1.55rem;
+      border-radius: 12px;
+      font-weight: 700;
+      color: #0B0E1A;
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 6px 24px rgba(155,130,255,.35);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .hero .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(155,130,255,.45); }
+    .hero .cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .72rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: .95rem;
+      color: var(--fg-dim);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: rgba(14,18,32,.6);
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+      font-family: inherit;
+    }
+    .hero .cta-ghost:hover { border-color: rgba(155,130,255,.5); transform: translateY(-2px); }
+    @media (hover: none) { .hero .cta-ghost kbd { display: none; } }
+
+    /* Biên lai dựng trang — màn hình này được tạo từ gì và mất bao lâu */
+    .hero-receipt {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem .9rem;
+      margin-top: 2.3rem;
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .02em;
+      color: #6B7390;
+    }
+    .hero-receipt .ok { color: var(--accent-2); }
+    @media (max-width: 640px) { .hero-receipt { margin-top: 1.6rem; } .hero-receipt .rc-long { display: none; } }
+    .hero-receipt button {
+      font: inherit;
+      color: var(--fg-soft);
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid rgba(155,130,255,.28);
+      border-radius: 999px;
+      padding: .22rem .75rem;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .hero-receipt button:hover { color: var(--fg); border-color: rgba(155,130,255,.6); }
+
+    /* Gợi ý cuộn xuống — hiện ở đáy màn hình sau khi dựng xong để báo "còn nội dung bên dưới", ẩn ngay khi cuộn */
+    .scroll-cue {
+      position: fixed;
+      left: 50%;
+      bottom: max(1.1rem, env(safe-area-inset-bottom));
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+      padding: .4rem .9rem .5rem;
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .08em;
+      color: var(--fg-soft);
+      text-decoration: none;
+      border-radius: 999px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 10px);
+      transition: opacity .6s ease, transform .6s var(--ease-out), visibility 0s linear .6s, color .15s ease;
+    }
+    .scroll-cue.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+    .scroll-cue:hover { color: var(--fg); }
+    .scroll-cue .chev {
+      width: .7rem; height: .7rem;
+      border-right: 2px solid var(--accent-2);
+      border-bottom: 2px solid var(--accent-2);
+      transform: rotate(45deg);
+      animation: cue-bob 1.6s ease-in-out infinite;
+    }
+    @keyframes cue-bob { 0%, 100% { transform: translateY(-2px) rotate(45deg); opacity: .55; } 50% { transform: translateY(4px) rotate(45deg); opacity: 1; } }
+
+    /* ── Trạng thái cảnh dựng trang (html.intro) ──── */
+    html.intro .hero [data-build] { opacity: 0; transform: translateY(16px); }
+    html.intro .hero [data-build].built {
+      opacity: 1;
+      transform: none;
+      transition: opacity .7s ease, transform .9s var(--ease-out);
+      transition-delay: var(--d, 0s);
+    }
+    /* Phụ đề hiện dần từ trái sang phải kèm vệt sáng chạy dọc mép */
+    html.intro .t-sub[data-build] { opacity: 1; transform: none; clip-path: inset(-25% 100% -25% 0); }
+    html.intro .t-sub[data-build].built { clip-path: inset(-25% -6% -25% 0); transition: clip-path .8s var(--ease-io); }
+    html.intro .t-sub.built::after {
+      content: "";
+      position: absolute;
+      top: 6%; bottom: 6%;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 14px 3px rgba(43,234,208,.8);
+      animation: wipebar .8s var(--ease-io) both;
+    }
+    @keyframes wipebar { 0% { left: 0; opacity: 1; } 80% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+    html.intro .hero [data-build]:not(.built) { pointer-events: none; }   /* Ngăn bấm vào nút khi chưa hiện ra */
+    html.intro .t-main:not(.on) { opacity: 0; }
+    html.intro .t-glow { opacity: 0; }
+    .t-main.on { transition: opacity .32s ease; }
+    html.intro .term:not(.staged) { opacity: 0; }
+    /* Cơ chế an toàn nếu script không chạy — sau 4 giây chắc chắn hiển thị toàn bộ */
+    html.intro:not(.fx-ready) .hero [data-build],
+    html.intro:not(.fx-ready) .t-main,
+    html.intro:not(.fx-ready) .term { animation: failsafe .01s 4s both; }
+    @keyframes failsafe { to { opacity: 1; transform: none; clip-path: none; } }
+
+    /* ── Terminal ─────────────────────────────────── */
+    .term {
+      position: relative;
+      z-index: 4;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.085);
+      background: linear-gradient(180deg, rgba(21,25,44,.9), rgba(8,10,19,.94));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.06),
+        0 40px 90px -30px rgba(0,0,0,.85),
+        0 0 0 1px rgba(155,130,255,.07);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .term-head {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .62rem .9rem;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--fg-soft);
+    }
+    .term-head .light { width: .66rem; height: .66rem; border-radius: 50%; }
+    .light.r { background: #FF5F57; } .light.y { background: #FEBC2E; } .light.g { background: #28C840; }
+    .term-head .title { margin: 0 auto; letter-spacing: .04em; color: #8A91AB; }
+    .term-head .state { color: #6B7390; min-width: 5.5em; text-align: right; }
+    .term-body {
+      font-family: var(--mono);
+      font-size: .78rem;
+      line-height: 1.72;
+      padding: .85rem 1rem 1rem;
+      height: 13rem;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(155,130,255,.4) transparent;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    @media (max-width: 900px) { .term-body { height: 12.2rem; font-size: .74rem; } }
+    .term-body::-webkit-scrollbar { width: 6px; }
+    .term-body::-webkit-scrollbar-thumb { background: rgba(155,130,255,.35); border-radius: 3px; }
+    .t-welcome {
+      display: block;
+      border: 1px solid rgba(155,130,255,.38);
+      border-radius: 8px;
+      padding: .4rem .75rem .45rem;
+      margin-bottom: .65rem;
+      color: var(--fg-soft);
+      line-height: 1.6;
+    }
+    .t-welcome.folded {
+      max-height: 0 !important; opacity: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-width: 0;
+      overflow: hidden;
+      transition: max-height .4s var(--ease-io), opacity .25s ease, margin .4s var(--ease-io), padding .4s var(--ease-io);
+    }
+    .t-welcome b { color: var(--accent); font-weight: 600; }
+    .t-welcome .cwd { display: block; color: #6B7390; }
+    .t-line { display: block; min-height: 1.3em; }
+    .t-cmd { color: var(--fg); font-weight: 600; }
+    .t-comp { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent-2); text-underline-offset: 3px; }
+    .t-prompt { color: var(--accent-2); font-weight: 700; }
+    .t-dim { color: #6B7390; }
+    .t-tool { color: var(--accent); }
+    .t-spin { color: var(--accent-4); }
+    .t-ok { color: var(--accent-2); }
+    .t-err { color: var(--accent-3); }
+    .t-warn { color: var(--accent-4); }
+    .t-add { color: #5BE49B; }
+    .t-del { color: var(--accent-3); }
+    .t-cursor {
+      display: inline-block;
+      width: .55em; height: 1.05em;
+      margin-left: 1px;
+      background: var(--accent-2);
+      vertical-align: text-bottom;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── Phần nội dung chính ──────────────────────── */
+    /* .wrap (class) có độ ưu tiên cao hơn main (thẻ) nên ghi đè padding trên/dưới thành 0
+       — dùng main.wrap để khai báo luôn cả padding trái/phải. */
+    main.wrap { padding: 2.3rem 1.5rem 3.4rem; }
+    section + section { margin-top: 3rem; }
+    h2.sec {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    h2.sec::before {
+      content: "";
+      width: .55rem; height: .55rem;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    h2.sec .hint {
+      margin-left: auto;
+      font-size: .72rem;
+      font-weight: 500;
+      color: #6B7390;
+      font-family: var(--mono);
+      letter-spacing: .02em;
+    }
+    @media (max-width: 700px) { h2.sec .hint { display: none; } }
+
+    a.card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.35rem 1.3rem 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .2s ease, transform .2s ease;
+      overflow: hidden;
+    }
+    a.card:hover { border-color: rgba(155,130,255,.55); transform: translateY(-2px); }
+    .card .emoji { font-size: 1.5rem; line-height: 1; }
+    .card p { font-size: .9rem; color: var(--fg-soft); flex: 1; }
+    .card .go { font-size: .85rem; font-weight: 600; color: var(--accent-2); }
+    .card .key {
+      display: none;
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: #6B7390;
+      border: 1px solid rgba(107,115,144,.4);
+      border-radius: 6px;
+      padding: .05rem .45rem;
+    }
+    /* Khi đang dùng bàn phím, hiện huy hiệu phím số */
+    body.keys-on .card .key { display: inline-block; }
+
+    /* ── Lộ trình chia 4 Level cho Junior Engineer ───── */
+    .lv-tabs {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: .25rem 0 .85rem;
+      margin-bottom: .4rem;
+    }
+    .lv-tabs::-webkit-scrollbar { display: none; }
+    .lv-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: .84rem;
+      line-height: 1;
+      color: var(--fg-soft);
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .58rem .95rem;
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
+      white-space: nowrap;
+    }
+    .lv-tab:hover { color: var(--fg); border-color: rgba(155,130,255,.45); }
+    .lv-tab .lv-num {
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .14rem .4rem;
+      border-radius: 6px;
+      background: rgba(155,130,255,.12);
+      color: var(--accent);
+    }
+    .lv-tab .lv-cnt {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: #6B7390;
+    }
+    .lv-tab[aria-selected="true"] {
+      color: var(--fg);
+      border-color: var(--accent-2);
+      background: linear-gradient(135deg, rgba(43,234,208,.12), rgba(155,130,255,.12));
+    }
+    .lv-tab[aria-selected="true"] .lv-num {
+      background: var(--accent-2);
+      color: #0B0E1A;
+    }
+    .lv-tab[aria-selected="true"] .lv-cnt { color: var(--accent-2); }
+
+    .lv-panel[hidden] { display: none; }
+    .lv-panels.show-all .lv-panel { display: block; }
+    .lv-panels.show-all .lv-panel + .lv-panel { margin-top: 2.2rem; }
+    .lv-panels.show-all .lv-foot { display: none; }
+
+    .lv-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .4rem 1rem;
+      padding: .95rem 1.15rem;
+      margin-bottom: 1rem;
+      border-radius: 14px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+    }
+    .lv-banner-main { display: flex; flex-direction: column; gap: .25rem; }
+    .lv-banner-tag {
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--accent-2);
+      text-transform: uppercase;
+    }
+    .lv-banner h3 { font-size: 1.08rem; font-weight: 700; color: var(--fg); }
+    .lv-banner p { font-size: .88rem; color: var(--fg-soft); margin: 0; }
+    .lv-banner .lv-dur {
+      font-family: var(--mono);
+      font-size: .76rem;
+      color: var(--accent);
+      background: rgba(155,130,255,.1);
+      border: 1px solid rgba(155,130,255,.24);
+      padding: .25rem .6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .lv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 720px) { .lv-grid { grid-template-columns: 1fr; } }
+
+    a.card.lv-card {
+      padding: 1.2rem 1.25rem 1.15rem;
+      gap: .5rem;
+    }
+    a.card.lv-card.is-highlight {
+      border-style: dashed;
+      border-color: rgba(43,234,208,.42);
+      background: linear-gradient(180deg, rgba(43,234,208,.06), var(--bg-1));
+    }
+    a.card.lv-card.is-highlight:hover { border-color: rgba(43,234,208,.8); }
+    .lv-top {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      font-family: var(--mono);
+      font-size: .72rem;
+    }
+    .lv-step { font-weight: 700; letter-spacing: .08em; color: var(--accent-2); }
+    .lv-badge {
+      font-size: .7rem;
+      padding: .14rem .5rem;
+      border-radius: 999px;
+      color: var(--fg-soft);
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+    }
+    .lv-badge.warn {
+      color: var(--accent-4);
+      border-color: rgba(255,212,107,.35);
+      background: rgba(255,212,107,.08);
+    }
+    .lv-top .key { margin-left: auto; }
+    .lv-head { display: flex; align-items: flex-start; gap: .65rem; }
+    .lv-head .emoji { font-size: 1.65rem; line-height: 1.1; flex-shrink: 0; }
+    .lv-head h4 { font-size: 1.04rem; font-weight: 700; color: var(--fg); line-height: 1.35; margin: 0; }
+    .lv-sym {
+      display: block;
+      font-size: .8rem;
+      color: var(--accent);
+      margin-top: .22rem;
+      line-height: 1.4;
+    }
+    .lv-card p { font-size: .87rem; color: var(--fg-soft); line-height: 1.55; margin: 0; }
+    .lv-card .go { margin-top: .25rem; }
+
+    .lv-foot {
+      margin-top: 1.05rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+    .lv-next {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: .86rem;
+      line-height: 1;
+      color: var(--accent-2);
+      background: rgba(43,234,208,.08);
+      border: 1px solid rgba(43,234,208,.35);
+      border-radius: 10px;
+      padding: .62rem 1rem;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .lv-next:hover { background: rgba(43,234,208,.16); border-color: var(--accent-2); transform: translateY(-1px); }
+    .path-note { margin-top: .9rem; font-size: .9rem; color: var(--fg-soft); }
+    .path-note b { color: var(--fg); }
+    .path-note a { color: var(--accent-2); text-decoration: none; border-bottom: 1px dashed rgba(43,234,208,.5); }
+
+    /* ── Tóm tắt trong 1 trang ───── */
+    .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; counter-reset: rule; }
+    @media (max-width: 900px) { .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .rules { grid-template-columns: 1fr; } }
+    .rule {
+      position: relative; padding: 1rem 1.05rem .95rem 3.1rem; border-radius: 13px;
+      background: var(--bg-1); border: 1px solid var(--line);
+    }
+    .rule::before {
+      counter-increment: rule; content: counter(rule, decimal-leading-zero);
+      position: absolute; left: 1rem; top: 1rem;
+      font-family: var(--mono); font-weight: 700; font-size: .9rem; color: var(--accent-2);
+    }
+    .rule b { display: block; color: var(--fg); font-size: 1rem; line-height: 1.4; }
+    .rule span { display: block; font-size: .84rem; color: var(--fg-soft); margin-top: .25rem; line-height: 1.5; }
+    .rule a { font-family: var(--mono); font-size: .72rem; color: var(--accent); text-decoration: none; }
+    .rule a:hover { color: var(--accent-2); }
+
+    /* Hiệu ứng hiện dần khi cuộn — từng nhịp từ tiêu đề mục → thẻ (--i do script gán).
+       Dùng animation(backwards) để khi chạy xong vẫn giữ nguyên hiệu ứng hover gốc. */
+    .js .reveal:not(.in) > h2, .js .reveal:not(.in) .card,
+    .js .reveal:not(.in) .rule, .js .reveal:not(.in) .path-note { opacity: 0; }
+    .reveal.in > h2, .reveal.in .card,
+    .reveal.in .rule, .reveal.in .path-note {
+      animation: rise .75s var(--ease-out) backwards;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 0 2.5rem;
+      color: var(--fg-soft);
+      font-size: .85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    footer .foot-motion {
+      font: inherit; color: var(--accent); background: none; border: 0;
+      padding: 0; cursor: pointer;
+    }
+    footer .foot-motion:hover { text-decoration: underline; }
+
+    /* Thống kê lượt truy cập — số liệu tĩnh lấy từ GA4 */
+    .visit-stats { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem 2.2rem; margin-bottom: 1.4rem; }
+    .visit-stats[hidden] { display: none; }
+    .visit-stats dl { display: contents; }
+    .visit-stats .vs { display: flex; flex-direction: column; gap: .15rem; }
+    .visit-stats dt { font-size: .78rem; color: var(--fg-soft); }
+    .visit-stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+    .visit-stats dd small { font-size: .8rem; font-weight: 500; color: var(--fg-soft); margin-left: .15rem; }
+    .visit-stats .vs-note { padding-bottom: .3rem; font-family: var(--mono); font-size: .72rem; color: var(--fg-soft); }
+
+    /* ── Command Palette ──────────────────────────── */
+    #palette {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 1rem 0;
+      background: rgba(4,6,12,.6);
+      backdrop-filter: blur(4px);
+    }
+    #palette.open { display: flex; }
+    .pal-box {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 14px;
+      border: 1px solid rgba(155,130,255,.35);
+      background: rgba(14,18,32,.97);
+      box-shadow: 0 24px 80px rgba(0,0,0,.6), 0 0 40px rgba(155,130,255,.15);
+      overflow: hidden;
+      animation: palin .16s ease;
+    }
+    @keyframes palin { from { opacity: 0; transform: translateY(-8px) scale(.985); } }
+    .pal-box input {
+      width: 100%;
+      padding: .95rem 1.1rem;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--fg);
+      font-size: 1rem;
+      font-family: var(--mono);
+      border-bottom: 1px solid rgba(155,130,255,.2);
+    }
+    .pal-box input::placeholder { color: #5A6178; }
+    .pal-list { max-height: 46vh; overflow-y: auto; padding: .4rem; }
+    .pal-item {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding: .6rem .8rem;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: .92rem;
+      color: var(--fg-dim);
+    }
+    .pal-item .ico { width: 1.4rem; text-align: center; flex: none; }
+    .pal-item .lab b { color: var(--accent-2); font-weight: 700; }
+    .pal-item .meta {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: #6B7390;
+      flex: none;
+    }
+    .pal-item.sel { background: rgba(155,130,255,.16); color: var(--fg); }
+    .pal-empty { padding: 1.2rem; text-align: center; color: #6B7390; font-size: .9rem; font-family: var(--mono); }
+    .pal-foot {
+      display: flex;
+      gap: 1rem;
+      padding: .5rem .9rem;
+      border-top: 1px solid rgba(155,130,255,.16);
+      font-size: .68rem;
+      color: #6B7390;
+      font-family: var(--mono);
+    }
+
+    /* ── Thông báo Toast ──────────────────────────── */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.6rem;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 90;
+      padding: .6rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid rgba(43,234,208,.4);
+      background: rgba(14,18,32,.95);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: .8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── Chế độ VIBE OVERLOAD (Konami Code) ───────── */
+    body.vibemode .t-sub,
+    body.vibemode .t-glow,
+    body.vibemode h2.sec::before,
+    body.vibemode .hero .cta {
+      animation: hue 2.2s linear infinite;
+    }
+    @keyframes hue { to { filter: hue-rotate(360deg); } }
+    body.vibemode #fx { filter: saturate(1.6) brightness(1.25); }
+    body.vibemode .term { animation: shake .4s ease 1; }
+    @keyframes shake {
+      20% { transform: translate(-2px, 1px) rotate(-.3deg); }
+      40% { transform: translate(2px, -1px) rotate(.3deg); }
+      60% { transform: translate(-1px, -1px); }
+      80% { transform: translate(1px, 1px); }
+    }
+
+    /* ── Tôn trọng tùy chọn giảm chuyển động ────────
+       Tổng hợp prefers-reduced-motion của hệ thống + lựa chọn bật/tắt hiệu ứng của người dùng
+       để gắn class .reduce-motion lên <html> (trước khi render). Dùng class thay vì media query
+       để khi bật lại thủ công thì CSS animation cũng hoạt động trở lại.
+       Không ẩn #fx (nền hạt) — thay vào đó JS vẽ một khung tĩnh không chuyển động. */
+    :root.reduce-motion *, :root.reduce-motion *::before, :root.reduce-motion *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+    }
+
+    /* Thanh công cụ dùng chung (chỉ nút giao diện) — góc trên bên phải Hero. Cuộn lên cùng Hero */
+    .hero-tools { position: absolute; z-index: 5; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
+  </style>
+  <link rel="stylesheet" href="assets/deck.css">
+  <!-- Giao diện sáng được tạo bằng cách đọc thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+  <script src="assets/theme.js"></script>
+</head>
+<body>
+
+<canvas id="fx" class="theme-invert" aria-hidden="true"></canvas>
+<div class="gridlines" aria-hidden="true"></div>
+
+<div class="page">
+
+<header class="hero" id="top">
+  <div class="hero-tools" data-toolbar="theme"></div>
+  <!-- Lớp hạt tiêu đề: trong cảnh dựng trang các hạt tuôn ra từ Terminal để ghép thành tiêu đề, sau đó chỉ bung hạt tại nơi con trỏ chạm vào -->
+  <canvas id="title-fx" class="theme-invert" aria-hidden="true"></canvas>
+
+  <div class="wrap hero-inner">
+    <p class="eyebrow" data-build><span class="dot"></span>VIBE CODING SEMINAR SERIES<span class="eb-line"></span><span class="eb-ver">2026.11</span></p>
+
+    <h1>
+      <span class="t-glow" aria-hidden="true"></span>
+      <span class="t-main" id="t-main" data-display><span class="w">Vibe<i class="bl"></i></span> <span class="w">Coding<i class="bl"></i></span></span>
+      <span class="sr-only"> — Chuỗi hội thảo</span>
+    </h1>
+
+    <div class="hero-row">
+      <div class="hero-copy">
+        <p class="t-sub" data-build data-display>Code để AI viết, hướng đi do mình chọn</p>
+        <p class="lede" data-build>Từ cài đặt đến làm chủ AI Agent, chia gọn theo <b>4 Level</b> dễ theo dõi.</p>
+        <div class="cta-row" data-build style="--d: .1s">
+          <a class="cta" href="#levels">▶ Bắt đầu từ Level 0</a>
+          <button class="cta-ghost" id="palette-btn" type="button">
+            Tìm hội thảo <kbd id="kbd-mod">Ctrl</kbd><kbd>K</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div class="term" id="term" aria-label="Demo phiên làm việc Claude Code Agent (tự động phát)">
+        <div class="term-head">
+          <span class="light r"></span><span class="light y"></span><span class="light g"></span>
+          <span class="title">claude — ~/vibe-coding</span>
+          <span class="state" id="term-status">idle</span>
+        </div>
+        <div class="term-body" id="term-body"></div>
+      </div>
+    </div>
+
+    <p class="hero-receipt" data-build style="--d: .2s">
+      <span><span class="ok">✓</span> <span id="rc-text">1 file HTML · 0 framework · 0 bước build</span></span>
+      <button type="button" id="rebuild">▶ Xem cảnh dựng trang</button>
+    </p>
+  </div>
+</header>
+
+<a class="scroll-cue" id="scroll-cue" href="#levels" aria-label="Cuộn xuống để xem lộ trình 4 Level"><span>Cuộn xuống</span><i class="chev" aria-hidden="true"></i></a>
+
+<main class="wrap">
+
+  <section class="reveal" id="levels">
+    <span id="path" aria-hidden="true"></span>
+    <span id="board" aria-hidden="true"></span>
+    <h2 class="sec">Lộ trình học theo 4 Level <span class="hint">Chọn đúng trình độ · Phím 1–0 · - · = để mở nhanh</span></h2>
+
+    <div class="lv-tabs" role="tablist" aria-label="Chọn Level lộ trình Vibe Coding">
+      <button class="lv-tab" role="tab" type="button" id="tab-lv0" aria-controls="panel-lv0" aria-selected="true" data-lv="lv0">
+        <span class="lv-num">Lv 0</span> Khởi động <span class="lv-cnt">4</span>
+      </button>
+      <button class="lv-tab" role="tab" type="button" id="tab-lv1" aria-controls="panel-lv1" aria-selected="false" data-lv="lv1">
+        <span class="lv-num">Lv 1</span> Junior cơ bản <span class="lv-cnt">5</span>
+      </button>
+      <button class="lv-tab" role="tab" type="button" id="tab-lv2" aria-controls="panel-lv2" aria-selected="false" data-lv="lv2">
+        <span class="lv-num">Lv 2</span> Dự án thật <span class="lv-cnt">4</span>
+      </button>
+      <button class="lv-tab" role="tab" type="button" id="tab-lv3" aria-controls="panel-lv3" aria-selected="false" data-lv="lv3">
+        <span class="lv-num">Lv 3</span> Nâng cao <span class="lv-cnt">4</span>
+      </button>
+      <button class="lv-tab" role="tab" type="button" id="tab-extra" aria-controls="panel-extra" aria-selected="false" data-lv="extra">
+        <span class="lv-num">++</span> Ngoại truyện <span class="lv-cnt">3</span>
+      </button>
+      <button class="lv-tab" role="tab" type="button" id="tab-all" aria-controls="panel-lv0 panel-lv1 panel-lv2 panel-lv3 panel-extra" aria-selected="false" data-lv="all">
+        Tất cả <span class="lv-cnt">20</span>
+      </button>
+    </div>
+
+    <div class="lv-panels" id="lv-panels">
+
+      <!-- LEVEL 0 -->
+      <div class="lv-panel" role="tabpanel" id="panel-lv0" aria-labelledby="tab-lv0" data-lv-panel="lv0">
+        <div class="lv-banner">
+          <div class="lv-banner-main">
+            <span class="lv-banner-tag">LEVEL 0 · BẮT BUỘC CHO NGƯỜI MỚI</span>
+            <h3>Khởi động &amp; chạy được sản phẩm đầu tiên</h3>
+            <p>Xong Level này: bạn cài xong công cụ, hiểu bản chất Vibe Coding và nắm chắc 3 nguyên tắc bảo mật để không làm lộ dữ liệu công ty.</p>
+          </div>
+          <span class="lv-dur">~2 giờ · Ngày 1</span>
+        </div>
+        <div class="lv-grid">
+          <a class="card lv-card is-highlight" href="decks/use-cases/">
+            <span class="lv-top"><span class="lv-step">01</span><span class="lv-badge">5 phút · Nên xem trước</span></span>
+            <div class="lv-head">
+              <span class="emoji">💡</span>
+              <div>
+                <h4>Vibe Coding làm được cả việc này</h4>
+                <span class="lv-sym">Muốn xem nhanh kết quả thực tế trước khi cài đặt</span>
+              </div>
+            </div>
+            <p>App quay thưởng trong 10 phút · Excel → dashboard trực tiếp · Báo cáo tuần 3 tiếng → 15 phút — bộ slide trải nghiệm nhanh kèm bảng tra cứu theo tình huống.</p>
+            <span class="go">Mở slide trải nghiệm nhanh →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/setup/">
+            <span class="lv-top"><span class="lv-step">02</span><span class="lv-badge">40 phút · Bắt buộc</span></span>
+            <div class="lv-head">
+              <span class="emoji">🧰</span>
+              <div>
+                <h4>Tiết 0 — Cài đặt &amp; Thao tác cơ bản</h4>
+                <span class="lv-sym">Chưa cài xong môi trường hoặc chưa quen phím tắt CLI</span>
+              </div>
+            </div>
+            <p>Cài đặt 1 dòng lệnh → đăng nhập → tạo hello.html → Esc · @ · chế độ quyền hạn · 6 lệnh hay dùng nhất. Gặp lỗi có ngay TOP 5 cách xử lý.</p>
+            <span class="go">Mở Tiết 0 →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/intro/">
+            <span class="lv-top"><span class="lv-step">03</span><span class="lv-badge">60 phút · Tư duy nền</span></span>
+            <div class="lv-head">
+              <span class="emoji">🚀</span>
+              <div>
+                <h4>Vibe Coding là gì?</h4>
+                <span class="lv-sym">Hiểu AI suy nghĩ và làm việc như thế nào</span>
+              </div>
+            </div>
+            <p>AI chọn câu trả lời ra sao, Agent vận hành thế nào, và vì sao "kiến thức chuyên môn × AI quan trọng hơn cách bấm công cụ" — điểm khởi đầu của cả chuỗi.</p>
+            <span class="go">Mở bài nhập môn →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/security/" data-key="9">
+            <span class="lv-top"><span class="lv-step">04</span><span class="lv-badge warn">Đọc trước khi dùng dữ liệu thật</span><span class="key">9</span></span>
+            <div class="lv-head">
+              <span class="emoji">🔐</span>
+              <div>
+                <h4>AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</h4>
+                <span class="lv-sym">Phân vân không biết có được đưa code/dữ liệu công ty vào AI không</span>
+              </div>
+            </div>
+            <p>Bản chuẩn của 3 nguyên tắc bảo mật xuyên suốt chuỗi · dữ liệu đi về đâu · Prompt Injection · tách key/.env trước khi AI đọc (bắt đầu bằng phần tóm tắt 3 phút).</p>
+            <span class="go">Mở bài bảo mật →</span>
+          </a>
+        </div>
+        <div class="lv-foot">
+          <p class="path-note" style="margin:0">Mỗi bộ slide nâng cao đều có nút <b>Chỉ xem trọng tâm</b> ở góc dưới bên trái để đọc nhanh trong 3 phút.</p>
+          <button class="lv-next" type="button" data-go-lv="lv1">Xong Lv 0? Sang Lv 1 · Junior cơ bản →</button>
+        </div>
+      </div>
+
+      <!-- LEVEL 1 -->
+      <div class="lv-panel" role="tabpanel" id="panel-lv1" aria-labelledby="tab-lv1" data-lv-panel="lv1" hidden>
+        <div class="lv-banner">
+          <div class="lv-banner-main">
+            <span class="lv-banner-tag">LEVEL 1 · JUNIOR ĐI LÀM HÀNG NGÀY</span>
+            <h3>Tự prompt đúng ý, debug không rối &amp; làm xong 1 công cụ</h3>
+            <p>Xong Level này: bạn tự giao việc cho AI ra đúng kết quả, biết dùng Git làm điểm lưu game, thoát vòng lặp sửa mãi không hết lỗi và hoàn thiện được tool đầu tiên.</p>
+          </div>
+          <span class="lv-dur">Tuần 1 · Bộ kỹ năng cốt lõi</span>
+        </div>
+        <div class="lv-grid">
+          <a class="card lv-card" href="decks/prompt/" data-key="1">
+            <span class="lv-top"><span class="lv-step">01</span><span class="lv-badge">Nên học đầu tiên</span><span class="key">1</span></span>
+            <div class="lv-head">
+              <span class="emoji">🗣️</span>
+              <div>
+                <h4>Cách giao việc cho AI — Prompt Engineering</h4>
+                <span class="lv-sym">Kết quả bị lạc đề hoặc quá nhạt nhòa</span>
+              </div>
+            </div>
+            <p>3 yếu tố Mục tiêu · Bối cảnh · Ràng buộc + 8 mẫu Prompt + vòng lặp tinh chỉnh (phản hồi theo vị trí · triệu chứng · trạng thái mong muốn).</p>
+            <span class="go">Mở bài Prompt →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/github/" data-key="3">
+            <span class="lv-top"><span class="lv-step">02</span><span class="lv-badge">An toàn khi thử nghiệm</span><span class="key">3</span></span>
+            <div class="lv-head">
+              <span class="emoji">🌿</span>
+              <div>
+                <h4>Git &amp; GitHub tối thiểu cho Vibe Coding</h4>
+                <span class="lv-sym">AI sửa xong lại hỏng nặng hơn · Muốn chia sẻ qua đường link</span>
+              </div>
+            </div>
+            <p>Commit = điểm lưu game, hỏng thì khôi phục chỉ bằng một câu nói. Xuất bản trang web thành đường link với GitHub Pages cùng 6 nguyên nhân hay lỗi deploy.</p>
+            <span class="go">Mở bài Git &amp; GitHub →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/debugging/" data-key="4">
+            <span class="lv-top"><span class="lv-step">03</span><span class="lv-badge">Cắt vòng lặp lỗi</span><span class="key">4</span></span>
+            <div class="lv-head">
+              <span class="emoji">🐛</span>
+              <div>
+                <h4>Càng sửa càng rối — Debug cùng AI</h4>
+                <span class="lv-sym">Nhờ sửa mãi vẫn lặp lại đúng một lỗi</span>
+              </div>
+            </div>
+            <p>Tái hiện → Truyền đạt → Giả thuyết → Mỗi lần một việc → Kiểm tra. Kèm đơn thuốc lỗi font, thiếu module, trùng cổng và bài lab sửa báo cáo lot hỏng.</p>
+            <span class="go">Mở bài Debug →</span>
+          </a>
+
+          <a class="card lv-card is-highlight" href="decks/workshop/">
+            <span class="lv-top"><span class="lv-step">04</span><span class="lv-badge">90 phút · 3 giờ · 8 giờ</span></span>
+            <div class="lv-head">
+              <span class="emoji">🛠️</span>
+              <div>
+                <h4>Workshop thực hành Vibe Coding</h4>
+                <span class="lv-sym">Muốn tự tay làm trọn gói một công cụ mang về dùng ngay</span>
+              </div>
+            </div>
+            <p>Khởi động với công cụ đổi đơn vị &amp; biên bản họp, vượt thử thách sửa app hỏng &amp; bản đồ wafer, rồi hoàn thiện công cụ công việc theo 4 nhóm × 3 cấp độ.</p>
+            <span class="go">Mở Workshop thực hành →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/ui-ux/" data-key="2">
+            <span class="lv-top"><span class="lv-step">05</span><span class="lv-badge">Tra cứu khi làm UI</span><span class="key">2</span></span>
+            <div class="lv-head">
+              <span class="emoji">🎨</span>
+              <div>
+                <h4>Từ điển thuật ngữ UI/UX cho Vibe Coder</h4>
+                <span class="lv-sym">Không biết diễn đạt màn hình mình muốn bằng lời</span>
+              </div>
+            </div>
+            <p>Layout · Sidebar · giải phẫu Landing/Dashboard · 50 thành phần UI · trạng thái · Typography · giao diện (Material/Cupertino) — đặt hàng giao diện đúng ý.</p>
+            <span class="go">Mở từ điển UI/UX →</span>
+          </a>
+        </div>
+        <div class="lv-foot">
+          <p class="path-note" style="margin:0">Học chắc <b>Lv 0 + Lv 1</b> là đã đủ để Junior ứng dụng Vibe Coding vào công việc hàng ngày.</p>
+          <button class="lv-next" type="button" data-go-lv="lv2">Sẵn sàng cho dự án thật? Sang Lv 2 →</button>
+        </div>
+      </div>
+
+      <!-- LEVEL 2 -->
+      <div class="lv-panel" role="tabpanel" id="panel-lv2" aria-labelledby="tab-lv2" data-lv-panel="lv2" hidden>
+        <div class="lv-banner">
+          <div class="lv-banner-main">
+            <span class="lv-banner-tag">LEVEL 2 · DỰ ÁN THỰC TẾ &amp; CODE ĐÁNG TIN CẬY</span>
+            <h3>Quản lý Context, kiểm chứng kết quả &amp; đóng gói quy trình</h3>
+            <p>Xong Level này: bạn làm việc trên codebase nhiều file mà AI không bị quên, biết kiểm chứng code thay vì tin mù quáng, và đóng gói thói quen vào CLAUDE.md / Skill.</p>
+          </div>
+          <span class="lv-dur">Tháng 1 · Junior lên Mid</span>
+        </div>
+        <div class="lv-grid">
+          <a class="card lv-card" href="decks/context/" data-key="5">
+            <span class="lv-top"><span class="lv-step">01</span><span class="lv-badge">Phiên dài không lạc hướng</span><span class="key">5</span></span>
+            <div class="lv-head">
+              <span class="emoji">🧠</span>
+              <div>
+                <h4>Context — Bàn làm việc của AI Agent</h4>
+                <span class="lv-sym">Hội thoại dài ra là AI quên mất nội dung trước đó</span>
+              </div>
+            </div>
+            <p>Phần lớn lý do công việc kéo dài bị chệch hướng nằm ở Context. Hiểu nguyên lý cửa sổ Context, ghi ký ức ra file và kỹ thuật Context Engineering.</p>
+            <span class="go">Mở bài Context →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/verification/" data-key="7">
+            <span class="lv-top"><span class="lv-step">02</span><span class="lv-badge">Chạy được ≠ Đúng</span><span class="key">7</span></span>
+            <div class="lv-head">
+              <span class="emoji">⚖️</span>
+              <div>
+                <h4>Cách tin tưởng code AI viết — Kiểm chứng &amp; Testing</h4>
+                <span class="lv-sym">Không biết có nên tin lời "Tôi đã làm xong" của AI không</span>
+              </div>
+            </div>
+            <p>Nấc thang kiểm chứng · cách tin vào số liệu phân tích (đáp án mẫu · số lượng · nguồn gốc) · viết test trước (TDD) · AI review · thang đo độ tin cậy.</p>
+            <span class="go">Mở bài Kiểm chứng →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/agent-skills/" data-key="0">
+            <span class="lv-top"><span class="lv-step">03</span><span class="lv-badge">Tái sử dụng cho cả nhóm</span><span class="key">0</span></span>
+            <div class="lv-head">
+              <span class="emoji">🧬</span>
+              <div>
+                <h4>Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills</h4>
+                <span class="lv-sym">Tuần nào cũng phải giải thích lại đúng một kiểu</span>
+              </div>
+            </div>
+            <p>Giải thích lặp lại 3 lần thì đưa vào CLAUDE.md, quy trình thì đóng gói thành SKILL.md — rút gọn yêu cầu còn một dòng. Kèm 7 ví dụ thực tế.</p>
+            <span class="go">Mở bài Agent Skills →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/making-slides/" data-key="-">
+            <span class="lv-top"><span class="lv-step">04</span><span class="lv-badge">Case study thực tế</span><span class="key">-</span></span>
+            <div class="lv-head">
+              <span class="emoji">🎬</span>
+              <div>
+                <h4>Làm slide thuyết trình bằng Vibe Coding</h4>
+                <span class="lv-sym">Cần làm tài liệu thuyết trình thật nhanh</span>
+              </div>
+            </div>
+            <p>Neo chất lượng bằng HTML tham chiếu → phản hồi theo vị trí + triệu chứng → để AI tự kiểm tra → đóng gói thành Skill. Chính trang web này là minh chứng.</p>
+            <span class="go">Mở bài Làm slide →</span>
+          </a>
+        </div>
+        <div class="lv-foot">
+          <p class="path-note" style="margin:0">Khi dự án cần tri thức nội bộ lớn hơn hoặc chạy tự động nhiều Agent, hãy mở tiếp Level 3.</p>
+          <button class="lv-next" type="button" data-go-lv="lv3">Muốn tự động hóa? Sang Lv 3 · Nâng cao →</button>
+        </div>
+      </div>
+
+      <!-- LEVEL 3 -->
+      <div class="lv-panel" role="tabpanel" id="panel-lv3" aria-labelledby="tab-lv3" data-lv-panel="lv3" hidden>
+        <div class="lv-banner">
+          <div class="lv-banner-main">
+            <span class="lv-banner-tag">LEVEL 3 · MỞ RỘNG, TỰ ĐỘNG HÓA &amp; ĐA AGENT</span>
+            <h3>Kết nối hệ thống, dạy tri thức nhóm &amp; điều phối nhiều Agent</h3>
+            <p>Xong Level này: bạn xây được kho tri thức cho LLM, kết nối MCP/lịch chạy tự động và điều phối nhiều Agent chạy song song trên các bài toán lớn.</p>
+          </div>
+          <span class="lv-dur">Nâng cao · Khi đã vững Lv 2</span>
+        </div>
+        <div class="lv-grid">
+          <a class="card lv-card" href="decks/knowledge/" data-key="6">
+            <span class="lv-top"><span class="lv-step">01</span><span class="lv-badge">Tri thức nội bộ</span><span class="key">6</span></span>
+            <div class="lv-head">
+              <span class="emoji">📚</span>
+              <div>
+                <h4>Cách dạy kiến thức cho LLM</h4>
+                <span class="lv-sym">AI không biết thuật ngữ · tài liệu của nhóm và tự bịa ra</span>
+              </div>
+            </div>
+            <p>LLM Wiki · RAG · Knowledge Graph · Ontology — bắt đầu gọn nhẹ từ 10 tài liệu và chỉ nâng từng bậc khi có tín hiệu cần thiết, kèm 5 bài thực hành.</p>
+            <span class="go">Mở bài Kiến thức LLM →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/automation/" data-key="=">
+            <span class="lv-top"><span class="lv-step">02</span><span class="lv-badge">MCP &amp; Lịch chạy</span><span class="key">=</span></span>
+            <div class="lv-head">
+              <span class="emoji">🔌</span>
+              <div>
+                <h4>Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</h4>
+                <span class="lv-sym">Lần nào cũng phải tự chạy tay và copy dữ liệu thủ công</span>
+              </div>
+            </div>
+            <p>Từ file đơn lẻ → chia sẻ tĩnh → kết nối qua Connector (MCP) → chạy tự động theo lịch không cần bấm tay → ứng dụng cả nhóm cùng dùng.</p>
+            <span class="go">Mở bài Tự động hóa →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/orchestration/" data-key="8">
+            <span class="lv-top"><span class="lv-step">03</span><span class="lv-badge">Multi-Agent</span><span class="key">8</span></span>
+            <div class="lv-head">
+              <span class="emoji">🤖</span>
+              <div>
+                <h4>Subagent &amp; Orchestration</h4>
+                <span class="lv-sym">Việc quá lớn khiến một Agent bị lạc hướng</span>
+              </div>
+            </div>
+            <p>Ủy quyền → Cô lập → Báo cáo, 4 mô hình tổ chức đội nhóm, sơ đồ quyết định khi nào dùng 1 Agent hay cả đội — nâng cao với Pipeline · Workflow.</p>
+            <span class="go">Mở bài Orchestration →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/herdr/">
+            <span class="lv-top"><span class="lv-step">04</span><span class="lv-badge">Power User</span></span>
+            <div class="lv-head">
+              <span class="emoji">🐑</span>
+              <div>
+                <h4>herdr — Điều khiển nhiều Agent cùng lúc</h4>
+                <span class="lv-sym">Mở nhiều Agent cùng lúc trên Terminal là rối tung lên</span>
+              </div>
+            </div>
+            <p>Sắp xếp gọn theo 2 cấp space → tab, nhìn thanh bên biết ngay Agent nào đang chạy · chờ trả lời · đã xong, đóng cửa sổ vẫn chạy tiếp.</p>
+            <span class="go">Mở bài herdr →</span>
+          </a>
+        </div>
+        <div class="lv-foot">
+          <p class="path-note" style="margin:0">Cần tìm nhanh theo từ khóa hoặc triệu chứng bất kỳ? Nhấn <b>Ctrl+K</b> (hoặc phím <b>/</b>).</p>
+          <button class="lv-next" type="button" data-go-lv="extra">Xem thêm góc Ngoại truyện →</button>
+        </div>
+      </div>
+
+      <!-- NGOẠI TRUYỆN -->
+      <div class="lv-panel" role="tabpanel" id="panel-extra" aria-labelledby="tab-extra" data-lv-panel="extra" hidden>
+        <div class="lv-banner">
+          <div class="lv-banner-main">
+            <span class="lv-banner-tag">NGOẠI TRUYỆN · TÙY CHỌN</span>
+            <h3>Xem thư giãn, cuối tuần cùng gia đình &amp; góc nhìn toàn ngành</h3>
+            <p>Không nằm trong lộ trình bắt buộc — mở ra xem bất cứ khi nào bạn muốn đổi gió hoặc cập nhật bức tranh tổng quan ngành AI.</p>
+          </div>
+          <span class="lv-dur">Tùy chọn</span>
+        </div>
+        <div class="lv-grid">
+          <a class="card lv-card" href="decks/film/">
+            <span class="lv-top"><span class="lv-step">01</span><span class="lv-badge">10 phút · Khuyên dùng PC</span></span>
+            <div class="lv-head">
+              <span class="emoji">🎞️</span>
+              <div>
+                <h4>Vibe Coding — Phim ngắn 10 phút</h4>
+                <span class="lv-sym">Trải nghiệm thị giác WebGL 2 giới thiệu toàn bộ tinh thần Vibe Coding</span>
+              </div>
+            </div>
+            <p>Mỗi cảnh có đồ họa chuyển động trực quan thay cho chữ dày đặc — rất hợp để mở đầu buổi chia sẻ hoặc xem thư giãn.</p>
+            <span class="go">Xem phim ngắn →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/forChildren/">
+            <span class="lv-top"><span class="lv-step">02</span><span class="lv-badge">Trẻ em × Phụ huynh</span></span>
+            <div class="lv-head">
+              <span class="emoji">🎮</span>
+              <div>
+                <h4>Tự làm game của riêng mình</h4>
+                <span class="lv-sym">Hoạt động cuối tuần cùng con làm quen AI</span>
+              </div>
+            </div>
+            <p>Hướng dẫn thân thiện, trực quan để phụ huynh và trẻ nhỏ cùng trò chuyện với AI và tạo ra một trò chơi chạy ngay trên trình duyệt.</p>
+            <span class="go">Mở bài Làm game →</span>
+          </a>
+
+          <a class="card lv-card" href="decks/ai-map/">
+            <span class="lv-top"><span class="lv-step">03</span><span class="lv-badge">Cập nhật mỗi 3 tháng</span></span>
+            <div class="lv-head">
+              <span class="emoji">🗺️</span>
+              <div>
+                <h4>Bản đồ ngành AI — 2026.11</h4>
+                <span class="lv-sym">Muốn nắm nhanh chiến lược của các ông lớn AI</span>
+              </div>
+            </div>
+            <p>Tổng quan vị thế và hướng đi của từng phe trong hệ sinh thái AI hiện tại — tách riêng thành phụ lục để dễ cập nhật theo quý.</p>
+            <span class="go">Mở bản đồ AI →</span>
+          </a>
+        </div>
+        <div class="lv-foot">
+          <p class="path-note" style="margin:0">Muốn xem toàn bộ 20 bộ slide trên cùng một trang để đối chiếu nhanh?</p>
+          <button class="lv-next" type="button" data-go-lv="all">Xem tất cả 20 bộ slide →</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="reveal" id="summary">
+    <h2 class="sec">Vibe Coding, tóm tắt trong 1 trang <span class="hint">Nếu chỉ giữ lại 9 dòng từ cả chuỗi hội thảo</span></h2>
+    <div class="rules">
+      <div class="rule"><b>Điền đủ 3 ô trước khi giao việc — Mục tiêu · Bối cảnh · Ràng buộc</b><span>Ô nào bỏ trống, AI sẽ tự điền bằng mức "trung bình".</span><a href="decks/prompt/">→ Prompt</a></div>
+      <div class="rule"><b>Đừng bảo làm ngay, hãy yêu cầu kế hoạch trước</b><span>"Trước khi bắt đầu hãy viết kế hoạch 3 dòng, chỗ nào chưa rõ hãy hỏi tôi trước."</span><a href="decks/prompt/">→ Prompt</a></div>
+      <div class="rule"><b>Không có phát ăn ngay — chỉ rõ triệu chứng, sửa mỗi lần một thứ</b><span>"Tiêu đề màn hình số 3 bị tràn sang 2 dòng" + ảnh chụp màn hình là phản hồi tốt nhất.</span><a href="decks/prompt/">→ Prompt</a></div>
+      <div class="rule"><b>Chạy ổn là nói ngay "Commit giúp tôi"</b><span>Có điểm lưu game thì bạn mới dám thử mạnh tay. Hỏng thì khôi phục chỉ bằng một câu.</span><a href="decks/github/">→ Git &amp; GitHub</a></div>
+      <div class="rule"><b>Đừng tin lời "Đã xong", hãy đòi bằng chứng</b><span>Kết quả chạy · log · ảnh chụp màn hình. Cài sẵn giá trị đã biết đáp án để kiểm chéo.</span><a href="decks/verification/">→ Kiểm chứng &amp; Testing</a></div>
+      <div class="rule"><b>Một phiên làm một việc, ký ức lưu ra file</b><span>Hội thoại càng dài càng loãng. Ghi các quyết định vào NOTES.md rồi mở phiên mới.</span><a href="decks/context/">→ Context</a></div>
+      <div class="rule"><b>Lặp lại 3 lần thì đưa vào CLAUDE.md, bước tiếp theo là Skill</b><span>Khi những lời giải thích quen thuộc nằm gọn trong một thư mục, yêu cầu chỉ còn một dòng.</span><a href="decks/agent-skills/">→ CLAUDE.md · Skills</a></div>
+      <div class="rule"><b>Với dữ liệu công ty, hỏi ngay "nó đi về đâu" trước tiên</b><span>Đã tải lên = đã gửi đi. Tách key · .env · dữ liệu khách hàng ra trước khi AI đọc.</span><a href="decks/security/">→ Bảo mật</a></div>
+      <div class="rule"><b>Kiến thức chuyên môn × AI quan trọng hơn cách dùng công cụ</b><span>Công cụ đổi mới mỗi 3 tháng. Người biết cần tạo ra thứ gì mới là người chiến thắng.</span><a href="decks/intro/">→ Bài nhập môn</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <!-- Thống kê truy cập GA4: assets/stats.json được GitHub Actions cập nhật mỗi ngày (scripts/build-stats.js) -->
+    <div class="visit-stats" id="visit-stats" aria-label="Thống kê lượt truy cập" hidden>
+      <dl>
+        <div class="vs"><dt>Lượt ghé thăm</dt><dd><span data-k="visitors"></span><small>người</small></dd></div>
+        <div class="vs"><dt>Quay lại</dt><dd><span data-k="returning"></span><small>người</small></dd></div>
+        <div class="vs"><dt>Lượt xem trang</dt><dd><span data-k="pageviews"></span><small>lượt</small></dd></div>
+      </dl>
+      <span class="vs-note"><span data-k="range"></span> · Thống kê GA4</span>
+    </div>
+    Slide HTML đơn không cần bước build, dựa trên Reveal.js
+    · Trang này tất nhiên cũng được tạo bằng Vibe Coding
+    · Cập nhật lần cuối: 2026-11 (Công cụ AI thay đổi rất nhanh — nếu lệnh cài đặt không khớp, hãy ưu tiên tài liệu chính thức)
+    · Tác giả: <a href="https://github.com/geniuskey" target="_blank" rel="noopener">geniuskey</a>
+    · <a href="https://github.com/geniuskey/vibe-coding" target="_blank" rel="noopener">Kho GitHub</a>
+    · <button class="foot-motion" id="motion-toggle" type="button" aria-pressed="false">Tắt hiệu ứng</button>
+    <span id="present-entry" hidden> · <a href="present/">🎛️ Mở Bảng điều khiển diễn giả</a></span>
+  </div>
+</footer>
+
+</div><!-- /.page -->
+
+<!-- Command Palette -->
+<div id="palette" role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="pal-box">
+    <input id="pal-input" type="text" placeholder="Tìm hội thảo hoặc nhập lệnh…" autocomplete="off" spellcheck="false" />
+    <div class="pal-list" id="pal-list"></div>
+    <div class="pal-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Di chuyển</span>
+      <span><kbd>Enter</kbd> Thực thi</span>
+      <span><kbd>Esc</kbd> Đóng</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="assets/decks.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/home.js"></script>
+
+</body>
+</html>

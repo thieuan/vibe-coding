@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiết 0 — Cài đặt &amp; Thao tác cơ bản | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Tiết 0 để bắt đầu Vibe Coding. Từ mở Terminal đến cài đặt Claude Code, đăng nhập, cuộc trò chuyện đầu tiên, cùng các thao tác cơ bản như @ tham chiếu file, Esc dừng lại, hoàn tác, chế độ quyền, lệnh, chọn model và xử lý sự cố — hoàn thành trong 40 phút trước buổi workshop." />
+  <meta name="keywords" content="Vibe Coding, cài đặt Claude Code, cách dùng Claude Code, lệnh gạch chéo, chế độ quyền, Plan Mode, chọn model, onboarding, Node.js, Terminal, người không chuyên lập trình, xử lý sự cố, proxy" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/setup/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Tiết 0 — Cài đặt &amp; Thao tác cơ bản" />
+  <meta property="og:description" content="Từ cài đặt, đăng nhập, cuộc trò chuyện đầu tiên đến thao tác cơ bản (chọn file, dừng lại, hoàn tác, chế độ quyền, lệnh, model) — tiết 0 hoàn thành trong 40 phút trước workshop. Kèm hướng dẫn xử lý khi gặp lỗi." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/setup/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/setup.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tiết 0 — Cài đặt &amp; Thao tác cơ bản" />
+  <meta name="twitter:description" content="40 phút chuẩn bị giúp buổi workshop suôn sẻ. Cài đặt · Đăng nhập · Cuộc trò chuyện đầu tiên · Thao tác cơ bản · Xử lý sự cố." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/setup.png?v=3" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Tiết 0 — Cài đặt & Thao tác cơ bản",
+    "headline": "Tiết 0 — Cài đặt & Thao tác cơ bản | Hội thảo Vibe Coding",
+    "description": "Tiết 0 học trước hội thảo nhập môn và workshop Vibe Coding. Terminal, cài đặt Claude Code, đăng nhập, cuộc trò chuyện đầu tiên, thao tác cơ bản (lệnh, chế độ quyền, chọn model), xử lý sự cố.",
+    "url": "https://vibe-coding.euiyun.com/setup/",
+    "image": "https://vibe-coding.euiyun.com/og/setup.png?v=3",
+    "inLanguage": "vi",
+    "author": { "@type": "Person", "name": "geniuskey" },
+    "isPartOf": { "@type": "WebSite", "name": "Hội thảo Vibe Coding", "url": "https://vibe-coding.euiyun.com/" }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- Hệ thống thiết kế dùng chung — cùng ngôn ngữ thị giác với bộ slide github/ (mỗi bộ slide là file độc lập nên giữ inline) -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    @keyframes bgFloat {
+      0%   { transform: translate(0,0) scale(1); }
+      100% { transform: translate(-2%, 2%) scale(1.05); }
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    /* HARD RULE: every text descendant defaults to pure white. */
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* Đổ bóng trên background-clip:text sẽ làm mờ gradient */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small { font-size: 1.18rem; }
+    .tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* animated gradient text */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
+      background-size: 250% 250% !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      background-position: 0% 50% !important;
+      font-weight: 800;
+      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
+    }
+    @keyframes gradMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+    .chip.live { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .chip.warn { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    /* card — glassmorphism */
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+      transition: transform .4s ease, border-color .4s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(155,130,255,0.9); }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* code / chat block */
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Auto-sequential reveal ========= */
+    .autoshow { opacity: 0; }
+    /* Chuyển động chỉ hỗ trợ thứ tự giải thích — ngắn (350ms), ease-out, khoảng cách dịch chuyển nhỏ */
+    section.present .autoshow.fade-up    { animation: asFadeUp .35s cubic-bezier(.2,.7,.2,1) forwards; }
+    section.present .autoshow.fade-in    { animation: asFadeIn .35s cubic-bezier(.2,.7,.2,1) forwards; }
+    section.present .autoshow.fade-left  { animation: asFadeLeft .35s cubic-bezier(.2,.7,.2,1) forwards; }
+    section.present .autoshow.fade-right { animation: asFadeRight .35s cubic-bezier(.2,.7,.2,1) forwards; }
+    section.present .autoshow.zoom-in    { animation: asZoomIn .35s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes asFadeUp    { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-16px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeRight { from { opacity:0; transform: translateX(16px); } to { opacity:1; transform:none; } }
+    @keyframes asZoomIn    { from { opacity:0; transform: scale(.96); } to { opacity:1; transform:scale(1); } }
+    .autoshow:nth-child(1) { animation-delay: .05s; }
+    .autoshow:nth-child(2) { animation-delay: .15s; }
+    .autoshow:nth-child(3) { animation-delay: .25s; }
+    .autoshow:nth-child(4) { animation-delay: .35s; }
+    .autoshow:nth-child(5) { animation-delay: .45s; }
+    .autoshow:nth-child(6) { animation-delay: .55s; }
+    .autoshow:nth-child(7) { animation-delay: .65s; }
+    .autoshow:nth-child(8) { animation-delay: .75s; }
+
+    /* ========= fallbacks: overview / print / reduced-motion ========= */
+    .reveal.overview .autoshow {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    .reveal.overview .slides section {
+      display: block !important;
+      cursor: pointer;
+      outline: 1px solid rgba(181, 161, 255, 0.28);
+      outline-offset: -1px;
+      border-radius: 6px;
+    }
+    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
+    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
+    @media print {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .fragment.custom {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        max-height: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .grad { animation: none !important; }
+      body::before { animation: none !important; }
+    }
+  </style>
+  <!-- Thành phần riêng cho hội thảo cài đặt & onboarding -->
+  <style>
+    /* ===== Thẻ Prompt — "Hãy nói với AI như thế này" ===== */
+    .prompt-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
+      border: 1.5px solid rgba(155,130,255,0.65);
+      border-radius: 16px;
+      padding: 1.0rem 1.25rem 1.1rem;
+      margin: .7rem 0;
+      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
+    }
+    .prompt-card .pc-label {
+      display: flex; align-items: center; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .92rem; font-weight: 800; letter-spacing: .06em;
+      color: #CBBDFF !important;
+      margin-bottom: .5rem;
+    }
+    .prompt-card pre.code {
+      margin: 0;
+      border: 0;
+      background: rgba(6,8,15,0.55);
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+    .prompt-card.mini pre.code { font-size: 1.1rem; padding: .8rem 1rem; }
+    .prompt-card.mini { padding: .75rem 1rem .85rem; margin: .45rem 0; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 12px;
+      border: 1px solid rgba(155,130,255,0.55);
+      background: rgba(20,22,44,0.85);
+      color: #E1D9FF; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem; font-weight: 700;
+      padding: 4px 12px; cursor: pointer;
+      opacity: .7; transition: opacity .25s ease, transform .25s ease;
+    }
+    .copy-btn:hover { opacity: 1; transform: translateY(-1px); }
+
+    /* ===== Hộp lệnh Terminal — khi nội dung cần sao chép là 'câu lệnh' ===== */
+    .cmd-card {
+      position: relative;
+      background: rgba(6,8,15,0.72);
+      border: 1.5px solid rgba(43,234,208,0.5);
+      border-radius: 14px;
+      padding: .85rem 1.1rem .95rem;
+      margin: .55rem 0;
+    }
+    .cmd-card .cc-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem; font-weight: 800; letter-spacing: .06em;
+      color: #8FF5E2 !important;
+      margin-bottom: .4rem; display: flex; align-items: center; gap: .5rem;
+    }
+    .cmd-card pre.code {
+      margin: 0; border: 0; background: transparent;
+      font-size: 1.08rem; padding: 0;
+    }
+    .cmd-card pre.code::before { content: "$ "; color: #5BFFE0; font-weight: 800; }
+    .cmd-card.ps pre.code::before { content: "> "; }
+
+    /* ===== Hộp hướng dẫn thủ công — nhỏ, để tham khảo ===== */
+    .manual-box {
+      border: 1px dashed rgba(255,255,255,0.30);
+      border-radius: 12px;
+      padding: .55rem .9rem .65rem;
+      margin-top: .55rem;
+      opacity: .82;
+    }
+    .manual-box .mb-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem; font-weight: 800; letter-spacing: .05em;
+      color: #9BA6C0 !important; margin: 0 0 .35rem;
+    }
+    .manual-box pre.code {
+      font-size: .9rem; line-height: 1.55;
+      padding: .55rem .8rem; margin: 0;
+      background: rgba(6,8,15,0.4);
+      border-color: rgba(255,255,255,0.10);
+      color: #C9D2E4;
+    }
+    .manual-box .mb-note { font-size: .85rem; color: #9BA6C0 !important; margin: .35rem 0 0; }
+
+    /* ===== Biểu ngữ cảnh báo ===== */
+    .warn-banner {
+      display: flex; gap: .9rem; align-items: center;
+      background: linear-gradient(90deg, rgba(120,20,35,0.5), rgba(70,18,40,0.35));
+      border: 1.5px solid rgba(255,77,94,0.7);
+      border-radius: 14px;
+      padding: .7rem 1.1rem;
+      font-size: 1.22rem; font-weight: 700;
+    }
+    .warn-banner .wb-icon { font-size: 1.8rem; flex: 0 0 auto; }
+
+    /* ===== Luồng từng bước ===== */
+    .step-flow { display: flex; align-items: stretch; gap: .55rem; margin: .6rem 0; }
+    .step-flow .sf-step {
+      flex: 1; display: flex; flex-direction: column; gap: .3rem;
+      background: rgba(14,18,32,0.72);
+      border: 1px solid rgba(155,130,255,0.4);
+      border-radius: 14px;
+      padding: .75rem .9rem;
+    }
+    .step-flow .sf-step.hot { border-color: rgba(43,234,208,0.7); background: rgba(15,60,55,0.35); }
+    .step-flow .sf-no {
+      display: inline-grid; place-items: center;
+      width: 1.65rem; height: 1.65rem; border-radius: 50%;
+      background: var(--accent); color: #06080F;
+      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: .95rem;
+    }
+    .step-flow .sf-step.hot .sf-no { background: var(--accent-2); }
+    .step-flow .sf-step b { font-size: 1.08rem; line-height: 1.35; }
+    .step-flow .sf-step p { font-size: .95rem !important; line-height: 1.45; margin: 0; color: #C9D2E4 !important; }
+    .step-flow .sf-arrow { align-self: center; color: #B5A1FF !important; font-size: 1.5rem; flex: 0 0 auto; }
+
+    /* ===== Hàng hướng dẫn xử lý (triệu chứng → cách xử lý) ===== */
+    .rx-list { display: flex; flex-direction: column; gap: .5rem; }
+    .rx-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .55rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(155,130,255,0.3);
+      background: rgba(20,22,44,0.55);
+    }
+    .rx-item .rx-q { font-weight: 800; font-size: 1.08rem; flex: 0 0 17.5em; }
+    .rx-item .rx-a {
+      font-size: 1.05rem; color: #E8ECF5 !important;
+      background: rgba(6,8,15,0.5);
+      border: 1px solid rgba(155,130,255,0.35);
+      border-radius: 10px; padding: .3rem .8rem; flex: 1;
+    }
+    .rx-item.err .rx-q { color: #FF94AC !important; font-family: 'JetBrains Mono', monospace; font-size: .95rem; }
+    .rx-item.err .rx-a::before { content: "🔧 "; }
+
+    /* ===== Danh sách kiểm tra ===== */
+    .check-list { display: flex; flex-direction: column; gap: .55rem; }
+    .check-item {
+      display: flex; align-items: center; gap: .9rem;
+      padding: .6rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(43,234,208,0.4);
+      background: rgba(15,60,55,0.22);
+      font-size: 1.25rem; font-weight: 700;
+    }
+    .check-item .cb {
+      display: inline-grid; place-items: center; flex: 0 0 auto;
+      width: 1.6em; height: 1.6em; border-radius: 8px;
+      border: 2px solid rgba(43,234,208,0.8);
+      color: #5BFFE0; font-weight: 900; font-size: 1rem;
+      background: rgba(6,8,15,0.5);
+    }
+    .check-item .ci-sub { margin-left: auto; font-size: .92rem; color: #9BA6C0 !important; font-weight: 500; white-space: nowrap; padding-left: 1rem; }
+
+    /* ===== Bảng so sánh ===== */
+    .gh-table { width: 100%; border-collapse: collapse; }
+    .gh-table th, .gh-table td {
+      padding: .5rem .9rem; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 1.08rem; line-height: 1.45;
+    }
+    .gh-table th { font-family: 'JetBrains Mono', monospace; font-size: .9rem; letter-spacing: .05em; color: #B5A1FF !important; }
+
+    /* ===== Nhãn tab OS ===== */
+    .os-tag {
+      display: inline-flex; align-items: center; gap: .4em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .85rem; font-weight: 800; letter-spacing: .04em;
+      padding: .2em .8em; border-radius: 999px;
+      background: rgba(20,22,44,0.8); border: 1px solid rgba(155,130,255,0.5);
+      color: #E1D9FF !important;
+    }
+    .os-tag.win { border-color: rgba(91,255,224,0.5); color: #A9FFF0 !important; }
+    .os-tag.mac { border-color: rgba(255,212,107,0.5); color: #FFEFC2 !important; }
+
+    /* ===== Bản đồ lộ trình học tập ===== */
+    .path-map { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+    .path-map .pm-node {
+      display: flex; flex-direction: column; gap: .15rem;
+      padding: .6rem 1rem; border-radius: 12px;
+      border: 1px solid rgba(155,130,255,0.45);
+      background: rgba(20,22,44,0.6);
+      text-decoration: none !important;
+    }
+    .path-map .pm-node b { font-size: 1.05rem; color: #FFFFFF !important; }
+    .path-map .pm-node span { font-size: .82rem; color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; }
+    .path-map .pm-node.here { border-color: rgba(43,234,208,0.85); background: rgba(15,60,55,0.4); box-shadow: 0 0 22px rgba(43,234,208,0.18); }
+    .path-map .pm-arrow { color: #8A93B2 !important; font-size: 1.4rem; font-weight: 800; }
+
+    /* ===== Thanh tiêu chí hoàn thành — "Điều cần kiểm tra bằng mắt" cho mỗi STEP thực hành ===== */
+    .done-bar {
+      display: flex; align-items: center; gap: .9rem; flex-wrap: wrap;
+      margin-top: .9rem; padding: .55rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(43,234,208,0.6);
+      background: rgba(15,60,55,0.32);
+      font-size: 1.05rem; font-weight: 600; line-height: 1.4;
+    }
+    .done-bar .db-k {
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800; letter-spacing: .04em;
+      color: #5BFFE0 !important; white-space: nowrap;
+    }
+    .done-bar .db-s { margin-left: auto; font-size: .88rem; font-weight: 500; color: #9BA6C0 !important; white-space: nowrap; }
+
+    /* Thực hành tổng kết — Prompt để sao chép trong ô hẹp */
+    .try-flow .prompt-card { margin: .2rem 0; padding: .5rem .7rem .6rem; }
+    .try-flow .prompt-card pre.code { font-size: 1.02rem; line-height: 1.45; padding: .55rem .7rem; }
+    .try-flow .prompt-card .pc-label { font-size: .85rem; letter-spacing: 0; }
+    .try-flow .copy-btn { top: 6px; right: 8px; padding: 2px 10px; }
+
+    .check-item kbd.key { font-size: .72em; padding: .08em .5em; border-bottom-width: 2px; }
+    /* Bảng lệnh */
+    .cmd-tbl td { font-size: 1rem; padding: .38rem .7rem; }
+    .cmd-tbl td.mono { color: #5BFFE0 !important; font-weight: 700; white-space: nowrap; width: 1%; }
+    .cmd-tbl th { color: #CBBDFF !important; }
+
+    /* Hiển thị giá trị cấu hình công ty — vị trí SEMINAR_CONFIG thay thế */
+    .cfg { color: #FFE08A !important; font-weight: 700; }
+
+    /* Tài liệu tham khảo */
+    .ref-col h3 { font-size: 1.3rem; }
+    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
+    .ref-col li a { font-weight: 700; }
+    .ref-col li .rd { display: block; font-size: .88rem; color: #9BA6C0 !important; }
+  </style>
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Light theme được tạo bằng cách đọc <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+//  ⚙️ Cấu hình theo công ty — Khi tái sử dụng ở công ty khác, chỉ cần sửa "khối này".
+//  Cũng có thể ghi đè bằng tham số URL trong ngày thuyết trình:
+//    index.html?company=ACME&helpdesk=it.acme.net
+// ═══════════════════════════════════════════════════════════════════════
+window.SEMINAR_CONFIG = {
+  COMPANY_NAME: 'Công ty chúng ta',        // Tên công ty hiển thị
+  HELPDESK: 'Bộ phận IT Helpdesk nội bộ',  // Liên hệ cuối cùng khi bị kẹt lúc cài đặt
+};
+</script>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center; gap:3rem;">
+          <div>
+            <div class="chip">SEMINAR · TIẾT 0 · SETUP &amp; BASICS</div>
+            <h1 style="font-size:3.9rem;">
+              Vibe Coding Tiết 0<br/><span class="grad">Cài đặt &amp; Thao tác cơ bản</span>
+            </h1>
+            <p style="font-size:1.5rem; margin-top:1.1rem; max-width:560px;">
+              Để 30 phút đầu buổi workshop không trôi qua với câu "em chưa cài được",<br/>
+              <em>hôm nay chúng ta làm xong trước.</em>
+            </p>
+            <p class="small muted" style="margin-top:1.4rem;">
+              Cài đặt → Đăng nhập → Cuộc trò chuyện đầu tiên → Thao tác cơ bản · Khoảng 40 phút
+            </p>
+          </div>
+          <div>
+            <div class="prompt-card">
+              <div class="pc-label">💬 Cửa ải đầu tiên hôm nay — lời chào này thành công là xong một nửa</div>
+              <pre class="code">Chào bạn! Mình vừa cài đặt xong.
+Hãy chào ngắn gọn để xác nhận đã kết nối thành công nhé.</pre>
+            </div>
+            <p class="center tiny muted" style="margin-top:.7rem;">Một nửa còn lại là chỉnh sửa · dừng lại · hoàn tác.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Chào hỏi + mục đích: Tiết 0 học trước hội thảo nhập môn và workshop. Không phải vì nội dung khó, mà vì việc cài đặt có nhiều biến số tùy môi trường công ty (quyền, proxy) nên tách riêng thời gian.
+        Phân bổ thời gian (khoảng 40 phút): Chuẩn bị · cam kết bảo mật · cài đặt · đăng nhập · cuộc trò chuyện đầu tiên (STEP 1–5) 20 phút → Thao tác cơ bản · cảm nhận chi phí · thực hành tổng kết (STEP 6) 14 phút → Xử lý sự cố · checklist 6 phút.
+      </aside>
+    </section>
+
+    <!-- ============= 2. Bạn sẽ nhận được gì hôm nay ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">HÀNH TRÌNH HÔM NAY · KHOẢNG 40 PHÚT</div>
+        <h2>Sau 40 phút, ba điều này sẽ có sẵn trên máy của bạn</h2>
+        <div class="grid-3" style="margin-top:.4rem;">
+          <div class="card autoshow fade-up">
+            <h3>🧰 Công cụ chạy được</h3>
+            <p>Công cụ lập trình AI thực sự chạy trên laptop của bạn. Gồm cài đặt · đăng nhập · thư mục thực hành.</p>
+            <p class="tiny muted">STEP 1–4</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>💬 Cuộc trò chuyện + file đầu tiên</h3>
+            <p>Trải nghiệm AI tạo file <span class="mono">hello.html</span> trong thư mục của bạn và bạn <strong>tự mở xem bằng mắt mình</strong>.</p>
+            <p class="tiny muted">STEP 5</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🎛️ Thao tác cơ bản</h3>
+            <p>Chọn file để giao việc · dừng lại · hoàn tác · chế độ quyền · câu lệnh · model — mức tối thiểu để <strong>yên tâm giao việc cho AI</strong>.</p>
+            <p class="tiny muted">STEP 6</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.2rem;">
+          Nếu bị kẹt, xem trước <a href="#/errors">5 lỗi thường gặp và cách xử lý</a>; nếu đã cài xong rồi thì bắt đầu từ <a href="#/step-5">STEP 5</a>.
+        </div>
+      </div>
+      <aside class="notes">
+        Hướng dẫn tiến hành: Mỗi slide đều có lệnh và Prompt kèm nút sao chép. Chỉ cần làm theo phần đúng với hệ điều hành của mình.
+        Thanh màu xanh lá dưới mỗi slide STEP là "tiêu chí hoàn thành" — thấy đúng như vậy thì sang bước tiếp theo. Ai đã cài sẵn thì nhảy thẳng sang STEP 5 và hỗ trợ người bên cạnh (làm trợ giảng hôm nay).
+      </aside>
+    </section>
+
+    <!-- ============= 3. Bức tranh tổng thể ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">BIG PICTURE</div>
+        <h2>Trong 4 thứ cần chuẩn bị, việc mới phải làm chỉ là <span class="accent">cài công cụ và đăng nhập</span></h2>
+        <div class="step-flow" style="margin-top:.6rem;">
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">1</span>
+            <b>⌨️ Terminal</b>
+            <p>Cửa sổ để trò chuyện với công cụ. Đã có sẵn trên máy — chỉ cần mở lên.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">2</span>
+            <b>⚙️ Node.js</b>
+            <p>Nền tảng để công cụ chạy. Chỉ cần khi dùng cách cài qua npm.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">3</span>
+            <b>🤖 Công cụ lập trình AI</b>
+            <p>Nhân vật chính hôm nay. Tài liệu này hướng dẫn theo chuẩn Claude Code.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up">
+            <span class="sf-no">4</span>
+            <b>🔑 Tài khoản (Đăng nhập)</b>
+            <p>Quyền sử dụng model AI phía sau công cụ. Nếu công ty cấp tài khoản thì đó là ưu tiên số 1.</p>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:1rem;">
+          Các số thứ tự này chính là thứ tự <strong class="accent2">STEP 1 → 4</strong>.
+        </p>
+      </div>
+      <aside class="notes">
+        Slide giúp giảm áp lực với chữ "cài đặt". Terminal đã có sẵn và nhiều người cũng có sẵn Node.js. Việc mới thực sự phải làm chỉ có hai. Nhấn mạnh số thứ tự này khớp với số STEP để người nghe dễ định vị mình đang ở đâu.
+      </aside>
+    </section>
+
+    <!-- ============= 4. Bản đồ công cụ ============= -->
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="chip">TOOL MAP</div>
+        <h2>Hôm nay chỉ cài <span class="grad">một công cụ duy nhất</span> cho đến khi chạy hoàn chỉnh</h2>
+        <table class="gh-table" style="margin-top:.4rem;">
+          <tr><th>Công cụ</th><th>Hình thức</th><th>Đặc điểm</th><th>Lựa chọn hôm nay</th></tr>
+          <tr class="autoshow fade-in">
+            <td><strong>Công cụ nội bộ được phép</strong></td><td>Tùy từng công ty</td>
+            <td>Nếu <span class="cfg cfg-co">Công ty chúng ta</span> có công cụ phân phối chính thức</td>
+            <td>✅ <strong class="accent4">Có thì ưu tiên số 1</strong></td>
+          </tr>
+          <tr class="autoshow fade-in">
+            <td><strong>Claude Code</strong></td><td>Terminal (cửa sổ chat)</td>
+            <td>Công cụ mặc định của chuỗi bài này. Agent trực tiếp đọc và ghi file</td>
+            <td>✅ <strong class="accent2">Khuyên dùng mặc định</strong></td>
+          </tr>
+          <tr class="autoshow fade-in">
+            <td>Cursor · Windsurf</td><td>Trình soạn thảo code</td>
+            <td>Tích hợp sẵn AI trong editor. Ưu điểm là giao diện quen thuộc</td>
+            <td>Chỉ tham khảo</td>
+          </tr>
+          <tr class="autoshow fade-in">
+            <td>Codex CLI · Antigravity CLI</td><td>Terminal</td>
+            <td>Terminal Agent thuộc dòng model khác <span class="muted">(Gemini CLI ngừng bản cá nhân từ 2026.06 → Antigravity CLI)</span></td>
+            <td>Chỉ tham khảo</td>
+          </tr>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Thay vì cài <strong class="accent3">nhiều công cụ dở dang</strong>,
+          mục tiêu hôm nay là đi <strong class="accent2">trọn vẹn với một công cụ</strong> (đăng nhập + cuộc trò chuyện đầu tiên).
+        </div>
+      </div>
+      <aside class="notes">
+        Đi nhanh để tránh sa đà vào tranh luận chọn công cụ nào. Nếu công ty phân phối chính thức một công cụ thì dùng công cụ đó (vì bảo mật và chi phí đã được giải quyết sẵn). Nếu không, dùng Claude Code là công cụ mặc định của tài liệu này.
+        Tên lệnh có thể khác nhau giữa các công cụ, nhưng các thao tác học hôm nay (chọn file, dừng lại, hoàn tác, quyền) đều có mặt ở hầu hết các công cụ Agent.
+      </aside>
+    </section>
+
+    <!-- ============= 5. Kiểm tra trước khi bắt đầu ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip warn">PRE-FLIGHT CHECK</div>
+        <h2>Kiểm tra 3 điều trước khi bắt đầu — đặc biệt với <span class="accent">laptop công ty</span></h2>
+        <div class="rx-list" style="margin-top:.5rem;">
+          <div class="rx-item autoshow fade-in">
+            <span class="rx-q">🖥️ Máy mình có quyền cài đặt không?</span>
+            <span class="rx-a">Laptop công ty thường khóa quyền quản trị (Admin) — kiểm tra trung tâm phần mềm nội bộ hoặc hỏi <span class="cfg cfg-help">Bộ phận IT Helpdesk nội bộ</span> về kênh cài đặt</span>
+          </div>
+          <div class="rx-item autoshow fade-in">
+            <span class="rx-q">🌐 Mạng nội bộ? Proxy? Mạng cá nhân?</span>
+            <span class="rx-a">Mạng công ty có thể chặn tải xuống do proxy/chứng chỉ. Nếu dùng laptop cá nhân + mạng cá nhân thì cứ tiến hành bình thường</span>
+          </div>
+          <div class="rx-item autoshow fade-in">
+            <span class="rx-q">📜 Chính sách công cụ AI của công ty là gì?</span>
+            <span class="rx-a">Nếu có danh sách công cụ được phép hoặc quy định đưa dữ liệu ra ngoài thì quy định đó được ưu tiên hơn slide này</span>
+          </div>
+        </div>
+        <div class="warn-banner autoshow fade-up" style="margin-top:1rem;">
+          <span class="wb-icon">⚠️</span>
+          <span>Laptop công ty + mạng nội bộ có nhiều biến số nhất. Nếu kẹt quá 10 phút, <strong>đừng cố tự mò thêm</strong> mà hãy chụp màn hình lỗi gửi IT — đó là quy trình chuẩn.</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Nên cho mọi người giơ tay khảo sát môi trường (laptop cá nhân vs laptop công ty). Nhóm dùng laptop công ty có xác suất cao gặp lỗi proxy nên bố trí trợ giảng hỗ trợ sẵn.
+        Nói trước rằng "không cài được ngay cũng có thể là chuyện bình thường" để giảm cảm giác nản. Người bị kẹt có thể xem chung màn hình người bên cạnh để theo dõi các STEP còn lại.
+      </aside>
+    </section>
+
+    <!-- ============= 6. 3 cam kết bảo mật ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip warn">SECURITY</div>
+        <h2><span class="accent3">3 cam kết bảo mật</span> trước khi bắt đầu</h2>
+        <div class="stack" style="margin-top:.5rem;">
+          <div class="warn-banner autoshow fade-in">
+            <span class="wb-icon">1️⃣</span>
+            <span><strong>Bí mật công ty và dữ liệu thật chỉ dùng trên công cụ nội bộ được phê duyệt</strong> — phân vân thì không đưa vào.</span>
+          </div>
+          <div class="warn-banner autoshow fade-in">
+            <span class="wb-icon">2️⃣</span>
+            <span><strong>Không để lộ API key hay mật khẩu trong code, đoạn chat hoặc Commit</strong> — nếu lỡ lộ, không chỉ xóa mà phải cấp lại (reissue).</span>
+          </div>
+          <div class="warn-banner autoshow fade-in">
+            <span class="wb-icon">3️⃣</span>
+            <span><strong>Chính sách công ty được ưu tiên hơn tài liệu này.</strong> Hãy kiểm tra trước danh sách công cụ được phép và quy định bảo mật dữ liệu của <span class="cfg cfg-co">Công ty chúng ta</span>.</span>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:1rem;">
+          Thêm một lưu ý trong bài này: ở thư mục chứa dữ liệu thật, hãy đặt chế độ quyền là <strong class="accent4">Manual</strong> (STEP 6). Hôm nay chỉ dùng file thực hành có thể công khai.<br/>
+          Xem chi tiết tại → <a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a>
+        </p>
+      </div>
+      <aside class="notes">
+        3 cam kết bảo mật chung của cả chuỗi bài — giữ nguyên văn ở mọi bộ slide. Đặt trước phần cài đặt để thống nhất trước khi nói câu đầu tiên với AI. Nối tiếp tự nhiên từ mục "kiểm tra chính sách công ty" ở slide trước sang cam kết số 3.
+        "Phân vân thì không đưa vào" là tiêu chí thực tế nhất tại hiện trường — có thể đặt một câu hỏi ví dụ như "Biên bản họp có tên khách hàng thì có đưa vào được không?". Từ slide sau bắt đầu STEP 1.
+      </aside>
+    </section>
+
+    <!-- ============= 7. STEP 1 Terminal ============= -->
+    <section style="--fit: 1.2">
+      <div class="vfill">
+        <div class="chip live">STEP 1 / 6 · THỰC HÀNH</div>
+        <h2>Mở Terminal — <span class="grad">máy bạn đã có sẵn</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <div class="card autoshow fade-left">
+            <h3><span class="os-tag win">🪟 WINDOWS</span></h3>
+            <p>Nhấn phím <kbd class="key">Win</kbd> → tìm <strong>"Terminal"</strong> hoặc <strong>"PowerShell"</strong> → mở</p>
+            <p class="tiny muted" style="margin-top:.6rem;">Windows 10 trở xuống hãy dùng PowerShell.<br/>Nếu đầu dòng không có chữ <span class="mono">PS</span>, gõ <span class="mono">powershell</span> → <kbd class="key">Enter</kbd></p>
+          </div>
+          <div class="card autoshow fade-right">
+            <h3><span class="os-tag mac">🍎 MAC</span></h3>
+            <p>Nhấn <kbd class="key">Cmd</kbd> + <kbd class="key">Space</kbd> → gõ <strong>"Terminal"</strong> → <kbd class="key">Enter</kbd></p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Terminal chỉ là <strong>cửa sổ trò chuyện bằng chữ</strong>. Bạn không cần học thuộc câu lệnh —
+          từ sau hôm nay, <strong class="accent2">AI sẽ gõ giúp bạn.</strong>
+        </div>
+        <div class="done-bar autoshow fade-up">
+          <span class="db-k">✅ TIÊU CHÍ HOÀN THÀNH</span><span>Cửa sổ cho phép nhập chữ đã hiện ra — trên Windows thấy chữ <span class="mono">PS</span> ở đầu dòng</span>
+          <span class="db-s">Bị kẹt → Trên Windows tìm lại với từ khóa "PowerShell"</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Xóa bỏ nỗi sợ Terminal ngay tại đây. Xác nhận tất cả mọi người đã mở được Terminal rồi mới sang bước sau. Với Windows cần kiểm tra đến tận chữ PS ở đầu dòng — ai mở nhầm Command Prompt (cmd) sẽ bị kẹt ở lệnh cài đặt PowerShell tại STEP 3.
+      </aside>
+    </section>
+
+    <!-- ============= 8. STEP 2 Node.js ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">STEP 2 / 6 · THỰC HÀNH · TÙY CHỌN</div>
+        <h2>Node.js <span class="accent">không bắt buộc</span> — chỉ kiểm tra xem có sẵn chưa</h2>
+        <div class="cmd-card autoshow fade-up">
+          <div class="cc-label">⌨️ Gõ vào Terminal (dùng chung Windows/Mac)</div>
+          <pre class="code">node -v</pre>
+        </div>
+        <div class="grid-2" style="align-items:start; margin-top:.5rem;">
+          <div class="card good autoshow fade-left">
+            <h3>✅ Nếu từ <span class="mono">v22</span> trở lên</h3>
+            <p>Bạn dùng được <strong>cả hai</strong> Cách A và Cách B ở STEP 3. Sang STEP tiếp theo.</p>
+          </div>
+          <div class="card autoshow fade-right">
+            <h3>Nếu báo "không tìm thấy" hoặc phiên bản thấp hơn</h3>
+            <p>Cứ sang STEP tiếp theo. Dùng <strong>Cách A</strong> không cần Node.js.</p>
+          </div>
+        </div>
+        <div class="manual-box autoshow fade-up">
+          <p class="mb-title">Tham khảo — Khi nào cần Node.js?</p>
+          <p class="mb-note">Chỉ cần v22 trở lên khi cài bằng npm (Cách B). Vì Node.js hay dùng trong thực hành và triển khai, lúc rảnh bạn nên cài sẵn bản LTS từ <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>. Sau khi cài xong phải tắt rồi mở lại Terminal thì máy mới nhận diện.</p>
+        </div>
+        <div class="done-bar autoshow fade-up">
+          <span class="db-k">✅ TIÊU CHÍ HOÀN THÀNH</span><span>Đã thấy kết quả (dù là số phiên bản hay báo "không tìm thấy")</span>
+          <span class="db-s">Không cần cài ngay lúc này</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Không để mất thời gian cài Node.js ở đây — không có thì đi theo Cách A. Nếu quỹ thời gian eo hẹp, có thể bỏ qua toàn bộ STEP này.
+        Với người bắt buộc phải cài, nhấn mạnh phải "tắt rồi mở lại Terminal mới có hiệu lực" (thử lại ngay trong cửa sổ cũ rồi báo lỗi là tình huống cực kỳ hay gặp). Nếu công ty có Node.js trong trung tâm phần mềm nội bộ thì cài qua đó có thể nhanh hơn.
+      </aside>
+    </section>
+
+    <!-- ============= 9. STEP 3 Cài đặt công cụ ============= -->
+    <section id="step-3" style="--fit: 1.06">
+      <div class="vfill">
+        <div class="chip live">STEP 3 / 6 · THỰC HÀNH</div>
+        <h2>Cài Claude Code chỉ với <span class="grad">một dòng lệnh</span></h2>
+        <div class="grid-2" style="align-items:start; margin-top:.3rem;">
+          <div>
+            <div class="cmd-card ps autoshow fade-left">
+              <div class="cc-label"><span class="os-tag win">🪟 WINDOWS</span> Cách A · Dán vào PowerShell</div>
+              <pre class="code">irm https://claude.ai/install.ps1 | iex</pre>
+            </div>
+            <div class="cmd-card autoshow fade-left">
+              <div class="cc-label"><span class="os-tag mac">🍎 MAC</span> Cách A · Dán vào Terminal</div>
+              <pre class="code">curl -fsSL https://claude.ai/install.sh | bash</pre>
+            </div>
+          </div>
+          <div>
+            <div class="manual-box autoshow fade-right" style="opacity:1;">
+              <p class="mb-title">Cách B — Chỉ dùng khi đã có Node.js v22 trở lên, cài qua npm</p>
+              <pre class="code">npm install -g @anthropic-ai/claude-code</pre>
+              <p class="mb-note">Chỉ cần làm một trong hai cách A hoặc B. Nếu phân vân, hãy chọn A.</p>
+            </div>
+            <div class="warn-banner autoshow fade-right" style="margin-top:.7rem; font-size:1.02rem;">
+              <span class="wb-icon">🏢</span>
+              <span>Nếu mạng nội bộ chặn tải xuống, đừng cố lách — hãy ưu tiên kênh cài đặt chính thức của <span class="cfg cfg-co">Công ty chúng ta</span>.</span>
+            </div>
+          </div>
+        </div>
+        <div class="done-bar autoshow fade-up">
+          <span class="db-k">✅ TIÊU CHÍ HOÀN THÀNH</span><span><strong>Tắt rồi mở lại</strong> Terminal, gõ <span class="mono">claude --version</span> và thấy hiện số phiên bản</span>
+          <span class="db-s">Bị kẹt → <a href="#/errors">5 lỗi thường gặp và cách xử lý</a></span>
+        </div>
+        <p class="tiny muted autoshow fade-up" style="margin-top:.6rem;">
+          Nếu lệnh không chạy, hãy xem hướng dẫn mới nhất tại <a href="https://code.claude.com/docs" target="_blank" rel="noopener">code.claude.com/docs</a>.
+          Nếu bị chặn Terminal, bạn vẫn có thể dùng chính Claude Code ở tab Code trong <a href="https://claude.com/download" target="_blank" rel="noopener">ứng dụng Desktop</a>.
+        </p>
+      </div>
+      <aside class="notes">
+        Hướng dẫn dùng nút sao chép để dán đúng 1 dòng Cách A theo hệ điều hành của mình. Sau khi chạy xong, tắt rồi mở lại Terminal mới tính là hoàn tất cài đặt. Nếu Windows báo lỗi Execution Policy thì mở PowerShell với quyền Administrator rồi chạy lại.
+        Đây là điểm nghẽn đầu tiên — thời điểm trợ giảng bắt đầu đi vòng quanh hỗ trợ. Lệnh cài đặt có thể thay đổi nên cần đối chiếu tài liệu chính thức trước buổi nói chuyện (đã xác nhận 2026-11: Cách A và B đều còn hiệu lực, npm cần Node 22+).
+      </aside>
+    </section>
+
+    <!-- ============= 10. Tài khoản ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CHUẨN BỊ STEP 4 · TÀI KHOẢN ĐĂNG NHẬP</div>
+        <h2>Đăng nhập theo thứ tự <span class="accent">Tài khoản công ty → Gói đăng ký → API key</span></h2>
+        <table class="gh-table" style="margin-top:.4rem;">
+          <tr><th>Thứ tự</th><th>Hình thức</th><th>Chi phí</th><th>Phù hợp khi</th></tr>
+          <tr class="autoshow fade-in">
+            <td>1️⃣</td><td><strong class="accent4">Tài khoản công ty cấp</strong></td>
+            <td>Công ty chi trả</td>
+            <td>Nếu <span class="cfg cfg-co">Công ty chúng ta</span> cấp tài khoản hoặc gateway thì chắc chắn chọn cách này — bảo mật và chi phí đã được xử lý sẵn</td>
+          </tr>
+          <tr class="autoshow fade-in">
+            <td>2️⃣</td><td><strong>Gói Claude (Pro/Max)</strong></td>
+            <td>Cố định hàng tháng</td>
+            <td>Dùng để tự học cá nhân. Thoải mái sử dụng trong hạn mức — dễ bắt đầu nhất</td>
+          </tr>
+          <tr class="autoshow fade-in">
+            <td>3️⃣</td><td>API key (trả theo mức dùng)</td>
+            <td>Dùng bao nhiêu trả bấy nhiêu</td>
+            <td>Tính phí theo số token sử dụng. Khó dự đoán chi phí nên không khuyên dùng cho người mới</td>
+          </tr>
+        </table>
+        <div class="manual-box autoshow fade-up" style="opacity:1; margin-top:.8rem;">
+          <p class="mb-title">🏢 Nếu dùng gateway nội bộ như AWS Bedrock — không chỉ dừng ở một dòng lệnh</p>
+          <p class="mb-note" style="font-size:.95rem;">Thay vì đăng nhập thông thường, cần <strong>thiết lập biến môi trường</strong> và xác thực lại bằng lệnh như <span class="mono">aws sso login</span> mỗi khi hết phiên. Giá trị khác nhau tùy công ty nên hãy làm đúng theo <strong>hướng dẫn nội bộ</strong>.</p>
+        </div>
+        <div class="warn-banner autoshow fade-up" style="margin-top:.7rem; font-size:1.1rem;">
+          <span class="wb-icon">🔑</span>
+          <span>API key <strong>giống như mật khẩu.</strong> Không dán vào chat, email hay code; nếu lỡ bị lộ thì không chỉ xóa mà phải <strong>cấp lại (reissue)</strong>.</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Slide sau sẽ đăng nhập nên ở đây mỗi người chọn sẵn tài khoản mình sẽ dùng. Hỏi trước "Ai chưa có tài khoản?" để hỗ trợ riêng.
+        Mức giá thay đổi thường xuyên nên chỉ nói về cơ cấu (công ty trả vs cố định vs trả theo mức dùng). Nếu tổ chức đã có sẵn tài khoản công ty thì lướt nhanh phần này.
+        Gateway nội bộ như Bedrock không dùng màn hình đăng nhập mà kết nối qua biến môi trường — nên gửi sẵn link hướng dẫn nội bộ vào nhóm chat trước.
+      </aside>
+    </section>
+
+    <!-- ============= 11. STEP 4 Chạy lần đầu & Đăng nhập ============= -->
+    <section id="step-4" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">STEP 4 / 6 · THỰC HÀNH</div>
+        <h2>Mở tại thư mục thực hành và đăng nhập</h2>
+        <div class="step-flow" style="margin-top:.5rem;">
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">1</span>
+            <b>Tạo thư mục thực hành</b>
+            <p>Tạo một thư mục tên <span class="mono">vibe-start</span> trên màn hình Desktop.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">2</span>
+            <b>Mở Terminal tại thư mục đó</b>
+            <p>Windows: Nhấp chuột phải vào thư mục → "Open in Terminal"<br/>(Nếu không thấy, mở thư mục rồi gõ <span class="mono">powershell</span> vào thanh địa chỉ → Enter)<br/>Mac: Gõ <span class="mono">cd&nbsp;</span> trong Terminal rồi kéo thả thư mục vào → Enter</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up">
+            <span class="sf-no">3</span>
+            <b>Chạy &amp; Đăng nhập</b>
+            <p>Gõ <span class="mono">claude</span> → chọn tài khoản đã xác định ở slide trước, trình duyệt sẽ mở ra. Đăng nhập ở đó rồi quay lại Terminal.</p>
+          </div>
+        </div>
+        <div class="grid-2" style="align-items:start; margin-top:.8rem;">
+          <div class="cmd-card autoshow fade-left">
+            <div class="cc-label">⌨️ Lệnh khởi chạy (dùng chung)</div>
+            <pre class="code">claude</pre>
+          </div>
+          <p class="small muted autoshow fade-right" style="margin:0;">
+            Trên màn hình chọn, dùng phím <kbd class="key">↑</kbd> <kbd class="key">↓</kbd> và nhấn <kbd class="key">Enter</kbd>.
+            Khi máy hỏi <strong class="accent4">có tin cậy thư mục này không (trust)</strong>, kiểm tra đúng thư mục vừa tạo rồi chọn Yes.
+          </p>
+        </div>
+        <div class="done-bar autoshow fade-up">
+          <span class="db-k">✅ TIÊU CHÍ HOÀN THÀNH</span><span>Hiện màn hình chào mừng kèm ô nhập (<span class="mono">&gt;</span>), và đường dẫn hiển thị <span class="mono">vibe-start</span></span>
+          <span class="db-s">Bị kẹt → <a href="#/errors">5 lỗi thường gặp và cách xử lý</a></span>
+        </div>
+      </div>
+      <aside class="notes">
+        Giải thích "tại sao phải mở trong thư mục riêng" — Agent lấy toàn bộ thư mục nơi nó chạy làm phạm vi làm việc. Lưu ý không mở ở thư mục Documents hay ổ C:\ gốc.
+        Lần đầu chạy, công cụ sẽ hỏi bằng tiếng Anh về cách đăng nhập và "có tin cậy thư mục này không" (Quick safety check) — giảng viên làm mẫu một lần trên màn hình rồi để mọi người làm theo. Nếu dùng gateway nội bộ thì màn hình đăng nhập có thể khác, làm theo hướng dẫn nội bộ ở slide trước.
+      </aside>
+    </section>
+
+    <!-- ============= 12. STEP 5 Cuộc trò chuyện đầu tiên ============= -->
+    <section id="step-5" style="--fit: 1.16">
+      <div class="vfill">
+        <div class="chip live">STEP 5 / 6 · THỰC HÀNH</div>
+        <h2>Cuộc trò chuyện đầu tiên — AI tự <span class="grad">tạo file</span> trong thư mục của bạn</h2>
+        <div class="grid-2" style="align-items:start; margin-top:.3rem;">
+          <div>
+            <div class="prompt-card autoshow fade-left">
+              <div class="pc-label">💬 Prompt kiểm tra cài đặt (sao chép rồi dán vào)</div>
+              <pre class="code">Chào bạn! Mình vừa cài đặt xong.
+Hãy chào ngắn gọn để xác nhận đã kết nối thành công,
+rồi tạo một file hello.html ngay trong thư mục hiện tại
+là trang chúc mừng có dòng chữ lớn "Cài đặt thành công!" nhé.</pre>
+            </div>
+          </div>
+          <div>
+            <p class="tiny muted" style="margin:0 0 .4rem; font-weight:700; letter-spacing:.04em;">✅ TIÊU CHÍ HOÀN THÀNH — thấy đủ 3 điều là đạt</p>
+            <div class="check-list autoshow fade-right">
+              <div class="check-item"><span class="cb">✓</span> AI trả lời bằng tiếng Việt</div>
+              <div class="check-item"><span class="cb">✓</span> Thư mục xuất hiện file <span class="mono">hello.html</span></div>
+              <div class="check-item"><span class="cb">✓</span> Nhấp đúp vào file thì trang chúc mừng mở ra trên trình duyệt</div>
+            </div>
+            <p class="tiny muted" style="margin:.6rem 0 0;">Bị kẹt → Nếu không thấy file, hãy hỏi "Cho mình biết đường dẫn file bạn vừa tạo"</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem;">
+          Đây chính là <strong class="accent2">lần Vibe Coding đầu tiên</strong> của bạn — giao việc bằng lời, AI tạo ra, và bạn tự mở kiểm tra.
+        </div>
+        <p class="muted center" style="margin-top:.6rem; font-size:.95rem;">Nếu AI tạo file mà không hỏi xin phép thì vẫn bình thường — do chế độ quyền mặc định là <strong>Auto</strong> (bên dưới ô nhập hiện <span class="mono">⏵⏵ auto</span>). Cách đổi sẽ học ở STEP 6.</p>
+      </div>
+      <aside class="notes">
+        Lý do không chỉ chào hỏi suông mà yêu cầu tạo file: giúp người học cảm nhận ngay bản chất của Agent là "AI trực tiếp tạo file trên máy tính của mình".
+        Vì chế độ quyền mặc định là Auto nên đa số sẽ tạo file luôn không cần hỏi — nếu ai hỏi "Sao nó không hỏi ý kiến em?" thì giải thích là bình thường. Sau khi xác nhận cả lớp làm xong, nhắc mọi người giữ lại file hello.html vì sẽ dùng để chỉnh sửa tiếp ở STEP 6 (đừng xóa).
+      </aside>
+    </section>
+
+    <!-- ============= 13. STEP 6-1 Thao tác cơ bản ============= -->
+    <section style="--fit: 1.28">
+      <div class="vfill">
+        <div class="chip live">STEP 6 / 6 · THAO TÁC CƠ BẢN ① · THỰC HÀNH</div>
+        <h2>Chọn file bằng <span class="mono accent2">@</span>, dán ảnh màn hình, và nếu sai hướng thì nhấn <span class="mono accent2">Esc</span></h2>
+        <div class="grid-3" style="margin-top:.4rem;">
+          <div class="card autoshow fade-up">
+            <h3>📎 <span class="mono">@</span> Chọn file</h3>
+            <p>Chỉ cần gõ <span class="mono">@</span> là có thể tìm kiếm file trong thư mục. Không cần phải mô tả "file đó nằm ở đâu".</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🖼️ Dán hình ảnh</h3>
+            <p><strong>Kéo thả</strong> hoặc dán ảnh chụp màn hình — nói "làm giống màn hình này" chính xác hơn mô tả bằng lời.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>⛔ <kbd class="key">Esc</kbd> Dừng lại</h3>
+            <p>Nếu AI đi sai hướng, đừng đợi đến hết — hãy <strong>dừng ngay lập tức</strong> rồi chỉ dẫn lại.</p>
+          </div>
+        </div>
+        <div class="prompt-card mini autoshow fade-up" style="margin-top:.9rem;">
+          <div class="pc-label">💬 Làm thử — sau khi gõ @, chọn tên file trong danh sách</div>
+          <pre class="code">@hello.html Hãy làm chữ to hơn và đổi nền sang màu xanh navy đậm giúp mình.</pre>
+        </div>
+        <div class="done-bar autoshow fade-up">
+          <span class="db-k">✅ TIÊU CHÍ HOÀN THÀNH</span><span>Gõ <span class="mono">@</span> hiện danh sách file, và khi tải lại trình duyệt (<kbd class="key">F5</kbd>, trên Mac là <kbd class="key">⌘R</kbd>) thấy màu đã đổi</span>
+          <span class="db-s">Nếu danh sách trống → Chạy lại trong thư mục ở <a href="#/step-4">STEP 4</a></span>
+        </div>
+      </div>
+      <aside class="notes">
+        Ba thao tác tay dùng nhiều nhất ngoài việc gõ yêu cầu bằng lời. Phím tắt dán ảnh khác nhau tùy OS và Terminal (trên Mac thường là Ctrl+V) — nếu không dán được thì kéo thả.
+        Thực hành: yêu cầu chỉnh sửa với @hello.html → tải lại trang để kiểm tra. "Chỉnh sửa → kiểm tra bằng mắt" là vòng lặp nhỏ nhất của Vibe Coding.
+      </aside>
+    </section>
+
+    <!-- ============= 14. STEP 6-2 Câu lệnh ============= -->
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="chip live">STEP 6 / 6 · THAO TÁC CƠ BẢN ②</div>
+        <h2>Đừng học thuộc lệnh, chỉ cần gõ <span class="mono accent2">/</span> — hôm nay 6 lệnh là đủ</h2>
+        <div class="grid-2" style="align-items:start; margin-top:.3rem; gap:1.6rem;">
+          <table class="gh-table cmd-tbl autoshow fade-in">
+            <tr><th colspan="2">6 lệnh dùng ngay từ hôm nay</th></tr>
+            <tr><td class="mono">/help</td><td>Xem các lệnh đang dùng được — không biết thì gõ lệnh này trước</td></tr>
+            <tr><td class="mono">/clear</td><td>Đổi chủ đề thì mở cuộc trò chuyện mới — ưu tiên số 1 khi câu trả lời bắt đầu loãng</td></tr>
+            <tr><td class="mono">/compact</td><td>Khi cần làm tiếp, tóm tắt hội thoại cũ để giải phóng chỗ trống</td></tr>
+            <tr><td class="mono">/rewind</td><td>Hoàn tác chỉnh sửa vừa làm — nhấn <kbd class="key">Esc</kbd> hai lần khi ô nhập trống cũng giống vậy</td></tr>
+            <tr><td class="mono">/usage</td><td>Kiểm tra hạn mức sử dụng còn lại (<span class="mono">/cost</span> cũng là lệnh tương tự)</td></tr>
+            <tr><td class="mono">/doctor</td><td>Chẩn đoán trạng thái cài đặt và kết nối khi thấy bất thường</td></tr>
+          </table>
+          <table class="gh-table cmd-tbl autoshow fade-in" style="animation-delay:.2s;">
+            <tr><th colspan="2">Quen tay rồi thêm 6 lệnh nữa</th></tr>
+            <tr><td class="mono">/resume</td><td>Tiếp tục cuộc trò chuyện hôm qua — đóng Terminal vẫn còn lưu</td></tr>
+            <tr><td class="mono">/init</td><td>Quét dự án để tạo bản nháp file quy tắc (CLAUDE.md)</td></tr>
+            <tr><td class="mono">/memory</td><td>Mở và sửa file quy tắc để AI nhớ xuyên suốt các phiên</td></tr>
+            <tr><td class="mono">/permissions</td><td>Đặt quy tắc tự động cho phép hoặc từ chối câu lệnh</td></tr>
+            <tr><td class="mono">/model</td><td>Đổi model — xem ở 2 slide sau</td></tr>
+            <tr><td class="mono">/agents</td><td>Hướng dẫn Subagent — tạo bằng lời như "hãy tạo Subagent phụ trách review"</td></tr>
+          </table>
+        </div>
+        <div class="done-bar autoshow fade-up">
+          <span class="db-k">✅ TIÊU CHÍ HOÀN THÀNH</span><span>Gõ <span class="mono">/</span> thấy hiện menu, chạy thử <span class="mono">/help</span> rồi nhấn <kbd class="key">Esc</kbd> để đóng</span>
+          <span class="db-s">Nguyên lý: /clear·/compact → <a href="../context/">Context</a> · CLAUDE.md → <a href="../agent-skills/">Agent Skills</a></span>
+        </div>
+      </div>
+      <aside class="notes">
+        Hôm nay chỉ cần nhớ 6 lệnh bên trái. Bên phải chỉ cần biết "có những thứ như vậy". Danh sách lệnh thay đổi nhẹ tùy phiên bản nên /help luôn là mới nhất.
+        /clear là lệnh thực dụng nhất: nếu đổi chủ đề mà vẫn kéo dài cuộc trò chuyện cũ thì câu trả lời dễ bị loãng và tốn nhiều token.
+      </aside>
+    </section>
+
+    <!-- ============= 15. STEP 6-3 Chế độ quyền ============= -->
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="chip live">STEP 6 / 6 · THAO TÁC CƠ BẢN ③ · THỰC HÀNH</div>
+        <h2>Dùng <span class="mono accent2">Shift+Tab</span> để chọn "mức độ giao quyền"</h2>
+        <table class="gh-table" style="margin-top:.3rem;">
+          <tr><th>Chế độ</th><th>AI sẽ làm gì</th><th>Khi nào dùng</th></tr>
+          <tr class="autoshow fade-in"><td><strong class="accent2">Auto</strong> <span class="muted tiny">Mặc định</span></td><td>Tự thực hiện sửa file và lệnh trong phạm vi yêu cầu mà không hỏi, chỉ dừng lại nếu thấy có rủi ro</td><td>File tập luyện · thư mục thực hành cá nhân</td></tr>
+          <tr class="autoshow fade-in"><td><strong class="accent4">Manual</strong></td><td>Mỗi lần sửa file hay chạy lệnh đều hỏi "có làm không?"</td><td><strong>Dữ liệu thật của công ty · thư mục lần đầu mở</strong></td></tr>
+          <tr class="autoshow fade-in"><td><strong>Plan</strong></td><td>Không sửa gì cả, chỉ <strong>lập kế hoạch</strong> để xin duyệt</td><td>Trước khi giao một đầu việc lớn</td></tr>
+          <tr class="autoshow fade-in"><td class="danger"><strong>Bypass</strong></td><td>Bỏ qua mọi bước xác nhận</td><td>Không dùng trừ khi ở môi trường test cô lập</td></tr>
+        </table>
+        <div class="prompt-card mini autoshow fade-up" style="margin-top:.8rem;">
+          <div class="pc-label">💬 Làm thử — nhấn Shift+Tab để chuyển sang Plan rồi gửi</div>
+          <pre class="code">Mình định thêm trang giới thiệu bản thân about.html vào thư mục này. Chỉ lập kế hoạch các bước thực hiện giúp mình thôi nhé.</pre>
+        </div>
+        <p class="tiny autoshow fade-up" style="margin:.5rem 0 0;"><strong class="accent4">Xong thì quay lại Auto</strong> — nếu máy hỏi có thực thi không thì nhấn Esc để đóng, rồi nhấn Shift+Tab qua Manual để dừng lại ở Auto.</p>
+        <div class="done-bar autoshow fade-up">
+          <span class="db-k">✅ TIÊU CHÍ HOÀN THÀNH</span><span>Ở chế độ Plan chỉ hiện kế hoạch và <strong>không có file nào được tạo</strong> · hiện tại chế độ đã quay về <strong>Auto</strong></span>
+        </div>
+      </div>
+      <aside class="notes">
+        Auto không có nghĩa là "đảm bảo an toàn tuyệt đối", mà là "trong phạm vi thì không hỏi". Khi làm với dữ liệu công ty, hạ xuống Manual là thói quen cơ bản (xem bài bảo mật ../security/).
+        Tên và thứ tự chế độ có thể khác đôi chút tùy phiên bản (đôi khi có thêm chế độ accept edits chỉ tự động cho phép sửa file) — cứ nhìn hiển thị ở cạnh dưới màn hình.
+        Sau khi thực hành xong, nhất định phải kiểm tra cả lớp đã quay lại Auto chưa — nếu để sót ở Plan thì đến bài thực hành tổng kết file sẽ không đổi và mọi người sẽ tưởng "bị hỏng".
+      </aside>
+    </section>
+
+    <!-- ============= 16. STEP 6-4 Model ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">STEP 6 / 6 · THAO TÁC CƠ BẢN ④</div>
+        <h2>Model cứ để <span class="accent2">nguyên mặc định</span> — chỉ đổi trong 3 trường hợp</h2>
+        <div class="card autoshow fade-up" style="padding:1rem 1.5rem; border-color: rgba(155,130,255,0.75);">
+          <p style="font-size:1.2rem;"><strong>Phần lớn công việc hằng ngày</strong> — model mặc định (tính đến 2026.11 là <span class="accent">Opus</span>) là đủ. Kiểm tra đang dùng model nào bằng <span class="mono">/model</span>.</p>
+        </div>
+        <div class="grid-3" style="margin-top:.8rem;">
+          <div class="card autoshow fade-up">
+            <span class="pill pink">Suy luận sâu hơn · /effort</span>
+            <p style="margin-top:.5rem;">Khi sửa hai ba lần vẫn lặp lại cùng lỗi, hoặc khi cần nhờ rà soát quyết định thiết kế · thay đổi quan trọng — tăng độ sâu suy luận.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill green">Model nhẹ · Sonnet · Haiku</span>
+            <p style="margin-top:.5rem;">Các việc cần nhanh và tiết kiệm như đọc lướt log dài · tóm tắt nhiều file · phân loại đơn giản.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill amber">Tác vụ lớn · Fable</span>
+            <p style="margin-top:.5rem;">Khi giao trọn gói một đầu việc lớn không xong trong một lượt. Phải tự chọn mới bật, chạy chậm và tốn nhiều hạn mức.</p>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:.9rem;">
+          Nếu đã đổi thì làm xong nhớ chuyển lại. Tài khoản công ty có thể đã được quản trị viên cố định model — khi đó cứ dùng nguyên như vậy.
+        </p>
+      </div>
+      <aside class="notes">
+        Tên model, phiên bản và giá cả thay đổi mỗi vài tháng (tính đến 2026.11: mặc định Opus 5.5, nhóm nhẹ Sonnet 5.5 · Haiku 5.5, tác vụ lớn Fable 5.2 — nguồn code.claude.com/docs/en/model-config). Vì vậy thay vì nhớ tỷ lệ hay giá, chỉ cần nhớ "khi nào nên đổi".
+        Lỗi phổ biến nhất: bị kẹt nhưng vẫn lặp đi lặp lại cùng một câu trên cùng một model. Lúc đó hãy dùng /clear để bắt đầu lại hoặc tăng /effort rồi nói "Hãy xem các lần thử và lỗi từ nãy đến giờ để thu hẹp nguyên nhân".
+      </aside>
+    </section>
+
+    <!-- ============= 17. Token và hạn mức ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">STEP 6 / 6 · CẢM NHẬN CHI PHÍ</div>
+        <h2>Chi phí tính theo <span class="grad">token</span> — cuộc trò chuyện dài là tốn nhất</h2>
+        <div class="grid-3" style="margin-top:.4rem;">
+          <div class="card autoshow fade-up">
+            <h3>🧮 Token = mảnh văn bản</h3>
+            <p>Mọi nội dung trao đổi qua lại đều được đếm bằng <strong>token</strong>. Hội thoại càng dài, file đọc càng lớn thì càng tốn nhiều.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>⏳ Gói đăng ký có hạn mức theo phiên + theo tuần</h3>
+            <p>Gói đăng ký có <strong>hạn mức phiên theo từng khung giờ</strong> và hạn mức tuần, dùng đầy rồi sẽ tự mở lại. Chạm hạn mức không phải là lỗi. Xem lượng còn lại và giờ mở lại bằng <span class="mono">/usage</span>.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>💡 Một thói quen tiết kiệm</h3>
+            <p>Đổi chủ đề thì mở <strong>cuộc trò chuyện mới</strong> (<span class="mono">/clear</span>). Kéo dài một cuộc trò chuyện duy nhất là cách tốn token nhất.</p>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:1rem;">
+          Nguyên lý (cửa sổ Context) sẽ học ở <a href="../context/">bài Context</a> — hôm nay chỉ cần nhớ cảm giác "hội thoại dài = tốn phí + giảm chất lượng".
+        </p>
+      </div>
+      <aside class="notes">
+        Nối tiếp slide trước (model) để trả lời câu hỏi "Tốn bao nhiêu tiền?". Vì đã học /clear và /usage rồi nên cho mọi người chạy thử /usage luôn tại đây. Giải thích cơ cấu tính phí (token, hạn mức phiên và tuần) sẽ có giá trị lâu dài hơn là đưa bảng giá. Tài liệu Team/Enterprise ghi rõ "cửa sổ trượt 5 giờ" nhưng gói cá nhân không công bố độ dài khung giờ nên hướng dẫn kiểm tra bằng /usage.
+        Lần đầu thấy thông báo "đã chạm hạn mức" nhiều người hay tưởng bị lỗi rồi báo hỏng — cần dặn trước để yên tâm.
+      </aside>
+    </section>
+
+    <!-- ============= 18. Thực hành STEP 6 — Sửa · Dừng · Hoàn tác ============= -->
+    <section style="--fit: 1.06">
+      <div class="vfill">
+        <div class="chip live">STEP 6 · THỰC HÀNH TỔNG KẾT · 5 PHÚT</div>
+        <h2>Chỉnh sửa → Dừng lại → <span class="grad">Hoàn tác</span>, thử mỗi thao tác một lần</h2>
+        <p class="small muted" style="margin:0;">Trước khi bắt đầu, kiểm tra bên dưới ô nhập đang là <strong class="accent2">auto</strong>. Nếu đang ở Plan thì file sẽ không thay đổi.</p>
+        <div class="step-flow try-flow" style="margin-top:.6rem;">
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">1</span>
+            <b>✏️ Chỉnh sửa</b>
+            <div class="prompt-card mini">
+              <div class="pc-label">○○○ = Tên của bạn</div>
+              <pre class="code">@hello.html Hãy thêm ngày hôm nay và tên của mình ○○○ vào đầu trang nhé</pre>
+            </div>
+            <p>→ Tải lại trang để kiểm tra xem tên đã hiện chưa</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">2</span>
+            <b>⛔ Dừng lại</b>
+            <div class="prompt-card mini">
+              <div class="pc-label">Cố tình yêu cầu thật lớn</div>
+              <pre class="code">Hãy mở rộng hello.html thành một website gồm 10 trang nhé</pre>
+            </div>
+            <p>→ Khi AI vừa bắt đầu chạy, nhấn ngay <kbd class="key">Esc</kbd>. Xác nhận thấy báo đã dừng</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up">
+            <span class="sf-no">3</span>
+            <b>↩️ Hoàn tác</b>
+            <div class="prompt-card mini">
+              <div class="pc-label">Để trống ô nhập rồi gõ</div>
+              <pre class="code">/rewind</pre>
+            </div>
+            <p>→ Trong danh sách, chọn <strong>câu đã gửi ở bước ②</strong> rồi chọn "Restore code and conversation". Hệ thống sẽ quay về trước khi gửi câu đó</p>
+            <p>→ Tải lại trang để xác nhận đã trở về trạng thái bước ①</p>
+          </div>
+        </div>
+        <div class="card autoshow fade-up" style="padding:.9rem 1.3rem; margin-top:.8rem;">
+          <p><strong class="accent4">Nếu bị kẹt</strong> — Nếu không thấy "Restore code…" nghĩa là bước ② chưa kịp sửa file nào, nên trang vốn đã ở trạng thái bước ①. Nếu vẫn khác, hãy nói "Hãy khôi phục phần vừa sửa về như cũ giúp mình".</p>
+        </div>
+        <div class="done-bar autoshow fade-up">
+          <span class="db-k">✅ TIÊU CHÍ HOÀN THÀNH</span><span>Trang hello.html trên trình duyệt đã quay về trạng thái bước ① (chỉ có thêm ngày và tên)</span>
+          <span class="db-s">Vì có thể dừng và hoàn tác nên bạn cứ mạnh dạn giao việc</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Bài thực hành quan trọng nhất của bộ slide này. Khi tự tay cảm nhận được chi phí sai sót rất thấp, sang buổi workshop người học sẽ dám giao việc mạnh dạn hơn. Vì dễ lúng túng không biết chọn dòng nào trong danh sách /rewind, giảng viên nên làm mẫu trên màn hình trước — hệ thống sẽ quay về "trước khi gửi" câu được chọn.
+        Lưu ý thêm một câu: hoàn tác chỉ áp dụng cho file do Claude trực tiếp sửa — các file bị xóa bằng lệnh Terminal có thể không khôi phục được. Vì thế với việc quan trọng cần dùng Git (../github/).
+      </aside>
+    </section>
+
+    <!-- ============= 19. Xử lý sự cố TOP 5 ============= -->
+    <section id="errors" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip warn">TROUBLESHOOTING</div>
+        <h2>Bị kẹt thì kiểm tra <span class="accent3">5 lỗi thường gặp này</span> trước</h2>
+        <div class="rx-list" style="margin-top:.5rem;">
+          <div class="rx-item err autoshow fade-in">
+            <span class="rx-q">Không tìm thấy lệnh 'claude'</span>
+            <span class="rx-a"><strong>Tắt rồi mở lại</strong> Terminal — ngay sau khi cài phải mở cửa sổ mới máy mới nhận. Nếu vẫn không được thì cài lại</span>
+          </div>
+          <div class="rx-item err autoshow fade-in">
+            <span class="rx-q">Lỗi certificate / SSL / proxy</span>
+            <span class="rx-a">Do proxy mạng nội bộ — làm theo quy trình cài chứng chỉ nội bộ hoặc hỏi <span class="cfg cfg-help">Bộ phận IT Helpdesk nội bộ</span>. Cài trước qua mạng cá nhân cũng là một cách</span>
+          </div>
+          <div class="rx-item err autoshow fade-in">
+            <span class="rx-q">EACCES / Bị từ chối quyền truy cập</span>
+            <span class="rx-a">Windows: mở PowerShell bằng <strong>quyền quản trị (Run as Administrator)</strong> rồi thử lại · Mac: cài lại bằng script chính thức (Cách A)</span>
+          </div>
+          <div class="rx-item err autoshow fade-in">
+            <span class="rx-q">Thông báo phiên bản Node quá thấp</span>
+            <span class="rx-a">Cài lại bản LTS từ <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> → khởi động lại Terminal → kiểm tra lại <span class="mono">node -v</span> (hoặc chuyển sang Cách A)</span>
+          </div>
+          <div class="rx-item err autoshow fade-in">
+            <span class="rx-q">Trình duyệt đăng nhập không tự mở</span>
+            <span class="rx-a">Sao chép đường dẫn URL hiện trên Terminal rồi dán trực tiếp vào trình duyệt — thường do thiết lập trình duyệt bảo mật của công ty</span>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:.9rem;">
+          Xử lý xong thì quay lại bước đang dở → <a href="#/step-3">STEP 3 Cài đặt</a> · <a href="#/step-4">STEP 4 Đăng nhập</a>
+        </p>
+      </div>
+      <aside class="notes">
+        Phần lớn lỗi ngoài thực tế rơi vào 5 lỗi này. Cách xử lý số 1 chung cho nhiều lỗi là "tắt rồi mở lại Terminal" — nghe đơn giản nhất nhưng hiệu quả nhất. Nếu cả lớp đều đã cài xong thì không cần đọc hết, chỉ dặn "khi nào kẹt thì quay lại slide này".
+        Lỗi proxy thường khó giải quyết ngay tại lớp — quyết định không cố gỡ mà chuyển sang hỏi IT là việc của giảng viên.
+      </aside>
+    </section>
+
+    <!-- ============= 20. Thứ tự xử lý khi bị kẹt ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">WHEN STUCK</div>
+        <h2>Vẫn bị kẹt — làm theo thứ tự <span class="grad">Sao chép → Chatbot → Người bên cạnh → IT</span></h2>
+        <div class="step-flow" style="margin-top:.6rem;">
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">1</span>
+            <b>📸 Lấy trọn vẹn thông báo lỗi</b>
+            <p>Đừng cố tự dịch dòng chữ đỏ, hãy sao chép toàn bộ hoặc chụp ảnh màn hình.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">2</span>
+            <b>🌐 Dán vào chatbot web</b>
+            <p>Vì chưa cài xong công cụ, hãy dán nguyên lỗi vào chatbot được công ty phê duyệt và hỏi "Sửa lỗi này thế nào?"</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">3</span>
+            <b>🙋 Người bên cạnh · Trợ giảng</b>
+            <p>Người vừa cài thành công trên cùng hệ điều hành chính là tài liệu tốt nhất.</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up">
+            <span class="sf-no">4</span>
+            <b>🏢 IT Helpdesk</b>
+            <p>Quyền hạn, proxy, phần mềm bảo mật thuộc phạm vi của <span class="cfg cfg-help">Bộ phận IT Helpdesk nội bộ</span> — gửi kèm lỗi ở bước 1 và nói rõ "đang ở STEP mấy".</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Khi cài đặt xong, bước 2 sẽ trở thành <strong class="accent2">chính công cụ bạn vừa cài</strong> —
+          "sao chép nguyên thông báo lỗi rồi dán vào" là thói quen dùng suốt đời. Tìm hiểu sâu hơn → <a href="../debugging/">Càng sửa càng rối — Debug cùng AI</a>
+        </div>
+      </div>
+      <aside class="notes">
+        Lý do chỉ dùng chatbot web ở giai đoạn cài đặt: vì lúc này chưa có công cụ. Nếu dùng laptop công ty thì dùng chatbot nội bộ được phê duyệt.
+        Khi gửi yêu cầu cho IT, đính kèm "nguyên văn lỗi + đang ở STEP nào" sẽ giúp xử lý nhanh hơn gấp nhiều lần.
+      </aside>
+    </section>
+
+    <!-- ============= 21. Thói quen cập nhật ============= -->
+    <section style="--fit: 1.28">
+      <div class="vfill">
+        <div class="chip">KEEP FRESH</div>
+        <h2>Lệnh cài đặt luôn thay đổi — hãy tin <span class="grad">tài liệu chính thức</span> hơn</h2>
+        <div class="grid-2" style="align-items:start; margin-top:.4rem;">
+          <div class="card autoshow fade-left">
+            <h3>🔄 Kiểm tra phiên bản</h3>
+            <p>Nếu thấy chạy chậm hơn hoặc nghe có tính năng mới, kiểm tra phiên bản trước:</p>
+            <div class="cmd-card" style="margin-top:.6rem;">
+              <div class="cc-label">⌨️ Kiểm tra phiên bản</div>
+              <pre class="code">claude --version</pre>
+            </div>
+            <p class="tiny muted" style="margin-top:.5rem;">Đa số sẽ tự động cập nhật. Cách cập nhật thủ công xem trong tài liệu chính thức.</p>
+          </div>
+          <div class="card autoshow fade-right">
+            <h3>📅 Ngày chuẩn của tài liệu này</h3>
+            <p>Câu lệnh và giao diện trong slide này tính đến <strong>tháng 11 năm 2026</strong>.</p>
+            <p>Nếu lệnh không chạy, hãy làm theo <a href="https://code.claude.com/docs" target="_blank" rel="noopener">tài liệu chính thức</a> — công cụ thay đổi nhanh hơn tài liệu.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Thứ thay đổi là <strong class="accent3">câu lệnh và giao diện</strong>; thứ không đổi là
+          nhịp làm việc <strong class="accent2">"giao bằng lời → kiểm tra → yêu cầu sửa lại"</strong>.
+        </div>
+      </div>
+      <aside class="notes">
+        Nói thẳng về việc tài liệu có thể cũ đi. Trao cho người học nguyên tắc "tài liệu chính thức luôn chuẩn hơn slide" để họ tự tìm đường được dù sau này giao diện thay đổi. Nhớ cập nhật ngày chuẩn (2026-11) mỗi khi chỉnh sửa lại bài.
+      </aside>
+    </section>
+
+    <!-- ============= 22. Danh sách kiểm tra cuối cùng ============= -->
+    <section style="--fit: 1.18">
+      <div class="vfill">
+        <div class="chip live">FINAL CHECK</div>
+        <h2>Chỉ cần chụp lại slide này 📸 — <span class="accent2">Danh sách kiểm tra hoàn thành</span></h2>
+        <div class="check-list" style="margin-top:.5rem;">
+          <div class="check-item autoshow fade-in"><span class="cb">1</span> Mở được Terminal <span class="ci-sub">STEP 1</span></div>
+          <div class="check-item autoshow fade-in"><span class="cb">2</span> Chạy <span class="mono">claude --version</span> hiện ra số phiên bản <span class="ci-sub">STEP 3</span></div>
+          <div class="check-item autoshow fade-in"><span class="cb">3</span> Chạy <span class="mono">claude</span> trong thư mục thực hành + đăng nhập (Công ty &gt; Gói đăng ký &gt; API) <span class="ci-sub">STEP 4</span></div>
+          <div class="check-item autoshow fade-in"><span class="cb">4</span> Tạo được <span class="mono">hello.html</span> ở cuộc trò chuyện đầu tiên và mở trên trình duyệt <span class="ci-sub">STEP 5</span></div>
+          <div class="check-item autoshow fade-in"><span class="cb">5</span> Đã thử chọn file sửa bằng <span class="mono">@</span>, dừng bằng <kbd class="key">Esc</kbd> và hoàn tác <span class="ci-sub">STEP 6</span></div>
+          <div class="check-item autoshow fade-in"><span class="cb">6</span> Đã thử Plan · Manual bằng <kbd class="key">Shift</kbd>+<kbd class="key">Tab</kbd> và chuyển về Auto <span class="ci-sub">STEP 6</span></div>
+          <div class="check-item autoshow fade-in"><span class="cb">7</span> Bị kẹt thì sao? Sao chép lỗi → Chatbot → Người bên cạnh → IT <span class="ci-sub">Nhớ thứ tự</span></div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:.8rem;">
+          Đạt đủ cả 7 mục ✓ là bạn sẽ <strong>không mất thời gian cài đặt</strong> trong hội thảo nhập môn và buổi workshop.
+        </p>
+      </div>
+      <aside class="notes">
+        Dành thời gian thực tế cho mọi người chụp ảnh lại. Nếu bạn là người tổ chức workshop, hãy đính kèm checklist này trong email hướng dẫn trước buổi học — mấu chốt là để học viên kiểm tra từ tối hôm trước chứ không phải sáng hôm diễn ra.
+      </aside>
+    </section>
+
+    <!-- ============= 23. Bước tiếp theo ============= -->
+    <section style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">NEXT</div>
+        <h2>Chuẩn bị đã xong — <span class="grad">tiếp theo là hội thảo nhập môn</span></h2>
+        <p class="small muted" style="margin-top:.2rem;">Bạn đã hoàn thành chặng đầu tiên trong 3 chặng của Lộ trình cốt lõi.</p>
+        <div class="path-map" style="margin-top:.7rem;">
+          <span class="pm-node here"><b>🧰 Tiết 0 — Cài đặt &amp; Thao tác cơ bản</b><span>Đang ở đây</span></span>
+          <span class="pm-arrow">→</span>
+          <a class="pm-node" href="../intro/"><b>🚀 Vibe Coding là gì?</b><span>intro/ · Tại sao &amp; tập trung vào đâu</span></a>
+          <span class="pm-arrow">→</span>
+          <a class="pm-node" href="../workshop/"><b>🛠️ Workshop thực hành Vibe Coding</b><span>workshop/ · Tự làm công cụ của riêng mình</span></a>
+        </div>
+        <div class="grid-2" style="margin-top:1.1rem; align-items:start;">
+          <div class="card autoshow fade-left">
+            <h3>🏃 Nếu còn dư 5 phút</h3>
+            <p>Lấy một <strong>bản sao</strong> của file công việc có thể công khai (ví dụ: mẫu biên bản họp) bỏ vào thư mục thực hành, rồi đổi tên file trong câu dưới đây để hỏi thử.</p>
+            <div class="prompt-card mini">
+              <div class="pc-label">💬 Thử với file của bạn</div>
+              <pre class="code">@tên_file Hãy tóm tắt nội dung file này trong 3 dòng và gợi ý 1 điểm có thể cải thiện</pre>
+            </div>
+          </div>
+          <div class="card good autoshow fade-right">
+            <h3>📚 01 Kiến thức cơ bản — Bộ slide mở ra xem khi bị kẹt</h3>
+            <p><a href="../prompt/">Cách giao việc cho AI — Prompt Engineering</a> · <a href="../github/">Git &amp; GitHub tối thiểu cho Vibe Coding</a> · <a href="../debugging/">Càng sửa càng rối — Debug cùng AI</a> ·
+            <a href="../ui-ux/">Từ điển thuật ngữ UI/UX cho Vibe Coder</a></p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Nếu đã có lịch hội thảo tiếp theo thì thông báo ngay tại đây. Bài tập 5 phút là trải nghiệm đầu tiên chạm vào "file công việc của mình" — nhất định phải dùng bản sao của file có thể công khai.
+      </aside>
+    </section>
+
+    <!-- ============= 24. Q&A ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill center">
+        <div class="chip" style="align-self:center;">Q&amp;A</div>
+        <h2 style="font-size:3.4rem;">Bạn có câu hỏi nào không?</h2>
+        <p class="small muted" style="max-width:800px; margin:0 auto;">
+          Ở chế độ thuyết trình cục bộ, bạn có thể gửi câu hỏi trực tiếp qua ô nhập ở cuối màn hình.<br/>
+          Nếu bạn vẫn chưa cài đặt xong, <strong class="accent2">đây là cơ hội cuối để nhờ trợ giảng hỗ trợ ngay</strong>.
+        </p>
+        <div class="grid-2" style="margin-top:1.6rem; text-align:left; align-items:start;">
+          <div class="ref-col autoshow fade-left">
+            <h3>📚 Tài liệu chính thức</h3>
+            <ul>
+              <li><a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code Docs</a><span class="rd">Nguồn gốc mới nhất về cài đặt, đăng nhập, câu lệnh và chế độ quyền</span></li>
+              <li><a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a><span class="rd">Tải Node.js bản LTS</span></li>
+            </ul>
+          </div>
+          <div class="ref-col autoshow fade-right">
+            <h3>🎓 Chuỗi bài này</h3>
+            <ul>
+              <li><a href="../../index.html">Trung tâm Hội thảo Vibe Coding</a><span class="rd">Danh sách toàn bộ hội thảo và tra cứu theo tình huống</span></li>
+              <li><a href="../intro/">Vibe Coding là gì?</a><span class="rd">Bài tiếp theo — Tại sao &amp; tập trung vào đâu</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="tiny muted" style="margin-top:1.4rem;">
+          Tên công ty và thông tin Helpdesk có thể đổi trong <span class="mono">SEMINAR_CONFIG</span> của file <span class="mono">setup/index.html</span>.
+        </p>
+      </div>
+      <aside class="notes">
+        Kết thúc. Tính năng hỏi đáp trực tiếp chỉ hoạt động trong chế độ thuyết trình cục bộ (npm run dev).
+        Nắm danh sách những người chưa cài xong để hỗ trợ riêng sau buổi học — mục tiêu của Tiết 0 là "tất cả cùng hoàn thành".
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Thanh công cụ dùng chung: Mục lục · Trang chủ chuỗi bài · Giao diện · Toàn màn hình (trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+
+  // ===== Áp dụng cấu hình theo công ty =====
+  // Thứ tự ưu tiên hiển thị: tham số URL (?company=&helpdesk=) > SEMINAR_CONFIG > giá trị mặc định trong HTML.
+  (function () {
+    const cfg = Object.assign({}, window.SEMINAR_CONFIG || {});
+    const params = new URLSearchParams(location.search);
+    if (params.get('company')) cfg.COMPANY_NAME = params.get('company');
+    if (params.get('helpdesk')) cfg.HELPDESK = params.get('helpdesk');
+
+    const fill = (sel, value) => {
+      if (!value) return;
+      document.querySelectorAll(sel).forEach((el) => { el.textContent = value; });
+    };
+    fill('.cfg-co', cfg.COMPANY_NAME);
+    fill('.cfg-help', cfg.HELPDESK);
+  })();
+
+  // ===== Nút sao chép cho thẻ Prompt / lệnh =====
+  (function () {
+    document.querySelectorAll('.prompt-card, .cmd-card').forEach((card) => {
+      const pre = card.querySelector('pre');
+      if (!pre) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Sao chép';
+      btn.setAttribute('aria-label', 'Sao chép nội dung');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.trim());
+          btn.textContent = 'Đã sao chép ✓';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = 'Nhấn Ctrl+C để sao chép';
+        }
+        setTimeout(() => { btn.textContent = 'Sao chép'; }, 1600);
+      });
+      card.appendChild(btn);
+    });
+  })();
+</script>
+
+
+<!-- Nền tảng thuyết trình tích hợp: câu hỏi, biểu cảm và đồng bộ slide do một file assets/qa.js dùng chung cho mọi bộ slide đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

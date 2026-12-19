@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Làm slide thuyết trình bằng Vibe Coding — Reference · CLAUDE.md · Agent Skill | Chuỗi hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Cách làm slide thuyết trình (HTML/reveal.js) bằng Vibe Coding. Neo chất lượng bằng file HTML mẫu, tinh chỉnh qua vòng lặp phản hồi bằng ảnh chụp màn hình, và đóng gói quy tắc vào CLAUDE.md cùng skill slide-deck để lần nào cũng đạt chất lượng đồng đều." />
+  <meta name="keywords" content="Vibe Coding, slide thuyết trình, reveal.js, HTML slide, CLAUDE.md, Agent Skills, reference, Prompt, Claude Code, bài thuyết trình" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/making-slides/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Chuỗi hội thảo Vibe Coding" />
+  <meta property="og:title" content="Làm slide thuyết trình bằng Vibe Coding" />
+  <meta property="og:description" content="Neo chất lượng bằng HTML mẫu → Vòng lặp phản hồi → CLAUDE.md → Agent Skill. 5 cấp độ để tạo bài thuyết trình chỉ với 'một dòng yêu cầu'." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/making-slides/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/making-slides.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Làm slide thuyết trình bằng Vibe Coding" />
+  <meta name="twitter:description" content="Neo bằng bản mẫu · Vòng lặp phản hồi · CLAUDE.md · Agent Skill — 5 cấp độ cố định chất lượng slide thuyết trình." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/making-slides.png?v=3" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Làm slide thuyết trình bằng Vibe Coding — Reference · CLAUDE.md · Agent Skill",
+    "description": "Hội thảo kỹ thuật thực chiến làm slide thuyết trình (HTML/reveal.js) bằng Vibe Coding. Lộ trình 5 cấp độ từ neo chất lượng bằng HTML mẫu, vòng lặp phản hồi bằng ảnh chụp màn hình, hướng dẫn phong cách CLAUDE.md đến tự động áp dụng bằng Agent Skill.",
+    "inLanguage": "vi",
+    "author": { "@type": "Person", "name": "geniuskey" },
+    "url": "https://vibe-coding.euiyun.com/making-slides/"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — dùng lại bản vendor dùng chung (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- Hệ thống thiết kế chung kế thừa nguyên vẹn từ agent-skills/index.html -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* Đổ bóng trên background-clip:text sẽ làm mờ đục dải màu gradient */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+    .reveal section p, .reveal section li { word-break: keep-all; overflow-wrap: break-word; }
+    .reveal p.tiny { font-size: 1rem; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small { font-size: 1.18rem; }
+    .tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+      transition: border-color .25s ease;
+    }
+    .card:hover { border-color: rgba(155,130,255,0.9); }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Thứ tự xuất hiện — chỉ dùng hiệu ứng mờ dần ngắn hỗ trợ mạch giải thích ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes asFadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+    .autoshow:nth-child(1) { animation-delay: .04s; }
+    .autoshow:nth-child(2) { animation-delay: .12s; }
+    .autoshow:nth-child(3) { animation-delay: .2s; }
+    .autoshow:nth-child(4) { animation-delay: .28s; }
+    .autoshow:nth-child(5) { animation-delay: .36s; }
+    .autoshow:nth-child(6) { animation-delay: .44s; }
+    .autoshow:nth-child(n+7) { animation-delay: .5s; }
+
+    /* ========= Thẻ Prompt ========= */
+    .prompt-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
+      border: 1.5px solid rgba(155,130,255,0.65);
+      border-radius: 16px;
+      padding: 1.0rem 1.25rem 1.1rem;
+      margin: .7rem 0;
+      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
+    }
+    .prompt-card .pc-label {
+      display: flex; align-items: center; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .92rem; font-weight: 800; letter-spacing: .06em;
+      color: #CBBDFF !important;
+      margin-bottom: .5rem;
+    }
+    .prompt-card pre.code {
+      margin: 0;
+      border: 0;
+      background: rgba(6,8,15,0.55);
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+    .prompt-card.mini pre.code { font-size: 1.1rem; padding: .8rem 1rem; }
+    .prompt-card.mini { padding: .75rem 1rem .85rem; margin: .45rem 0; }
+    .prompt-card.bad { border-color: rgba(255,122,149,0.6); }
+    .prompt-card.bad .pc-label { color: #FFB3C2 !important; }
+    .prompt-card.good { border-color: rgba(43,234,208,0.65); }
+    .prompt-card.good .pc-label { color: #A8FFEE !important; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 12px;
+      border: 1px solid rgba(155,130,255,0.55);
+      background: rgba(20,22,44,0.85);
+      color: #E1D9FF; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem; font-weight: 700;
+      padding: 4px 12px; cursor: pointer;
+      opacity: .7; transition: opacity .25s ease, transform .25s ease;
+    }
+    .copy-btn:hover { opacity: 1; transform: translateY(-1px); }
+
+    .list-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
+
+    /* ---- Bảng quy tắc ---- */
+    table.rules { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 1.18rem; }
+    table.rules th, table.rules td { padding: .62rem 1rem; text-align: left; }
+    table.rules thead th {
+      font-family: 'JetBrains Mono', monospace; font-size: .95rem; letter-spacing: .05em;
+      color: #CBBDFF !important; border-bottom: 2px solid rgba(155,130,255,0.6);
+      background: rgba(42,33,80,0.5);
+    }
+    table.rules thead th:first-child { border-top-left-radius: 12px; }
+    table.rules thead th:last-child { border-top-right-radius: 12px; }
+    table.rules tbody td { border-bottom: 1px solid rgba(190,200,224,0.18); background: rgba(230,236,249,0.03); }
+    table.rules tbody tr:hover td { background: rgba(124,92,255,0.12); }
+    table.rules .mono { font-size: 1.02rem; }
+
+    /* ---- Cây thư mục ---- */
+    .ftree {
+      font-family: 'JetBrains Mono', monospace; font-size: 1.12rem; line-height: 1.85;
+      background: #0A0D18; border: 1px solid rgba(155,130,255,0.5); border-radius: 14px;
+      padding: 1.1rem 1.5rem; margin: 0;
+    }
+    .ftree .dir { color: #B5A1FF !important; font-weight: 800; }
+    .ftree .fl { color: #E8ECF5 !important; }
+    .ftree .hl { color: #7DFFDF !important; font-weight: 800; }
+    .ftree .note { color: #9BA6C0 !important; font-size: .92rem; }
+
+    /* ---- Hàng mũi tên workflow ---- */
+    .flow { display: flex; align-items: stretch; gap: .6rem; }
+    .flow .fstep {
+      flex: 1; border: 1.5px solid rgba(155,130,255,0.5); border-radius: 14px;
+      background: rgba(42,33,80,0.35); padding: .8rem .9rem; text-align: center;
+      display: flex; flex-direction: column; gap: .25rem; align-items: center; justify-content: center;
+    }
+    .flow .fstep .ic { font-size: 1.7rem; }
+    .flow .fstep b { font-size: 1.08rem; }
+    .flow .fstep small { font-size: .88rem; color: #B8BFD0 !important; }
+    .flow .farr { align-self: center; font-size: 1.5rem; color: #7DFFDF !important; flex: 0 0 auto; }
+
+    /* ---- Terminal demo (hội thoại phát lại) ---- */
+    .demo-term {
+      position: relative;
+      background: #0A0D18;
+      border: 1px solid rgba(155,130,255,0.5);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -24px rgba(0,0,0,0.7);
+      display: flex; flex-direction: column;
+    }
+    .dt-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(30,26,60,0.9);
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(155,130,255,0.35);
+    }
+    .dt-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dt-bar .dot.r { background: #FF5F57; } .dt-bar .dot.y { background: #FEBC2E; } .dt-bar .dot.g { background: #28C840; }
+    .dt-bar .dt-title { margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: #B8BFD0 !important; }
+    .dt-replay {
+      margin-left: auto; border: 1px solid rgba(155,130,255,0.55); background: rgba(20,22,44,0.9);
+      color: #E1D9FF; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+      font-size: .74rem; font-weight: 700; padding: 3px 12px; cursor: pointer;
+      transition: background .25s ease;
+    }
+    .dt-replay:hover { background: rgba(124,92,255,0.45); }
+    .dt-body {
+      padding: .9rem 1.15rem; display: flex; flex-direction: column; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .98rem; line-height: 1.5;
+      min-height: 0; flex: 1; overflow-y: auto;
+    }
+    .dt-line { display: flex; gap: .6rem; align-items: flex-start; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+    .dt-line.on { opacity: 1; transform: none; }
+    .dt-line .dt-who { flex: 0 0 auto; font-weight: 800; border-radius: 6px; padding: 1px 8px; font-size: .78rem; margin-top: 2px; white-space: nowrap; }
+    .dt-line.u .dt-who { background: rgba(155,130,255,.25); color: #D9CDFF !important; border: 1px solid rgba(155,130,255,.6); }
+    .dt-line.a .dt-who { background: rgba(43,234,208,.16); color: #A8FFEE !important; border: 1px solid rgba(43,234,208,.55); }
+    .dt-line.s .dt-who { background: rgba(255,212,107,.16); color: #FFE9AE !important; border: 1px solid rgba(255,212,107,.55); }
+    .dt-line.o .dt-who { background: rgba(230,236,249,.08); color: #B8BFD0 !important; border: 1px solid rgba(190,200,224,.35); }
+    .dt-line .dt-msg { color: #E8ECF5 !important; word-break: break-all; white-space: pre-wrap; }
+    .dt-line.u .dt-msg { color: #FFFFFF !important; font-weight: 600; word-break: keep-all; }
+    .dt-line.s .dt-msg { color: #FFE9AE !important; }
+    .dt-line.ok .dt-msg { color: #7DFFDF !important; font-weight: 700; }
+    .dt-caret { display: inline-block; width: .55em; height: 1.05em; background: #7DFFDF; vertical-align: -0.15em; animation: dtBlink .8s steps(1) infinite; }
+    @keyframes dtBlink { 50% { opacity: 0; } }
+
+    /* ==================================================================
+       Các component riêng của buổi hội thảo này
+       ================================================================== */
+
+    /* ---- Tiêu đề: Mockup trình duyệt đang dựng slide ---- */
+    .build-frame {
+      background: #0A0D18;
+      border: 1px solid rgba(155,130,255,0.55);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 34px 70px -26px rgba(0,0,0,0.75), 0 0 44px rgba(155,130,255,0.12);
+    }
+    .bf-bar {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(30,26,60,0.9); padding: 9px 14px;
+      border-bottom: 1px solid rgba(155,130,255,0.35);
+    }
+    .bf-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .bf-bar .dot.r { background: #FF5F57; } .bf-bar .dot.y { background: #FEBC2E; } .bf-bar .dot.g { background: #28C840; }
+    .bf-url {
+      flex: 1; margin-left: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem;
+      background: rgba(6,8,15,0.7); border: 1px solid rgba(190,200,224,0.25);
+      border-radius: 999px; padding: 3px 14px; color: #9BA6C0 !important;
+      white-space: nowrap; overflow: hidden;
+    }
+    .bf-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      padding: 1.6rem 1.9rem;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(124,92,255,0.16), transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(0,224,199,0.12), transparent 50%),
+        #0B0F1E;
+      display: flex; flex-direction: column; gap: .8rem;
+    }
+    .bf-el { opacity: 0; transform: translateY(8px); transition: opacity .35s cubic-bezier(.2,.7,.3,1), transform .35s cubic-bezier(.2,.7,.3,1); }
+    .bf-el.on { opacity: 1; transform: none; }
+    .bf-chip {
+      align-self: flex-start;
+      font-family: 'JetBrains Mono', monospace; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
+      background: #2A2150; border: 1px solid rgba(155,130,255,0.8); border-radius: 5px;
+      padding: .25em .8em; color: #E1D9FF !important;
+    }
+    .bf-title {
+      font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em;
+      color: #FFFFFF !important; min-height: 2.4em;
+    }
+    .bf-title .bt-grad {
+      background: linear-gradient(120deg, #B5A1FF, #5BFFE0);
+      -webkit-background-clip: text; background-clip: text; color: transparent !important;
+    }
+    .bf-title .bf-caret { display: inline-block; width: .5em; border-bottom: 3px solid #5BFFE0; margin-left: 2px; animation: dtBlink .9s steps(1) infinite; }
+    .bf-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+    .bf-card {
+      border: 1px solid rgba(155,130,255,0.45); border-radius: 11px;
+      background: linear-gradient(160deg, rgba(40,30,80,0.55), rgba(20,50,60,0.4));
+      padding: .65rem .75rem; display: flex; flex-direction: column; gap: .25rem;
+    }
+    .bf-card .ic { font-size: 1.15rem; }
+    .bf-card b { font-size: .82rem; color: #FFFFFF !important; }
+    .bf-card small { font-size: .68rem; line-height: 1.4; color: #B8BFD0 !important; }
+    .bf-stamp {
+      position: absolute; right: 1.2rem; bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800;
+      color: #7DFFDF !important; background: rgba(13,61,56,0.85);
+      border: 1px solid rgba(43,234,208,0.75); border-radius: 999px; padding: 5px 14px;
+      transform: rotate(-3deg) translateY(6px); opacity: 0;
+      transition: opacity .3s cubic-bezier(.2,.7,.3,1), transform .3s cubic-bezier(.2,.7,.3,1);
+    }
+    .bf-stamp.on { opacity: 1; transform: rotate(-3deg); }
+    .bf-cap {
+      text-align: center; margin-top: .7rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: #9BA6C0 !important;
+    }
+
+    /* ---- Thang 5 cấp độ ---- */
+    .lv-wrap { display: grid; grid-template-columns: 380px 1fr; gap: 2rem; align-items: stretch; }
+    .lv-steps { display: flex; flex-direction: column-reverse; gap: .55rem; }
+    .lv-step {
+      text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: .9rem;
+      border: 1.5px solid rgba(190,200,224,0.35); border-radius: 14px;
+      background: rgba(230,236,249,0.04); color: #FFF;
+      padding: .68rem 1.1rem; font-size: 1.12rem; font-weight: 700;
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      transition: border-color .3s ease, background .3s ease, transform .3s ease;
+    }
+    .lv-step .n {
+      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: .92rem;
+      color: #B5A1FF; flex: 0 0 3.2em;
+    }
+    .lv-step small { display: block; font-weight: 500; font-size: .92rem; color: #B8BFD0; margin-top: .1rem; }
+    .lv-step.active { border-color: var(--accent-2); background: rgba(15,60,55,0.4); transform: translateX(8px); }
+    .lv-step.active .n { color: #7DFFDF; }
+    .lv-stage {
+      border: 1.5px solid rgba(155,130,255,0.5); border-radius: 16px;
+      background: rgba(14,18,32,0.7); padding: 1.4rem 1.6rem;
+      display: flex; flex-direction: column; gap: .9rem; justify-content: center;
+    }
+    .lv-stage h3 { margin: 0; }
+    .lv-stage .lv-desc { font-size: 1.28rem !important; line-height: 1.6; color: #E8ECF5 !important; margin: 0; }
+    .lv-meter { display: flex; align-items: center; gap: 1rem; }
+    .lv-meter .lm-label { font-family: 'JetBrains Mono', monospace; font-size: .9rem; font-weight: 700; color: #CBBDFF !important; flex: 0 0 7.5em; }
+    .lv-meter .bar { flex: 1; height: 14px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .lv-meter .fill { height: 100%; border-radius: 999px; width: 0; transition: width .4s cubic-bezier(.2,.7,.3,1); }
+    .lv-meter.q .fill { background: linear-gradient(90deg, var(--accent-2), #7DFFDF); }
+    .lv-meter.r .fill { background: linear-gradient(90deg, var(--accent), #CBBDFF); }
+    .lv-meter b { font-family: 'JetBrains Mono', monospace; font-size: .95rem; white-space: nowrap; flex: 0 0 5.5em; text-align: right; }
+
+    /* ---- Mockup slide thu nhỏ (trước/sau) ---- */
+    .mock {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 1.2rem 1.4rem;
+      box-sizing: border-box;
+      display: flex; flex-direction: column;
+      box-shadow: 0 26px 55px -24px rgba(0,0,0,0.7);
+    }
+    .mock * { text-shadow: none !important; }
+    .mock .mk-page {
+      position: absolute; right: .9rem; bottom: .7rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .75rem;
+    }
+    /* @keep-colors — Giữ nguyên màu màn hình ví dụ trước/sau để dễ so sánh kể cả khi đổi giao diện */
+    .mock.plain {
+      background: #FFFFFF;
+      border: 1px solid #C9CDD6;
+      font-family: system-ui, 'Malgun Gothic', sans-serif;
+    }
+    .mock.plain .mk-t {
+      font-size: 1.5rem; font-weight: 700; color: #1A1A1A !important;
+      border-bottom: 3px solid #4472C4; padding-bottom: .35rem; margin-bottom: .8rem;
+    }
+    .mock.plain ul { margin: 0; padding-left: 1.3em; }
+    .mock.plain li {
+      font-size: .95rem !important; line-height: 1.85; color: #333333 !important;
+      list-style: disc;
+    }
+    .mock.plain .mk-page { color: #8A8F99 !important; }
+    .mock.vibe {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(124,92,255,0.20), transparent 50%),
+        radial-gradient(circle at 88% 92%, rgba(0,224,199,0.14), transparent 50%),
+        #0B0F1E;
+      border: 1px solid rgba(155,130,255,0.55);
+    }
+    .mock.vibe .mk-chip {
+      align-self: flex-start;
+      font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; letter-spacing: .06em;
+      background: #2A2150; border: 1px solid rgba(155,130,255,0.8); border-radius: 5px;
+      padding: .25em .7em; color: #E1D9FF !important; margin-bottom: .8rem;
+    }
+    .mock.vibe .mk-t {
+      font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.1rem;
+      color: #FFFFFF !important;
+    }
+    .mock.vibe .mk-t .g {
+      background: linear-gradient(120deg, #B5A1FF, #5BFFE0);
+      -webkit-background-clip: text; background-clip: text; color: transparent !important;
+    }
+    .mock.vibe .mk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+    .mock.vibe .mk-card {
+      border: 1px solid rgba(155,130,255,0.45); border-radius: 10px;
+      background: linear-gradient(160deg, rgba(40,30,80,0.55), rgba(20,50,60,0.4));
+      padding: .8rem .7rem; display: flex; flex-direction: column; gap: .2rem;
+    }
+    .mock.vibe .mk-card .ic { font-size: 1.5rem; }
+    .mock.vibe .mk-card b { font-size: 1rem; color: #FFFFFF !important; }
+    .mock.vibe .mk-card small { font-size: .88rem; word-break: keep-all; line-height: 1.45; color: #B8BFD0 !important; }
+    .mock.vibe .mk-page { color: #9BA6C0 !important; background: rgba(20,22,44,0.7); border-radius: 999px; padding: 2px 8px; }
+    /* @end-keep */
+    .mock-cap {
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      margin-top: .7rem; font-size: 1.05rem; font-weight: 700;
+    }
+
+    /* ---- Tiêu đề gắn huy hiệu cấp độ ---- */
+    .ex-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+    .ex-num {
+      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: 1.05rem;
+      background: var(--accent); color: #0A0620 !important; border-radius: 10px; padding: .3rem .8rem;
+      flex: 0 0 auto;
+    }
+    .ex-head h2 { margin: 0; font-size: 2.1rem; }
+    .ex-head .pill { margin-left: auto; flex: 0 0 auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before { animation: none; }
+      .reveal .grad { animation: none; }
+      .autoshow { opacity: 1 !important; animation: none !important; }
+      .dt-line { opacity: 1; transform: none; }
+      .bf-el { opacity: 1; transform: none; }
+      .bf-stamp { opacity: 1; transform: rotate(-3deg); }
+    }
+  </style>
+
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng được tạo bằng cách đọc thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center; gap:3rem;">
+          <div>
+            <div class="chip">SEMINAR · Vibe Coding × Slide thuyết trình</div>
+            <h1 style="font-size:3.3rem;">Làm <span class="grad">slide thuyết trình</span><br/>bằng Vibe Coding</h1>
+            <p class="small" style="color:#D5DAE8 !important; margin-top:.6rem;">
+              Cách trả lại thời gian từng tốn cho "trang trí slide" về cho nội dung —<br/>
+              Từ neo bằng bản mẫu đến <span class="mono accent2">CLAUDE.md</span> và <span class="mono accent">Agent Skill</span>.
+            </p>
+            <p class="tiny" style="color:#9BA6C0 !important; margin-top:1.2rem;">
+              Chuỗi hội thảo Vibe Coding · geniuskey
+            </p>
+          </div>
+          <div>
+            <div class="build-frame" aria-label="Demo slide được tạo tự động">
+              <div class="bf-bar">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span class="bf-url" id="bf-url">localhost:8080/my-talk/</span>
+              </div>
+              <div class="bf-stage" id="bf-stage">
+                <span class="bf-el bf-chip" data-step="1">SEMINAR · MY TALK</span>
+                <div class="bf-el bf-title" data-step="2"><span id="bf-typed"></span><span class="bf-caret" id="bf-caret"></span></div>
+                <div class="bf-el bf-cards" data-step="3">
+                  <div class="bf-card"><span class="ic">🧭</span><b>Xác định vấn đề</b><small>Tại sao lại nói chuyện này lúc này</small></div>
+                  <div class="bf-card"><span class="ic">🛠️</span><b>Giải pháp</b><small>Cách tiếp cận vấn đề</small></div>
+                  <div class="bf-card"><span class="ic">📈</span><b>Kết quả</b><small>Chứng minh bằng số liệu</small></div>
+                </div>
+                <span class="bf-stamp" id="bf-stamp">✓ git push — Đã chia sẻ qua link</span>
+              </div>
+            </div>
+            <div class="bf-cap">Vài dòng Prompt → tạo ra kết quả như thế này là mục tiêu hôm nay</div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Chào hỏi + giới thiệu chủ đề hôm nay. Mockup bên phải tự động phát — thông điệp cốt lõi là "hãy biến chính việc làm slide thuyết trình thành đối tượng của Vibe Coding". Nhấn mạnh rằng bản thân bộ slide này cũng được tạo bằng phương pháp sắp giới thiệu hôm nay.
+      </aside>
+    </section>
+
+    <!-- ============= Hook: Thời gian trôi đi đâu ============= -->
+    <!-- ============= Tóm tắt 3 phút (chỉ dành cho chế độ cốt lõi — assets/core.js) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Đi thẳng vào kết luận — chỉ cần ba dòng này</h2>
+      <p class="tldr-lede">Báo cáo theo mẫu công ty thì dùng PPT, còn bài thuyết trình tự quyết định hình thức thì làm bằng HTML slide. Việc trang trí giao cho AI, thời gian hãy dành cho nội dung.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Thay tính từ bằng một file mẫu — "Hãy làm giống như deck này"</strong><span class="sub">AI sẽ rút thẳng màu sắc, cỡ chữ và các thành phần từ bản mẫu.</span></div></li>
+        <li><span class="n">2</span><div><strong>Phản hồi theo số trang + triệu chứng, kiểm tra bằng ảnh chụp màn hình do AI tự chụp</strong><span class="sub">"Tiêu đề trang 3 bị tràn xuống 2 dòng" — chỉ cần 2~4 vòng là đủ.</span></div></li>
+        <li><span class="n">3</span><div><strong>Nhắc đến lần thứ hai thì ghi vào file — chép skill slide-deck về là yêu cầu gọn còn một dòng</strong><span class="sub">Cách dùng CLAUDE.md và skill được hướng dẫn chi tiết trong <a href="../agent-skills/">deck agent-skills</a>.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng thử ngay lúc này</div>
+          <pre>Hãy giữ nguyên màu sắc, font chữ và phong cách card của file reference.html đính kèm,
+tạo cho tôi một bộ slide thuyết trình reveal.js gồm 10 trang về chủ đề "○○".
+Sau khi làm xong, hãy tự chụp ảnh màn hình từng trang để kiểm tra và sửa chỗ bị tràn hoặc chồng chéo.</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Khi nào nên mở lại deck này</div>
+          <ul>
+            <li>Khi cần làm gấp bài thuyết trình cho tuần tới</li>
+            <li>Khi slide do AI tạo ra bị nhạt nhòa và thiếu đồng nhất</li>
+            <li>Khi muốn tái sử dụng liên tục mẫu thuyết trình của nhóm</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Tại sao</div>
+        <h2>Thời gian chuẩn bị thuyết trình bị rò rỉ ở <span class="accent3">trang trí và sửa phút chót</span></h2>
+        <div class="grid-3" style="margin-top:.8rem;">
+          <div class="card autoshow fade-up">
+            <h3>💡 Sắp xếp nội dung</h3>
+            <p>Chọn lọc ý cần nói và sắp xếp trình tự. Đây mới là <b class="accent2">việc thật sự của mình</b>, và cũng là phần thú vị nhất.</p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>🎨 Trang trí slide</h3>
+            <p>Căn lề, chọn màu, tìm icon, đổi font chữ. Những việc <b class="accent3">chỉnh tay</b> đến tận đêm khuya.</p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>🔁 Sửa trước giờ G</h3>
+            <p>Chỉ một câu "Đổi chỗ trang 5 và trang 12 giúp mình" là phải <b class="accent3">sửa lại</b> cả mục lục, số trang lẫn thiết kế.</p>
+          </div>
+        </div>
+        <p class="autoshow fade-up" style="margin-top:1.4rem; font-size:1.6rem;">
+          Trang trí và chỉnh sửa là những việc <em>rất hợp để giao cho AI</em> — con người dành thời gian cho nội dung.
+        </p>
+      </div>
+      <aside class="notes">
+        Hỏi để tạo sự đồng cảm: "Mọi người thường tốn bao nhiêu thời gian cho việc trang trí slide?"
+        Lời hứa hôm nay: 5 bước để chuyển phần thời gian trang trí và chỉnh sửa sang cho AI.
+      </aside>
+    </section>
+
+    <!-- ============= Tại sao là HTML slide ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Tại sao lại là HTML</div>
+        <h2>Để làm việc cùng AI thì <span class="grad">HTML slide</span> tiện hơn nhiều</h2>
+        <div class="grid-2" style="gap:1.2rem; margin-top:.6rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>📝 Vì là văn bản nên AI rất dễ sửa</h3>
+            <p>File PPT rất khó để AI tự đọc và sửa trực tiếp, nhưng với HTML thì AI <b class="accent2">đọc trọn vẹn và sửa trọn vẹn</b>. Chỉ cần một câu "Chuyển hết sang dark theme" là xong.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🌿 Quản lý phiên bản bằng Git</h3>
+            <p>Lưu lại rõ ràng những gì đã thay đổi, lúc nào cũng quay lại được. Tạm biệt <span class="mono tiny">Slide_chot_chot_that_v3.pptx</span>.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🔗 Chia sẻ bằng một đường link</h3>
+            <p>Đẩy lên <a href="../github/">GitHub Pages</a> là chia sẻ được bằng một địa chỉ duy nhất. Máy tính ở phòng họp <b class="accent2">chỉ cần có trình duyệt</b> là mở được.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>✨ Slide "sống"</h3>
+            <p>Có thể nhúng highlight code, biểu đồ tự vẽ, hay demo bấm tương tác ngay trong slide — giống như trang lộ trình của chính deck này.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Nhấn mạnh thẻ đầu tiên — đó là định dạng mà AI có thể trực tiếp tạo và trực tiếp sửa. Ba thẻ còn lại là lợi ích cộng thêm.
+        Nếu có câu hỏi "Vậy là bỏ luôn PPT sao?", hãy chuyển sang trang tiếp theo.
+      </aside>
+    </section>
+
+    <!-- ============= So sánh thẳng thắn: Khi nào PPT là lựa chọn đúng ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Chọn trước · PPT và HTML</div>
+        <h2>Trình ký · báo cáo dùng <span class="accent4">PPT</span>, hội thảo dùng <span class="accent2">HTML</span></h2>
+        <table class="rules" style="margin-top:.6rem;">
+          <thead>
+            <tr><th>Tình huống</th><th>Khuyên dùng</th><th>Lý do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Biểu mẫu chuẩn công ty · trình ký/báo cáo</td>
+              <td><span class="pill amber">Giữ PPT</span></td>
+              <td>Biểu mẫu chính là quy tắc — việc cập nhật giao cho <a href="../agent-skills/">skill weekly-ppt</a></td>
+            </tr>
+            <tr>
+              <td>Người nhận cần tự tay chỉnh sửa</td>
+              <td><span class="pill amber">Giữ PPT</span></td>
+              <td>Phải sửa được bằng công cụ mà người nhận đang dùng</td>
+            </tr>
+            <tr>
+              <td>Hội thảo kỹ thuật · study · thuyết trình demo</td>
+              <td><span class="pill green">HTML slide ✓</span></td>
+              <td>Mình tự quyết định hình thức — trường hợp bàn hôm nay</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
+          <b class="accent2">HTML slide</b> là tài liệu thuyết trình mở bằng trình duyệt. Vì là file văn bản nên AI đọc và sửa được toàn bộ.<br/>
+          Hôm nay ta sẽ tạo nó bằng công cụ tên là <span class="mono">reveal.js</span>.
+        </p>
+      </div>
+      <aside class="notes">
+        Cho mọi người giơ tay: "Bài thuyết trình tới của bạn thuộc dòng nào trong bảng này?" Tránh để người nghe hiểu nhầm là khuyên bỏ hẳn PPT.
+        Nếu thuộc dòng 1 hoặc 2 thì giới thiệu ví dụ weekly-ppt ở deck agent-skills; ai thuộc dòng 3 thì đi tiếp 5 bước sau đây.
+      </aside>
+    </section>
+
+    <!-- ============= reveal.js ============= -->
+    <section data-depth="extra" style="--fit: 1.2">
+      <div class="vfill">
+        <div class="chip">Công cụ</div>
+        <h2><span class="mono accent2">reveal.js</span> — Bắt đầu bài thuyết trình chỉ với một file</h2>
+        <div class="grid-2" style="gap:2rem; margin-top:.4rem; align-items:start;">
+          <div>
+            <p class="small" style="margin-bottom:.8rem;">
+              Thư viện chuẩn thực tế cho HTML slide.
+              <b class="accent2">Một &lt;section&gt; = một trang slide</b>, cú pháp chỉ có vậy.
+            </p>
+            <pre class="code"><span class="cm">&lt;!-- index.html --&gt;</span>
+<span class="kw">&lt;div</span> <span class="nm">class</span>=<span class="st">"reveal"</span><span class="kw">&gt;&lt;div</span> <span class="nm">class</span>=<span class="st">"slides"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;section&gt;</span>Slide đầu tiên<span class="kw">&lt;/section&gt;</span>
+  <span class="kw">&lt;section&gt;</span>Slide thứ hai<span class="kw">&lt;/section&gt;</span>
+<span class="kw">&lt;/div&gt;&lt;/div&gt;</span>
+<span class="kw">&lt;script&gt;</span>Reveal.initialize()<span class="kw">&lt;/script&gt;</span></pre>
+          </div>
+          <div>
+            <pre class="ftree"><span class="dir">my-talk/</span>
+├─ <span class="hl">index.html</span>    <span class="note">← nội dung và style đều nằm trong đây</span>
+└─ <span class="fl">vendor/</span>       <span class="note">← bản chốt thuyết trình: tải sẵn reveal.js</span>
+                  <span class="note">để mở được cả khi offline</span>
+
+<span class="note">Không cần build · Nhấp đúp là mở</span></pre>
+            <p class="small" style="margin-top:.9rem; color:#B8BFD0 !important;">
+              Cú pháp <em>không cần học thuộc</em> — chỉ cần nhớ câu "làm bằng reveal.js giúp tôi".
+              Chuỗi bài này có nhiều deck nên tách thanh công cụ và theme ra file dùng chung. Nếu chỉ làm một bộ thì một file là đủ.
+            </p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Chỉ cần nhớ một cái tên công cụ. Không tốn thời gian giảng cú pháp.
+        Phần lõi reveal.js là file riêng mà index.html gọi vào. Ban đầu có thể gọi qua địa chỉ mạng (CDN), còn bản chốt để đi thuyết trình thì tải về đặt trong vendor/ — phòng trường hợp mất mạng ở hội trường vẫn mở được.
+        Chỉ rõ sự khác biệt giữa cách khuyên dùng (1 file) và cách của chuỗi bài này (file dùng chung). Lý do sẽ có ở trang "Ví dụ thực tế" phía sau.
+      </aside>
+    </section>
+
+    <!-- ============= Lộ trình: Thang 5 cấp độ ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Bản đồ · 5 cấp độ</div>
+        <h2>Năm cấp độ — càng lên cao <span class="grad">kết quả càng ổn định</span></h2>
+        <div class="lv-wrap" style="margin-top:.5rem;">
+          <div class="lv-steps">
+            <button class="lv-step" data-lv="0"><span class="n">LV.0</span><span>Cứ thử sai bảo xem<small>Một dòng "Làm slide giúp tôi"</small></span></button>
+            <button class="lv-step" data-lv="1"><span class="n">LV.1</span><span>Neo bằng bản mẫu<small>Đưa file HTML thật làm chuẩn</small></span></button>
+            <button class="lv-step" data-lv="2"><span class="n">LV.2</span><span>Vòng lặp tinh chỉnh<small>Số trang + triệu chứng · tự kiểm tra</small></span></button>
+            <button class="lv-step" data-lv="3"><span class="n">LV.3</span><span>CLAUDE.md<small>Ghi quy tắc cố định vào thư mục</small></span></button>
+            <button class="lv-step" data-lv="4"><span class="n">LV.4</span><span>Agent Skill<small>Tự động áp dụng ở mọi thư mục</small></span></button>
+          </div>
+          <div class="lv-stage">
+            <h3 id="lv-title">LV.0 — Cứ thử sai bảo xem</h3>
+            <p class="lv-desc" id="lv-desc">…</p>
+            <div class="lv-meter q"><span class="lm-label">Chất lượng tối thiểu</span><div class="bar"><div class="fill" id="lv-q"></div></div><b id="lv-qv">–</b></div>
+            <div class="lv-meter r"><span class="lm-label">Phạm vi tái sử dụng</span><div class="bar"><div class="fill" id="lv-r"></div></div><b id="lv-rv">–</b></div>
+          </div>
+        </div>
+        <p class="tiny center" style="margin-top:.8rem; color:#9BA6C0 !important;">Hãy bấm thử từng cấp độ · Thanh đo chỉ mang tính minh họa tương đối</p>
+      </div>
+      <aside class="notes">
+        Bản đồ cho buổi hôm nay. Thứ tăng lên khi lên cấp không phải chất lượng tối đa mà là chất lượng tối thiểu — tức là ngay cả vào ngày kết quả tệ nhất thì chất lượng vẫn tốt hơn hẳn.
+        Bấm lần lượt từng nút và hỏi "Hiện tại bạn đang ở cấp độ nào?"
+        LV.0~2 là trọng tâm của deck này, còn LV.3~4 sẽ tóm tắt rồi chuyển tiếp sang deck agent-skills.
+      </aside>
+    </section>
+
+    <!-- ============= LV0: Cứ thử sai bảo xem ============= -->
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num">LV.0</span>
+          <h2>Thử giao việc bằng một dòng trước đã</h2>
+          <span class="pill">Không cần chuẩn bị</span>
+        </div>
+        <div class="grid-2" style="gap:2rem; align-items:start;">
+          <div>
+            <div class="prompt-card">
+              <div class="pc-label">PROMPT</div>
+              <pre class="code">Hãy làm một bộ slide "Nhập môn Vibe Coding" bằng
+reveal.js cho buổi seminar nhóm tuần tới. Khoảng 10 trang.</pre>
+            </div>
+            <p class="small" style="color:#B8BFD0 !important; margin-top:.7rem;">
+              Chỉ vậy thôi. Chỉ sau vài phút là có file HTML mở được bằng trình duyệt.
+              <b class="accent2">Bắt đầu như thế này</b> — không cần chần chừ vì mải nghĩ Prompt.
+            </p>
+          </div>
+          <div class="demo-term" data-demo="naive" style="height:340px;">
+            <div class="dt-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="dt-title">claude — my-talk</span>
+              <button class="dt-replay" type="button">▶ Phát lại</button>
+            </div>
+            <div class="dt-body"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Terminal demo sẽ tự động phát (ví dụ mô phỏng). LV.0 cũng có giá trị riêng — giúp bạn thoát khỏi trang giấy trắng.
+        Hỏi "Làm thế này thì kết quả trông sẽ như thế nào?" rồi cho xem kết quả ở trang tiếp theo.
+      </aside>
+    </section>
+
+    <!-- ============= Hạn chế của kết quả LV0 ============= -->
+    <section style="--fit: 1.28">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num">LV.0</span>
+          <h2>Kết quả tạm ổn nhưng <span class="accent3">không đọng lại ấn tượng</span></h2>
+        </div>
+        <div class="grid-2" style="gap:2.2rem; align-items:start;">
+          <div>
+            <div class="mock plain" aria-label="Mockup kết quả LV0 — slide nền trắng kiểu mẫu mặc định">
+              <div class="mk-t">Nhập môn Vibe Coding</div>
+              <ul>
+                <li>Vibe Coding là gì?</li>
+                <li>Ưu điểm: Tăng năng suất</li>
+                <li>Nhược điểm: Cần kiểm chứng</li>
+                <li>Kết luận và đề xuất</li>
+              </ul>
+              <span class="mk-page">3 / 10</span>
+            </div>
+            <div class="mock-cap"><span class="pill pink">Kết quả LV.0</span> Màn hình quen mắt thấy ở đâu đó rồi (ví dụ minh họa)</div>
+          </div>
+          <div class="stack" style="gap:.8rem;">
+            <div class="card bad autoshow fade-right">
+              <h3>😐 Hình thức trung bình</h3>
+              <p>Không có chuẩn tham chiếu thì sẽ ra <b>slide kiểu phổ thông hay gặp</b>. An toàn nhưng thiếu điểm nhấn.</p>
+            </div>
+            <div class="card bad autoshow fade-right">
+              <h3>🎲 Mỗi lần một kiểu</h3>
+              <p>Hôm nay theme xanh dương, ngày mai nền trắng. Dù có ưng ý thì cũng <b>khó tái tạo lại y hệt</b>.</p>
+            </div>
+            <div class="card good autoshow fade-right">
+              <h3>🙂 Điểm cộng vẫn có</h3>
+              <p>Chỉ mất <b class="accent2">vài phút</b> để có bản nháp. Rất ổn để làm điểm xuất phát cho cấu trúc và câu chữ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        "Chắc hẳn ai cũng từng thấy giao diện kiểu này rồi đúng không?" Vấn đề không phải AI không làm được, mà là thiếu tiêu chuẩn tham chiếu.
+        Đưa ra tiêu chuẩn đó chính là LV.1.
+      </aside>
+    </section>
+
+    <!-- ============= LV1: Ý tưởng ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
+          <h2>Thay vì tả thiết kế bằng lời, hãy đưa <span class="accent2">một bản mẫu thật</span></h2>
+          <span class="pill green">Kỹ thuật cốt lõi · Neo bằng bản mẫu</span>
+        </div>
+        <p class="quote autoshow fade-up" style="font-size:2rem; margin:.6rem 0 1.2rem;">
+          Đừng giải thích thiết kế bằng mười câu chữ,<br/>hãy đưa ra <b class="accent2">một bản thật mà bạn từng ưng ý</b>.
+        </p>
+        <div class="grid-2" style="gap:1.5rem; align-items:start;">
+          <div class="prompt-card mini bad autoshow fade-up">
+            <div class="pc-label">✗ Tả bằng lời</div>
+            <pre class="code">Hãy làm theo dark theme tinh tế, hiện đại,
+tối giản, cảm giác chuyên nghiệp và hợp xu hướng</pre>
+          </div>
+          <div class="prompt-card mini good autoshow fade-up">
+            <div class="pc-label">✓ Đưa bản mẫu thật</div>
+            <pre class="code">Hãy làm theo đúng đẳng cấp và phong cách
+của file reference.html này</pre>
+          </div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:.9rem; color:#B8BFD0 !important;">
+          Chữ "hiện đại" trong đầu bạn và chữ "hiện đại" AI hình dung là <em>hai bức tranh khác nhau</em>.
+          Tính từ để lại khoảng trống cho việc đoán mò, còn <b class="accent2">file mẫu thì không</b>.
+        </p>
+      </div>
+      <aside class="notes">
+        Nếu hôm nay chỉ mang về một điều thì chính là trang này. Một ví dụ cụ thể mạnh hơn cả đoạn chỉ dẫn dài — cùng nguyên lý với "đưa ví dụ mẫu" trong deck Prompt.
+        Nếu hỏi "Màn hình hiện đại trong suy nghĩ của mọi người có màu gì?", câu trả lời sẽ rất khác nhau. Trang tiếp theo sẽ so sánh trước và sau.
+      </aside>
+    </section>
+
+    <!-- ============= LV1: Trước / Sau ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
+          <h2>Chỉ nhờ một file chuẩn mà <span class="accent2">diện mạo khác hẳn như thế này</span></h2>
+        </div>
+        <div class="grid-2" style="gap:2.2rem; margin-top:.4rem; align-items:start;">
+          <div class="autoshow fade-left">
+            <div class="mock plain" aria-label="Mockup slide tạo khi không có bản mẫu">
+              <div class="mk-t">Nhập môn Vibe Coding</div>
+              <ul>
+                <li>Vibe Coding là gì?</li>
+                <li>Ưu điểm: Tăng năng suất</li>
+                <li>Nhược điểm: Cần kiểm chứng</li>
+                <li>Kết luận và đề xuất</li>
+              </ul>
+              <span class="mk-page">3 / 10</span>
+            </div>
+            <div class="mock-cap"><span class="pill pink">Trước</span> Không có bản mẫu</div>
+          </div>
+          <div class="autoshow fade-right">
+            <div class="mock vibe" aria-label="Mockup slide tạo khi có bản mẫu">
+              <span class="mk-chip">INTRO · VIBE CODING</span>
+              <div class="mk-t">Vibe Coding, <span class="g">tại sao lại là lúc này</span></div>
+              <div class="mk-cards">
+                <div class="mk-card"><span class="ic">⚡</span><b>Tốc độ</b><small>Bản nháp 2 phút, sửa chỉ một câu</small></div>
+                <div class="mk-card"><span class="ic">🧭</span><b>Hướng đi do mình</b><small>Code là AI, quyết định là người</small></div>
+                <div class="mk-card"><span class="ic">🛡️</span><b>Lưới an toàn</b><small>git + vòng lặp kiểm chứng</small></div>
+              </div>
+              <span class="mk-page">3 / 15</span>
+            </div>
+            <div class="mock-cap"><span class="pill green">Sau</span> Đính kèm reference.html</div>
+          </div>
+        </div>
+        <p class="small center autoshow fade-up" style="margin-top:.9rem; color:#B8BFD0 !important;">
+          Cùng một chủ đề nhưng thêm <b class="accent2">"giống như reference.html"</b> · Đây là màn hình ví dụ để dễ hình dung, không phải kết quả sinh thực tế.
+        </p>
+      </div>
+      <aside class="notes">
+        Đây là màn hình ví dụ minh họa. Khi thuyết trình thực tế, nếu thay bằng ảnh trước/sau bạn tự tạo cho cùng một chủ đề thì càng thuyết phục hơn.
+        Hỏi khán giả: "Hãy tìm ba điểm khác biệt giữa hai màn hình này" — câu trả lời sẽ là màu sắc, kiểu chữ và các thẻ card.
+      </aside>
+    </section>
+
+    <!-- ============= LV1: Những gì AI rút ra được ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
+          <h2>Từ một bản mẫu, AI sẽ lấy đi <span class="grad">năm yếu tố</span></h2>
+        </div>
+        <div class="grid-3" style="margin-top:.4rem; gap:1.1rem;">
+          <div class="card autoshow zoom-in">
+            <h3>🎨 Màu sắc</h3>
+            <p class="small">Dùng nguyên bảng màu đã đặt tên như màu nền và màu nhấn.</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>🔤 Kiểu chữ</h3>
+            <p class="small">Tuân theo tỷ lệ kích thước giữa tiêu đề và nội dung, giãn chữ và độ đậm.</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>🧩 Thành phần</h3>
+            <p class="small">Tái sử dụng các thành phần như card, chip, hộp code và trích dẫn.</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>🎬 Chuyển động</h3>
+            <p class="small">Làm theo hiệu ứng xuất hiện, chuyển trang và thứ tự nhấn mạnh.</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>📐 Bố cục trang</h3>
+            <p class="small">Theo thứ tự chip → tiêu đề → nội dung và <b>lượng chữ</b> trên mỗi trang.</p>
+          </div>
+          <div class="card good autoshow zoom-in">
+            <h3>= Hệ thống thiết kế</h3>
+            <p class="small">Là tên gọi chung cho cả năm yếu tố này. Đi cùng nhau thì trông sẽ <b class="accent2">cùng một chuỗi bài</b>.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Trang này trả lời cho câu hỏi "Đưa bản mẫu thì có gì khác?". Ngay cả deck đang xem cũng thừa hưởng năm yếu tố này từ deck trước trong chuỗi bài.
+        Chuyển sang trang tiếp theo với câu hỏi: "Vậy nên đưa file nào?"
+      </aside>
+    </section>
+
+    <!-- ============= LV1: Cách kiếm bản mẫu ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
+          <h2>Bản mẫu chỉ cần <span class="accent2">một deck ưng ý nhất, nguyên vẹn cả file</span></h2>
+        </div>
+        <div class="stack" style="gap:.8rem; margin-top:.4rem;">
+          <div class="card autoshow fade-up">
+            <h3>1️⃣ Chỉ cần "một" deck ưng ý là đủ</h3>
+            <p>Đưa nhiều file sẽ làm phong cách bị trộn lẫn, ra kết quả không giống bên nào. Hãy chọn <b class="accent2">duy nhất một</b> file bạn hài lòng nhất.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>2️⃣ Đưa trọn vẹn cả file — style thường nằm trong <span class="mono">&lt;head&gt;</span></h3>
+            <p>Nếu chỉ cắt mỗi phần đẹp ra đưa thì sẽ mất định nghĩa màu sắc và thành phần. Hãy đưa <b class="accent2">toàn bộ file</b>. Nếu style tách sang file khác thì gửi kèm cả file đó.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>3️⃣ Nếu chưa có sẵn thì dùng template khởi đầu</h3>
+            <p><a href="https://github.com/geniuskey/vibe-coding/blob/main/agent-skills/skills/slide-deck/template.html">slide-deck/template.html</a> —
+            Nội dung và style gói gọn trong một file. Đổi tên thành <span class="mono tiny">reference.html</span> rồi dùng,
+            kèm thêm câu "chỉ cần đổi bảng màu sang màu nhận diện công ty giúp tôi".</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Hỏi: "Hiện tại bạn đã có sẵn file slide nào ưng ý chưa?" Nếu chưa thì hướng dẫn tải template ở thẻ thứ ba.
+        Nhắc rằng các deck trong chuỗi này dùng chung thư mục assets/ và mã thống kê truy cập, nên không nên chỉ copy mỗi index.html ra dùng riêng. Khi đã có file thì dùng Prompt ở trang tiếp theo.
+      </aside>
+    </section>
+
+    <!-- ============= LV1: Prompt thực chiến ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
+          <h2>Chỉ cần thay <span class="accent2">chủ đề</span> vào Prompt này</h2>
+        </div>
+        <div class="prompt-card">
+          <div class="pc-label">PROMPT — Neo bằng bản mẫu</div>
+          <pre class="code">reference.html là bài thuyết trình mà tôi hài lòng nhất.
+Hãy làm slide thuyết trình cho chủ đề mới "◯◯◯". Khoảng 15 trang.
+
+- Giữ nguyên hệ thống thiết kế của reference.html
+  (nền · bảng màu · font chữ · thành phần card/code block · hiệu ứng xuất hiện)
+- Tham khảo cả cấu trúc sắp xếp slide (Tiêu đề → Hook → Nội dung chính → Tổng kết → Q&amp;A)
+- Chỉ viết mới phần nội dung, đặt mục tiêu độ hoàn thiện ngang bằng hoặc cao hơn bản mẫu</pre>
+        </div>
+        <div class="grid-2" style="gap:1.5rem; margin-top:.7rem;">
+          <p class="small" style="color:#B8BFD0 !important; margin:0;">
+            <b class="accent2">Cách đưa file</b> — Đính kèm file vào cuộc trò chuyện, hoặc đặt
+            <span class="mono tiny">reference.html</span> trong thư mục làm việc rồi chỉ đường dẫn. Nếu dùng Agent thì cách sau tiện hơn.
+          </p>
+          <p class="small" style="color:#B8BFD0 !important; margin:0;">
+            <b class="accent2">Tại sao lại là "cao hơn"</b> — Nếu đặt mục tiêu "y hệt" bản mẫu thì rất dễ ra bản sao bị thu gọn.
+            Đặt mục tiêu cao hơn giúp AI ít bỏ sót các chi tiết nhỏ.
+          </p>
+        </div>
+      </div>
+      <aside class="notes">
+        Demo nút sao chép. Có ba điểm cần nhấn: ① giữ nguyên thiết kế ② giữ cả cấu trúc trang ③ mục tiêu cao hơn bản mẫu.
+        "Hệ thống thiết kế" là từ gọi chung cho màu sắc, font chữ và các thành phần như card. Khi có bản đầu tiên rồi thì tinh chỉnh bằng cách ở trang sau.
+      </aside>
+    </section>
+
+    <!-- ============= LV2: Cách phản hồi hiệu quả ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-3);">LV.2</span>
+          <h2>Phản hồi bằng <span class="accent2">số trang + triệu chứng</span></h2>
+        </div>
+        <p class="small" style="margin:0 0 .6rem; color:#B8BFD0 !important;">
+          Không thể hoàn hảo ngay trong một lần nên ta tinh chỉnh 2~4 vòng. Nguyên tắc chung của vòng lặp tinh chỉnh xem ở <a href="../prompt/">Cách giao việc cho AI — Prompt Engineering</a> — ở đây chỉ nói mẹo cho slide.
+        </p>
+        <div class="grid-2" style="gap:1.5rem; align-items:start;">
+          <div class="prompt-card mini bad autoshow fade-up">
+            <div class="pc-label">✗ Phản hồi bằng tính từ</div>
+            <pre class="code">Nhìn chung làm đẹp hơn, xịn hơn chút đi</pre>
+          </div>
+          <div class="prompt-card mini good autoshow fade-up">
+            <div class="pc-label">✓ Số trang + triệu chứng</div>
+            <pre class="code">Tiêu đề trang 3 bị tràn xuống 2 dòng. Rút gọn lại 1 dòng,
+và căn bằng chiều cao 3 card ở trang 7 giúp tôi</pre>
+          </div>
+        </div>
+        <div class="card autoshow fade-up" style="margin-top:1rem;">
+          <h3>📸 Nói không hết ý thì dán ảnh chụp màn hình vào</h3>
+          <p>Chụp lại trang bị lỗi rồi dán kèm câu <b class="accent2">"Chỗ này các card đang đè lên nhau"</b> — chính xác hơn trăm lời giải thích. Phản hồi về thiết kế thì hình ảnh luôn nhanh nhất.</p>
+        </div>
+      </div>
+      <aside class="notes">
+        "Đẹp hơn" không phải là chỉ dẫn rõ ràng. Chỉ đúng vị trí bằng số trang và nêu triệu chứng nhìn thấy — giống như lấy ngón tay chỉ thẳng vào màn hình.
+        Nếu demo trực tiếp cách dán ảnh chụp màn hình để phản hồi thì người nghe thường rất thích.
+      </aside>
+    </section>
+
+    <!-- ============= LV2: Để AI tự xem và tự sửa ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-3);">LV.2</span>
+          <h2>Để AI <span class="grad">tự chụp ảnh màn hình rồi tự sửa</span></h2>
+        </div>
+        <div class="grid-2" style="gap:2rem; align-items:start;">
+          <div>
+            <p class="small" style="margin-bottom:.8rem;">
+              Lần nào mình cũng tự mở kiểm tra thì rất mất công. Hãy bảo Agent
+              <b class="accent2">tự mở kết quả trên trình duyệt để kiểm tra</b>.
+            </p>
+            <div class="prompt-card mini">
+              <div class="pc-label">PROMPT</div>
+              <pre class="code">Hãy mở deck bằng trình duyệt và chụp ảnh màn hình
+từng trang. Tìm lỗi tràn chữ, chồng chéo, tương phản màu,
+sửa xong rồi chụp lại để xác nhận nhé</pre>
+            </div>
+            <p class="small" style="color:#B8BFD0 !important; margin-top:.7rem;">
+              Các deck trong chuỗi bài này cũng kiểm tra theo cách tương tự — Agent tự mở bằng Playwright và chụp toàn bộ các trang.
+            </p>
+          </div>
+          <div class="demo-term" data-demo="selfcheck" style="height:420px;">
+            <div class="dt-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="dt-title">claude — self-check loop</span>
+              <button class="dt-replay" type="button">▶ Phát lại</button>
+            </div>
+            <div class="dt-body"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Giao bước kiểm tra vòng 1 cho Agent, còn con người chỉ cần rà soát tổng thể ở bước cuối. Nếu môi trường không có công cụ mở trình duyệt (như Playwright) thì chụp ảnh màn hình dán vào như trang trước. Dẫn sang trang sau bằng câu hỏi: "Chẳng lẽ lần nào cũng phải dặn đi dặn lại bước kiểm tra này sao?"
+      </aside>
+    </section>
+
+    <!-- ============= LV3–4: Đóng gói thành file (Tóm tắt) ============= -->
+    <section style="--fit: 1.28">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:linear-gradient(120deg, var(--accent-4), var(--accent-2)); color:#241C05 !important;">LV.3–4</span>
+          <h2>Điều nhắc đến lần thứ hai thì <span class="grad">cố định vào file</span></h2>
+        </div>
+        <p class="small" style="margin:0 0 .8rem; color:#D5DAE8 !important;">
+          Kết thúc phiên chat là AI sẽ quên các quy tắc đã thống nhất. Để không phải nhắc lại ở lần thuyết trình sau, hãy ghi vào file.
+        </p>
+        <div class="grid-2" style="gap:1.4rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <span class="pill amber">LV.3 · CLAUDE.md</span>
+            <h3 style="margin-top:.6rem;">Quy tắc luôn tuân thủ trong thư mục này</h3>
+            <pre class="code" style="font-size:.92rem; margin-top:.4rem;"><span class="kw">## Quy tắc slide</span>
+- Mọi deck đều theo thiết kế của reference.html
+- Nội dung tối đa 6 dòng, tiêu đề chỉ 1 dòng
+- Trước khi báo xong phải chụp kiểm tra mọi trang</pre>
+            <p class="small" style="margin-top:.6rem;">Mỗi lần mở phiên làm việc mới đều tự động được đọc.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <span class="pill green">LV.4 · Agent Skill</span>
+            <h3 style="margin-top:.6rem;">Kích hoạt ở mọi thư mục chỉ với "Làm slide thuyết trình"</h3>
+            <pre class="ftree" style="font-size:.95rem; line-height:1.6; margin-top:.4rem;"><span class="dir">.claude/skills/slide-deck/</span>
+├─ <span class="hl">SKILL.md</span>       <span class="note">← quy trình · quy tắc · tự kiểm tra</span>
+└─ <span class="hl">template.html</span>  <span class="note">← đính kèm luôn file mẫu thật</span></pre>
+            <p class="small" style="margin-top:.6rem;">Đặt sẵn template vào đây thì cả bước neo LV.1 cũng tự động hóa.</p>
+          </div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          Cách viết CLAUDE.md, cấu trúc Skill và nên ghi vào đâu → <a href="../agent-skills/">Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills</a>
+        </p>
+      </div>
+      <aside class="notes">
+        Tóm tắt LV.3 và LV.4 trong một trang. Chi tiết đầy đủ nằm ở deck agent-skills.
+        Nguyên tắc phân chia: quy tắc chỉ áp dụng riêng trong thư mục này thì đặt ở CLAUDE.md; quy trình "cách làm slide" dùng ở mọi nơi thì đóng gói thành Skill.
+        Điểm mấu chốt là đặt luôn template.html vào thư mục Skill — nhờ vậy quy tắc (chữ) và bản mẫu (file thật) đi liền thành một bộ.
+      </aside>
+    </section>
+
+    <!-- ============= LV4: Bản thật slide-deck + Demo ============= -->
+    <section style="--fit: 1.12">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:linear-gradient(120deg, var(--accent), var(--accent-2));">LV.4</span>
+          <h2>Chép skill slide-deck về là <span class="grad">yêu cầu gọn còn một dòng</span></h2>
+        </div>
+        <div class="grid-2" style="gap:1.4rem; align-items:start;">
+          <pre class="code" style="font-size:.95rem; line-height:1.6;"><span class="cm"># slide-deck/SKILL.md (trích)</span>
+<span class="kw">name:</span> slide-deck
+<span class="kw">description:</span> Tạo slide thuyết trình (HTML/reveal.js).
+  Dùng khi có yêu cầu "slide", "tài liệu thuyết trình", "tài liệu seminar".
+<span class="kw">## Quy trình</span>
+1. Bắt đầu bằng cách copy template.html sang thư mục mới
+2. Xác nhận chủ đề · khán giả · độ dài → chốt mục lục trước
+3. Điền nội dung — tối đa 6 dòng, tiêu đề 1 dòng
+4. Kiểm tra toàn bộ trang bằng trình duyệt, tự sửa lỗi
+<span class="kw">## Không được làm</span>
+- Màu mới ngoài bảng màu · link CDN font ngoài
+- Để sót link CDN reveal.js trong bản chốt thuyết trình</pre>
+          <div class="demo-term" data-demo="skill" style="height:465px;">
+            <div class="dt-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="dt-title">claude — any project</span>
+              <button class="dt-replay" type="button">▶ Phát lại</button>
+            </div>
+            <div class="dt-body"></div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:.8rem; color:#B8BFD0 !important;">
+          Cài đặt: Copy thư mục <a href="https://github.com/geniuskey/vibe-coding/tree/main/agent-skills/skills/slide-deck">agent-skills/skills/slide-deck</a> vào dưới
+          <span class="mono tiny">.claude/skills/</span> · Kiểm tra: Mở chat mới gõ "Làm tài liệu thuyết trình giúp tôi" → gọi đúng slide-deck là thành công
+        </p>
+      </div>
+      <aside class="notes">
+        Đây là món quà mang về hôm nay. Có sẵn skill thực tế trong repo để bạn lấy về dùng ngay sau buổi học.
+        Demo bên phải: câu yêu cầu một dòng y hệt LV.0, nhưng phía sau sẽ tự động copy template → áp dụng quy tắc → tự kiểm tra. Cùng một dòng lệnh nhưng điểm xuất phát đã hoàn toàn khác.
+      </aside>
+    </section>
+
+    <!-- ============= Meta: Chính deck này là bằng chứng ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Ví dụ thực tế · Chuỗi bài này</div>
+        <h2>Chính chuỗi bài này cũng <span class="grad">cứ lặp lại là gom vào file</span></h2>
+        <div class="flow" style="margin-top:1rem;">
+          <div class="fstep autoshow fade-up"><span class="ic">🧱</span><b>Deck intro</b><small>Tinh chỉnh hoàn thiện → làm bản mẫu</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow fade-up"><span class="ic">📚</span><b>Các deck khác</b><small>Làm theo thiết kế của bản mẫu</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow fade-up"><span class="ic">🧬</span><b>Skill slide-deck</b><small>Gom template và quy tắc vào một thư mục</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow fade-up"><span class="ic">🧰</span><b>File dùng chung</b><small>Gom toolbar · theme vào một chỗ assets/</small></div>
+        </div>
+        <p class="quote autoshow fade-up" style="margin-top:1.5rem;">
+          Con người đưa <b class="accent2">chủ đề và phản hồi</b>, còn code màu sắc và hiệu ứng là do AI nhìn bản mẫu viết ra.
+        </p>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          Nếu copy riêng cho từng deck thì tên menu và vị trí rất dễ lệch nhau đôi chút. Vì vậy khi số lượng nhiều lên, chúng tôi mới gom về file dùng chung.
+          <b class="accent2">Nếu chỉ làm một bộ thì hãy bắt đầu bằng một file duy nhất.</b>
+        </p>
+      </div>
+      <aside class="notes">
+        Bấm thử thanh công cụ ở góc trên bên phải — tất cả các deck đều dùng chung một bộ file (assets/deck.js, deck.css, theme.js). Bạn có thể xem lại quá trình này trong lịch sử commit của repo.
+        Nhấn mạnh rằng không cần tách file dùng chung ngay từ đầu, rồi chuyển sang trang tiếp theo để bắt tay làm thử.
+      </aside>
+    </section>
+
+    <!-- ============= Bộ khởi đầu ============= -->
+    <section style="--fit: 1.28">
+      <div class="vfill">
+        <div class="chip">Thử ngay</div>
+        <h2>Bài thuyết trình tới, hãy bắt đầu bằng <span class="accent2">duy nhất Prompt này</span></h2>
+        <div class="prompt-card">
+          <div class="pc-label">Bản mẫu (LV.1) + Tự kiểm tra (LV.2) + Quy tắc slide (LV.3)</div>
+          <pre class="code">reference.html là bản mẫu slide thuyết trình thật mà tôi ưng ý. Hãy tạo bộ slide reveal.js
+cho chủ đề mới "◯◯◯". Khoảng 15 trang, hãy trình bày mục lục trước.
+- Giữ nguyên hệ thống thiết kế của reference.html (màu sắc · font chữ · thành phần · hiệu ứng)
+- Mỗi slide tối đa 6 dòng nội dung, tiêu đề chỉ 1 dòng
+- Trước khi hoàn thành, hãy tự mở trên trình duyệt để kiểm tra toàn bộ slide và sửa lỗi</pre>
+        </div>
+        <div class="grid-2" style="gap:1.5rem; margin-top:.8rem;">
+          <pre class="ftree" style="font-size:.98rem;"><span class="note"># Nếu chưa có bản mẫu</span>
+<span class="fl">agent-skills/skills/slide-deck/template.html</span>
+<span class="fl">→ Đổi tên thành reference.html rồi dùng</span></pre>
+          <pre class="ftree" style="font-size:.98rem;"><span class="note"># Nếu muốn đóng gói thành Skill</span>
+<span class="fl">Copy agent-skills/skills/slide-deck/ vào</span>
+<span class="fl">thư mục .claude/skills/ của dự án</span></pre>
+        </div>
+      </div>
+      <aside class="notes">
+        Đây là bản hoàn chỉnh bổ sung thêm bước chốt mục lục, giới hạn lượng chữ và tự kiểm tra vào Prompt neo bản mẫu trước đó. Giới thiệu nút sao chép.
+        Bài tập thực hành: Dùng Prompt này cho một chủ đề thuyết trình tuần tới, sau đó phản hồi theo số trang + triệu chứng khoảng hai vòng.
+      </aside>
+    </section>
+
+    <!-- ============= Tổng kết + Q&A ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill center">
+        <div class="chip">Tổng kết</div>
+        <h2 style="font-size:3rem;">Chỉ cần nhớ ba điều — <span class="grad">Bản mẫu · Vòng lặp · File</span></h2>
+        <div class="flow" style="width:100%; max-width:1000px; margin:1.2rem auto 0; text-align:left;">
+          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">⚓</span><b>Đưa một bản mẫu thật</b><small>Thay tính từ bằng một file bạn ưng ý</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">🔁</span><b>Tinh chỉnh 2~4 vòng</b><small>Số trang + triệu chứng, kiểm tra bằng ảnh AI tự chụp</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">🧬</span><b>Lặp lại thì đưa vào file</b><small>Quy tắc vào CLAUDE.md, quy trình vào skill slide-deck</small></div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1.4rem; color:#B8BFD0 !important;">
+          Thời gian từng dùng để trang trí, hãy dành cho <em>nội dung</em>.
+        </p>
+        <h3 class="autoshow fade-up" style="margin-top:1.2rem;">Xin cảm ơn — Q&amp;A 🙋</h3>
+        <p class="tiny autoshow fade-up" style="color:#9BA6C0 !important; margin-top:1rem;">
+          Xem thêm:
+          <a href="../prompt/">Cách giao việc cho AI — Prompt Engineering</a> ·
+          <a href="../agent-skills/">CLAUDE.md · Agent Skills</a> ·
+          <a href="../ui-ux/">Từ điển thuật ngữ UI/UX cho Vibe Coder</a> ·
+          <a href="../github/">Git &amp; GitHub tối thiểu cho Vibe Coding (deploy Pages)</a>
+        </p>
+      </div>
+      <aside class="notes">
+        Mở rộng thêm: quy trình tương tự (Bản mẫu → Tinh chỉnh → Đóng gói vào file) cũng áp dụng được cho các công việc lặp lại khác như viết báo cáo hay tài liệu.
+        Lời nhắn nhủ: Lần chuẩn bị thuyết trình tới, hãy thử bắt đầu từ LV.0 cũng được. Tính năng hỏi đáp trực tiếp chỉ hoạt động trên server thuyết trình (npm run dev).
+      </aside>
+    </section>
+
+  </div>
+</div>
+<!-- reveal.js 5.1.0 — dùng lại bản vendor dùng chung (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chỉ xem phần cốt lõi: thu gọn các trang data-depth="extra" + tóm tắt 3 phút (trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: mục lục · trang chủ chuỗi bài · giao diện · toàn màn hình (trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+
+  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== Nút sao chép cho thẻ Prompt =====
+  (function () {
+    document.querySelectorAll('.prompt-card').forEach((card) => {
+      const pre = card.querySelector('pre');
+      if (!pre) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Sao chép';
+      btn.setAttribute('aria-label', 'Sao chép Prompt');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.trim());
+          btn.textContent = 'Đã chép ✓';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = 'Nhấn Ctrl+C để chép';
+        }
+        setTimeout(() => { btn.textContent = 'Sao chép'; }, 1600);
+      });
+      card.appendChild(btn);
+    });
+  })();
+
+  // ===== Tiêu đề: Mockup slide được tạo tự động =====
+  // Prompt → từng thành phần xuất hiện → đến dấu xác nhận deploy, phát một lần rồi dừng.
+  (function () {
+    const stage = document.getElementById('bf-stage');
+    if (!stage) return;
+    const els = Array.from(stage.querySelectorAll('.bf-el'));
+    const typed = document.getElementById('bf-typed');
+    const caret = document.getElementById('bf-caret');
+    const stamp = document.getElementById('bf-stamp');
+    const TITLE = [
+      { t: 'Vibe Coding, ', grad: false },
+      { t: 'tại sao lại là lúc này', grad: true },
+    ];
+    let timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clearAll() { timers.forEach(clearTimeout); timers = []; }
+    function reset() {
+      clearAll();
+      els.forEach((el) => el.classList.remove('on'));
+      stamp.classList.remove('on');
+      typed.innerHTML = '';
+      caret.style.display = 'inline-block';
+    }
+    function typeTitle(done) {
+      const flat = [];
+      TITLE.forEach((seg) => { for (const ch of seg.t) flat.push({ ch, grad: seg.grad }); });
+      let i = 0;
+      let gradSpan = null;
+      (function step() {
+        if (i >= flat.length) { caret.style.display = 'none'; done(); return; }
+        const { ch, grad } = flat[i++];
+        if (grad) {
+          if (!gradSpan) { gradSpan = document.createElement('span'); gradSpan.className = 'bt-grad'; typed.appendChild(gradSpan); }
+          gradSpan.textContent += ch;
+        } else {
+          typed.appendChild(document.createTextNode(ch));
+        }
+        later(step, 45);
+      })();
+    }
+    function play() {
+      reset();
+      if (REDUCED_MOTION) {
+        els.forEach((el) => el.classList.add('on'));
+        typed.innerHTML = 'Vibe Coding, <span class="bt-grad">tại sao lại là lúc này</span>';
+        caret.style.display = 'none';
+        stamp.classList.add('on');
+        return;
+      }
+      later(() => els[0].classList.add('on'), 400);
+      later(() => {
+        els[1].classList.add('on');
+        typeTitle(() => {
+          later(() => els[2].classList.add('on'), 350);
+          later(() => stamp.classList.add('on'), 1100);
+        });
+      }, 900);
+    }
+    function onTitle() {
+      const idx = Reveal.getIndices();
+      return idx.h === 0 && !document.hidden;
+    }
+    let played = false;
+    function playOnce() { if (played) return; played = true; play(); }
+    Reveal.on('slidechanged', () => { if (onTitle()) playOnce(); });
+    Reveal.on('ready', () => { if (onTitle()) later(playOnce, 400); else { els.forEach((el) => el.classList.add('on')); typed.innerHTML = 'Vibe Coding, <span class="bt-grad">tại sao lại là lúc này</span>'; caret.style.display = 'none'; stamp.classList.add('on'); played = true; } });
+  })();
+
+  // ===== Thang 5 cấp độ =====
+  (function () {
+    const steps = document.querySelectorAll('.lv-step');
+    if (!steps.length) return;
+    const title = document.getElementById('lv-title');
+    const desc = document.getElementById('lv-desc');
+    const qf = document.getElementById('lv-q'), qv = document.getElementById('lv-qv');
+    const rf = document.getElementById('lv-r'), rv = document.getElementById('lv-rv');
+    const DATA = [
+      { t: 'LV.0 — Cứ thử sai bảo xem', d: 'Một dòng "Làm slide giúp tôi". Bản nháp ra trong vài phút nhưng hình thức mỗi lúc một khác — điểm xuất phát để thoát khỏi trang trắng.', q: 25, r: 10, ql: 'Thấp', rl: 'Không' },
+      { t: 'LV.1 — Neo bằng bản mẫu', d: 'Đưa nguyên file HTML bản mẫu ưng ý và yêu cầu "đúng đẳng cấp·phong cách này". Thay tính từ bằng file làm chuẩn.', q: 60, r: 30, ql: 'Trung bình', rl: 'Thấp' },
+      { t: 'LV.2 — Vòng lặp tinh chỉnh', d: 'Phản hồi bằng số trang + triệu chứng, và để Agent tự chụp ảnh màn hình để kiểm tra·chỉnh sửa.', q: 80, r: 40, ql: 'Cao', rl: 'Thấp' },
+      { t: 'LV.3 — CLAUDE.md', d: 'Ghi các quy tắc đã thống nhất vào thư mục. Phiên làm việc mới cũng xuất phát từ cùng một mặt bằng chất lượng.', q: 85, r: 70, ql: 'Cao', rl: 'Thư mục này' },
+      { t: 'LV.4 — Agent Skill', d: 'Đóng gói quy tắc + file template thật thành Skill. Ở thư mục nào cũng chỉ cần một dòng "Làm slide thuyết trình" là tự áp dụng.', q: 92, r: 95, ql: 'Rất cao', rl: 'Mọi nơi' },
+    ];
+    function setLv(n) {
+      steps.forEach((s) => s.classList.toggle('active', Number(s.dataset.lv) === n));
+      const d = DATA[n];
+      title.textContent = d.t;
+      desc.textContent = d.d;
+      qf.style.width = '0'; rf.style.width = '0';
+      requestAnimationFrame(() => setTimeout(() => {
+        qf.style.width = d.q + '%'; rf.style.width = d.r + '%';
+      }, 60));
+      qv.textContent = d.ql; rv.textContent = d.rl;
+    }
+    steps.forEach((s) => s.addEventListener('click', () => setLv(Number(s.dataset.lv))));
+    const sec = steps[0].closest('section');
+    Reveal.on('slidechanged', (e) => { if (e.currentSlide === sec) setLv(0); });
+    setLv(0);
+  })();
+
+  // ===== Terminal demo (phát hiệu ứng gõ chữ) =====
+  (function () {
+    // Kịch bản hội thoại: [vai trò, văn bản, (tùy chọn) class]
+    // Vai trò: u=người dùng, a=AI, s=tải skill, o=kết quả
+    const SCRIPTS = {
+      naive: [
+        ['u', 'Hãy làm một bộ slide "Nhập môn Vibe Coding" bằng reveal.js cho buổi seminar nhóm tuần tới. Khoảng 10 trang.'],
+        ['a', 'Vâng! Tôi sẽ tạo HTML slide dựa trên reveal.js. Bố cục gồm Tiêu đề → Khái niệm → Ưu nhược điểm → Kết luận.'],
+        ['o', '  write: my-talk/index.html  (10 slides)'],
+        ['o', '  transition: slide | theme: Trắng mặc định'],
+        ['a', 'Đã hoàn thành. Bạn hãy mở bằng trình duyệt xem thử nhé!'],
+        ['o', '  saved: my-talk/index.html  (18 KB)', 'ok'],
+        ['a', '…Mở ra xem thấy thế nào? (→ Kiểm tra ở slide tiếp theo)'],
+      ],
+      selfcheck: [
+        ['u', 'Hãy mở deck bằng trình duyệt, chụp ảnh màn hình từng slide rồi tự tìm và sửa lỗi nhé.'],
+        ['a', 'Tôi sẽ mở deck bằng Playwright và duyệt qua 15 trang để chụp ảnh màn hình.'],
+        ['o', '  screenshot: slide-01.png … slide-15.png ✓'],
+        ['a', 'Kết quả kiểm tra phát hiện 3 vấn đề — đang tiến hành sửa.'],
+        ['o', '  ⚠ slide 7: Tiêu đề bị tràn 2 dòng → Rút gọn câu chữ'],
+        ['o', '  ⚠ slide 9: 3 card có chiều cao lệch nhau → Căn đều chiều cao'],
+        ['o', '  ⚠ slide 12: Chữ xám bị mờ → Đổi sang màu sáng hơn'],
+        ['a', 'Đã chụp lại sau khi sửa để xác nhận.'],
+        ['o', '  re-check: 15/15 slides PASS ✓', 'ok'],
+        ['a', 'Giờ bạn chỉ cần nhìn lướt qua lần cuối là được.'],
+      ],
+      skill: [
+        ['u', 'Làm giúp tôi tài liệu thuyết trình "Văn hóa Code Review" cho tuần tới.'],
+        ['s', '📖 Kích hoạt Skill · slide-deck — khớp từ khóa "tài liệu thuyết trình"'],
+        ['a', 'Tôi sẽ bắt đầu bằng cách copy template.html của skill slide-deck — bên trong đã có sẵn hệ thống thiết kế.'],
+        ['o', '  copy: skills/slide-deck/template.html → code-review-talk/index.html'],
+        ['a', 'Áp dụng quy tắc skill: nội dung tối đa 6 dòng · tiêu đề 1 dòng · cố định bảng màu. Bản nháp mục lục: Hook → Vấn đề hiện tại → Đề xuất → Triển khai → Q&A (15 trang)'],
+        ['u', 'Ổn đấy, cứ làm tiếp đi.'],
+        ['o', '  write: 15 slides | Thành phần: tái sử dụng card·flow·quote'],
+        ['a', 'Tiến hành tự kiểm tra theo quy trình xác minh của skill.'],
+        ['o', '  self-check: 15/15 PASS · Tràn chữ 0 lỗi ✓', 'ok'],
+        ['a', 'Đã hoàn thành. Mời bạn mở lên kiểm tra nội dung.'],
+      ],
+    };
+
+    const players = new Map();
+    document.querySelectorAll('.demo-term').forEach((el) => {
+      const key = el.dataset.demo;
+      const body = el.querySelector('.dt-body');
+      const script = SCRIPTS[key] || [];
+      const who = { u: 'Tôi', a: 'AI', s: 'SKILL', o: '>' };
+      let timer = null, li = 0;
+
+      function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+      function reset() {
+        stop(); li = 0; body.innerHTML = '';
+        script.forEach(([role, text, xtra]) => {
+          const line = document.createElement('div');
+          line.className = 'dt-line ' + role + (xtra ? ' ' + xtra : '');
+          const w = document.createElement('span'); w.className = 'dt-who'; w.textContent = who[role];
+          const m = document.createElement('span'); m.className = 'dt-msg'; m.textContent = '';
+          line.append(w, m); body.appendChild(line);
+        });
+      }
+      function playLine() {
+        const lines = body.children;
+        if (li >= lines.length) return;
+        const line = lines[li]; const msg = line.querySelector('.dt-msg');
+        const full = script[li][1]; const role = script[li][0];
+        line.classList.add('on');
+        line.scrollIntoView({ block: 'nearest', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+        if (REDUCED_MOTION) { msg.textContent = full; li++; timer = setTimeout(playLine, 10); return; }
+        if (role === 'o' || role === 's') { // Dòng output và skill hiển thị nguyên dòng
+          msg.textContent = full; li++;
+          timer = setTimeout(playLine, role === 's' ? 700 : 380);
+          return;
+        }
+        let ci = 0;
+        const caret = document.createElement('span'); caret.className = 'dt-caret'; msg.after(caret);
+        (function type() {
+          const step = 2 + Math.floor(Math.random() * 3);
+          ci = Math.min(full.length, ci + step);
+          msg.textContent = full.slice(0, ci);
+          if (ci < full.length) timer = setTimeout(type, 24);
+          else { caret.remove(); li++; timer = setTimeout(playLine, 480); }
+        })();
+      }
+      function play() { reset(); timer = setTimeout(playLine, 350); }
+      el.querySelector('.dt-replay')?.addEventListener('click', play);
+      players.set(el.closest('section'), { play, stop, reset });
+      reset();
+    });
+
+    function onSlide(section) {
+      players.forEach((p, sec) => {
+        if (sec === section) setTimeout(() => p.play(), 500);
+        else p.stop();
+      });
+    }
+    Reveal.on('slidechanged', (e) => onSlide(e.currentSlide));
+    Reveal.on('ready', (e) => onSlide(e.currentSlide));
+  })();
+</script>
+
+<!-- Nền tảng thuyết trình hợp nhất: câu hỏi · emoji · đồng bộ slide do một file assets/qa.js dùng chung cho mọi deck đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

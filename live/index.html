@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>Đang chờ buổi thuyết trình · Hội thảo Vibe Coding</title>
+<link rel="stylesheet" href="../vendor/fonts/pretendard.css" />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(1200px 800px at 50% -10%, #2A2350 0%, #14121F 60%, #0E0D16 100%);
+    color: #F3F0FF;
+    font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", Pretendard, sans-serif;
+    text-align: center;
+  }
+  .box { max-width: 460px; }
+  .pulse {
+    width: 72px; height: 72px; margin: 0 auto 28px;
+    border-radius: 50%;
+    background: #9B82FF;
+    animation: breathe 1.8s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.82); opacity: 0.45; box-shadow: 0 0 0 0 rgba(155, 130, 255, 0.45); }
+    50%      { transform: scale(1);    opacity: 1;    box-shadow: 0 0 0 22px rgba(155, 130, 255, 0); }
+  }
+  h1 { margin: 0 0 12px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  p { margin: 0; font-size: 15px; line-height: 1.65; color: #B9B2D8; }
+  .status {
+    margin-top: 26px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(155, 130, 255, 0.28);
+    font-size: 13px; color: #CFC8EA;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #6A6385; transition: background 0.2s; }
+  .dot.on { background: #2BEAD0; }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0.8; } }
+</style>
+<!-- Giao diện sáng được tạo bằng cách đọc thẻ <style> phía trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+  <div class="box">
+    <div class="pulse" aria-hidden="true"></div>
+    <h1>Buổi thuyết trình sắp bắt đầu</h1>
+    <p>Khi diễn giả bắt đầu buổi hội thảo, màn hình này sẽ tự động chuyển sang tài liệu tương ứng.<br />Vui lòng giữ nguyên cửa sổ này và không đóng trình duyệt.</p>
+    <div class="status"><span class="dot" id="dot"></span><span id="msg">Đang chờ diễn giả…</span></div>
+  </div>
+
+<script>
+(function () {
+  // /live là liên kết duy nhất cần chia sẻ cho khán giả. Nếu buổi thuyết trình đang diễn ra,
+  // server.js sẽ chuyển hướng 302 ngay sang bộ slide tương ứng, nên trang này chỉ mở khi "chưa bắt đầu".
+  // Trước đây khán giả vào sớm bị chuyển về trang chủ (/), nên khi buổi thuyết trình bắt đầu
+  // họ không thể tự động theo dõi mà bị kẹt ở đó.
+  // Vì vậy trang này giữ kết nối SSE và chuyển hướng ngay khi bộ slide được chọn.
+  var dot = document.getElementById('dot');
+  var msg = document.getElementById('msg');
+  var gone = false;
+
+  function go(deck, h) {
+    if (gone || !deck) return;
+    gone = true;
+    msg.textContent = 'Đang chuyển sang tài liệu ' + deck + '…';
+    var url = '../decks/' + deck + '/';
+    if (h) url += '#/' + h;
+    location.replace(url);
+  }
+
+  // Kiểm tra ban đầu phòng trường hợp diễn giả đã bắt đầu nhưng bỏ lỡ 302 (bấm Quay lại hoặc cache).
+  fetch('../qa/session')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (st) { if (st && st.deck) go(st.deck, st.slide); })
+    .catch(function () {});
+
+  var es = new EventSource('../qa/events?role=audience');
+  es.onopen = function () { dot.classList.add('on'); };
+  es.onerror = function () { dot.classList.remove('on'); };
+  es.addEventListener('snapshot', function (e) {
+    var st = JSON.parse(e.data);
+    go(st.deck, st.slide);
+  });
+  es.addEventListener('slide', function (e) {
+    var d = JSON.parse(e.data);
+    go(d.deck, d.h);
+  });
+})();
+</script>
+</body>
+</html>

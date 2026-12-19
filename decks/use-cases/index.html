@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Coding làm được cả việc này — Bước 0 · 5 phút trải nghiệm nhanh | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Coding Agent (Claude Code · Codex · OpenCode) có thể làm được tới đâu? Từ công cụ quay số trúng thưởng, Excel → Dashboard thời gian thực, bản nháp báo cáo tuần cho quản lý đến tự động chia sẻ hoạt động tuần của lập trình viên — hướng dẫn theo từng tình huống giúp người bình thường thay đổi công việc hằng tuần bằng Vibe Coding. Slide dạng chiến dịch kèm thuyết minh." />
+  <meta name="keywords" content="Vibe Coding, Coding Agent, Claude Code, Codex, OpenCode, người không chuyên lập trình, tự động hóa công việc, báo cáo tuần, dashboard, quay số trúng thưởng, tình huống ứng dụng" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/use-cases/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Vibe Coding làm được cả việc này — Hướng dẫn ứng dụng theo tình huống" />
+  <meta property="og:description" content="Quay số trúng thưởng trong 10 phút · Excel → Dashboard thời gian thực · Báo cáo tuần từ 3 giờ → 15 phút · Tự động chia sẻ hoạt động tuần của lập trình viên. Không biết code vẫn có thể thay đổi cách làm việc." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/use-cases/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/use-cases.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vibe Coding làm được cả việc này" />
+  <meta name="twitter:description" content="Coding Agent có thể làm được tới đâu — Hướng dẫn theo từng tình huống giúp thay đổi tuần làm việc của mọi người." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/use-cases.png?v=3" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Vibe Coding làm được cả việc này — Hướng dẫn ứng dụng theo tình huống",
+    "description": "Hướng dẫn Vibe Coding theo tình huống: dùng Coding Agent để tạo công cụ quay số trúng thưởng, dashboard thời gian thực, bản nháp báo cáo tuần và chia sẻ hoạt động tuần của lập trình viên. Lý do người không chuyên lập trình nên dùng Vibe Coding.",
+    "inLanguage": "vi",
+    "author": { "@type": "Person", "name": "geniuskey" },
+    "url": "https://vibe-coding.euiyun.com/use-cases/"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- Reveal.js 5.1.0 reset.css + reveal.css — dùng lại bản vendor dùng chung (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap">
+
+  <style>
+    /* ────────────────────────────────────────────────────────────
+       Design tokens — cùng bảng màu chung của series (agent-skills/making-slides)
+       ──────────────────────────────────────────────────────────── */
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --line: rgba(155,130,255,.22);
+      --fg: #FFFFFF;
+      --dim: #D5DAE8;
+      --soft: #9BA6C0;
+      --a1: #9B82FF;   /* purple */
+      --a2: #2BEAD0;   /* teal   */
+      --a3: #FF7A95;   /* pink   */
+      --a4: #FFD46B;   /* yellow */
+      --danger: #FF4D5E;
+      --ease: cubic-bezier(.2,.9,.2,1);
+      --spring: cubic-bezier(.34,1.56,.64,1);
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.14), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.05), transparent 60%);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: var(--fg); }
+    .reveal .slides { text-align: left; }
+    .reveal .slides > section { padding: 0; box-sizing: border-box; height: 100%; }
+    .reveal section, .reveal section p, .reveal section li, .reveal section span,
+    .reveal section b, .reveal section strong, .reveal section h1, .reveal section h2, .reveal section h3 { color: var(--fg); }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em;
+      text-transform: none; margin: 0; line-height: 1.12; text-shadow: 0 2px 6px rgba(0,0,0,.55);
+    }
+    .reveal p { margin: 0; line-height: 1.55; }
+    .reveal a { color: #5BFFE0 !important; }
+    .grad {
+      background: linear-gradient(100deg, #B8A6FF 0%, #5BFFE0 50%, #FF9AB0 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent !important;
+      -webkit-text-fill-color: transparent; text-shadow: none !important;
+    }
+    .mono { font-family: var(--mono); }
+    .t1 { color: var(--a1) !important; } .t2 { color: var(--a2) !important; }
+    .t3 { color: var(--a3) !important; } .t4 { color: var(--a4) !important; }
+    .muted { color: var(--soft) !important; }
+
+    /* Sân khấu: mỗi trang là một canvas định vị tuyệt đối theo hệ tọa độ 1280×800 */
+    .stage { position: absolute; inset: 0; overflow: visible; }
+    .stage *, .stage *::before, .stage *::after { box-sizing: border-box; }
+    .pad { position: absolute; inset: 56px 64px 92px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .18em;
+      color: var(--a2) !important; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; border-radius: 2px; }
+
+    /* ────────────────────────────────────────────────────────────
+       Motion primitives — data-b="N" bật .on khi câu thuyết minh thứ N bắt đầu
+       data-x="N" ẩn (.gone) ở câu thứ N, data-d là độ trễ trong nhịp (giây)
+       ──────────────────────────────────────────────────────────── */
+    .k {
+      opacity: 0; transform: translateY(16px);
+      transition-property: opacity, transform, filter, clip-path;
+      transition-duration: .35s, .4s, .4s, .4s;
+      transition-timing-function: var(--ease);
+      transition-delay: calc(var(--d, 0) * 1s);
+    }
+    .k.on { opacity: 1; transform: none; filter: none; }
+    .k.pop { transform: scale(.9); }
+    .k.left  { transform: translateX(-24px); }
+    .k.right { transform: translateX(24px); }
+    .k.down  { transform: translateY(-16px); }
+    .k.blur  { filter: blur(6px); transform: scale(1.03); }
+    .k.wipe  { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); }
+    .k.wipe.on { clip-path: inset(0 0 0 0); }
+    .k.slam  { transform: scale(1.25) rotate(var(--rot, 0deg)); transition-duration: .2s, .3s, .3s, .3s; transition-timing-function: ease-out; }
+    .k.slam.on { transform: rotate(var(--rot, 0deg)); }
+    .k.on.pop, .k.on.left, .k.on.right, .k.on.down, .k.on.blur { transform: none; }
+    .k.on.blur { filter: none; }
+    .gone {
+      opacity: 0 !important; transform: scale(.96) !important;
+      transition-delay: calc(var(--xd, 0) * 1s) !important; pointer-events: none;
+    }
+    .snap, .snap * { transition: none !important; animation-play-state: paused; }
+    .dim-out { transition: opacity .4s, filter .4s; }
+    .dim-out.dimmed { opacity: .22; filter: grayscale(1); }
+
+    /* Card dùng chung */
+    .card {
+      background: linear-gradient(180deg, rgba(22,27,48,.92), rgba(14,18,32,.92));
+      border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(155,130,255,.14); border: 1px solid rgba(155,130,255,.4);
+      font-size: 17px; font-weight: 700; white-space: nowrap;
+    }
+    .chip.teal { background: rgba(43,234,208,.12); border-color: rgba(43,234,208,.45); }
+    .chip.pink { background: rgba(255,122,149,.12); border-color: rgba(255,122,149,.45); }
+    .chip.yel  { background: rgba(255,212,107,.12); border-color: rgba(255,212,107,.45); }
+    .prompt {
+      font-family: var(--mono); font-size: 19px; line-height: 1.55; color: #E8FFF9 !important;
+      background: rgba(6,8,15,.85); border: 1px solid rgba(43,234,208,.45); border-radius: 14px;
+      padding: 16px 20px; box-shadow: 0 0 0 4px rgba(43,234,208,.07), 0 16px 40px rgba(0,0,0,.5);
+    }
+    .prompt::before { content: "› "; color: var(--a2); font-weight: 800; }
+    .caret { display: inline-block; width: .55em; height: 1.05em; background: var(--a2); vertical-align: -.15em; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .stamp {
+      display: inline-block; padding: 10px 22px; border: 4px solid var(--danger); border-radius: 10px;
+      color: var(--danger) !important; font-weight: 900; font-size: 34px; letter-spacing: .04em;
+      background: rgba(255,77,94,.08); text-shadow: none;
+    }
+    .big-num { font-weight: 900; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+
+    /* Watermark số trang */
+    .scene-no {
+      position: absolute; right: 40px; top: 26px; font-family: var(--mono); font-size: 14px;
+      letter-spacing: .2em; color: rgba(184,166,255,.55) !important;
+    }
+
+    /* ═════ S01 Mở đầu ═════ */
+    .s01 .clock { position: absolute; left: 50%; top: 120px; transform: translateX(-50%); text-align: center; }
+    .s01 .clock .k { display: block; }
+    .s01 .clock .day { font-family: var(--mono); font-size: 22px; letter-spacing: .4em; color: var(--a4) !important; }
+    .s01 .clock .time { font-size: 150px; font-weight: 900; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .s01 .task {
+      position: absolute; left: calc(50% + var(--x)); top: calc(50% + var(--y));
+      transform: translateY(-24px) rotate(var(--r)); opacity: 0;
+      transition: transform .4s var(--ease), opacity .3s, filter .4s;
+      transition-delay: calc(var(--d,0) * 1s);
+    }
+    .s01 .task.on { opacity: 1; transform: rotate(var(--r)); }
+    .s01 .task .in { display: block; padding: 12px 18px; font-size: 20px; font-weight: 700; white-space: nowrap; border-radius: 14px; }
+    .s01 .tasks.grey .task { filter: grayscale(1) brightness(.6); }
+    .s01 .task.gone { transform: translate(calc(var(--x) * -.25), calc(var(--y) * -.25)) scale(.6) rotate(var(--r)) !important; filter: none !important; transition: transform .4s ease-in, opacity .35s !important; transition-delay: calc(var(--xd,0) * 1s) !important; }
+    .s01 .hero { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+    .s01 .hero h1 { font-size: 92px; }
+    .s01 .hero .sub { margin-top: 26px; font-size: 26px; color: var(--dim) !important; }
+    .s01 .hero .prompt { display: inline-block; font-size: 30px; margin-bottom: 34px; }
+    .s01 .tools { margin-top: 30px; display: flex; gap: 12px; justify-content: center; }
+
+    /* ═════ S02 Vòng tròn tưởng tượng ═════ */
+    .s02 .ring-wrap { position: absolute; left: 640px; top: 350px; width: 0; height: 0; }
+    .s02 .small-c {
+      position: absolute; width: 190px; height: 190px; left: -95px; top: -95px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(155,130,255,.35), rgba(155,130,255,.08));
+      border: 2px solid rgba(155,130,255,.7); display: grid; place-items: center; text-align: center;
+      font-size: 24px; font-weight: 800; z-index: 3;
+    }
+    .s02 .big-c {
+      position: absolute; width: 880px; height: 440px; left: -440px; top: -220px; border-radius: 50%;
+      border: 2px dashed rgba(43,234,208,.55); background: radial-gradient(circle, rgba(43,234,208,.08), transparent 70%);
+      transform: scale(.4); opacity: 0; transition: transform .5s var(--ease), opacity .35s;
+    }
+    .s02 .big-c.on { transform: scale(1); opacity: 1; }
+    .s02 .shock { position: absolute; width: 200px; height: 200px; left: -100px; top: -100px; border-radius: 50%; border: 3px solid var(--a2); opacity: 0; }
+    .s02 .shock.on { animation: shock .6s ease-out forwards; }
+    @keyframes shock { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(4.2); opacity: 0; } }
+    .s02 .orbit { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    .s02 .orbit .pos { position: absolute; }
+    .s02 .orbit .pos > .k { translate: -50% -50%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .s02 .lab { position: absolute; font-family: var(--mono); font-size: 16px; letter-spacing: .14em; }
+    .s02 .lab.l1 { left: 64px; top: 96px; color: var(--a1) !important; }
+    .s02 .lab.l2 { right: 64px; top: 96px; color: var(--a2) !important; text-align: right; }
+    .s02 .lab b { display: block; font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; font-size: 34px; letter-spacing: -.02em; color: #fff !important; margin-top: 6px; }
+    .s02 .verdict {
+      position: absolute; left: 0; right: 0; bottom: 148px; text-align: center; font-size: 44px; font-weight: 900;
+    }
+    .s02 .verdict .bg { display: inline-block; padding: 14px 34px; border-radius: 18px; background: rgba(6,8,15,.82); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+
+    /* ═════ S03 Vòng lặp Agent ═════ */
+    .s03 h2 { font-size: 54px; }
+    .s03 .flow { position: absolute; left: 64px; right: 64px; top: 210px; display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 54px; align-items: start; }
+    .s03 .col-h { font-family: var(--mono); font-size: 15px; letter-spacing: .2em; color: var(--soft) !important; margin-bottom: 14px; }
+    .s03 .bubble { padding: 20px 22px; font-size: 22px; line-height: 1.5; border-radius: 22px 22px 22px 6px; background: linear-gradient(135deg, rgba(155,130,255,.25), rgba(155,130,255,.1)); border: 1px solid rgba(155,130,255,.55); min-height: 96px; }
+    .s03 .bubble.re { margin-top: 18px; border-radius: 22px 22px 6px 22px; background: linear-gradient(135deg, rgba(255,212,107,.2), rgba(255,212,107,.06)); border-color: rgba(255,212,107,.5); font-size: 20px; min-height: 0; }
+    .s03 .agent { position: relative; padding: 18px 20px 20px; }
+    .s03 .agent .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .s03 .agent .tools .chip { font-size: 15px; padding: 5px 11px; }
+    .s03 .plan { list-style: none; padding: 0; margin: 0 0 12px; }
+    .s03 .plan li { font-size: 18px; padding: 4px 0; color: var(--dim) !important; }
+    .s03 .plan li::before { content: "□ "; color: var(--a1); }
+    .s03 .plan.done li::before { content: "■ "; color: var(--a2); }
+    .s03 .term { font-family: var(--mono); font-size: 15px; line-height: 1.75; background: #04060B; border-radius: 10px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.07); min-height: 128px; }
+    .s03 .term div { color: #9FF3E4 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .s03 .term .ok { color: var(--a4) !important; }
+    .s03 .loop-ring { position: absolute; right: -16px; top: -16px; width: 58px; height: 58px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--a2); border-right-color: var(--a2); opacity: 0; transition: opacity .4s; }
+    .s03 .loop-ring.on { opacity: 1; animation: spin 1.2s var(--ease) 2; }
+    .s03 .result { padding: 20px; }
+    .s03 .bars { display: flex; gap: 12px; align-items: flex-end; height: 150px; padding: 8px 4px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .s03 .bars i { flex: 1; height: var(--h); border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--c, var(--a1)), rgba(155,130,255,.25)); transform: scaleY(0); transform-origin: bottom; transition: transform .4s var(--ease), background .4s; transition-delay: calc(var(--i) * .06s); }
+    .s03 .result.on .bars i { transform: scaleY(1); }
+    .s03 .result.recolor .bars i { background: linear-gradient(180deg, var(--rc), rgba(255,255,255,.08)); }
+    .s03 .arrow { position: absolute; top: 300px; font-size: 40px; color: var(--a2) !important; }
+    .s03 .back-arrow { position: absolute; left: 330px; right: 330px; top: 566px; height: 60px; border: 2px dashed rgba(255,212,107,.55); border-top: none; border-radius: 0 0 40px 40px; }
+    .s03 .back-arrow span { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); background: var(--bg-0); padding: 0 12px; font-size: 18px; color: var(--a4) !important; font-weight: 700; white-space: nowrap; }
+
+    /* ═════ Tiêu đề chương ═════ */
+    .case-head { position: absolute; left: 64px; top: 50px; }
+    .case-head .no { font-family: var(--mono); font-size: 18px; letter-spacing: .28em; color: var(--a4) !important; }
+    .case-head h2 { font-size: 52px; margin-top: 8px; }
+    .case-head h2 small { font-size: 26px; font-weight: 700; color: var(--soft) !important; margin-left: 12px; letter-spacing: 0; }
+    .tag-ba { display: inline-block; margin-left: 14px; padding: 4px 12px; border-radius: 8px; font-family: var(--mono); font-size: 16px; vertical-align: middle; letter-spacing: .12em; }
+    .tag-ba.before { background: rgba(255,77,94,.16); color: #FF9AA5 !important; border: 1px solid rgba(255,77,94,.5); }
+    .tag-ba.after { background: rgba(43,234,208,.14); color: #7FFFEA !important; border: 1px solid rgba(43,234,208,.5); }
+
+    /* ═════ S04 Quay số trúng thưởng ═════ */
+    .s04 .left { position: absolute; left: 64px; top: 210px; width: 470px; }
+    .s04 .old { display: flex; gap: 14px; margin-bottom: 26px; }
+    .s04 .old .chip { font-size: 19px; position: relative; }
+    .s04 .old .chip::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 3px; background: var(--danger); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); transition-delay: calc(var(--sd, .6) * 1s); }
+    .s04 .old.on .chip::after { transform: scaleX(1); }
+    .s04 .old.on .chip { opacity: .55; }
+    .s04 .prompt { font-size: 18px; min-height: 118px; }
+    .s04 .badge10 { margin-top: 26px; display: flex; align-items: baseline; gap: 14px; }
+    .s04 .badge10 .big-num { font-size: 96px; color: var(--a4) !important; }
+    .s04 .badge10 span:last-child { font-size: 22px; color: var(--dim) !important; }
+    .s04 .machine { position: absolute; right: 64px; top: 170px; width: 590px; padding: 26px 28px 24px; text-align: center; }
+    .s04 .machine h3 { font-size: 26px; letter-spacing: .04em; }
+    .s04 .machine h3 .grad { font-size: 30px; }
+    .s04 .reel-win {
+      position: relative; height: 210px; margin: 18px 0 16px; overflow: hidden; border-radius: 14px;
+      background: linear-gradient(180deg, #05070D, #101528 50%, #05070D);
+      border: 2px solid rgba(255,212,107,.55); box-shadow: inset 0 0 40px rgba(0,0,0,.8), 0 0 30px rgba(255,212,107,.15);
+    }
+    .s04 .reel-win::before, .s04 .reel-win::after { content: ""; position: absolute; left: 0; right: 0; height: 70px; z-index: 2; pointer-events: none; }
+    .s04 .reel-win::before { top: 0; background: linear-gradient(180deg, #05070D, transparent); }
+    .s04 .reel-win::after { bottom: 0; background: linear-gradient(0deg, #05070D, transparent); }
+    .s04 .reel-line { position: absolute; left: 10px; right: 10px; top: 70px; height: 70px; border-top: 2px solid rgba(255,212,107,.6); border-bottom: 2px solid rgba(255,212,107,.6); z-index: 3; pointer-events: none; border-radius: 6px; }
+    .s04 .reel { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+    .s04 .reel div { height: 70px; line-height: 70px; font-size: 40px; font-weight: 800; color: #fff !important; }
+    .s04 .reel div.win { color: var(--a4) !important; text-shadow: 0 0 24px rgba(255,212,107,.8); }
+    .s04 .ctrl { display: flex; gap: 10px; justify-content: center; align-items: center; }
+    .s04 .btn {
+      font: 800 21px 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; color: #1A1033; background: linear-gradient(135deg, var(--a4), #FFAE57);
+      border: 0; border-radius: 999px; padding: 12px 28px; cursor: pointer; box-shadow: 0 8px 24px rgba(255,174,87,.35);
+      transition: transform .15s;
+    }
+    .s04 .btn:hover { transform: translateY(-2px) scale(1.03); }
+    .s04 .btn:disabled { opacity: .5; cursor: default; transform: none; }
+    .s04 .btn.ghost { background: transparent; color: var(--dim) !important; border: 1px solid var(--line); box-shadow: none; font-size: 16px; padding: 10px 16px; }
+    .s04 .winners { margin-top: 14px; min-height: 40px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .s04 .winners span { padding: 6px 12px; border-radius: 999px; background: rgba(255,212,107,.14); border: 1px solid rgba(255,212,107,.5); font-size: 17px; font-weight: 700; animation: popIn .3s var(--ease); }
+    @keyframes popIn { from { transform: scale(.85); opacity: 0; } }
+    .s04 .roster-ed { position: absolute; inset: 16px; z-index: 5; display: none; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px; background: rgba(6,8,15,.97); border: 1px solid var(--line); }
+    .s04 .roster-ed.open { display: flex; }
+    .s04 .roster-ed textarea { flex: 1; resize: none; font: 18px/1.5 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; background: #0B0F1C; color: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .s04 .hint { margin-top: 10px; font-size: 15px; color: var(--soft) !important; }
+    .confetti { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+
+    /* ═════ S05 Vòng lặp Excel → PPT (Before) ═════ */
+    .s05 .mails { position: absolute; left: 64px; top: 200px; width: 380px; }
+    .s05 .mail { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 12px; font-size: 18px; transition-property: opacity, transform, filter, clip-path, border-color, background; }
+    .s05 .mail .ic { font-size: 26px; }
+    .s05 .mail .fn { font-family: var(--mono); font-size: 15.5px; }
+    .s05 .mail.hot { border-color: var(--danger); background: rgba(255,77,94,.12); }
+    .s05 .cycle { position: absolute; left: 500px; top: 196px; width: 380px; height: 380px; }
+    .s05 .cycle svg { position: absolute; inset: 0; overflow: visible; }
+    .s05 .node { position: absolute; width: 130px; margin-left: -65px; margin-top: -40px; padding: 12px 6px; text-align: center; font-size: 17px; font-weight: 800; }
+    .s05 .node span { display: block; font-size: 28px; margin-bottom: 2px; }
+    .s05 .dot-run { offset-path: path('M190,40 A150,150 0 1,1 189.9,40'); offset-distance: 0%; width: 16px; height: 16px; border-radius: 50%; background: var(--a3); box-shadow: 0 0 18px var(--a3); position: absolute; left: 0; top: 0; opacity: 0; }
+    .s05 .dot-run.on { opacity: 1; animation: orbitRun 2.4s linear 4 forwards; }
+    @keyframes orbitRun { to { offset-distance: 100%; } }
+    .s05 .hours { position: absolute; left: 500px; top: 600px; width: 380px; text-align: center; }
+    .s05 .hours .big-num { font-size: 54px; color: var(--a3) !important; }
+    .s05 .hours small { font-size: 18px; color: var(--soft) !important; margin-left: 8px; }
+    .s05 .ppt { position: absolute; right: 64px; top: 220px; width: 300px; }
+    .s05 .ppt .slide { aspect-ratio: 16/10; padding: 14px; border-radius: 12px; background: #F4F5FA; position: relative; overflow: hidden; transition: filter 1s; }
+    .s05 .ppt .slide b { color: #1A2140 !important; font-size: 15px; }
+    .s05 .ppt .slide .pb { display: flex; gap: 8px; align-items: flex-end; height: 90px; margin-top: 12px; }
+    .s05 .ppt .slide .pb i { flex: 1; background: #5B6BD6; border-radius: 3px 3px 0 0; }
+    .s05 .ppt.stale .slide { filter: grayscale(1) brightness(.55); }
+    .s05 .ppt .meta { margin-top: 12px; font-size: 16px; color: var(--soft) !important; text-align: center; }
+    .s05 .ppt .stamp { position: absolute; left: 50%; top: 80px; translate: -50% 0; white-space: nowrap; --rot: -10deg; z-index: 3; }
+
+    /* ═════ S06 Nền tảng web + Dashboard thời gian thực (After) ═════ */
+    .browser { overflow: hidden; }
+    .browser .bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: rgba(255,255,255,.04); border-bottom: 1px solid var(--line); }
+    .browser .bar i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; }
+    .browser .bar i:nth-child(2) { background: #FEBC2E; } .browser .bar i:nth-child(3) { background: #28C840; }
+    .browser .bar .url { margin-left: 10px; flex: 1; font-family: var(--mono); font-size: 14px; color: var(--soft) !important; background: rgba(0,0,0,.3); padding: 4px 12px; border-radius: 8px; }
+    .s06 .browser { position: absolute; left: 64px; top: 180px; width: 760px; height: 470px; }
+    .s06 .app { display: grid; grid-template-columns: 220px 1fr; height: calc(100% - 44px); }
+    .s06 .form { padding: 18px; border-right: 1px solid var(--line); background: rgba(0,0,0,.18); }
+    .s06 .form label { display: block; font-size: 13px; color: var(--soft) !important; margin: 10px 0 5px; }
+    .s06 .form .in { height: 36px; border-radius: 8px; background: #0A0E1A; border: 1px solid rgba(255,255,255,.1); padding: 0 10px; font-size: 16px; line-height: 36px; font-weight: 700; }
+    .s06 .form .save { margin-top: 16px; text-align: center; padding: 9px; border-radius: 9px; background: var(--a2); color: #032B26 !important; font-weight: 800; font-size: 16px; position: relative; overflow: hidden; }
+    .s06 .form .save.click { animation: press .5s; }
+    @keyframes press { 40% { transform: scale(.94); filter: brightness(1.3); } }
+    .s06 .rows { margin-top: 16px; font-size: 13px; }
+    .s06 .rows div { display: flex; justify-content: space-between; padding: 5px 2px; border-bottom: 1px dashed rgba(255,255,255,.08); color: var(--dim) !important; }
+    .s06 .dash { padding: 16px 18px; }
+    .s06 .kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .s06 .kpi { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); }
+    .s06 .kpi small { display: block; font-size: 12px; color: var(--soft) !important; }
+    .s06 .kpi b { font-size: 26px; font-variant-numeric: tabular-nums; }
+    .s06 .live { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; color: #FF8A98 !important; letter-spacing: .14em; float: right; margin-top: -2px; }
+    .s06 .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); animation: blink 1s steps(1) infinite; }
+    .s06 .chart { display: flex; gap: 14px; align-items: flex-end; height: 200px; margin-top: 18px; padding: 0 6px; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .s06 .chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+    .s06 .chart .col i { width: 100%; height: var(--h, 0%); border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--a2), rgba(43,234,208,.15)); transition: height .4s var(--ease); }
+    .s06 .chart .col.flash i { background: linear-gradient(180deg, var(--a4), rgba(255,212,107,.2)); }
+    .s06 .chart .col span { font-size: 12px; color: var(--soft) !important; margin-top: 6px; position: absolute; bottom: -22px; }
+    .s06 .chart .col { position: relative; }
+    .s06 .ticker { margin-top: 34px; font-size: 14px; color: var(--dim) !important; font-family: var(--mono); height: 20px; }
+    .s06 .side { position: absolute; right: 64px; top: 180px; width: 340px; }
+    .s06 .link { padding: 16px 18px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+    .s06 .link .url2 { font-family: var(--mono); color: var(--a2) !important; font-size: 17px; }
+    .s06 .viewers { margin-top: 10px; display: flex; align-items: center; gap: 4px; font-size: 15px; color: var(--soft) !important; }
+    .s06 .viewers i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--bg-0); margin-left: -8px; display: inline-block; }
+    .s06 .viewers i:first-child { margin-left: 0; }
+    .cmp { margin-top: 26px; }
+    .cmp .row { margin-bottom: 14px; }
+    .cmp .row .lbl { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 6px; color: var(--dim) !important; }
+    .cmp .track { height: 20px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
+    .cmp .fill { height: 100%; width: 0; border-radius: 999px; transition: width .6s var(--ease); }
+    .cmp .on .fill { width: var(--w); }
+    .s06 .year { margin-top: 18px; text-align: right; }
+    .s06 .year .big-num { font-size: 104px; color: var(--a2) !important; }
+    .s06 .year small { display: block; font-size: 20px; color: var(--dim) !important; margin-top: 4px; }
+
+    /* ═════ S07 Báo cáo tuần của quản lý (Before) ═════ */
+    .s07 .doc { position: absolute; left: 64px; top: 196px; width: 420px; height: 440px; padding: 26px 28px; }
+    .s07 .doc .ttl { font-size: 24px; font-weight: 800; margin-bottom: 18px; }
+    .s07 .doc .ln { height: 12px; border-radius: 6px; background: rgba(255,255,255,.07); margin-bottom: 14px; }
+    .s07 .anaclock { position: absolute; right: 28px; top: 22px; width: 88px; height: 88px; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); }
+    .s07 .anaclock i { position: absolute; left: 50%; bottom: 50%; width: 3px; margin-left: -1.5px; border-radius: 3px; transform-origin: bottom center; background: #fff; }
+    .s07 .anaclock .h { height: 24px; transform: rotate(60deg); }
+    .s07 .anaclock .m { height: 34px; background: var(--a3); }
+    .s07 .anaclock.on .m { animation: spin .9s linear 6; }
+    .s07 .anaclock.on .h { animation: hourAdv 6s linear forwards; }
+    @keyframes hourAdv { from { transform: rotate(60deg); } to { transform: rotate(165deg); } }
+    .s07 .srcs { position: absolute; left: 530px; top: 196px; width: 686px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .s07 .src { padding: 20px 22px; display: flex; gap: 16px; align-items: center; }
+    .s07 .src .ic { font-size: 44px; }
+    .s07 .src b { font-size: 46px; font-variant-numeric: tabular-nums; display: block; line-height: 1; }
+    .s07 .src small { font-size: 17px; color: var(--soft) !important; }
+    .s07 .tabs { position: absolute; left: 530px; top: 520px; width: 686px; display: flex; gap: 6px; }
+    .s07 .tabs span { flex: 1; padding: 9px 10px; font-size: 14px; border-radius: 10px 10px 0 0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--soft) !important; }
+    .s07 .tabs span.cur { background: rgba(155,130,255,.35); color: #fff !important; transition: background .2s; }
+    .s07 .cost { position: absolute; left: 530px; top: 574px; display: flex; align-items: baseline; gap: 14px; }
+    .s07 .cost .big-num { font-size: 76px; color: var(--a3) !important; }
+    .s07 .cost span:last-child { font-size: 22px; color: var(--dim) !important; }
+
+    /* ═════ S08 Báo cáo tuần của quản lý (After) ═════ */
+    .s08 .ask { position: absolute; left: 64px; right: 64px; top: 168px; }
+    .s08 .ask .prompt { font-size: 20px; }
+    .s08 .srcs { position: absolute; left: 64px; top: 290px; width: 230px; display: flex; flex-direction: column; gap: 16px; }
+    .s08 .srcs .chip { font-size: 18px; padding: 10px 16px; justify-content: flex-start; }
+    .s08 .core { position: absolute; left: 430px; top: 380px; width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; font-size: 46px; background: radial-gradient(circle, rgba(155,130,255,.55), rgba(155,130,255,.1)); border: 2px solid var(--a1); }
+    .s08 .core.on { box-shadow: 0 0 40px rgba(155,130,255,.45); }
+    .s08 .core small { position: absolute; bottom: -32px; font-size: 14px; font-family: var(--mono); color: var(--soft) !important; white-space: nowrap; }
+    .s08 svg.flow { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; pointer-events: none; overflow: visible; }
+    .s08 svg.flow path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 14; opacity: 0; transition: opacity .6s; }
+    .s08 svg.flow.on path { opacity: .9; animation: dashMove .8s linear 5; }
+    @keyframes dashMove { to { stroke-dashoffset: -32; } }
+    .s08 .report { position: absolute; right: 64px; top: 266px; width: 560px; padding: 22px 26px; }
+    .s08 .report .rh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .s08 .report .rh b { font-size: 22px; }
+    .s08 .report .rh small { font-size: 14px; color: var(--soft) !important; font-family: var(--mono); }
+    .s08 .sec { margin-top: 12px; }
+    .s08 .sec h4 { font-size: 17px; margin: 0 0 6px; color: var(--a2) !important; font-weight: 800; }
+    .s08 .sec p { font-size: 16px; line-height: 1.5; color: var(--dim) !important; }
+    .s08 .cite { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 1px 7px; border-radius: 6px; background: rgba(155,130,255,.18); color: #CFC3FF !important; margin-left: 4px; vertical-align: 1px; }
+    .s08 .mark { background: linear-gradient(transparent 58%, rgba(255,212,107,.45) 58%) no-repeat 0 0 / 0% 100%; transition: background-size .4s var(--ease); transition-delay: calc(var(--md, 0) * 1s + .2s); }
+    .s08 .report.review .mark { background-size: 100% 100%; color: #fff !important; }
+    .s08 .pen { position: absolute; right: 18px; bottom: 16px; font-size: 15px; padding: 5px 12px; }
+    .s08 .result { position: absolute; left: 64px; top: 556px; display: flex; align-items: baseline; gap: 18px; }
+    .s08 .result .from { font-size: 64px; font-weight: 900; color: var(--soft) !important; position: relative; }
+    .s08 .result .from::after { content: ""; position: absolute; left: -6px; right: -6px; top: 52%; height: 6px; background: var(--danger); border-radius: 4px; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease) .3s; }
+    .s08 .result.on .from::after { transform: scaleX(1); }
+    .s08 .result .to { font-size: 86px; font-weight: 900; color: var(--a2) !important; }
+    .s08 .result .arr { font-size: 46px; color: var(--soft) !important; }
+
+    /* ═════ S09 Hoạt động tuần của lập trình viên ═════ */
+    .s09 .grid-wrap { position: absolute; left: 64px; top: 190px; width: 430px; }
+    .s09 .cgrid { display: grid; grid-template-columns: repeat(18, 1fr); gap: 5px; }
+    .s09 .cgrid i { aspect-ratio: 1; border-radius: 4px; background: rgba(255,255,255,.06); transition: background .4s; transition-delay: var(--dl); }
+    .s09 .cgrid.on i.l1 { background: rgba(43,234,208,.3); } .s09 .cgrid.on i.l2 { background: rgba(43,234,208,.55); }
+    .s09 .cgrid.on i.l3 { background: rgba(43,234,208,.85); }
+    .s09 .fog { margin-top: 18px; font-size: 22px; font-weight: 800; color: var(--dim) !important; }
+    .s09 .fog span { font-size: 40px; color: var(--a3) !important; }
+    .s09 .feed { position: absolute; left: 64px; top: 432px; width: 430px; height: 210px; overflow: hidden; mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
+    .s09 .feed .inner { will-change: transform; }
+    .s09 .feed.on .inner { animation: feedUp 6s var(--ease) forwards; }
+    @keyframes feedUp { to { transform: translateY(-50%); } }
+    .s09 .feed div { font-family: var(--mono); font-size: 14.5px; padding: 6px 0; color: var(--dim) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .s09 .feed .c { color: var(--a2) !important; } .s09 .feed .p { color: var(--a1) !important; } .s09 .feed .j { color: var(--a4) !important; }
+    .s09 .funnel { position: absolute; left: 512px; top: 380px; font-size: 44px; color: var(--a2) !important; }
+    .s09 .groups { position: absolute; left: 580px; top: 190px; width: 300px; display: flex; flex-direction: column; gap: 14px; }
+    .s09 .grp { padding: 16px 18px; }
+    .s09 .grp b { font-size: 19px; display: block; }
+    .s09 .grp small { font-size: 15px; color: var(--soft) !important; font-family: var(--mono); }
+    .s09 .grp .n { float: right; font-size: 28px; font-weight: 900; color: var(--a2) !important; margin-top: -4px; }
+    .s09 .chat { position: absolute; right: 64px; top: 190px; width: 300px; height: 450px; display: flex; flex-direction: column; }
+    .s09 .chat .bar { padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 800; font-size: 17px; }
+    .s09 .chat .msgs { flex: 1; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+    .s09 .msg { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 14.5px; line-height: 1.55; }
+    .s09 .msg.bot { background: linear-gradient(135deg, rgba(43,234,208,.18), rgba(155,130,255,.14)); border: 1px solid rgba(43,234,208,.4); }
+    .s09 .msg.bot b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+    .s09 .cron { margin: 0 14px 14px; text-align: center; font-family: var(--mono); font-size: 14px; }
+
+    /* ═════ S10 Tổng hợp nhanh (Montage) ═════ */
+    .s10 h2 { position: absolute; left: 64px; top: 56px; font-size: 62px; }
+    .s10 .tiles { position: absolute; left: 64px; right: 64px; top: 170px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .s10 .tile { padding: 20px 18px; height: 270px; position: relative; overflow: hidden; }
+    .s10 .tile .tn { font-size: 21px; font-weight: 800; margin-bottom: 14px; }
+    .s10 .tile .tn span { margin-right: 6px; }
+    .s10 .todo div { font-size: 15.5px; padding: 6px 0; color: var(--dim) !important; opacity: .35; transition: opacity .3s, color .3s; transition-delay: calc(var(--i) * .25s + .4s); }
+    .s10 .todo div::before { content: "☐ "; color: var(--soft); }
+    .s10 .tile.on .todo div { opacity: 1; }
+    .s10 .tile.on .todo div.t::before { content: "☑ "; color: var(--a2); }
+    .s10 .files div { font-family: var(--mono); font-size: 13px; padding: 5px 0; position: relative; height: 20px; }
+    .s10 .files div em, .s10 .files div b { position: absolute; left: 0; top: 5px; font-style: normal; transition: opacity .4s, transform .4s; transition-delay: calc(var(--i) * .25s + .6s); white-space: nowrap; }
+    .s10 .files div em { color: var(--soft) !important; }
+    .s10 .files div b { color: var(--a2) !important; opacity: 0; transform: translateY(8px); font-weight: 600; }
+    .s10 .tile.on .files div em { opacity: 0; transform: translateY(-8px); }
+    .s10 .tile.on .files div b { opacity: 1; transform: none; }
+    .s10 .pie { width: 150px; height: 150px; margin: 10px auto 0; border-radius: 50%; background: conic-gradient(var(--a1) 0 calc(var(--p) * 38%), var(--a2) 0 calc(var(--p) * 66%), var(--a3) 0 calc(var(--p) * 86%), var(--a4) 0 calc(var(--p) * 100%), rgba(255,255,255,.06) 0); --p: 0; transition: --p .8s var(--ease) .3s; }
+    .s10 .tile.on .pie { --p: 1; }
+    @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+    .s10 .pie-l { margin-top: 12px; font-size: 13px; text-align: center; color: var(--soft) !important; }
+    .s10 .pdfs { position: relative; height: 110px; }
+    .s10 .pdfs i { position: absolute; left: calc(var(--i) * 18px + 20px); top: calc(var(--i) * 6px); width: 64px; height: 84px; border-radius: 6px; background: #F1F2F7; border-top: 14px solid var(--danger); transition: transform .6s var(--ease), opacity .6s; transition-delay: calc(var(--i) * .1s + .5s); }
+    .s10 .tile.on .pdfs i { transform: translate(calc(90px - var(--i) * 18px), calc(var(--i) * -6px)) scale(.4); opacity: 0; }
+    .s10 .sum div { height: 10px; border-radius: 5px; background: var(--a2); margin-bottom: 9px; width: 0; transition: width .6s var(--ease); transition-delay: calc(var(--i) * .2s + 1.1s); }
+    .s10 .tile.on .sum div { width: var(--w); }
+    .s10 .wall { position: absolute; left: 64px; right: 64px; top: 460px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .s10 .wall .chip { font-size: 16px; padding: 6px 12px; }
+    .s10 .final { position: absolute; left: 0; right: 0; top: 596px; text-align: center; font-size: 36px; font-weight: 900; }
+
+    /* ═════ S11 Tổng thời gian tiết kiệm ═════ */
+    .s11 h2 { position: absolute; left: 64px; top: 56px; font-size: 56px; }
+    .s11 .bars { position: absolute; left: 64px; top: 200px; width: 560px; }
+    .s11 .hb { margin-bottom: 26px; }
+    .s11 .hb .lbl { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .s11 .hb .lbl span { font-size: 21px; font-weight: 700; }
+    .s11 .hb .lbl b { font-size: 34px; font-variant-numeric: tabular-nums; }
+    .s11 .hb .lbl small { font-size: 15px; color: var(--soft) !important; display: block; font-weight: 500; margin-top: 2px; }
+    .s11 .hb .track { height: 26px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
+    .s11 .hb .fill { height: 100%; width: 0; border-radius: 999px; transition: width .6s var(--ease); }
+    .s11 .hb.on .fill { width: var(--w); }
+    .s11 .total { position: absolute; left: 64px; top: 540px; display: flex; align-items: baseline; gap: 14px; }
+    .s11 .total .big-num { font-size: 104px; }
+    .s11 .total > span:last-child { font-size: 28px; font-weight: 800; }
+    .s11 .cal { position: absolute; right: 64px; top: 200px; width: 470px; }
+    .s11 .cal .cg { display: grid; grid-template-columns: repeat(25, 1fr); gap: 4px; }
+    .s11 .cal .cg i { aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,.07); transition: background .3s, box-shadow .3s; transition-delay: var(--dl); }
+    .s11 .cal.on .cg i.hit { background: var(--a2); box-shadow: 0 0 8px rgba(43,234,208,.7); }
+    .s11 .cal .cap { margin-top: 18px; font-size: 18px; color: var(--dim) !important; }
+    .s11 .cal .cap b { font-size: 50px; color: var(--a2) !important; display: block; line-height: 1.1; }
+    .s11 .foot { position: absolute; right: 64px; bottom: 150px; width: 470px; font-size: 14px; color: var(--soft) !important; line-height: 1.5; }
+
+    /* ═════ S12 Vì sao người không chuyên lập trình nên dùng ═════ */
+    .s12 h2 { position: absolute; left: 64px; top: 56px; font-size: 60px; }
+    .s12 .path { position: absolute; left: 64px; right: 64px; display: flex; align-items: center; gap: 18px; }
+    .s12 .path.old { top: 210px; }
+    .s12 .path.new { top: 420px; }
+    .s12 .path .lb { width: 120px; font-family: var(--mono); font-size: 15px; letter-spacing: .16em; }
+    .s12 .station { padding: 16px 18px; text-align: center; min-width: 150px; font-size: 18px; font-weight: 800; }
+    .s12 .station span { display: block; font-size: 34px; margin-bottom: 4px; }
+    .s12 .station small { display: block; font-size: 14px; color: var(--soft) !important; font-weight: 500; margin-top: 4px; }
+    .s12 .arrow { font-size: 30px; color: var(--soft) !important; }
+    .s12 .queue { display: flex; gap: 5px; margin-top: 8px; justify-content: center; }
+    .s12 .queue i { width: 14px; height: 18px; border-radius: 3px; background: rgba(255,122,149,.55); }
+    .s12 .mismatch.on { border-color: var(--danger); transition-property: opacity, transform, border-color; }
+    .s12 .mismatch .ne { color: var(--danger) !important; font-size: 20px; }
+    .s12 .beam { flex: 1; height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--a1), var(--a2)); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); transition-delay: calc(var(--d,0)*1s); box-shadow: 0 0 18px rgba(43,234,208,.6); }
+    .s12 .beam.on { transform: scaleX(1); }
+    .s12 .station.hero { border-color: var(--a2); box-shadow: 0 0 30px rgba(43,234,208,.25); }
+    .s12 .insight { position: absolute; left: 64px; right: 64px; top: 548px; padding: 16px 30px; font-size: 30px; font-weight: 800; line-height: 1.4; border-left: 6px solid var(--a2); }
+    .s12 .insight small { display: block; font-size: 18px; color: var(--soft) !important; font-weight: 500; margin-bottom: 6px; }
+
+    /* ═════ S13 Giải pháp theo tình huống ═════ */
+    .s13 h2 { position: absolute; left: 64px; top: 50px; font-size: 52px; }
+    .s13 .tbl { position: absolute; left: 64px; right: 64px; top: 150px; }
+    .s13 .tr { display: grid; grid-template-columns: 250px 210px 1fr 120px; gap: 16px; align-items: center; padding: 14px 18px; margin-bottom: 10px; }
+    .s13 .tr.th { padding: 0 18px 4px; font-family: var(--mono); font-size: 14px; letter-spacing: .14em; color: var(--soft) !important; background: none; border: 0; box-shadow: none; }
+    .s13 .tr.th span { color: var(--soft) !important; }
+    .s13 .sit { font-size: 19px; font-weight: 800; }
+    .s13 .sit small { display: block; font-size: 14px; color: var(--soft) !important; font-weight: 500; margin-top: 2px; }
+    .s13 .make { font-size: 17px; font-weight: 700; }
+    .s13 .make span { font-size: 24px; margin-right: 6px; vertical-align: -2px; }
+    .s13 .say { font-family: var(--mono); font-size: 14.5px; line-height: 1.5; color: #DFFFF8 !important; background: rgba(0,0,0,.35); border-radius: 10px; padding: 8px 12px; border: 1px solid rgba(43,234,208,.25); }
+    .s13 .time { font-size: 18px; font-weight: 800; text-align: right; color: var(--a4) !important; text-decoration: none; }
+    .s13 .time small { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: #5BFFE0 !important; white-space: nowrap; }
+    .s13 a.time:hover small { text-decoration: underline; }
+
+    /* ═════ S14 Ba nguyên tắc cần giữ ═════ */
+    .s14 h2 { position: absolute; left: 64px; top: 64px; font-size: 58px; }
+    .s14 .rules { position: absolute; left: 64px; right: 64px; top: 196px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .s14 .rule { padding: 28px 28px; height: 300px; position: relative; overflow: hidden; }
+    .s14 .rule .ic { font-size: 52px; margin-bottom: 16px; display: block; }
+    .s14 .rule b { font-size: 27px; display: block; line-height: 1.3; margin-bottom: 14px; }
+    .s14 .rule p { font-size: 18px; color: var(--dim) !important; line-height: 1.6; }
+    .s14 .rule .n { position: absolute; right: 20px; top: 6px; font-size: 120px; font-weight: 900; color: rgba(255,255,255,.05) !important; }
+    .s14 .plus { position: absolute; left: 64px; right: 64px; top: 524px; display: flex; align-items: center; gap: 18px; padding: 18px 24px; font-size: 20px; }
+    .s14 .plus > span:nth-child(2) { flex: 1; color: var(--dim) !important; }
+    .s14 .plus a { font-size: 17px; white-space: nowrap; }
+
+    /* ═════ S15 Bước đầu tiên ═════ */
+    .s15 h2 { position: absolute; left: 64px; top: 60px; font-size: 60px; }
+    .s15 .steps { position: absolute; left: 64px; top: 210px; width: 470px; display: flex; flex-direction: column; gap: 20px; }
+    .s15 .step { display: flex; gap: 18px; align-items: flex-start; padding: 20px 22px; }
+    .s15 .step .n { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 22px; background: linear-gradient(135deg, var(--a1), var(--a2)); color: #0A0E1A !important; }
+    .s15 .step b { font-size: 23px; display: block; }
+    .s15 .step small { font-size: 16px; color: var(--soft) !important; }
+    .s15 .term { position: absolute; right: 64px; top: 214px; width: 620px; height: 300px; }
+    .s15 .term .body { padding: 20px 22px; font-family: var(--mono); font-size: 17px; line-height: 1.7; }
+    .s15 .term .body div { color: var(--dim) !important; white-space: pre-wrap; }
+    .s15 .term .body .u { color: #fff !important; }
+    .s15 .term .body .u::before { content: "› "; color: var(--a2); font-weight: 800; }
+    .s15 .term .body .a { color: #9FF3E4 !important; }
+    .s15 .term .body .y { color: var(--a4) !important; }
+
+    /* ═════ S16 Kết thúc ═════ */
+    .s16 .end { position: absolute; left: 0; right: 0; top: 170px; text-align: center; }
+    .s16 .end .l1 { font-size: 66px; font-weight: 800; color: var(--dim) !important; }
+    .s16 .end .l2 { font-size: 104px; font-weight: 900; letter-spacing: -.04em; margin-top: 10px; display: block; }
+    .s16 .end .brand { margin-top: 44px; display: inline-flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 800; letter-spacing: .02em; }
+    .s16 .end .brand i { width: 46px; height: 46px; border-radius: 12px; border: 3px solid var(--a2); display: inline-grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 20px; color: var(--a2) !important; }
+    .s16 .end .tag { margin-top: 20px; font-size: 26px; color: var(--dim) !important; }
+    .s16 .links { position: absolute; left: 0; right: 0; top: 600px; display: flex; gap: 14px; justify-content: center; }
+    .s16 .links a { text-decoration: none; }
+    .s16 .links .chip { font-size: 17px; color: #fff !important; }
+    .s16 .links button.chip { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; cursor: pointer; color: #fff; }
+
+    /* ────────────────────────────────────────────────────────────
+       Thanh công cụ · Phụ đề · Màn hình bắt đầu
+       ──────────────────────────────────────────────────────────── */
+
+    /* Phụ đề đặt trong hệ tọa độ slide (1280×800), ngay dưới nội dung chính — phóng to/thu nhỏ cùng slide
+       và không chồng lên thanh đặt câu hỏi (qa.js) ở giữa cạnh dưới màn hình */
+    #cc {
+      position: absolute; left: 50%; top: 664px; transform: translate(-50%, 6px); z-index: 50;
+      width: max-content; max-width: 1100px;
+      padding: 9px 24px; border-radius: 12px; background: rgba(4,6,12,.84); border: 1px solid rgba(255,255,255,.1);
+      font: 600 23px/1.45 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; color: #fff; text-align: center;
+      opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; backdrop-filter: blur(6px);
+    }
+    #cc.show { opacity: 1; transform: translate(-50%, 0); }
+    .cc-off #cc { display: none; }
+    #narr-bar { position: fixed; left: 0; bottom: 0; height: 3px; width: 0; z-index: 60; background: linear-gradient(90deg, var(--a1), var(--a2)); transition: width .25s linear; }
+
+    #gate {
+      position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 40%, rgba(36,28,80,.94), rgba(4,6,12,.97));
+      transition: opacity .6s;
+    }
+    #gate.hide { opacity: 0; pointer-events: none; }
+    #gate .box { text-align: center; padding: 24px; }
+    #gate .eye { font-family: var(--mono); letter-spacing: .3em; color: var(--a2); font-size: 14px; }
+    #gate h1 { font: 900 clamp(34px, 5vw, 64px)/1.15 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; letter-spacing: -.03em; margin: 14px 0 12px; color: #fff; }
+    #gate p { font: 500 clamp(15px, 1.6vw, 19px)/1.6 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; color: #B8BFD0; margin: 0 0 30px; }
+    #gate .go {
+      font: 800 22px 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; padding: 18px 40px; border-radius: 999px; border: 0; cursor: pointer;
+      background: linear-gradient(135deg, #9B82FF, #2BEAD0); color: #0A0E1A; box-shadow: 0 14px 40px rgba(43,234,208,.35);
+      transition: transform .2s var(--ease), box-shadow .2s;
+    }
+    #gate .go:hover { transform: translateY(-2px); box-shadow: 0 18px 48px rgba(43,234,208,.45); }
+    #gate .quiet { display: block; margin: 18px auto 0; background: none; border: 0; color: #9BA6C0; font: 600 16px 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    #gate .keys { margin-top: 26px; font: 500 13px var(--mono); color: #6F7A96; letter-spacing: .04em; }
+
+
+    /* Giảm chuyển động · In ấn: hiển thị trạng thái cuối cùng của mọi nhịp */
+    @media (prefers-reduced-motion: reduce) {
+      .k, .s01 .task, .s02 .big-c { transition: none !important; }
+      * { animation-duration: .001s !important; animation-iteration-count: 1 !important; }
+    }
+    html.print-pdf #gate, html.print-pdf #cc { display: none !important; }
+  </style>
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Theme sáng đọc từ thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<!-- Công cụ riêng của bộ slide này gắn vào thanh công cụ dùng chung (assets/deck.js) -->
+<template id="deckTools">
+  <button id="audioBtn" class="dl-btn" type="button" title="Bật/tắt thuyết minh (M)" aria-label="Bật/tắt thuyết minh (M)"><span aria-hidden="true" class="dl-ico">🔇</span><span>Thuyết minh</span></button>
+  <button id="autoBtn" class="dl-btn" type="button" title="Tự động chuyển — hết thuyết minh sẽ sang trang kế tiếp (A)" aria-label="Tự động phát (A)"><span aria-hidden="true" class="dl-ico">▶</span><span>Tự động</span></button>
+  <button id="ccBtn" class="dl-btn dl-optional active" type="button" title="Bật/tắt phụ đề (C)" aria-label="Bật/tắt phụ đề (C)"><span aria-hidden="true" class="dl-ico">💬</span><span>Phụ đề</span></button>
+  <button id="replayBtn" class="dl-btn dl-optional" type="button" title="Phát lại trang này (R)" aria-label="Phát lại trang này (R)"><span aria-hidden="true" class="dl-ico">↺</span><span>Phát lại</span></button>
+</template>
+
+<div id="gate" role="dialog" aria-label="Chọn chế độ phát">
+  <div class="box">
+    <div class="eye">VIBE CODING · 00 TRẢI NGHIỆM NHANH · 5 PHÚT</div>
+    <h1><span class="grad">Vibe Coding</span> làm được cả việc này</h1>
+    <p>Trình chiếu mượt như video kèm thuyết minh — khoảng 5 phút, 16 trang.<br/>Nếu đang thuyết trình trực tiếp, hãy chọn “Xem không tiếng” và chuyển trang bằng phím mũi tên.</p>
+    <button class="go" id="gateGo">▶ Phát kèm thuyết minh</button>
+    <button class="quiet" id="gateQuiet">Xem không tiếng và tự chuyển trang</button>
+    <div class="keys">M Âm thanh · A Tự động phát · C Phụ đề · R Phát lại · ← → Chuyển trang</div>
+  </div>
+</div>
+<div id="narr-bar"></div>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ═════════════ S01 Mở đầu ═════════════ -->
+    <section class="s01" data-nid="s01" data-title="Mở đầu — Việc này cũng làm được">
+      <div class="stage">
+        <div class="clock">
+          <span class="k blur day" data-b="0" data-x="3">MONDAY</span>
+          <span class="k blur time" data-b="0" data-d="0.15" data-x="3">09:00</span>
+        </div>
+        <div class="tasks" id="s01-tasks">
+          <div class="task" data-b="1" data-x="3" style="--x:-520px;--y:-40px;--r:-6deg;--d:0"><span class="in card">📊 TongHopDoanhSo_v7_final.xlsx</span></div>
+          <div class="task" data-b="1" data-x="3" style="--x:250px;--y:-60px;--r:5deg;--d:.25"><span class="in card">✉️ 128 email chưa đọc</span></div>
+          <div class="task" data-b="1" data-x="3" style="--x:-160px;--y:120px;--r:-3deg;--d:.5"><span class="in card">📝 Báo cáo tuần · Hạn Thứ 6 17:00</span></div>
+          <div class="task" data-b="1" data-x="3" style="--x:-560px;--y:170px;--r:4deg;--d:.75"><span class="in card">🎁 Chuẩn bị quay số tiệc cuối năm</span></div>
+          <div class="task" data-b="1" data-x="3" style="--x:360px;--y:90px;--r:-5deg;--d:.95"><span class="in card">💬 Tin nhắn 99+</span></div>
+          <div class="task" data-b="1" data-x="3" style="--x:120px;--y:230px;--r:3deg;--d:1.15"><span class="in card">🎫 37 ticket Jira chưa xử lý</span></div>
+          <div class="task" data-b="1" data-x="3" style="--x:-420px;--y:280px;--r:-2deg;--d:1.35"><span class="in card">📈 Vẽ lại biểu đồ PPT</span></div>
+          <div class="task" data-b="1" data-x="3" style="--x:380px;--y:250px;--r:6deg;--d:1.5"><span class="in card">🧾 Tổng hợp biên bản họp</span></div>
+          <div class="task" data-b="1" data-x="3" style="--x:-40px;--y:-120px;--r:-4deg;--d:1.65"><span class="in card">📂 Đổi tên 300 tệp tin</span></div>
+        </div>
+        <div class="hero">
+          <div class="k pop" data-b="3" data-d="0.7"><span class="prompt">Làm giúp tôi việc này.<span class="caret"></span></span></div>
+          <h1 class="k blur" data-b="3" data-d="1.4"><span class="grad">Vibe Coding</span> làm được cả việc này</h1>
+          <p class="sub k" data-b="3" data-d="2.0">00 Trải nghiệm nhanh · 5 phút — Những việc hằng tuần có thể giao cho Coding Agent</p>
+          <div class="tools k" data-b="3" data-d="2.4">
+            <span class="chip">Claude Code</span><span class="chip teal">Codex</span><span class="chip pink">OpenCode</span>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Sáng thứ Hai, chín giờ đúng.</p>
+        <p>Tệp Excel chất chồng, email đổ về liên tục, và báo cáo tuần phải nộp trước thứ Sáu.</p>
+        <p>Chúng ta vẫn luôn làm việc theo cách cũ như thế.</p>
+        <p>Hôm nay, tôi sẽ cho bạn thấy một cách khác. Vibe Coding làm được cả việc này.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S02 Vòng tròn tưởng tượng ═════════════ -->
+    <section class="s02" data-nid="s02" data-title="Tưởng tượng vs Thực tế">
+      <div class="stage">
+        <div class="lab l1 k left" data-b="0">WHAT WE IMAGINE<b>Điều ta tưởng tượng</b></div>
+        <div class="lab l2 k right" data-b="2" data-d="0.4">WHAT IT CAN DO<b>Điều nó thực sự làm được</b></div>
+        <div class="ring-wrap">
+          <div class="big-c" data-b="2"></div>
+          <div class="shock" data-b="2"></div>
+          <div class="small-c k pop" data-b="0">⌨️<br/>Viết code</div>
+          <div class="orbit" id="s02-orbit"></div>
+        </div>
+        <div class="verdict"><span class="bg k blur" data-b="4">Code chỉ là phương tiện. <span class="grad">Mục đích là công việc của bạn.</span></span></div>
+      </div>
+      <aside class="notes">
+        <p>Nhiều người nghĩ Coding Agent chỉ là công cụ dành cho lập trình viên.</p>
+        <p>Một công cụ viết code hộ. Chỉ dừng lại ở đó.</p>
+        <p>Nhưng vòng tròn thực tế còn lớn hơn thế rất nhiều.</p>
+        <p>Nó đọc tệp, xử lý dữ liệu, tạo tài liệu và kết nối nhiều hệ thống với nhau.</p>
+        <p>Code chỉ là phương tiện. Mục đích cuối cùng là công việc của chính bạn.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S03 Nguyên lý: Nói → Agent → Kết quả ═════════════ -->
+    <section class="s03" data-nid="s03" data-title="Nguyên lý — Cứ nói, nó sẽ thử làm">
+      <div class="stage">
+        <div class="pad" style="bottom:auto">
+          <div class="eyebrow k" data-b="0">HOW IT WORKS</div>
+          <h2 class="k" data-b="0" data-d="0.15" style="margin-top:12px">Nguyên lý rất đơn giản — <span class="grad">Cứ nói, nó sẽ thử làm</span></h2>
+        </div>
+        <div class="flow">
+          <div class="k left" data-b="1">
+            <div class="col-h">① Tôi nói yêu cầu</div>
+            <div class="bubble"><span data-fx="type" data-b="1" data-d="0.3" data-text="Phân tích file Excel khảo sát tháng trước rồi vẽ biểu đồ mức độ hài lòng theo phòng ban giúp tôi."></span></div>
+            <div class="bubble re k" data-b="4" data-d="1.2">“Đổi màu cột theo màu từng phòng ban giúp tôi nhé.”</div>
+          </div>
+          <div class="k pop" data-b="2">
+            <div class="col-h">② Agent lập kế hoạch và tự thực hiện</div>
+            <div class="agent card">
+              <div class="loop-ring" data-b="3"></div>
+              <div class="tools"><span class="chip">Claude Code</span><span class="chip teal">Codex</span><span class="chip pink">OpenCode</span></div>
+              <ul class="plan" id="s03-plan">
+                <li class="k left" data-b="2" data-d="0.8">Phân tích cấu trúc file khảo sát</li>
+                <li class="k left" data-b="2" data-d="1.2">Tính điểm trung bình theo phòng ban</li>
+                <li class="k left" data-b="2" data-d="1.6">Tạo trang biểu đồ · Kiểm tra kết quả</li>
+              </ul>
+              <div class="term">
+                <div class="k wipe" data-b="3" data-d="0.1">▸ Đang đọc survey_T10.xlsx… 1.284 dòng</div>
+                <div class="k wipe" data-b="3" data-d="0.9">▸ Viết analyze.py → Chạy script</div>
+                <div class="k wipe" data-b="3" data-d="1.7">▸ Tạo chart.html · Kiểm tra trên trình duyệt</div>
+                <div class="k wipe ok" data-b="3" data-d="2.5">✓ Hoàn thành biểu đồ 7 phòng ban</div>
+              </div>
+            </div>
+          </div>
+          <div class="k right" data-b="3" data-d="2.6">
+            <div class="col-h">③ Xem kết quả</div>
+            <div class="result card" id="s03-result" data-b="3" data-d="2.8">
+              <div style="font-weight:800;font-size:18px;margin-bottom:6px">Mức độ hài lòng theo phòng ban · T10</div>
+              <div class="bars">
+                <i style="--h:62%;--i:0;--rc:#9B82FF"></i><i style="--h:84%;--i:1;--rc:#2BEAD0"></i><i style="--h:48%;--i:2;--rc:#FF7A95"></i>
+                <i style="--h:72%;--i:3;--rc:#FFD46B"></i><i style="--h:91%;--i:4;--rc:#5BA8FF"></i><i style="--h:57%;--i:5;--rc:#FF9F5B"></i><i style="--h:77%;--i:6;--rc:#B8F06A"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="arrow k" data-b="2" style="left:404px">→</div>
+        <div class="arrow k" data-b="3" data-d="2.6" style="left:846px">→</div>
+        <div class="back-arrow k" data-b="4"><span>↺ Xem kết quả rồi nói tiếp — Chỉ có vậy thôi</span></div>
+      </div>
+      <aside class="notes">
+        <p>Nguyên lý rất đơn giản.</p>
+        <p>Bạn chỉ cần diễn đạt điều mình muốn bằng lời,</p>
+        <p>các Coding Agent như Claude Code, Codex hay OpenCode sẽ tự lập kế hoạch,</p>
+        <p>trực tiếp tạo tệp, chạy thử và kiểm tra cả kết quả.</p>
+        <p>Bạn chỉ việc xem kết quả rồi góp ý thêm là xong.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S04 CASE 01 Quay số trúng thưởng ═════════════ -->
+    <section class="s04" data-nid="s04" data-title="CASE 01 Quay số trúng thưởng">
+      <div class="stage">
+        <div class="case-head">
+          <div class="no k" data-b="0">CASE 01 · Sự kiện văn hóa nhóm</div>
+          <h2 class="k wipe" data-b="0" data-d="0.2">🎉 Quay số trúng thưởng <small>Sự kiện dùng một lần rồi thôi</small></h2>
+        </div>
+        <div class="left">
+          <div class="old k" data-b="1"><span class="chip pink">📄 Bốc thăm giấy</span><span class="chip pink" style="--sd:.9">Excel =RAND()</span><span class="chip pink" style="--sd:1.2">🙄 “Có dàn xếp không?”</span></div>
+          <div class="prompt k" data-b="2"><span data-fx="type" data-b="2" data-d="0.2" data-cps="26" data-text="Tôi sẽ dán danh sách tham dự vào đây. Làm giúp tôi máy quay số kiểu slot machine. Không trùng người trúng và bắn pháo giấy nhé."></span><span class="caret"></span></div>
+          <div class="badge10 k pop" data-b="3" data-d="0.6"><span class="big-num">10 phút</span><span>Từ lúc yêu cầu đến lúc chiếu sự kiện</span></div>
+        </div>
+        <div class="machine card k pop" data-b="3" id="lottery">
+          <h3>🎰 <span class="grad">Quay số Tiệc cuối năm 2026</span></h3>
+          <div class="reel-win"><div class="reel-line"></div><div class="reel" id="reel"></div></div>
+          <div class="ctrl">
+            <button class="btn" id="spinBtn" type="button">🎰 Quay số!</button>
+            <button class="btn ghost" id="rosterBtn" type="button">✎ Danh sách</button>
+            <button class="btn ghost" id="clearBtn" type="button">↺ Đặt lại</button>
+          </div>
+          <div class="winners" id="winners"></div>
+          <div class="hint k" data-b="4">Chạy thật ngay tại đây — Đổi danh sách là dùng luôn cho sự kiện</div>
+          <div class="roster-ed" id="rosterEd">
+            <b style="font-size:18px">Danh sách tham dự (mỗi dòng một người)</b>
+            <textarea id="rosterTa" spellcheck="false"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="rosterCancel" type="button">Hủy</button><button class="btn" id="rosterSave" type="button">Lưu</button></div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Tình huống đầu tiên. Sự kiện văn hóa nhóm, đến tiết mục quay số trúng thưởng.</p>
+        <p>Thay vì bốc thăm giấy hay dùng hàm ngẫu nhiên trên Excel,</p>
+        <p>bạn chỉ cần dán danh sách tham dự và yêu cầu bằng một câu.</p>
+        <p>Một máy quay số chạy rực rỡ toàn màn hình. Thời gian làm chỉ vỏn vẹn mười phút.</p>
+        <p>Không khí buổi sự kiện sẽ khác hẳn.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S05 CASE 02 Before ═════════════ -->
+    <section class="s05" data-nid="s05" data-title="CASE 02 Vòng luẩn quẩn Excel → PPT">
+      <div class="stage">
+        <div class="case-head">
+          <div class="no k" data-b="0">CASE 02 · Tổng hợp và chia sẻ dữ liệu</div>
+          <h2 class="k wipe" data-b="0" data-d="0.2">📊 Vòng luẩn quẩn Excel → PPT <span class="tag-ba before">BEFORE</span></h2>
+        </div>
+        <div class="mails">
+          <div class="mail card k right" data-b="0" data-d="0.8" id="m1"><span class="ic">✉️</span><span class="fn">TongHopDoanhSo.xlsx</span></div>
+          <div class="mail card k right" data-b="0" data-d="1.2" id="m2"><span class="ic">✉️</span><span class="fn">TongHopDoanhSo_final.xlsx</span></div>
+          <div class="mail card k right" data-b="0" data-d="1.6" id="m3"><span class="ic">✉️</span><span class="fn">TongHopDoanhSo_final_that.xlsx</span></div>
+          <div class="mail card k right" data-b="1" data-d="1.4" id="m4"><span class="ic">✉️</span><span class="fn">TongHopDoanhSo_final_that(2).xlsx</span></div>
+        </div>
+        <div class="cycle k pop" data-b="2">
+          <svg viewBox="0 0 380 380"><circle cx="190" cy="190" r="150" fill="none" stroke="rgba(255,122,149,.35)" stroke-width="2" stroke-dasharray="6 8"/></svg>
+          <div class="dot-run" data-b="2"></div>
+          <div class="node card" style="left:190px;top:40px"><span>📥</span>Tổng hợp</div>
+          <div class="node card" style="left:340px;top:190px"><span>📋</span>Copy · Paste</div>
+          <div class="node card" style="left:190px;top:340px"><span>📈</span>Vẽ lại biểu đồ</div>
+          <div class="node card" style="left:40px;top:190px"><span>📤</span>Gửi email</div>
+        </div>
+        <div class="hours k" data-b="2" data-d="0.6"><span class="big-num" data-fx="count" data-b="2" data-d="0.6" data-to="4" data-dur="5">0</span><span class="big-num"> giờ</span><small>Mỗi tuần cho vòng lặp này</small></div>
+        <div class="ppt k left" data-b="2" data-d="1.2" id="s05-ppt">
+          <div class="slide"><b>Tình hình doanh số Quý 4 (tính đến 14/11)</b><div class="pb"><i style="height:60%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:70%"></i></div></div>
+          <div class="meta">Họp báo cáo · Thứ 2, 17/11</div>
+          <div class="stamp k slam" data-b="3" data-d="0.4">Dữ liệu đã lỗi thời</div>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Tình huống thứ hai. Mỗi tuần, hàng loạt file Excel lại đổ về qua email.</p>
+        <p>Final, final thật, rồi final thật số 2.</p>
+        <p data-say="Tổng hợp, copy dán vào PowerPoint, vẽ lại biểu đồ rồi lại gửi email.">Tổng hợp, copy dán vào PPT, vẽ lại biểu đồ rồi lại gửi email.</p>
+        <p>Thế nhưng ngay khi buổi báo cáo kết thúc, dữ liệu đó đã trở nên lỗi thời.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S06 CASE 02 After ═════════════ -->
+    <section class="s06" data-nid="s06" data-title="CASE 02 Dashboard thời gian thực">
+      <div class="stage">
+        <div class="case-head">
+          <div class="no k" data-b="0">CASE 02 · Tổng hợp và chia sẻ dữ liệu</div>
+          <h2 class="k wipe" data-b="0" data-d="0.2">🌐 Nhập liệu trên web, báo cáo bằng một đường link <span class="tag-ba after">AFTER</span></h2>
+        </div>
+        <div class="browser card k" data-b="0" data-d="0.5">
+          <div class="bar"><i></i><i></i><i></i><span class="url">team-dashboard.internal/q4</span></div>
+          <div class="app">
+            <div class="form k left" data-b="1">
+              <b style="font-size:16px">Nhập kết quả</b>
+              <label>Nhóm</label><div class="in"><span data-fx="type" data-b="1" data-d="0.4" data-cps="10" data-text="Kinh doanh 2"></span></div>
+              <label>Doanh số T11 (triệu)</label><div class="in"><span data-fx="type" data-b="1" data-d="1.4" data-cps="8" data-text="1,240"></span></div>
+              <div class="save" id="s06-save">Lưu</div>
+              <div class="rows" id="s06-rows"></div>
+            </div>
+            <div class="dash">
+              <span class="live k" data-b="2">LIVE</span>
+              <div class="kpis">
+                <div class="kpi k pop" data-b="2" data-d="0"><small>Doanh số lũy kế</small><b data-fx="count" data-b="2" data-to="18420" data-dur="1.6">0</b></div>
+                <div class="kpi k pop" data-b="2" data-d="0.15"><small>Tỷ lệ đạt mục tiêu</small><b data-fx="count" data-b="2" data-d="0.15" data-to="87" data-dur="1.6" data-suffix="%">0</b></div>
+                <div class="kpi k pop" data-b="2" data-d="0.3"><small>Nhóm đã nhập</small><b data-fx="count" data-b="2" data-d="0.3" data-to="11" data-dur="1.6" data-suffix="/12">0</b></div>
+              </div>
+              <div class="chart" id="s06-chart"></div>
+              <div class="ticker" id="s06-ticker"></div>
+            </div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="link card k pop" data-b="3">🔗 <span class="url2">dash.team/q4</span><span class="chip teal" style="font-size:13px;padding:3px 10px;margin-left:auto">Đã sao chép</span></div>
+          <div class="viewers k" data-b="3" data-d="0.5"><i style="background:#9B82FF"></i><i style="background:#2BEAD0"></i><i style="background:#FF7A95"></i><i style="background:#FFD46B"></i><i style="background:#5BA8FF"></i>&nbsp; 24 người đang xem cùng màn hình</div>
+          <div class="cmp">
+            <div class="row k" data-b="4"><div class="lbl"><span>Trước · Excel → PPT</span><b class="t3">4 giờ/tuần</b></div><div class="track"><div class="fill" style="--w:100%;background:var(--a3)"></div></div></div>
+            <div class="row k" data-b="4" data-d="0.6"><div class="lbl"><span>Sau · Web Dashboard</span><b class="t2">Dựng 1 ngày · Sau đó gần như 0</b></div><div class="track"><div class="fill" style="--w:3%;background:var(--a2)"></div></div></div>
+          </div>
+          <div class="year k" data-b="5"><span class="big-num" data-fx="count" data-b="5" data-to="208" data-dur="1.8">0</span><small>giờ / năm — 4 giờ/tuần × 52 tuần</small></div>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Giờ hãy đổi sang cách này.</p>
+        <p>Mỗi nhóm tự nhập số liệu trực tiếp trên giao diện web,</p>
+        <p>dashboard sẽ cập nhật ngay theo thời gian thực.</p>
+        <p>Báo cáo chỉ cần gửi đúng một đường link là xong.</p>
+        <p>Mất một ngày để xây dựng. Từ đó trở đi, bốn tiếng mỗi tuần hoàn toàn biến mất.</p>
+        <p>Tính ra cả năm, tiết kiệm hơn hai trăm giờ.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S07 CASE 03 Before ═════════════ -->
+    <section class="s07" data-nid="s07" data-title="CASE 03 Báo cáo tuần (Trước)">
+      <div class="stage">
+        <div class="case-head">
+          <div class="no k" data-b="0">CASE 03 · Báo cáo tuần của quản lý</div>
+          <h2 class="k wipe" data-b="0" data-d="0.2">📝 Trang tài liệu trống chiều thứ Sáu <span class="tag-ba before">BEFORE</span></h2>
+        </div>
+        <div class="doc card k left" data-b="0" data-d="0.6">
+          <div class="anaclock" data-b="2"><i class="h"></i><i class="m"></i></div>
+          <div class="ttl">Báo cáo tuần (10/11 ~ 14/11)</div>
+          <div style="font-size:16px;color:var(--soft)">1. Kết quả nổi bật<span class="caret"></span></div>
+          <div style="height:24px"></div>
+          <div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:82%"></div>
+          <div class="ln" style="width:40%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:60%"></div>
+          <div id="s07-time" style="position:absolute;left:28px;bottom:24px;font-family:var(--mono);font-size:15px;color:var(--a4)">FRI 14:00</div>
+        </div>
+        <div class="srcs">
+          <div class="src card k pop" data-b="1" data-d="0" style="--sd:1.8"><span class="ic">✉️</span><div><b data-fx="count" data-b="1" data-to="126" data-dur="1.2">0</b><small>Email</small></div></div>
+          <div class="src card k pop" data-b="1" data-d="0.35" style="--sd:1.5"><span class="ic">💬</span><div><b data-fx="count" data-b="1" data-d="0.35" data-to="412" data-dur="1.2">0</b><small>Tin nhắn chat</small></div></div>
+          <div class="src card k pop" data-b="1" data-d="0.7" style="--sd:1.2"><span class="ic">📘</span><div><b data-fx="count" data-b="1" data-d="0.7" data-to="14" data-dur="1">0</b><small>Tài liệu Confluence</small></div></div>
+          <div class="src card k pop" data-b="1" data-d="1.05" style="--sd:.9"><span class="ic">🎫</span><div><b data-fx="count" data-b="1" data-d="1.05" data-to="38" data-dur="1">0</b><small>Ticket Jira</small></div></div>
+        </div>
+        <div class="tabs k" data-b="2">
+          <span style="--i:0">Outlook – Hộp thư đến</span><span style="--i:1">Kênh nhóm #proj-a</span><span style="--i:2">Confluence · Biên bản</span><span style="--i:3">Jira · Sprint 42</span><span style="--i:4">Kênh nhóm #ops</span>
+        </div>
+        <div class="cost k pop" data-b="2" data-d="1"><span class="big-num">3 giờ+</span><span>Chỉ riêng việc lục tìm và chép lại thông tin</span></div>
+      </div>
+      <aside class="notes">
+        <p>Tình huống thứ ba. Chiều thứ Sáu, giờ làm báo cáo tuần của trưởng nhóm.</p>
+        <p>Hơn trăm email, hàng trăm tin nhắn chat, tài liệu Confluence và ticket Jira.</p>
+        <p>Chỉ riêng việc lục tìm các ghi chép nằm rải rác đã mất hàng giờ đồng hồ.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S08 CASE 03 After ═════════════ -->
+    <section class="s08" data-nid="s08" data-title="CASE 03 Báo cáo tuần (Sau)">
+      <div class="stage">
+        <div class="case-head">
+          <div class="no k" data-b="0">CASE 03 · Báo cáo tuần của quản lý</div>
+          <h2 class="k wipe" data-b="0" data-d="0.1">🤖 Agent gom ghi chép, quản lý ra quyết định <span class="tag-ba after">AFTER</span></h2>
+        </div>
+        <div class="ask k" data-b="0" data-d="0.4"><div class="prompt"><span data-fx="type" data-b="0" data-d="0.8" data-cps="24" data-text="Gom email, tin nhắn, Confluence và Jira tuần này của nhóm mình rồi viết bản nháp báo cáo tuần giúp tôi. Nhớ gắn nguồn trích dẫn nhé."></span></div></div>
+        <div class="srcs">
+          <span class="chip k left" data-b="1" data-d="0">✉️ Email</span>
+          <span class="chip teal k left" data-b="1" data-d="0.2">💬 Chat nhóm</span>
+          <span class="chip k left" data-b="1" data-d="0.4">📘 Confluence</span>
+          <span class="chip yel k left" data-b="1" data-d="0.6">🎫 Jira</span>
+        </div>
+        <svg class="flow" data-b="1" viewBox="0 0 1280 800">
+          <path d="M296,312 C380,312 380,430 430,440" stroke="#9B82FF"/>
+          <path d="M296,376 C370,376 380,440 430,440" stroke="#2BEAD0"/>
+          <path d="M296,440 C360,440 390,440 430,440" stroke="#9B82FF"/>
+          <path d="M296,504 C370,504 380,440 430,440" stroke="#FFD46B"/>
+          <path d="M550,440 C600,440 610,440 656,440" stroke="#2BEAD0"/>
+        </svg>
+        <div class="core k pop" data-b="1" data-d="0.3">🤖<small>Đọc qua kết nối (MCP)</small></div>
+        <div class="report card k right" data-b="2" id="s08-report">
+          <div class="rh"><b>Bản nháp báo cáo tuần · Nhóm Nền tảng</b><small>10/11–14/11 · Tự động tạo</small></div>
+          <div class="sec k" data-b="2" data-d="0.4"><h4>✅ Kết quả nổi bật</h4><p><span class="mark" style="--md:0">Cải thiện 38% tốc độ phản hồi API thanh toán</span>, đã triển khai<span class="cite">Jira-1423</span> · Onboarding 2 khách hàng mới<span class="cite">Email 12/11</span></p></div>
+          <div class="sec k" data-b="2" data-d="1.0"><h4>⚠️ Vấn đề · Rủi ro</h4><p>Thiếu nhân sự QA nên <span class="mark" style="--md:.5">có nguy cơ trễ release 1 tuần</span><span class="cite">#proj-a 13/11</span></p></div>
+          <div class="sec k" data-b="2" data-d="1.6"><h4>🗓️ Kế hoạch tuần tới</h4><p>Xử lý kiểm tra bảo mật, rà soát lộ trình Quý 4<span class="cite">Confluence</span></p></div>
+          <span class="chip yel pen k pop" data-b="3" data-d="0.8">✎ Quản lý đang rà soát</span>
+        </div>
+        <div class="result k" data-b="4"><span class="from">3 giờ</span><span class="arr">→</span><span class="to">15 phút</span></div>
+      </div>
+      <aside class="notes">
+        <p>Bạn chỉ cần nói với Agent: Gom ghi chép tuần này và viết bản nháp báo cáo tuần giúp tôi.</p>
+        <p>Agent trực tiếp đọc email, tin nhắn, Confluence và Jira,</p>
+        <p>rồi phân loại thành kết quả, vấn đề, kế hoạch tuần tới kèm đầy đủ nguồn trích dẫn.</p>
+        <p>Thay vì viết từ đầu, quản lý dành thời gian rà soát và đánh giá.</p>
+        <p>Ba giờ đồng hồ rút gọn chỉ còn mười lăm phút.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S09 CASE 04 Hoạt động tuần của lập trình viên ═════════════ -->
+    <section class="s09" data-nid="s09" data-title="CASE 04 Hoạt động tuần của lập trình viên">
+      <div class="stage">
+        <div class="case-head">
+          <div class="no k" data-b="0">CASE 04 · Chia sẻ hoạt động tuần của lập trình viên</div>
+          <h2 class="k wipe" data-b="0" data-d="0.2">🧑‍💻 “Tuần này mình đã làm gì nhỉ?” <small>Ghi chép tự động được tóm tắt</small></h2>
+        </div>
+        <div class="grid-wrap">
+          <div class="cgrid" id="s09-grid" data-b="1"></div>
+          <div class="fog k" data-b="1" data-d="1.2"><span>?</span> Làm rất nhiều nhưng chẳng nhớ nổi</div>
+        </div>
+        <div class="feed k" data-b="2" id="s09-feed"><div class="inner" id="s09-feed-in"></div></div>
+        <div class="funnel k pop" data-b="3">➜</div>
+        <div class="groups">
+          <div class="grp card k right" data-b="3" data-d="0.2"><span class="n" data-fx="count" data-b="3" data-d="0.2" data-to="21" data-dur="1">0</span><b>🚀 Refactor module thanh toán</b><small>3 PR merged · 21 Commit</small></div>
+          <div class="grp card k right" data-b="3" data-d="0.6"><span class="n" data-fx="count" data-b="3" data-d="0.6" data-to="4" data-dur="1">0</span><b>🐛 Xử lý sự cố · Hotfix</b><small>4 Jira closed · 1 PR</small></div>
+          <div class="grp card k right" data-b="3" data-d="1.0"><span class="n" data-fx="count" data-b="3" data-d="1.0" data-to="12" data-dur="1">0</span><b>👀 Code Review</b><small>12 review · 47 bình luận</small></div>
+          <div class="grp card k right" data-b="3" data-d="1.4"><span class="n">→</span><b>🗓️ Tuần tới</b><small>Chuyển đổi batch đối soát (PLAT-881)</small></div>
+        </div>
+        <div class="chat card k right" data-b="4">
+          <div class="bar"># team-platform</div>
+          <div class="msgs">
+            <div class="msg">Tuần này mọi người vất vả rồi ạ 🙌</div>
+            <div class="msg bot k pop" data-b="4" data-d="0.8"><b>📣 Tóm tắt hoạt động tuần — Minh Dev</b>Đã merge 3 PR refactor thanh toán, đóng 4 ticket sự cố, 12 lượt review. Tuần tới: chuyển đổi batch đối soát.<br/><span class="muted" style="font-size:12.5px">Tự động tạo từ GitHub · Jira</span></div>
+          </div>
+          <div class="cron chip teal k" data-b="4" data-d="1.4">⏰ Tự chạy mỗi Thứ 6 · 17:00</div>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Tình huống thứ tư. Lập trình viên cũng gặp nỗi khổ tương tự.</p>
+        <p>Cả tuần làm rất nhiều việc, nhưng đến lúc tổng hợp lại chẳng nhớ hết.</p>
+        <p>Chỉ cần gom Commit, PR trên GitHub và ticket trên Jira,</p>
+        <p>tạo bản tóm tắt hoạt động tuần phân nhóm theo chủ đề,</p>
+        <p>rồi cài lịch tự động đăng lên kênh nhóm vào mỗi chiều thứ Sáu.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S10 Tổng hợp nhanh (Montage) ═════════════ -->
+    <section class="s10" data-nid="s10" data-title="Việc này cũng làm được — Tổng hợp">
+      <div class="stage">
+        <h2 class="k blur" data-b="0">Mọi thứ <span class="grad">chưa dừng lại ở đây</span></h2>
+        <div class="tiles">
+          <div class="tile card k" data-b="1">
+            <div class="tn"><span>🧾</span>Biên bản họp → Việc cần làm</div>
+            <div class="todo">
+              <div class="t" style="--i:0">Đề xuất bổ sung nhân sự QA — PM Nam</div>
+              <div class="t" style="--i:1">Thông báo lại lịch release — Trưởng nhóm Lan</div>
+              <div class="t" style="--i:2">Phản hồi bảng kiểm tra bảo mật — Huy</div>
+              <div style="--i:3">Cuộc họp tiếp theo: Thứ 2, 24/11</div>
+            </div>
+          </div>
+          <div class="tile card k" data-b="2">
+            <div class="tn"><span>📂</span>Đổi tên 300 tệp tin</div>
+            <div class="files">
+              <div style="--i:0"><em>IMG_2931.jpg</em><b>2026-11-03_Workshop_01.jpg</b></div>
+              <div style="--i:1"><em>IMG_2932.jpg</em><b>2026-11-03_Workshop_02.jpg</b></div>
+              <div style="--i:2"><em>Scan(3).pdf</em><b>HopDong_CongTyA_2026.pdf</b></div>
+              <div style="--i:3"><em>Tai lieu moi 7.docx</em><b>BienBan_1112_Platform.docx</b></div>
+              <div style="--i:4"><em>final(1).xlsx</em><b>NganSach_Q4_v2.xlsx</b></div>
+              <div style="--i:5"><em>…</em><b>✓ Hoàn tất 300 tệp</b></div>
+            </div>
+          </div>
+          <div class="tile card k" data-b="3">
+            <div class="tn"><span>📋</span>Khảo sát → Phân tích · Biểu đồ</div>
+            <div class="pie"></div>
+            <div class="pie-l">1.284 phản hồi · Tự phân loại câu trả lời mở</div>
+          </div>
+          <div class="tile card k" data-b="4">
+            <div class="tn"><span>📑</span>Tóm tắt chồng file PDF</div>
+            <div class="pdfs"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+            <div class="sum"><div style="--i:0;--w:92%"></div><div style="--i:1;--w:74%"></div><div style="--i:2;--w:85%"></div><div style="--i:3;--w:55%"></div></div>
+            <div class="pie-l">40 báo cáo PDF → 1 trang tóm tắt</div>
+          </div>
+        </div>
+        <div class="wall" id="s10-wall"></div>
+        <div class="final k blur" data-b="5" data-d="1.4">Nếu là việc lặp đi lặp lại, <span class="grad">hầu như việc gì cũng làm được.</span></div>
+      </div>
+      <aside class="notes">
+        <p>Mọi thứ chưa dừng lại ở đây.</p>
+        <p>Trích xuất danh sách việc cần làm từ biên bản họp,</p>
+        <p>đổi tên hàng trăm tệp tin chỉ trong một lần,</p>
+        <p>phân tích kết quả khảo sát rồi vẽ thành biểu đồ,</p>
+        <p>và tóm tắt cả chồng tài liệu PDF.</p>
+        <p>Chỉ cần là công việc lặp đi lặp lại, hầu như việc gì bạn cũng có thể giao cho Agent.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S11 Thời gian tiết kiệm được ═════════════ -->
+    <section class="s11" data-nid="s11" data-title="Thời gian lấy lại được">
+      <div class="stage">
+        <h2 class="k" data-b="0">Cộng thử <span class="grad">thời gian lấy lại được</span></h2>
+        <div class="bars">
+          <div class="hb k" data-b="1"><div class="lbl"><span>📊 Dashboard thời gian thực<small>4 giờ/tuần → 0</small></span><b class="t2"><span data-fx="count" data-b="1" data-to="208" data-dur="1.4">0</span>h</b></div><div class="track"><div class="fill" style="--w:100%;background:linear-gradient(90deg,#2BEAD0,#5BFFE0)"></div></div></div>
+          <div class="hb k" data-b="2"><div class="lbl"><span>📝 Báo cáo tuần của quản lý<small>3 giờ/tuần → 15 phút</small></span><b class="t1"><span data-fx="count" data-b="2" data-to="143" data-dur="1.4">0</span>h</b></div><div class="track"><div class="fill" style="--w:69%;background:linear-gradient(90deg,#9B82FF,#C3B3FF)"></div></div></div>
+          <div class="hb k" data-b="3"><div class="lbl"><span>🧑‍💻 Tổng hợp hoạt động tuần<small>1 giờ/tuần → 5 phút</small></span><b class="t4"><span data-fx="count" data-b="3" data-to="48" data-dur="1.2">0</span>h</b></div><div class="track"><div class="fill" style="--w:23%;background:linear-gradient(90deg,#FFD46B,#FFE7A8)"></div></div></div>
+        </div>
+        <div class="total k pop" data-b="4"><span class="big-num grad">~<span data-fx="count" data-b="4" data-to="400" data-dur="1.6">0</span></span><span>giờ / năm</span></div>
+        <div class="cal" id="s11-cal" data-b="5">
+          <div class="cg" id="s11-cg"></div>
+          <div class="cap k" data-b="5" data-d="0.6"><b>50 ngày ≈ 10 tuần</b>Số ngày công trọn vẹn lấy lại được trong 250 ngày làm việc</div>
+        </div>
+        <div class="foot k" data-b="5" data-d="1.4">Giả định minh họa · 52 tuần/năm, 8 giờ/ngày. Ước tính khi một người thực hiện cả ba đầu việc trên; mức tiết kiệm thực tế tùy từng công việc.</div>
+      </div>
+      <aside class="notes">
+        <p>Thử cộng toàn bộ thời gian tiết kiệm được lại xem sao.</p>
+        <p>Hai trăm giờ từ dashboard thời gian thực.</p>
+        <p>Một trăm bốn mươi giờ từ báo cáo tuần.</p>
+        <p>Năm mươi giờ từ tổng hợp hoạt động tuần.</p>
+        <p>Tổng cộng một năm lấy lại khoảng bốn trăm giờ.</p>
+        <p>Tương đương năm mươi ngày làm việc, gần tròn mười tuần.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S12 Vì sao người không chuyên lập trình nên dùng ═════════════ -->
+    <section class="s12" data-nid="s12" data-title="Vì sao người không chuyên nên dùng">
+      <div class="stage">
+        <h2 class="k" data-b="0">Vì sao <span class="grad">người không chuyên lập trình</span> nên làm?</h2>
+        <div class="path old dim-out" id="s12-old">
+          <div class="lb k t3" data-b="1">Trước đây</div>
+          <div class="station card k pop" data-b="1" data-d="0.1"><span>🙋</span>Người làm nghiệp vụ<small>Hiểu rõ vấn đề nhất</small></div>
+          <div class="arrow k" data-b="1" data-d="0.4">→</div>
+          <div class="station card k pop" data-b="1" data-d="0.6"><span>📄</span>Viết yêu cầu<small>Giải thích đến mệt mỏi</small></div>
+          <div class="arrow k" data-b="1" data-d="0.9">→</div>
+          <div class="station card k pop" data-b="1" data-d="1.1"><span>🏢</span>Xếp hàng chờ IT<div class="queue k" data-b="1" data-d="1.1"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div><small>Chờ 3 tháng</small></div>
+          <div class="arrow k" data-b="2">→</div>
+          <div class="station card k pop mismatch" data-b="2" data-d="0.2"><span>📦</span>Sản phẩm<small class="ne">≠ Điều mình muốn</small></div>
+        </div>
+        <div class="path new">
+          <div class="lb k t2" data-b="3">Bây giờ</div>
+          <div class="station card hero k pop" data-b="3" data-d="0.1"><span>🙋</span>Người làm nghiệp vụ<small>= Người trực tiếp làm</small></div>
+          <div class="beam" data-b="3" data-d="0.5"></div>
+          <div class="station card k pop" data-b="3" data-d="0.9"><span>🤖</span>Coding Agent<small>Cứ nói là làm được</small></div>
+          <div class="beam" data-b="3" data-d="1.2"></div>
+          <div class="station card hero k pop" data-b="3" data-d="1.6"><span>✅</span>Có ngay hôm nay<small>Đúng y như ý muốn</small></div>
+        </div>
+        <div class="insight card k blur" data-b="4"><small>INSIGHT</small>Điểm nghẽn đã chuyển từ <span class="t3">“có làm được không”</span> sang <span class="t2">“có biết mình cần gì không”</span>.</div>
+      </div>
+      <aside class="notes">
+        <p>Vì sao người không chuyên lập trình lại nên dùng Vibe Coding?</p>
+        <p>Trước đây, dù cần công cụ hỗ trợ, bạn vẫn phải viết phiếu yêu cầu rồi xếp hàng chờ đội kỹ thuật.</p>
+        <p>Vài tháng sau nhận lại sản phẩm thì lại hơi khác với điều mình mong muốn.</p>
+        <p>Giờ đây, người hiểu rõ vấn đề nhất có thể tự tay tạo ra công cụ.</p>
+        <p>Điều quan trọng không còn là kỹ năng lập trình, mà là biết chính xác mình cần gì.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S13 Giải pháp theo tình huống ═════════════ -->
+    <section class="s13" data-nid="s13" data-title="Giải pháp theo tình huống">
+      <div class="stage">
+        <h2 class="k" data-b="0">Mỗi tình huống khác nhau, <span class="grad">cách làm cũng khác nhau</span></h2>
+        <div class="tbl">
+          <div class="tr th k" data-b="0" data-d="0.3"><span>Nếu bạn đang gặp</span><span>Hãy tạo thứ này</span><span>Câu mở đầu gợi ý</span><span style="text-align:right">Xem thêm</span></div>
+          <div class="tr card k left" data-b="1"><div class="sit">🎉 Sự kiện dùng 1 lần<small>Quay số · Quiz · Đồng hồ · Bình chọn</small></div><div class="make"><span>📄</span>Một tệp HTML duy nhất</div><div class="say">“Tạo công cụ quay số từ danh sách này. Gói gọn trong một tệp, nhấp đúp là mở được.”</div><a class="time" href="../workshop/">10 phút<small>Workshop thực hành →</small></a></div>
+          <div class="tr card k left" data-b="2"><div class="sit">📊 Tổng hợp lặp lại hằng tuần<small>Email Excel · Copy-paste · Biểu đồ PPT</small></div><div class="make"><span>🌐</span>Web app dùng chung cả nhóm</div><div class="say">“Tạo web app để các nhóm nhập doanh số và dashboard tự cập nhật ngay. Lập kế hoạch trước nhé.”</div><a class="time" href="../automation/">1 ngày<small>Chia sẻ nhóm →</small></a></div>
+          <div class="tr card k left" data-b="3"><div class="sit">🗂️ Dọn dẹp ghi chép rải rác<small>Email · Chat · Confluence · Jira</small></div><div class="make"><span>🔌</span>Kết nối qua MCP</div><div class="say">“Đọc dữ liệu Jira và Confluence tuần này rồi viết bản nháp báo cáo tuần kèm nguồn trích dẫn.”</div><a class="time" href="../automation/">1 giờ<small>Kết nối →</small></a></div>
+          <div class="tr card k left" data-b="4"><div class="sit">📂 Thao tác tệp lặp đi lặp lại<small>Đổi tên · Chuyển đổi · Gộp file</small></div><div class="make"><span>⚙️</span>Một script nhỏ</div><div class="say">“Đổi tên 300 ảnh trong thư mục này theo dạng NgayChup_TenSuKien_STT. Cho xem trước danh sách nhé.”</div><a class="time" href="../workshop/">20 phút<small>Workshop thực hành →</small></a></div>
+          <div class="tr card k left" data-b="5"><div class="sit">⏰ Lặp lại đúng lịch cố định<small>Tóm tắt tuần · Kiểm tra ngày · Thông báo</small></div><div class="make"><span>🗓️</span>Lịch chạy tự động</div><div class="say">“Mỗi 5 giờ chiều thứ Sáu, tự động tóm tắt hoạt động GitHub·Jira rồi đăng lên kênh nhóm.”</div><a class="time" href="../automation/">Nửa ngày<small>Lịch chạy →</small></a></div>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Tùy từng tình huống, sản phẩm bạn tạo ra cũng sẽ khác nhau.</p>
+        <p>Với sự kiện dùng một lần, chỉ cần một tệp trang web duy nhất là đủ.</p>
+        <p>Với việc tổng hợp lặp lại hằng tuần, hãy làm một ứng dụng web dùng chung cho cả nhóm.</p>
+        <p>Nếu cần gom thông tin rải rác, hãy dùng kết nối MCP nối tới email và Jira.</p>
+        <p>Với thao tác tệp lặp đi lặp lại, một đoạn script viết một lần là xong.</p>
+        <p>Còn việc lặp theo lịch cố định, chỉ cần hẹn giờ để công cụ tự chạy.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S14 Ba nguyên tắc cần giữ ═════════════ -->
+    <section class="s14" data-nid="s14" data-title="Ba nguyên tắc cần giữ">
+      <div class="stage">
+        <h2 class="k" data-b="0">Nhưng nhất định phải giữ <span class="grad">ba nguyên tắc</span></h2>
+        <div class="rules">
+          <div class="rule card k pop" data-b="1"><span class="n">1</span><span class="ic">🔐</span><b>Dữ liệu mật &amp; thực tế<br/>chỉ dùng ở công cụ được duyệt</b><p>Luôn kiểm tra trước xem công cụ có được phép nhập tài liệu công ty hay không. Nếu còn băn khoăn, tuyệt đối không đưa vào.</p></div>
+          <div class="rule card k pop" data-b="2"><span class="n">2</span><span class="ic">🔑</span><b>Không để lộ API key<br/>hay mật khẩu</b><p>Không để trong code, đoạn chat hay Commit. Nếu lỡ bị lộ, xóa thôi là chưa đủ — phải thu hồi và cấp lại ngay.</p></div>
+          <div class="rule card k pop" data-b="3"><span class="n">3</span><span class="ic">📜</span><b>Chính sách công ty luôn<br/>ưu tiên hơn tài liệu này</b><p>Phạm vi công cụ, kết nối và chia sẻ phải tuân theo quy định nội bộ. Xem chi tiết tại <a href="../security/">Bảo mật &amp; Quản trị →</a></p></div>
+        </div>
+        <div class="plus card k" data-b="4"><span class="chip yel">Thêm một lưu ý nữa</span><span>Báo cáo và số liệu do Agent tạo ra chỉ là <b>bản nháp</b>. Hãy kiểm tra nguồn và để con người ra quyết định.</span><a href="../verification/">Kiểm chứng &amp; Testing →</a></div>
+      </div>
+      <aside class="notes">
+        <p>Tuy nhiên, nhất định hãy giữ vững ba nguyên tắc sau.</p>
+        <p>Tài liệu mật và dữ liệu thực của công ty chỉ dùng trên công cụ đã được phê duyệt. Nếu phân vân, đừng đưa vào.</p>
+        <p data-say="Không để lại API key hay mật khẩu trong code lẫn đoạn hội thoại. Nếu đã bị lộ, đừng chỉ xóa mà hãy cấp lại mới ngay.">Không để lại API key hay mật khẩu trong code lẫn đoạn hội thoại. Nếu đã bị lộ, đừng chỉ xóa mà hãy cấp lại mới ngay.</p>
+        <p>Và chính sách công ty luôn đứng trên tài liệu này.</p>
+        <p>Một điều nữa: báo cáo Agent viết chỉ là bản nháp. Người ra quyết định cuối cùng vẫn là con người.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S15 Bước đầu tiên ═════════════ -->
+    <section class="s15" data-nid="s15" data-title="Bước đầu tiên">
+      <div class="stage">
+        <h2 class="k" data-b="0">Bắt đầu chỉ cần <span class="grad">đúng một câu nói</span></h2>
+        <div class="steps">
+          <div class="step card k left" data-b="1"><span class="n">1</span><div><b>Chọn một việc lặp lại</b><small>Việc bạn đã làm từ hai lần trở lên trong tuần này</small></div></div>
+          <div class="step card k left" data-b="2"><span class="n">2</span><div><b>Giải thích như nói với đồng nghiệp</b><small>Mục tiêu · Dữ liệu đầu vào · Kết quả mong muốn</small></div></div>
+          <div class="step card k left" data-b="3"><span class="n">3</span><div><b>Xem kết quả rồi góp ý tiếp</b><small>“Sửa giúp mình chỗ này như thế này” — 2 đến 3 vòng là ổn</small></div></div>
+        </div>
+        <div class="term card browser k right" data-b="1" data-d="0.4">
+          <div class="bar"><i></i><i></i><i></i><span class="url">~/team-tools — claude</span></div>
+          <div class="body">
+            <div class="y k" data-b="1" data-d="0.8">$ claude</div>
+            <div class="u"><span data-fx="type" data-b="2" data-d="0.1" data-cps="32" data-text="Tôi muốn đổi việc tổng hợp doanh số hằng tuần của nhóm sang web dashboard. Mẫu Excel đang ở trong thư mục này. Cho tôi xem kế hoạch trước khi làm nhé."></span></div>
+            <div class="a k" data-b="2" data-d="2.6">● Kế hoạch: 1) Phân tích mẫu 2) Form nhập liệu 3) Dashboard 4) Link chia sẻ</div>
+            <div class="u k" data-b="3" data-d="0.3">Ổn rồi, làm đi. Biểu đồ dùng dạng cột theo từng nhóm nhé.</div>
+            <div class="a k" data-b="3" data-d="1.2">✓ Hoàn tất — Kiểm tra tại http://localhost:3000</div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Bắt đầu không hề khó.</p>
+        <p>Hãy chọn lấy một việc bạn đã lặp lại trong tuần này.</p>
+        <p>Nói với Agent như cách bạn giải thích cho một người đồng nghiệp.</p>
+        <p>Rồi xem kết quả và góp ý thêm là được.</p>
+      </aside>
+    </section>
+
+    <!-- ═════════════ S16 Kết thúc ═════════════ -->
+    <section class="s16" data-nid="s16" data-title="Kết thúc">
+      <div class="stage">
+        <div class="end">
+          <span class="l1 k blur" data-b="0">Dù không biết code,</span>
+          <span class="l2 k slam" data-b="1"><span class="grad">bạn vẫn thay đổi được công việc.</span></span>
+          <div class="brand k pop" data-b="2"><i>&gt;_</i>Vibe Coding</div>
+          <div class="tag k" data-b="3">Trả lại trọn vẹn một tuần làm việc cho chính bạn.</div>
+        </div>
+        <div class="links k" data-b="3" data-d="1.2">
+          <a href="../setup/"><span class="chip teal">① Tiết 0 — Cài đặt &amp; Thao tác cơ bản</span></a>
+          <a href="../intro/"><span class="chip">② Vibe Coding là gì?</span></a>
+          <a href="../workshop/"><span class="chip yel">③ Workshop thực hành Vibe Coding</span></a>
+          <button class="chip pink" id="restartBtn" type="button">↺ Xem lại từ đầu</button>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Dù không biết code,</p>
+        <p>bạn vẫn có thể thay đổi cách làm việc.</p>
+        <p>Vibe Coding.</p>
+        <p>Trả lại trọn vẹn một tuần làm việc cho chính bạn.</p>
+      </aside>
+    </section>
+
+    <div id="cc" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- Reveal.js 5.1.0 — dùng lại bản vendor dùng chung (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Thanh công cụ dùng chung: Mục lục · Trang chủ series · Giao diện · Toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<!-- Danh sách thuyết minh — được tạo bởi scripts/build-narration.py (nếu không có sẽ chạy không tiếng theo độ dài ước lượng) -->
+<script src="audio/manifest.js"></script>
+<script>
+(function () {
+  const PRINT = /print-pdf/.test(location.search);
+  if (PRINT) document.documentElement.classList.add('print-pdf');
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MANIFEST = window.NARRATION || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true, hashOneBasedIndex: true,
+    controls: true, controlsLayout: 'edges', progress: true, slideNumber: 'c/t',
+    transition: 'fade', transitionSpeed: 'default', backgroundTransition: 'fade',
+    width: 1280, height: 800, margin: 0.02, minScale: 0.2, maxScale: 2.0, center: false,
+    keyboard: {
+      77: () => toggleAudio(),          // M
+      65: () => toggleAuto(),           // A
+      67: () => toggleCC(),             // C
+      82: () => replay(),               // R
+    },
+  });
+
+  /* ═════════ Chuẩn bị cảnh: độ trễ nhịp, phần tử sinh động ═════════ */
+  $$('[data-d]').forEach((el) => el.style.setProperty('--d', el.dataset.d));
+  $$('[data-xd]').forEach((el) => el.style.setProperty('--xd', el.dataset.xd));
+  $$('[data-fx="type"]').forEach((el) => { el.textContent = ''; });
+
+  // S02 Các chip xoay quanh quỹ đạo
+  (function () {
+    const orbit = $('#s02-orbit'); if (!orbit) return;
+    const items = ['📂 Dọn dẹp tệp', '📊 Phân tích dữ liệu', '📝 Nháp báo cáo', '🌐 Web app', '📈 Dashboard trực tiếp', '🔗 Kết nối hệ thống', '✉️ Tóm tắt email', '🗂️ Chuyển đổi tài liệu', '🎲 Công cụ sự kiện', '⏰ Tự động định kỳ', '🔍 Nghiên cứu', '🧾 Tổng hợp biên bản', '🖼️ Xử lý ảnh hàng loạt', '🧮 Thay thế hàm Excel'];
+    const cls = ['', 'teal', 'pink', 'yel'];
+    items.forEach((t, i) => {
+      const a = (i / items.length) * Math.PI * 2 - Math.PI / 2;
+      const k = i % 2 ? 1 : .8;   // xen kẽ 2 vòng trong/ngoài để không chồng chéo
+      const pos = document.createElement('div');
+      pos.className = 'pos';
+      pos.style.left = Math.cos(a) * 440 * k + 'px';
+      pos.style.top = Math.sin(a) * 255 * k + 'px';
+      pos.style.setProperty('--bd', (-i * .7) + 's');
+      pos.innerHTML = '<div class="k pop" data-b="3" style="--d:' + (i * 0.16).toFixed(2) + '"><span class="chip ' + cls[i % 4] + '">' + t + '</span></div>';
+      orbit.appendChild(pos);
+    });
+  })();
+
+  // S06 Biểu đồ · S09 Lưới commit · Feed · S10 Tường chip · S11 Lịch năm
+  const TEAMS = ['KD 1', 'KD 2', 'MKT', 'Kế hoạch', 'Dev', 'CSKH'];
+  (function () {
+    const chart = $('#s06-chart'); if (!chart) return;
+    TEAMS.forEach((t) => { chart.insertAdjacentHTML('beforeend', '<div class="col"><i></i><span>' + t + '</span></div>'); });
+  })();
+  (function () {
+    const g = $('#s09-grid'); if (!g) return;
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 18 * 7; i++) {
+      const v = rnd(); const lv = v > .82 ? 'l3' : v > .6 ? 'l2' : v > .35 ? 'l1' : '';
+      g.insertAdjacentHTML('beforeend', '<i class="' + lv + '" style="--dl:' + (rnd() * 1.1).toFixed(2) + 's"></i>');
+    }
+  })();
+  (function () {
+    const f = $('#s09-feed-in'); if (!f) return;
+    const rows = [
+      ['c', 'a3f9c21  refactor(pay): tách logic duyệt thanh toán'], ['p', 'PR #482  Refactor module thanh toán 1/3  merged'],
+      ['j', 'PLAT-1423  API thanh toán chậm → Done'], ['c', '7be0d14  test(pay): thêm case duyệt thất bại'],
+      ['p', 'PR #487  hotfix: timeout đối soát  merged'], ['j', 'PLAT-1431  Batch đêm bị lỗi → Done'],
+      ['c', 'e51aa02  fix(batch): điều chỉnh khoảng retry'], ['p', 'review  Đã duyệt PR #479 · #481 · #485'],
+      ['j', 'PLAT-881  Chuyển đổi batch đối soát → In Progress'], ['c', '0c4d9b7  docs: cập nhật sơ đồ luồng thanh toán'],
+    ];
+    const html = rows.map((r) => '<div class="' + r[0] + '">' + r[1] + '</div>').join('');
+    f.innerHTML = html + html;
+  })();
+  (function () {
+    const w = $('#s10-wall'); if (!w) return;
+    const items = ['📊 So sánh 2 file Excel', '🧹 Lọc dữ liệu trùng', '🔁 CSV → Báo cáo', '🧮 Debug công thức Excel', '🌏 Dịch tài liệu', '📧 Nháp email định kỳ', '🧪 App quiz đào tạo', '🎤 Slide thuyết trình', '📸 Resize ảnh hàng loạt', '🔔 Bot cảnh báo điều kiện'];
+    const cls = ['', 'teal', 'pink', 'yel'];
+    items.forEach((t, i) => w.insertAdjacentHTML('beforeend', '<span class="chip ' + cls[i % 4] + ' k pop" data-b="5" style="--d:' + (i * 0.06).toFixed(2) + '">' + t + '</span>'));
+  })();
+  (function () {
+    const cg = $('#s11-cg'); if (!cg) return;
+    // Trong 250 ô ngày làm việc, 2 hàng cuối (50 ô) sáng lên theo làn sóng — "trọn vẹn 50 ngày"
+    for (let i = 0; i < 250; i++) {
+      const col = i % 25, row = Math.floor(i / 25);
+      const hit = row >= 8;
+      cg.insertAdjacentHTML('beforeend', '<i class="' + (hit ? 'hit' : '') + '" style="--dl:' + (col * 0.05 + row * 0.03).toFixed(2) + 's"></i>');
+    }
+  })();
+
+  /* ═════════ FX: hiệu ứng JS chạy theo từng nhịp ═════════ */
+  let timers = [];
+  let intervals = [];
+  let rafs = [];
+  const later = (ms, fn) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+  const every = (ms, fn) => { const t = setInterval(fn, ms); intervals.push(t); return t; };
+  function clearFx() {
+    timers.forEach(clearTimeout); intervals.forEach(clearInterval); rafs.forEach(cancelAnimationFrame);
+    timers = []; intervals = []; rafs = [];
+  }
+
+  const FX = {
+    type(el) {
+      const text = el.dataset.text || ''; const cps = Number(el.dataset.cps || 30);
+      const delay = Number(el.dataset.d || 0) * 1000;
+      if (REDUCED || PRINT) { el.textContent = text; return; }
+      let i = 0;
+      later(delay, function step() {
+        el.textContent = text.slice(0, ++i);
+        if (i < text.length) later(1000 / cps * (/[,.\s]/.test(text[i - 1]) ? 2.2 : 1), step);
+      });
+    },
+    count(el) {
+      const to = Number(el.dataset.to); const dur = Number(el.dataset.dur || 1.5) * 1000;
+      const suffix = el.dataset.suffix || ''; const delay = Number(el.dataset.d || 0) * 1000;
+      const fmt = (v) => Math.round(v).toLocaleString('vi-VN') + suffix;
+      if (REDUCED || PRINT) { el.textContent = fmt(to); return; }
+      later(delay, () => {
+        const t0 = performance.now();
+        const tick = (now) => {
+          const p = Math.min(1, (now - t0) / dur); const e = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(to * e);
+          if (p < 1) rafs.push(requestAnimationFrame(tick));
+        };
+        rafs.push(requestAnimationFrame(tick));
+      });
+    },
+  };
+  const FX_RESET = {
+    type(el) { el.textContent = ''; },
+    count(el) { el.textContent = '0' + (el.dataset.suffix || ''); },
+  };
+
+  // Hook theo nhịp từng cảnh: HOOKS[nid][beat] = fn(section)
+  const HOOKS = {
+    s01: {
+      2: () => { $('#s01-tasks').classList.add('grey'); },
+    },
+    s03: {
+      3: () => { later(2200, () => $('#s03-plan').classList.add('done')); },
+      4: () => { later(1600, () => $('#s03-result').classList.add('recolor')); },
+    },
+    s04: {
+      3: () => { later(900, () => Lottery.spin(true)); },
+    },
+    s05: {
+      1: () => {
+        ['#m2', '#m3', '#m4'].forEach((id, i) => later(i * 650, () => $(id).classList.add('hot')));
+      },
+      3: () => { $('#s05-ppt').classList.add('stale'); },
+    },
+    s06: {
+      1: () => {
+        later(2300, () => {
+          const s = $('#s06-save'); s.classList.remove('click'); void s.offsetWidth; s.classList.add('click');
+          $('#s06-rows').innerHTML = '';
+          [['Kinh doanh 2', '1,240'], ['Marketing', '860'], ['Kế hoạch', '540']].forEach((r, i) =>
+            later(300 + i * 280, () => $('#s06-rows').insertAdjacentHTML('afterbegin', '<div style="animation:popIn .4s"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>')));
+        });
+      },
+      2: () => {
+        const cols = $$('#s06-chart .col');
+        const base = [72, 88, 54, 46, 63, 38];
+        cols.forEach((c, i) => later(i * 120, () => c.querySelector('i').style.setProperty('--h', base[i] + '%')));
+        const ticker = $('#s06-ticker');
+        const events = ['Vừa xong · Kinh doanh 2 cập nhật doanh số', 'Vừa xong · Marketing cập nhật chiến dịch T11', 'Vừa xong · CSKH cập nhật số ca xử lý', 'Vừa xong · Nhóm Dev điều chỉnh mục tiêu', 'Vừa xong · Nhóm Kế hoạch hoàn tất nhập liệu'];
+        let k = 0;
+        later(1600, () => every(1700, () => {
+          const i = Math.floor(Math.random() * cols.length);
+          base[i] = Math.max(25, Math.min(96, base[i] + (Math.random() * 26 - 9)));
+          const c = cols[i]; c.querySelector('i').style.setProperty('--h', base[i] + '%');
+          c.classList.add('flash'); later(700, () => c.classList.remove('flash'));
+          ticker.textContent = '● ' + events[k++ % events.length];
+        }));
+      },
+    },
+    s07: {
+      2: () => {
+        const tabs = $$('.s07 .tabs span');
+        ['14:40', '15:25', '16:10', '16:55', '17:30'].forEach((t, i) => later(500 + i * 900, () => {
+          $('#s07-time').textContent = 'FRI ' + t;
+          tabs.forEach((el, j) => el.classList.toggle('cur', j === i));
+        }));
+      },
+    },
+    s08: {
+      3: () => { $('#s08-report').classList.add('review'); },
+    },
+    s12: {
+      3: () => { later(400, () => $('#s12-old').classList.add('dimmed')); },
+    },
+  };
+  const RESETS = {
+    s01: () => $('#s01-tasks').classList.remove('grey'),
+    s03: () => { $('#s03-plan').classList.remove('done'); $('#s03-result').classList.remove('recolor'); },
+    s04: () => Lottery.reset(),
+    s05: () => { $$('.s05 .mail').forEach((m) => m.classList.remove('hot')); $('#s05-ppt').classList.remove('stale'); },
+    s06: () => { $$('#s06-chart .col i').forEach((i) => i.style.setProperty('--h', '0%')); $('#s06-rows').innerHTML = ''; $('#s06-ticker').textContent = ''; },
+    s07: () => { $('#s07-time').textContent = 'FRI 14:00'; $$('.s07 .tabs span').forEach((el) => el.classList.toggle('cur', false)); },
+    s08: () => $('#s08-report').classList.remove('review'),
+    s12: () => $('#s12-old').classList.remove('dimmed'),
+  };
+
+  /* ═════════ Công cụ quay số trúng thưởng (chạy thật) ═════════ */
+  const Lottery = (function () {
+    const DEFAULT = ['Nguyễn Minh Quân', 'Trần Thảo Vy', 'Lê Hoàng Nam', 'Phạm Khánh Linh', 'Hoàng Gia Huy', 'Vũ Ngọc Anh', 'Đặng Tuấn Kiệt', 'Bùi Phương Anh', 'Đỗ Đức Anh', 'Ngô Bảo Trâm', 'Dương Quang Minh', 'Lý Thanh Thảo', 'Phan Quốc Bảo', 'Võ Minh Thư', 'Trương Gia Bảo', 'Đinh Hà My', 'Lâm Nhật Minh', 'Mai Quỳnh Anh', 'Cao Thành Đạt', 'Tô Khánh Vy', 'Hồ Anh Tuấn', 'Chu Bảo Ngọc', 'Lưu Trung Kiên', 'Tạ Minh Châu', 'Đoàn Hải Đăng', 'Trịnh Phương Linh', 'Kiều Văn Hùng', 'Nguyễn Yến Nhi'];
+    const reel = $('#reel'); const btn = $('#spinBtn'); const winnersEl = $('#winners');
+    let names = (store.get('vibeLotteryNames') || '').split('\n').map(norm).filter(Boolean);
+    if (!names.length) names = DEFAULT.slice();
+    let winners = []; let spinning = false; let raf = 0;
+    const ROW = 70;
+    function render(list, offset) {
+      reel.innerHTML = list.map((n) => '<div>' + n.replace(/</g, '&lt;') + '</div>').join('');
+      reel.style.transform = 'translateY(' + offset + 'px)';
+    }
+    function idle() { const pool = names.length ? names : DEFAULT; render([pool[pool.length - 1], pool[0], pool[1 % pool.length]], 0); }
+    function spin(auto) {
+      if (spinning) return;
+      if (auto && winners.length) return;
+      const pool = names.filter((n) => !winners.includes(n));
+      if (!pool.length) { btn.textContent = 'Đã trúng hết!'; return; }
+      spinning = true; btn.disabled = true;
+      const win = pool[Math.floor(Math.random() * pool.length)];
+      const strip = [];
+      const loops = Math.max(4, Math.ceil(40 / pool.length));
+      for (let l = 0; l < loops; l++) pool.forEach((n) => strip.push(n));
+      strip.push(win, pool[0], pool[1 % pool.length]);
+      const target = -(strip.length - 3) * ROW + ROW; // Đặt người trúng vào dòng giữa (ô thứ hai từ trên xuống)
+      render(strip, 0);
+      const dur = REDUCED ? 10 : 3600; const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 4);
+        reel.style.transform = 'translateY(' + (target * e) + 'px)';
+        if (p < 1) { raf = requestAnimationFrame(tick); return; }
+        spinning = false; btn.disabled = false;
+        reel.children[strip.length - 3].classList.add('win');
+        winners.push(win);
+        winnersEl.insertAdjacentHTML('beforeend', '<span>🏆 Giải ' + winners.length + ' · ' + win.replace(/</g, '&lt;') + '</span>');
+        Confetti.burst($('.s04 .stage'), 921, 330);
+        btn.textContent = '🎰 Quay tiếp!';
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    function reset() { cancelAnimationFrame(raf); spinning = false; btn.disabled = false; winners = []; winnersEl.innerHTML = ''; btn.textContent = '🎰 Quay số!'; idle(); }
+    btn.addEventListener('click', () => { Narr.pauseAuto(); spin(false); });
+    $('#clearBtn').addEventListener('click', reset);
+    const ed = $('#rosterEd'), ta = $('#rosterTa');
+    $('#rosterBtn').addEventListener('click', () => { ta.value = names.join('\n'); ed.classList.add('open'); Narr.pauseAuto(); ta.focus(); });
+    $('#rosterCancel').addEventListener('click', () => ed.classList.remove('open'));
+    $('#rosterSave').addEventListener('click', () => {
+      names = ta.value.split('\n').map(norm).filter(Boolean);
+      if (!names.length) names = DEFAULT.slice();
+      store.set('vibeLotteryNames', names.join('\n'));
+      ed.classList.remove('open'); reset();
+    });
+    // Ngăn phím tắt của Reveal kích hoạt khi đang sửa danh sách
+    ta.addEventListener('keydown', (e) => e.stopPropagation());
+    idle();
+    return { spin, reset };
+  })();
+
+  /* ═════════ Pháo giấy ═════════ */
+  const Confetti = {
+    burst(host, x, y) {
+      if (REDUCED) return;
+      const c = document.createElement('canvas'); c.className = 'confetti'; c.width = 1280; c.height = 800; host.appendChild(c);
+      const g = c.getContext('2d'); const cols = ['#9B82FF', '#2BEAD0', '#FF7A95', '#FFD46B', '#FFFFFF'];
+      const ps = Array.from({ length: 160 }, () => {
+        const a = Math.random() * Math.PI * 2, v = 6 + Math.random() * 12;
+        return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 7, r: 4 + Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)], rot: Math.random() * 6, vr: Math.random() * .3 - .15 };
+      });
+      let f = 0;
+      (function draw() {
+        g.clearRect(0, 0, 1280, 800);
+        ps.forEach((p) => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.c; g.globalAlpha = Math.max(0, 1 - f / 150); g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
+        if (++f < 150) requestAnimationFrame(draw); else c.remove();
+      })();
+    },
+  };
+
+  /* ═════════ Bộ điều phối thuyết minh ═════════
+     Mỗi thẻ <p> trong <aside class="notes"> của trang = một nhịp.
+     Khi nhịp N bắt đầu, phần tử data-b="N" nhận .on, data-x="N" nhận .gone.
+     Nếu bật âm thanh thì phát file mp3 từ audio/manifest.js rồi chuyển nhịp tiếp theo,
+     nếu tắt thì chờ theo độ dài bản ghi (hoặc ước lượng theo số ký tự). */
+  const Narr = (function () {
+    const audio = new Audio(); audio.preload = 'auto';
+    const cc = $('#cc'); const bar = $('#narr-bar');
+    let state = { audio: false, auto: false, cc: store.get('vibeUseCasesCC') !== '0' };
+    let run = 0; let current = null; let lineTimer = 0; let barRaf = 0;
+    if (!state.cc) document.documentElement.classList.add('cc-off');
+
+    function lines(sec) { return $$('aside.notes p', sec).map((p) => ({ text: norm(p.textContent) })); }
+    function clip(sec, i, text) {
+      const list = MANIFEST[sec.dataset.nid]; const m = list && list[i];
+      return m && norm(m.t) === text ? m : null;   // Nếu đã sửa kịch bản mà chưa tạo lại audio thì dùng thời lượng ước lượng
+    }
+    function estimate(text) { return Math.max(1.6, text.length * 0.13 + 0.4); }
+
+    function resetSection(sec) {
+      sec.classList.add('snap');
+      $$('.on', sec).forEach((el) => el.classList.remove('on'));
+      $$('.gone', sec).forEach((el) => el.classList.remove('gone'));
+      $$('[data-fx]', sec).forEach((el) => FX_RESET[el.dataset.fx] && FX_RESET[el.dataset.fx](el));
+      $$('.confetti', sec).forEach((el) => el.remove());
+      RESETS[sec.dataset.nid] && RESETS[sec.dataset.nid]();
+      void sec.offsetWidth;
+      sec.classList.remove('snap');
+    }
+    function fire(sec, i) {
+      $$('[data-b="' + i + '"]', sec).forEach((el) => {
+        el.classList.add('on');
+        if (el.dataset.fx && FX[el.dataset.fx]) FX[el.dataset.fx](el);
+      });
+      $$('[data-x="' + i + '"]', sec).forEach((el) => el.classList.add('gone'));
+      const h = HOOKS[sec.dataset.nid]; h && h[i] && h[i](sec);
+    }
+    function showAll(sec) {
+      const n = lines(sec).length;
+      for (let i = 0; i < n + 2; i++) fire(sec, i);
+    }
+    function caption(text) {
+      if (!text) { cc.classList.remove('show'); return; }
+      cc.textContent = text; cc.classList.add('show');
+    }
+    function progress(fn) {
+      cancelAnimationFrame(barRaf);
+      const loop = () => { bar.style.width = (fn() * 100).toFixed(2) + '%'; barRaf = requestAnimationFrame(loop); };
+      loop();
+    }
+
+    function stop() {
+      run++; clearTimeout(lineTimer); clearFx(); audio.pause(); audio.onended = null;
+      cancelAnimationFrame(barRaf); bar.style.width = '0'; caption('');
+    }
+    function play(sec) {
+      stop(); current = sec; resetSection(sec);
+      if (PRINT) { showAll(sec); return; }
+      const ls = lines(sec); const my = run;
+      const total = ls.reduce((s, l, i) => s + ((clip(sec, i, l.text) || {}).d || estimate(l.text)) + .35, 0);
+      let elapsedBefore = 0;
+      const step = (i) => {
+        if (my !== run) return;
+        if (i >= ls.length) { finish(sec, my); return; }
+        fire(sec, i);
+        const m = clip(sec, i, ls[i].text);
+        const d = (m && m.d) || estimate(ls[i].text);
+        caption(ls[i].text);
+        const t0 = performance.now(); const base = elapsedBefore;
+        progress(() => Math.min(1, (base + (state.audio && m && !audio.paused ? audio.currentTime : (performance.now() - t0) / 1000)) / total));
+        const next = () => { if (my !== run) return; elapsedBefore = base + d + .35; lineTimer = setTimeout(() => step(i + 1), 350); };
+        if (state.audio && m) {
+          audio.src = 'audio/' + m.f;
+          audio.onended = next;
+          audio.play().catch(() => { lineTimer = setTimeout(next, d * 1000); });
+        } else {
+          lineTimer = setTimeout(next, d * 1000);
+        }
+      };
+      step(0);
+    }
+    function finish(sec, my) {
+      caption(''); cancelAnimationFrame(barRaf); bar.style.width = '100%';
+      if (state.auto && !Reveal.isLastSlide()) lineTimer = setTimeout(() => { if (my === run) Reveal.next(); }, 1600);
+    }
+    function sync() {
+      const ab = $('#audioBtn'), au = $('#autoBtn'), cb = $('#ccBtn');
+      ab.classList.toggle('active', state.audio); ab.firstElementChild.textContent = state.audio ? '🔊' : '🔇';
+      au.classList.toggle('active', state.auto); au.firstElementChild.textContent = state.auto ? '⏸' : '▶';
+      cb.classList.toggle('active', state.cc);
+      document.documentElement.classList.toggle('cc-off', !state.cc);
+    }
+    return {
+      play, stop, sync,
+      replay() { if (current) play(current); },
+      set(k, v) { state[k] = v; if (k === 'cc') store.set('vibeUseCasesCC', v ? '1' : '0'); sync(); },
+      get(k) { return state[k]; },
+      pauseAuto() { if (state.auto) { state.auto = false; sync(); } },
+      unlock() { audio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA='; audio.play().catch(() => {}); },
+    };
+  })();
+
+  function toggleAudio() { Narr.set('audio', !Narr.get('audio')); Narr.replay(); }
+  function toggleAuto() { Narr.set('auto', !Narr.get('auto')); if (Narr.get('auto')) Narr.replay(); }
+  function toggleCC() { Narr.set('cc', !Narr.get('cc')); }
+  function replay() { Narr.replay(); }
+
+  $('#audioBtn').addEventListener('click', toggleAudio);
+  $('#autoBtn').addEventListener('click', toggleAuto);
+  $('#ccBtn').addEventListener('click', toggleCC);
+  $('#replayBtn').addEventListener('click', replay);
+  $('#restartBtn').addEventListener('click', () => Reveal.slide(0));
+  Narr.sync();
+
+  // Màn hình bắt đầu — trình duyệt không cho phát âm thanh nếu chưa có thao tác người dùng
+  const gate = $('#gate');
+  let started = false;
+  function startShow(withVoice) {
+    if (started) return; started = true;
+    gate.classList.add('hide');
+    if (withVoice) { Narr.unlock(); Narr.set('audio', true); Narr.set('auto', true); }
+    Narr.play(Reveal.getCurrentSlide());
+  }
+  $('#gateGo').addEventListener('click', () => startShow(true));
+  $('#gateQuiet').addEventListener('click', () => startShow(false));
+  if (PRINT) gate.remove();
+
+  Reveal.on('ready', (e) => {
+    if (PRINT) { $$('.reveal .slides > section').forEach((s) => Narr.play(s)); return; }
+    if (!started) { Narr.stop(); }
+  });
+  Reveal.on('slidechanged', (e) => {
+    if (!started) return;   // Khi màn hình bắt đầu đang hiện (kể cả khi mở trực tiếp #/N), chưa phát cho tới khi người dùng chọn
+    Narr.play(e.currentSlide);
+  });
+
+})();
+</script>
+
+<!-- Nền tảng thuyết trình hợp nhất: đặt câu hỏi · biểu cảm · đồng bộ slide do assets/qa.js dùng chung cho mọi bộ slide đảm nhận. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+</body>
+</html>

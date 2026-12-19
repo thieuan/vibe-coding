@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cách dạy kiến thức cho LLM — LLM Wiki · RAG · Knowledge Graph · Ontology | Hội thảo Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Hội thảo sắp xếp kiến thức thời đại LLM. Cách lưu trữ bằng LLM Wiki, tìm kiếm bằng RAG, kết nối bằng Knowledge Graph và chuẩn hóa bằng Ontology — giới thiệu khái niệm kèm 5 bài thực hành Prompt với Agent để lại sản phẩm thực tế." />
+  <meta name="keywords" content="LLM wiki, sắp xếp kiến thức, RAG, Retrieval-Augmented Generation, knowledge graph, đồ thị tri thức, ontology, embedding, vector DB, GraphRAG, vibe coding, Claude Code" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/knowledge/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hội thảo Vibe Coding" />
+  <meta property="og:title" content="Cách dạy kiến thức cho LLM — LLM Wiki · RAG · Knowledge Graph · Ontology" />
+  <meta property="og:description" content="Lưu bằng Wiki, tìm bằng RAG, nối bằng Graph, chuẩn hóa bằng Ontology. Hội thảo lý thuyết + thực hành Prompt với Agent." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/knowledge/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/knowledge.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cách dạy kiến thức cho LLM — LLM Wiki · RAG · Knowledge Graph · Ontology" />
+  <meta name="twitter:description" content="Sắp xếp kiến thức thời đại LLM. Giới thiệu lý thuyết + thực hành Prompt với Agent." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/knowledge.png?v=3" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Cách dạy kiến thức cho LLM — LLM Wiki · RAG · Knowledge Graph · Ontology",
+    "headline": "Cách dạy kiến thức cho LLM | Hội thảo Vibe Coding",
+    "description": "Hội thảo sắp xếp kiến thức thời đại LLM. Khái niệm về LLM Wiki, RAG, Knowledge Graph, Ontology và thực hành Prompt với Agent.",
+    "url": "https://vibe-coding.euiyun.com/knowledge/",
+    "image": "https://vibe-coding.euiyun.com/og/knowledge.png?v=3",
+    "inLanguage": "vi",
+    "author": { "@type": "Person", "name": "geniuskey" },
+    "isPartOf": { "@type": "WebSite", "name": "Hội thảo Vibe Coding", "url": "https://vibe-coding.euiyun.com/" }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- Reset CSS + font nhúng + thư viện Reveal.js được tái sử dụng nguyên bản từ index.html gốc -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    /* gradient mesh background — cùng phong cách với deck gốc */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    /* HARD RULE: every text descendant defaults to pure white. */
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* đổ bóng trên background-clip:text làm gradient bị đục */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small, .reveal p.small, .reveal li.small { font-size: 1.18rem; }
+    .tiny, .reveal p.tiny, .reveal li.tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    /* tránh chip bị kéo giãn theo chiều ngang trong flex container */
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* gradient text — gradient tĩnh (đã bỏ hiệu ứng lặp vô hạn) */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 70%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    /* card — glassmorphism */
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+    }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* code / chat block */
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Auto-sequential reveal — ngắn và mượt (ease-out 320ms, cách nhau 80ms) ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow.fade-up,
+    section.present .autoshow.fade-left,
+    section.present .autoshow.fade-right { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.fade-in    { animation: asFadeIn .32s ease-out forwards; }
+    section.present .autoshow.zoom-in    { animation: asZoomIn .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    @keyframes asFadeUp    { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes asZoomIn    { from { opacity:0; transform: scale(.97); } to { opacity:1; transform:none; } }
+    .autoshow:nth-child(2) { animation-delay: .08s; }
+    .autoshow:nth-child(3) { animation-delay: .16s; }
+    .autoshow:nth-child(4) { animation-delay: .24s; }
+    .autoshow:nth-child(n+5) { animation-delay: .32s; }
+
+    /* ========= Độ dễ đọc chữ trong SVG ========= */
+    .reveal section svg text {
+      paint-order: stroke fill;
+      stroke: #06080F;
+      stroke-width: 1.2px;
+      stroke-linejoin: round;
+    }
+
+    /* ========= fallbacks: overview / print / reduced-motion =========
+       Vì độ hiển thị của .autoshow gắn với animation, cần hiện trạng thái hoàn chỉnh ở cả 3 chế độ này. */
+    .reveal.overview .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+    .reveal.overview .slides section {
+      display: block !important;
+      cursor: pointer;
+      outline: 1px solid rgba(181, 161, 255, 0.28);
+      outline-offset: -1px;
+      border-radius: 6px;
+    }
+    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
+    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
+    @media print {
+      .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
+      .copy-btn { transition: none !important; }
+    }
+  </style>
+  <!-- Thẻ Prompt · Thành phần thực hành -->
+  <style>
+    /* Nhãn thực hành — biến thể xanh ngọc của chip cơ bản */
+    .chip.live { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .chip.warn { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+
+    /* ===== Thẻ Prompt — "Hãy nói với Agent như thế này" (cỡ lớn) ===== */
+    .prompt-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
+      border: 1.5px solid rgba(155,130,255,0.65);
+      border-radius: 16px;
+      padding: 1.0rem 1.25rem 1.1rem;
+      margin: .7rem 0;
+      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
+    }
+    .prompt-card .pc-label {
+      display: flex; align-items: center; gap: .5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .92rem; font-weight: 800; letter-spacing: .06em;
+      color: #CBBDFF !important;
+      margin-bottom: .5rem;
+    }
+    .prompt-card pre.code {
+      margin: 0;
+      border: 0;
+      background: rgba(6,8,15,0.55);
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+    .prompt-card.mini pre.code { font-size: 1.1rem; padding: .8rem 1rem; }
+    .prompt-card.mini { padding: .75rem 1rem .85rem; margin: .45rem 0; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 12px;
+      border: 1px solid rgba(155,130,255,0.55);
+      background: rgba(20,22,44,0.85);
+      color: #E1D9FF; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem; font-weight: 700;
+      padding: 4px 12px; cursor: pointer;
+      opacity: .7; transition: opacity .2s ease-out;
+    }
+    .copy-btn:hover { opacity: 1; }
+
+    /* ===== Hộp cách làm thủ công — cỡ nhỏ, tham khảo ===== */
+    .manual-box {
+      border: 1px dashed rgba(255,255,255,0.30);
+      border-radius: 12px;
+      padding: .55rem .9rem .65rem;
+      margin-top: .55rem;
+      opacity: .82;
+    }
+    .manual-box .mb-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem; font-weight: 800; letter-spacing: .05em;
+      color: #9BA6C0 !important; margin: 0 0 .35rem;
+    }
+    .manual-box pre.code {
+      font-size: .9rem; line-height: 1.55;
+      padding: .55rem .8rem; margin: 0;
+      background: rgba(6,8,15,0.4);
+      border-color: rgba(255,255,255,0.10);
+      color: #C9D2E4;
+    }
+    .manual-box .mb-note { font-size: .85rem; color: #9BA6C0 !important; margin: .35rem 0 0; }
+
+    /* ===== Banner cảnh báo ===== */
+    .warn-banner {
+      display: flex; gap: .9rem; align-items: center;
+      background: linear-gradient(90deg, rgba(120,20,35,0.5), rgba(70,18,40,0.35));
+      border: 1.5px solid rgba(255,77,94,0.7);
+      border-radius: 14px;
+      padding: .7rem 1.1rem;
+      font-size: 1.22rem; font-weight: 700;
+    }
+    .warn-banner .wb-icon { font-size: 1.8rem; flex: 0 0 auto; }
+
+    /* ===== Viên thuốc URL ===== */
+    .url-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(6,8,15,0.6);
+      border: 1px solid rgba(91,255,224,0.5);
+      color: #8FF5E2 !important;
+      border-radius: 999px;
+      padding: .28rem .95rem;
+      font-size: 1.02rem;
+      white-space: nowrap;
+    }
+
+    /* ===== Luồng từng bước ===== */
+    .step-flow { display: flex; align-items: stretch; gap: .55rem; margin: .6rem 0; }
+    .step-flow .sf-step {
+      flex: 1; display: flex; flex-direction: column; gap: .3rem;
+      background: rgba(14,18,32,0.72);
+      border: 1px solid rgba(155,130,255,0.4);
+      border-radius: 14px;
+      padding: .75rem .9rem;
+    }
+    .step-flow .sf-step.hot { border-color: rgba(43,234,208,0.7); background: rgba(15,60,55,0.35); }
+    .step-flow .sf-no {
+      display: inline-grid; place-items: center;
+      width: 1.65rem; height: 1.65rem; border-radius: 50%;
+      background: var(--accent); color: #06080F;
+      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: .95rem;
+    }
+    .step-flow .sf-step.hot .sf-no { background: var(--accent-2); }
+    .step-flow .sf-step b { font-size: 1.08rem; line-height: 1.35; }
+    .step-flow .sf-step p { font-size: .95rem !important; line-height: 1.45; margin: 0; color: #C9D2E4 !important; }
+    .step-flow .sf-arrow { align-self: center; color: #B5A1FF !important; font-size: 1.5rem; flex: 0 0 auto; }
+
+    /* ===== Hàng đơn thuốc (Tình huống → Prompt) ===== */
+    .rx-list { display: flex; flex-direction: column; gap: .5rem; }
+    .rx-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .55rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(155,130,255,0.3);
+      background: rgba(20,22,44,0.55);
+    }
+    .rx-item .rx-q { font-weight: 800; font-size: 1.08rem; flex: 0 0 17.5em; }
+    .rx-item .rx-a {
+      font-size: 1.05rem; color: #E8ECF5 !important;
+      background: rgba(6,8,15,0.5);
+      border: 1px solid rgba(155,130,255,0.35);
+      border-radius: 10px; padding: .3rem .8rem; flex: 1;
+    }
+    .rx-item .rx-a::before { content: "💬 "; }
+
+    /* ===== Bi kịch đặt tên file ===== */
+    .vfiles { display: flex; flex-direction: column; gap: .45rem; }
+    .vfiles .vf {
+      display: flex; align-items: center; gap: .8rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.18rem; font-weight: 600;
+      padding: .5rem 1.1rem; border-radius: 10px;
+      border: 1px solid rgba(255,212,107,0.35);
+      background: rgba(70,56,23,0.18);
+    }
+    .vfiles .vf .vfd { margin-left: auto; font-size: .85rem; color: #9BA6C0 !important; white-space: nowrap; font-weight: 500;}
+    .vfiles .vf.doom { border-color: rgba(255,77,94,0.6); background: rgba(120,20,35,0.25); }
+
+    /* ===== Bảng tóm tắt nhanh (Cheat sheet) ===== */
+    .cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; }
+    .cheat {
+      display: flex; align-items: baseline; gap: .7rem;
+      font-size: .98rem; line-height: 1.4;
+      padding: .42rem .8rem; border-radius: 10px;
+      background: rgba(20,22,44,0.5);
+      border: 1px solid rgba(155,130,255,0.28);
+    }
+    .cheat .ct { flex: 0 0 7.2em; font-weight: 800; color: #CBBDFF !important; font-size: .9rem; }
+    .cheat .cp { color: #E8ECF5 !important; }
+    .cheat .cp::before { content: "💬 "; }
+
+    /* Nhấn mạnh placeholder (giá trị cần điền như ○○ trong Prompt) */
+    .ph  { color: #FF94AC !important; font-style: normal; }
+
+    /* Bảng so sánh */
+    .gh-table { width: 100%; border-collapse: collapse; }
+    .gh-table th, .gh-table td {
+      padding: .5rem .9rem; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 1.08rem; line-height: 1.45;
+    }
+    .gh-table th { font-family: 'JetBrains Mono', monospace; font-size: .9rem; letter-spacing: .05em; color: #B5A1FF !important; }
+  </style>
+
+  <style>
+    /* ===== Thành phần riêng cho deck knowledge ===== */
+
+    /* Thực hành: Học được gì · Tiêu chí hoàn thành · Khi gặp vướng mắc */
+    .lab-learn { font-size: 1.12rem !important; margin: .1rem 0 .4rem; color: #E8ECF5 !important; }
+    .lab-learn b { color: #A9FFF0 !important; }
+    .lab-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: .9rem; margin-top: .55rem; }
+    .lab-box { border-radius: 12px; padding: .6rem .95rem .7rem; border: 1px solid rgba(43,234,208,0.45); background: rgba(13,61,56,0.28); }
+    .lab-box.help { border-color: rgba(255,212,107,0.45); background: rgba(70,56,23,0.22); }
+    .lab-box .lb-t { font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800; letter-spacing: .05em; margin: 0 0 .3rem; color: #A9FFF0 !important; }
+    .lab-box.help .lb-t { color: #FFE08A !important; }
+    .lab-box ul { margin: 0; padding-left: 1.1em; }
+    .lab-box li { font-size: .98rem !important; line-height: 1.45; margin: .12rem 0; }
+    .prompt-card.lab pre.code { font-size: 1.04rem; line-height: 1.5; padding: .75rem 1rem; }
+    .prompt-card.lab { margin: .4rem 0; padding: .8rem 1.05rem .9rem; }
+    .lab-tree { font-size: 1.0rem !important; line-height: 1.6; }
+    .lab-tree .out { color: #A9FFF0 !important; }
+
+    /* Nút viên thuốc của Knowledge Graph — màu theo loại thực thể */
+    .kg-node {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .32rem 1rem; border-radius: 999px;
+      font-weight: 800; font-size: 1.02rem;
+      border: 1.5px solid; white-space: nowrap;
+    }
+    .kg-node.person { border-color: rgba(155,130,255,.85); background: rgba(42,33,80,.85);  color: #E1D9FF !important; }
+    .kg-node.proj   { border-color: rgba(43,234,208,.85);  background: rgba(13,61,56,.85);  color: #C5FFF5 !important; }
+    .kg-node.org    { border-color: rgba(255,212,107,.85); background: rgba(70,56,23,.85);  color: #FFEFC2 !important; }
+    .kg-node.item   { border-color: rgba(255,122,149,.85); background: rgba(74,26,38,.85);  color: #FFD0DA !important; }
+
+    /* Mũi tên quan hệ (kèm nhãn) */
+    .kg-edge { display: inline-flex; flex-direction: column; align-items: center; gap: .1rem; flex: 0 0 auto; }
+    .kg-edge .lab { font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 700; color: #9BA6C0 !important; text-shadow: none; }
+    .kg-edge .arr { color: #B5A1FF !important; font-size: 1.5rem; line-height: 1; }
+
+    /* Hàng Triple: [Chủ thể] --Quan hệ--> [Đối tượng] */
+    .trip-row { display: flex; align-items: center; gap: .8rem; justify-content: center; }
+
+    /* Bậc thang cấu trúc hóa — dưới (đơn giản) → trên (tinh vi) */
+    .ladder { display: flex; flex-direction: column-reverse; gap: .55rem; }
+    .ladder .lrung {
+      display: flex; gap: 1rem; align-items: baseline;
+      padding: .62rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(155,130,255,.35);
+      background: rgba(20,22,44,.55);
+    }
+    .ladder .lrung .ln {
+      flex: 0 0 8.5em; font-weight: 800; font-size: 1.12rem;
+    }
+    .ladder .lrung p { font-size: .98rem !important; margin: 0; color: #C9D2E4 !important; }
+    .ladder .lrung.top { border-color: rgba(43,234,208,.7); background: rgba(15,60,55,.35); }
+
+    /* Trực quan hóa nơi lưu trữ kiến thức (Context vs Corpus) */
+    .size-bar {
+      display: flex; align-items: center; height: 46px; border-radius: 10px; overflow: hidden;
+      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .92rem;
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .size-bar .sb-fit  { background: linear-gradient(90deg, rgba(43,234,208,.85), rgba(43,234,208,.55)); color: #00261F !important; display:flex; align-items:center; justify-content:center; height:100%; }
+    .size-bar .sb-rest { background: repeating-linear-gradient(45deg, rgba(255,122,149,.4) 0 10px, rgba(255,122,149,.15) 10px 20px); color: #FFD0DA !important; display:flex; align-items:center; justify-content:center; height:100%; flex:1; }
+  </style>
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Theme sáng được tạo bằng cách đọc thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center; gap:3rem;">
+          <div>
+            <div class="chip">SEMINAR · KNOWLEDGE FOR LLMs</div>
+            <h1 style="font-size:3.7rem;">
+              Cách dạy<br/><span class="grad">kiến thức của ta</span><br/>cho LLM
+            </h1>
+            <p style="font-size:1.45rem; margin-top:1.1rem; max-width:580px;">
+              Lưu bằng <strong class="accent">Wiki</strong>, tìm bằng <strong class="accent2">RAG</strong>,<br/>
+              nối bằng <strong class="accent4">Graph</strong>, chuẩn hóa bằng <strong class="accent3">Ontology</strong>
+            </p>
+            <p class="small muted" style="margin-top:1.4rem;">
+              Lý thuyết 40 phút + Thực hành 50 phút — kết thúc sẽ có 5 sản phẩm thực tế.
+            </p>
+          </div>
+          <div>
+            <div class="prompt-card">
+              <div class="pc-label">💬 Mục tiêu hôm nay của chúng ta</div>
+              <pre class="code">Hãy đọc thư mục tài liệu này và trả lời
+sao cho nhân viên mới cũng hiểu được.
+Nếu không có căn cứ thì hãy nói là không có.</pre>
+            </div>
+            <p class="center tiny muted" style="margin-top:.7rem;">Tạo ra bộ tài liệu để câu lệnh này phát huy hiệu quả là mục tiêu của buổi hôm nay.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Chào hỏi + đối tượng: cả người không chuyên lập trình lẫn kỹ sư đã từng thử Vibe Coding. Hôm nay không bàn về code mà bàn về "kiến thức".
+        Tiến trình: Lý thuyết khoảng 40 phút → 5 bài thực hành khoảng 50 phút. Thực hành chỉ cần công cụ Agent như Claude Code + một thư mục trống.
+        Bắt đầu bằng một câu hỏi cốt lõi — vì sao cùng một Agent, ở thư mục này lại trả lời vanh vách, còn ở thư mục khác lại nói nhảm? Sự khác biệt đó chính là nội dung bài học hôm nay.
+      </aside>
+    </section>
+
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Đi thẳng vào kết luận — chỉ cần ba dòng này</h2>
+      <p class="tldr-lede">LLM là một nhân viên mới cực kỳ thông minh — chỉ có điều không biết gì về công việc công ty ta. Không biết thì nó sẽ tự bịa.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Hallucination là vấn đề thiếu kiến thức — hãy đưa tài liệu căn cứ và yêu cầu ghi nguồn</strong><span class="sub">Một dòng "nếu không có căn cứ thì trả lời 'Không có trong tài liệu'" là hàng rào an toàn rẻ nhất.</span></div></li>
+        <li><span class="n">2</span><div><strong>Bắt đầu từ Markdown Wiki — mỗi file một chủ đề, trên cùng có INDEX.md</strong><span class="sub">Tài liệu ít thì đưa nguyên bộ vào là đủ. Khi quá tải mới chuyển sang RAG (chỉ tìm và đưa đoạn liên quan).</span></div></li>
+        <li><span class="n">3</span><div><strong>Graph · Ontology chỉ dùng khi thực sự cần "mối quan hệ" và "thống nhất thuật ngữ"</strong><span class="sub">Ban đầu chỉ cần một trang từ điển thuật ngữ (GLOSSARY.md) là đủ. Dưới 100 tài liệu có thể bỏ qua Graph.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Prompt dùng thử ngay</div>
+          <pre>Chỉ trả lời dựa trên tài liệu trong thư mục này. Mỗi câu trả lời gắn nguồn theo dạng [TênFile#TiêuĐề],
+nếu nội dung không có trong tài liệu thì đừng suy đoán mà hãy nói "Không có trong tài liệu".
+Câu hỏi: ○○</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Mở lại bộ slide này khi</div>
+          <ul>
+            <li>AI không hiểu thuật ngữ/quy định của nhóm và tự bịa ra</li>
+            <li>Muốn sắp xếp tài liệu nhóm để AI dễ tìm và đọc chính xác</li>
+            <li>Muốn làm bot hỏi-đáp (Q&amp;A) cho tài liệu nội bộ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · LLM và kiến thức</div>
+        <h2>Một nhân viên mới rất giỏi vừa gia nhập — <span class="grad">nhưng mới tinh ở công ty ta</span></h2>
+        <div class="grid-2" style="margin-top:.5rem; gap:1.4rem; align-items:stretch;">
+          <div class="card good autoshow fade-up">
+            <h3>🌍 Những gì AI đã biết rất rõ</h3>
+            <p>Cú pháp Python, lý thuyết marketing, thống kê, viết tiếng Anh, kiến thức phổ thông —
+            <strong>kiến thức công khai trên Internet</strong> gần như ở mức chuyên gia.</p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>🏢 Những gì AI hoàn toàn không biết</h3>
+            <p>Tên dự án của nhóm, thuật ngữ và từ viết tắt nội bộ, quyết định trong cuộc họp tháng trước,
+            ai phụ trách việc gì — <strong>kiến thức bên trong công ty là con số 0</strong>.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Vấn đề không nằm ở <strong>trí thông minh</strong> mà nằm ở <strong class="accent2">đào tạo hội nhập (onboarding)</strong>.<br/>
+          <span class="small">Nội dung học hôm nay = Cách tạo tài liệu đào tạo hội nhập dành cho AI.</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Bản chất của nhận xét quen thuộc "ChatGPT chẳng giúp ích gì cho việc công ty mình" — không phải vì mô hình ngốc mà vì ta chưa từng cung cấp kiến thức của mình.
+        Phép ẩn dụ nhân viên mới sẽ được dùng xuyên suốt các slide sau (tài liệu onboarding = Wiki, thi mở sách = RAG).
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · LLM và kiến thức</div>
+        <h2>Không biết thì không nói "tôi không biết" mà <span class="accent3">tự bịa ra</span></h2>
+        <div class="grid-2" style="margin-top:.5rem; gap:1.6rem; align-items:start;">
+          <div class="autoshow fade-right">
+            <pre class="code"><span class="cm"># Nếu hỏi mà không có tài liệu căn cứ…</span>
+<span class="kw">Tôi:</span> Ai là người phụ trách dự án P-100?
+
+<span class="st">AI:</span> Dự án P-100 do trưởng nhóm Minh Tuấn
+dẫn dắt và được biết là đã khởi động
+vào quý 3 năm 2025.
+<span class="cm">→ Toàn bộ là bịa đặt. Nhưng giọng điệu lại đầy tự tin.</span></pre>
+          </div>
+          <div class="autoshow fade-left">
+            <p><strong>Tại sao?</strong> LLM là cỗ máy tạo ra "từ tiếp theo nghe có lý nhất".
+            Càng thiếu căn cứ, nó lại sáng tác <em>càng trôi chảy</em>.</p>
+            <p class="small" style="margin-top:.6rem;">Đây chính là <strong class="accent3">Hallucination (ảo giác)</strong> —
+            là vấn đề về kiến thức, không phải vấn đề về trí thông minh.</p>
+          </div>
+        </div>
+        <div class="warn-banner autoshow fade-up" style="margin-top:.9rem;">
+          <span class="wb-icon">💊</span>
+          <span>Đơn thuốc số 1 cho Hallucination không phải đổi mô hình mà là <strong>cung cấp căn cứ</strong> — "Chỉ trả lời trong tài liệu này. Không có thì nói không có."</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Slide rất hợp để demo trực tiếp — hỏi ngay tên một dự án nội bộ không tồn tại, xác suất cao AI sẽ trả lời nghe rất thuyết phục.
+        Nhấn mạnh rằng chỉ thị "không có thì nói không có" giảm đáng kể tình trạng bịa đặt, và khi cung cấp thêm tài liệu căn cứ sẽ giảm mạnh hơn nữa. (Demo trên công cụ được công ty phê duyệt)
+      </aside>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · LLM và kiến thức</div>
+        <h2>Kiến thức của LLM sống ở <span class="grad">hai nơi</span></h2>
+        <div class="grid-2" style="margin-top:.5rem; gap:1.4rem; align-items:stretch;">
+          <div class="card autoshow fade-right">
+            <h3>🧠 Kiến thức tham số <span class="tiny muted">(khắc sâu trong não)</span></h3>
+            <p>Kiến thức hấp thụ từ hàng nghìn tỷ từ khi huấn luyện. <strong>Cố định</strong>,
+            và không biết gì sau mốc thời gian huấn luyện (<span class="mono">knowledge cutoff</span>).</p>
+            <p class="small">Muốn sửa? → Huấn luyện lại · Fine-tuning. Chậm và tốn kém.</p>
+          </div>
+          <div class="card good autoshow fade-left">
+            <h3>📄 Kiến thức Context <span class="tiny muted">(đưa tận tay)</span></h3>
+            <p>Tài liệu · dữ liệu đưa vào khung hội thoại (Context). <strong>Cập nhật ngay lập tức</strong>, rõ nguồn gốc, do ta kiểm soát.</p>
+            <p class="small">Chỉ có một điểm yếu — kích thước khung cửa sổ có <strong>giới hạn</strong>.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Mọi kỹ thuật học hôm nay = <strong class="accent2">"Kỹ thuật đưa đúng kiến thức, vào đúng thời điểm, vào trong Context"</strong>
+        </div>
+        <p class="tiny muted" style="margin-top:.5rem;">Cách tiết kiệm cửa sổ Context xem tại <a href="../context/">Context — Bàn làm việc của AI Agent</a>.</p>
+      </div>
+      <aside class="notes">
+        Đừng hạ thấp Fine-tuning — nó hiệu quả để học văn phong/định dạng. Tuy nhiên với mục đích "nạp kiến thức sự thật", phía Context vượt trội về tính thực tiễn là đồng thuận chung của ngành.
+        Với khán giả đã nghe buổi về Context, hãy kết nối rằng đây là phần tiếp theo của buổi đó.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · LLM và kiến thức</div>
+        <h2>Nếu tài liệu ít, <span class="grad">đưa nguyên bộ vào</span> là đủ</h2>
+        <table class="gh-table" style="margin-top:.5rem;">
+          <tr><th>Cách làm</th><th>Việc thực hiện</th><th>Điểm mạnh</th><th>Giới hạn</th></tr>
+          <tr class="autoshow fade-up">
+            <td><strong>① Đưa nguyên bộ</strong></td>
+            <td>Đính kèm toàn bộ tài liệu vào Context</td>
+            <td>Đơn giản &amp; chính xác nhất. <strong class="accent2">Tài liệu ít thì chỉ cần cách này</strong></td>
+            <td>Giới hạn Context, tốn chi phí mỗi lần hỏi</td>
+          </tr>
+          <tr class="autoshow fade-up">
+            <td><strong>② RAG</strong> <span class="tiny muted">tìm rồi đưa vào</span></td>
+            <td><strong>Chỉ tìm đoạn</strong> liên quan đến câu hỏi để nạp vào</td>
+            <td>Bao nhiêu tài liệu cũng được, luôn mới nhất</td>
+            <td>Tìm sai thì trả lời sai</td>
+          </tr>
+          <tr class="autoshow fade-up">
+            <td><strong>③ Fine-tuning</strong></td>
+            <td>Huấn luyện lại chính trọng số của mô hình</td>
+            <td>Học giọng điệu · định dạng · văn phong chuyên ngành</td>
+            <td>Kém hiệu quả để nạp sự thật, mỗi lần cập nhật phải train lại</td>
+          </tr>
+        </table>
+        <p class="small muted" style="margin-top:.9rem;">
+          Thứ tự: <strong>bắt đầu từ ①</strong>. Đến vài chục tài liệu thì ① là chính xác nhất.
+          Khi bắt đầu quá tải mới sang ② — ③ hầu như không cần dùng.
+        </p>
+      </div>
+      <aside class="notes">
+        Bảng này trả lời cho câu hỏi "Có cần triển khai RAG không?" — nếu toàn bộ tài liệu vừa khít trong Context thì làm RAG là over-engineering.
+        Nhắc thêm rằng Context của các mô hình hiện nay (200K–1M token) chứa được cỡ vài cuốn sách.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">Bản đồ hôm nay</div>
+        <h2>Wiki → RAG → Graph → Ontology, <span class="grad">bước trước phải đi trước</span></h2>
+        <table class="gh-table" style="margin-top:.5rem;">
+          <tr><th>Thứ tự</th><th>Việc thực hiện</th><th>Sản phẩm tạo ra khi thực hành</th></tr>
+          <tr class="autoshow fade-up"><td><strong>1. LLM Wiki</strong> <span class="tiny muted">CH 2</span></td><td><strong>Lưu trữ</strong> thành tài liệu cả người và AI đều đọc được</td><td>Thực hành 1 · Wiki + Mục lục</td></tr>
+          <tr class="autoshow fade-up"><td><strong>2. RAG</strong> <span class="tiny muted">CH 3</span></td><td><strong>Tìm kiếm</strong> đúng đoạn cần cho câu hỏi</td><td>Thực hành 2 · FAQ có trích nguồn</td></tr>
+          <tr class="autoshow fade-up"><td><strong>3. Knowledge Graph</strong> <span class="tiny muted">CH 4</span></td><td><strong>Kết nối</strong> ai liên quan đến cái gì</td><td>Thực hành 3 · Bản đồ phụ trách &amp; quan hệ</td></tr>
+          <tr class="autoshow fade-up"><td><strong>4. Ontology</strong> <span class="tiny muted">CH 5</span></td><td><strong>Chuẩn hóa</strong> tên gọi và quy tắc</td><td>Thực hành 4 · Từ điển thuật ngữ + Kiểm tra</td></tr>
+        </table>
+        <p class="small muted center" style="margin-top:.9rem;">
+          Bước trước lỏng lẻo thì bước sau vô nghĩa. Đa số các nhóm <strong>chỉ cần đến Wiki và RAG là đủ</strong>. Ở <strong class="accent2">Thực hành 5</strong>, ta sẽ lập kế hoạch áp dụng cho nhóm mình.
+        </p>
+      </div>
+      <aside class="notes">
+        Slide để quay lại mỗi khi bị lạc hướng. Chỉ cột bên phải để thấy mỗi chương dẫn tới bài thực hành nào.
+        Nói trước rằng 4 khái niệm này không cạnh tranh nhau mà xếp chồng thành từng tầng (sẽ nói lại ở CH 6).
+        Phân bổ thời gian: lý thuyết ~40 phút, thực hành ~50 phút. Nhấn trước kết luận của hôm nay là "bắt đầu từ nhỏ".
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 2 · LLM Wiki</div>
+        <h2>Kiến thức ở nơi Agent không đọc được coi như <span class="accent3">không tồn tại</span></h2>
+        <div class="vfiles" style="margin-top:.5rem;">
+          <div class="vf autoshow fade-up">💬 Đâu đó trong luồng tin nhắn chat <span class="vfd">Tìm thì chắc cũng ra… có lẽ vậy</span></div>
+          <div class="vf autoshow fade-up">📧 Trong hộp thư "CC: Toàn bộ" <span class="vfd">File đính kèm v3_final_chot.pptx</span></div>
+          <div class="vf autoshow fade-up">📊 Slide số 23 của bài thuyết trình <span class="vfd">Cái bảng đó nằm ở file nào nhỉ</span></div>
+          <div class="vf autoshow fade-up">💻 Thư mục máy cá nhân của từng người <span class="vfd">Chưa từng được chia sẻ</span></div>
+          <div class="vf doom autoshow fade-up">🧠 Trong đầu anh Tuấn sắp chuyển sang nhóm khác tháng sau <span class="vfd">Còn 30 ngày</span></div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem;">
+          Giải pháp: <strong class="accent2">thành file, ở một nơi tập trung, với định dạng đọc được</strong> — đó chính là Wiki.
+        </div>
+        <p class="small muted" style="margin-top:.6rem;">Ở đây "Wiki" không phải phần mềm Wiki mà là <strong>một thư mục tài liệu được sắp xếp gọn gàng</strong>.</p>
+      </div>
+      <aside class="notes">
+        Điểm rất hay để hỏi khán giả: "Những quyết định quan trọng nhất của nhóm bạn hiện có tồn tại dưới dạng file không?"
+        Định nghĩa rõ: Wiki được dùng theo nghĩa rộng là "thư mục tài liệu có cấu trúc", không nhất thiết phải là phần mềm Wiki.
+      </aside>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.24">
+      <div class="vfill">
+        <div class="chip">CH 2 · LLM Wiki</div>
+        <h2>Ngôn ngữ chung là <span class="accent2">Markdown</span></h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.6rem; align-items:start;">
+          <div class="autoshow fade-right">
+            <pre class="code"><span class="kw"># Dự án Apollo</span>
+<span class="cm">> Trạng thái: Đang triển khai · Phụ trách: Minh Tuấn · 2026-07-01</span>
+
+<span class="kw">## Tổng quan</span>
+Hệ thống bảo trì dự đoán của Smart Factory TF.
+
+<span class="kw">## Các quyết định</span>
+- Khách hàng: <span class="st">[ACME](./acme.md)</span>
+- Khai trương đợt 1: <span class="nm">15 tháng 9</span></pre>
+          </div>
+          <div class="stack autoshow fade-left" style="gap:.7rem;">
+            <p>✅ <strong>Cấu trúc là văn bản thuần</strong> — tiêu đề, bảng, liên kết chỉ bằng vài ký hiệu (nhẹ hơn Word/PPT rất nhiều)</p>
+            <p>✅ <strong>Định dạng AI quen thuộc nhất</strong> — hầu hết AI đều đọc bằng Markdown và trả lời bằng Markdown</p>
+            <p>✅ <strong>Quản lý lịch sử bằng Git</strong> — lưu lại ai sửa gì khi nào và có thể hoàn tác</p>
+            <p>✅ <strong>Xem được ở mọi nơi</strong> — GitHub, Obsidian, Wiki nội bộ…</p>
+          </div>
+        </div>
+        <div class="manual-box" style="margin-top:.6rem;">
+          <p class="mb-title">💬 Chuyển đổi tài liệu cũ cũng giao cho AI — ảnh scan/file ghi âm thì chuyển sang chữ trước</p>
+          <pre class="code">Hãy chuyển toàn bộ tài liệu Word/PPT/PDF trong thư mục này sang Markdown. Bảng chuyển thành bảng Markdown, hình ảnh mô tả nội dung bằng văn bản.</pre>
+        </div>
+      </div>
+      <aside class="notes">
+        Nếu cho thấy sự chênh lệch số token giữa file .docx và .md cùng nội dung sẽ rất thuyết phục (chênh nhiều lần).
+        Mẹo chọn công cụ: dù dùng Obsidian hay Notion, tiêu chí quan trọng là "có xuất ra Markdown được không".
+      </aside>
+    </section>
+
+    <section style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip">CH 2 · LLM Wiki</div>
+        <h2><span class="grad">4 nguyên tắc</span> của tài liệu AI dễ đọc — cũng là tài liệu tốt cho người</h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.1rem;">
+          <div class="card autoshow fade-up">
+            <h3>1️⃣ Phân cấp tiêu đề = Bản đồ</h3>
+            <p>Dùng <span class="mono">#</span> → <span class="mono">##</span> → <span class="mono">###</span> cẩn thận.
+            Sau này khi cắt nhỏ tài liệu (Chunking), <strong>đây chính là đường cắt chuẩn</strong>.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>2️⃣ Một tài liệu = Một chủ đề</h3>
+            <p>"Tổng_hợp_đủ_thứ.md" ❌ — trộn lẫn chủ đề thì tìm kiếm, cập nhật hay trích dẫn đều mơ hồ.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>3️⃣ Mục nào tự trọn nghĩa mục đó</h3>
+            <p>"Cách làm nói ở trên" ❌ → ghi rõ tên, ngày tháng, quyết định ngay tại chỗ.
+            <strong>Cắt riêng một mục ra đọc vẫn hiểu trọn vẹn.</strong></p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>4️⃣ Metadata ở đầu trang</h3>
+            <p>Ghi ngày viết · người phụ trách · trạng thái ở ngay đầu. AI <strong>không tự phân biệt được</strong> quy định 3 năm trước với quy định hôm qua.<br/>
+            <span class="mono small">&gt; Trạng thái: Đã chốt · Phụ trách: Minh Tuấn · 2026-07-01</span></p>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:.8rem;">Không cần tự tay sửa hết — <strong>chỉ cần đưa quy tắc, việc sửa cứ để AI lo</strong> (Thực hành 1).</p>
+      </div>
+      <aside class="notes">
+        Nguyên tắc 1 (phân cấp tiêu đề) sẽ được nhắc lại ở slide Chunking trong CH 3 — điều kiện tiên quyết để "cắt theo cấu trúc".
+        "Không bắt bạn tự sửa hết. Ta đặt quy tắc, Agent sẽ sửa" — giới thiệu trước Thực hành 1.
+        Nguyên tắc 4 (Metadata): phần lớn sự cố RAG thực tế là "tìm nhầm tài liệu bản cũ". Ngày tháng, trạng thái, nhãn đã hủy bỏ (deprecated) là cách khắc phục.
+        Đặt góc nhìn "tài liệu tốt cho người cũng tốt cho AI — chỉ khắt khe hơn một chút vì AI không biết đoán ý" để giảm tâm lý ngại thay đổi.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.1">
+      <div class="vfill">
+        <div class="chip">CH 2 · LLM Wiki</div>
+        <h2>Một trang <span class="mono">INDEX.md</span> là <span class="grad">điểm xuất phát</span> của Agent</h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.6rem; align-items:start;">
+          <pre class="code autoshow fade-up" style="font-size:.98rem;"><span class="cm"># wiki/INDEX.md — Mỗi tài liệu gồm tiêu đề + 1 dòng tóm tắt</span>
+<span class="kw">## Dự án</span>
+- <span class="st">[Giới thiệu Apollo](apollo.md)</span> — Hệ thống bảo trì dự đoán, PM Minh Tuấn
+- <span class="st">[Quyết định Apollo](apollo-decisions.md)</span> — Khai trương đợt 1: 15/9
+<span class="kw">## Thiết bị</span>
+- <span class="st">[Kiểm tra Thiết bị A](equip-a.md)</span> — Quy trình kiểm tra hàng tuần
+<span class="kw">## Quy định</span>
+- <span class="st">[Đăng ký phép năm](leave.md)</span> — Bản sửa đổi 2026 <span class="nm">(Bản 2024 đã hủy)</span></pre>
+          <div class="stack" style="gap:.8rem;">
+            <p class="autoshow fade-up">Giống người mới vào nhóm luôn tìm tài liệu onboarding trước, Agent cũng <strong class="accent2">đọc mục lục trước</strong> rồi mới chọn file cần mở.</p>
+            <div class="card autoshow fade-up" style="padding:1rem 1.3rem;">
+              <h3 style="font-size:1.2rem;"><span class="mono">CLAUDE.md</span> — Ba dòng quy tắc trả lời là đủ</h3>
+              <p style="font-size:1.05rem;">"Đọc INDEX.md trước · Mỗi câu trả lời ghi file nguồn · Không có căn cứ thì trả lời 'Không có trong tài liệu'"</p>
+              <p class="tiny" style="margin-top:.5rem;"><a href="../agent-skills/">→ Cách viết CLAUDE.md xem ở 「Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills」</a></p>
+            </div>
+            <p class="tiny muted autoshow fade-up">Với website, cũng có thông lệ đặt file <span class="mono">/llms.txt</span> với vai trò tương tự.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Khái niệm "điểm vào" (entry point) — người mới vào nhóm tìm tài liệu onboarding thế nào thì ta cũng chỉ định điểm xuất phát cho Agent như vậy. Thứ ta thực sự tạo trong deck này là INDEX.md.
+        CLAUDE.md là file hướng dẫn Claude Code tự động đọc khi mở thư mục. Ở đây chỉ cần 3 dòng quy tắc trả lời — chi tiết cách viết đã có ở deck agent-skills nên dẫn link sang đó.
+        llms.txt là quy ước web đề xuất năm 2024 (website đặt bản đồ tóm tắt cho LLM tại /llms.txt) — chỉ cần nhắc tên.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 2 · LLM Wiki</div>
+        <h2>Có 1.000 tài liệu thì <span class="accent3">không thể đưa nguyên bộ</span></h2>
+        <p class="small" style="margin:.2rem 0 .8rem;">Ngay cả Wiki sắp xếp rất gọn, khi phình to cũng không thể nạp hết một lúc.</p>
+        <div class="stack autoshow fade-up" style="gap:.9rem;">
+          <div>
+            <p class="tiny mono muted" style="margin-bottom:.3rem;">Cửa sổ Context (~1 triệu token)</p>
+            <div class="size-bar"><div class="sb-fit" style="width:100%;">Chừng 300 tài liệu — vừa thật, nhưng hỏi câu nào cũng đọc hết sẽ chậm, tốn và loãng</div></div>
+          </div>
+          <div>
+            <p class="tiny mono muted" style="margin-bottom:.3rem;">Toàn bộ Wiki nhóm (1.000 tài liệu ≈ 3 triệu token)</p>
+            <div class="size-bar"><div class="sb-fit" style="width:33%;">&nbsp;</div><div class="sb-rest">67% còn lại không nhét vừa</div></div>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Vì thế chiến lược thay đổi — từ <strong>"đưa tất cả vào"</strong> sang
+          <strong class="accent2">"chỉ chọn lọc đúng đoạn liên quan đến câu hỏi để đưa vào"</strong>.<br/>
+          <span class="small">Kỹ thuật "chọn lọc" đó chính là chương tiếp theo: <strong>RAG</strong>.</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Con số chỉ mang tính ước lượng để dễ hình dung — giả sử mỗi tài liệu trung bình 3.000 token. Điểm chính là tỷ lệ: dù Context mở rộng lên 1M thì tổng kho kiến thức vẫn luôn lớn hơn. Và ngay cả khi nhét vừa, mỗi câu hỏi đều bắt đọc hàng trăm nghìn token sẽ chậm, tốn tiền và tài liệu không liên quan sẽ làm loãng trọng tâm (context rot).
+        Đây là slide chuyển tiếp nên đi nhanh.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · RAG</div>
+        <h2>RAG = mỗi câu hỏi <span class="grad">chỉ tìm đoạn liên quan</span> để đưa cho AI</h2>
+        <p class="small" style="margin:.2rem 0 .6rem;"><strong>R</strong>etrieval-<strong>A</strong>ugmented <strong>G</strong>eneration (Sinh văn bản tăng cường truy xuất) — thay vì bắt học thuộc lòng, hãy cho AI <strong>thi mở sách</strong>.</p>
+        <div class="step-flow" style="margin-top:.5rem;">
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">1</span>
+            <b>🔍 Retrieval · Tìm kiếm</b>
+            <p>Tìm những đoạn tài liệu liên quan đến câu hỏi trong kho kiến thức</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up">
+            <span class="sf-no">2</span>
+            <b>📎 Augmented · Tăng cường</b>
+            <p>Chèn các đoạn tìm được vào Prompt làm căn cứ</p>
+          </div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up">
+            <span class="sf-no">3</span>
+            <b>💬 Generation · Sinh câu trả lời</b>
+            <p>Nhìn căn cứ để trả lời — gắn được nguồn và giảm hẳn bịa đặt</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Thực ra bạn đã dùng rồi — lúc Agent <strong>tự tìm đọc file rồi mới trả lời</strong> chính là RAG.<br/>
+          <span class="small">Thành bại nằm ở bước 1 <strong class="accent2">Tìm kiếm</strong> — đưa nhầm đoạn thì AI sẽ trả lời sai đầy tự tin.</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Phép ẩn dụ thi mở sách là xương sống của chương này: thay vì học thuộc cả quyển sách trước khi thi (Fine-tuning), mở đúng trang liên quan ngay trong phòng thi (RAG) tốt hơn nhiều.
+        Hạ thấp rào cản tâm lý bằng câu "bạn đã dùng rồi" — RAG không phải công nghệ thần bí mà chỉ là kết hợp tìm kiếm + Prompt.
+        Tìm sai thì dù bước sinh câu trả lời tốt đến đâu vẫn sai (garbage in, garbage out) — vì vậy các slide sau đều xoay quanh "làm sao tìm cho trúng".
+      </aside>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · RAG</div>
+        <h2>Embedding biến ý nghĩa thành <span class="grad">tọa độ</span>, khác từ ngữ vẫn tìm ra</h2>
+        <div class="grid-2" style="margin-top:.3rem; gap:1.6rem; align-items:center;">
+          <div class="autoshow fade-right">
+            <svg viewBox="0 0 420 300" style="width:100%; max-width:440px;" role="img" aria-label="Không gian Embedding: các câu đồng nghĩa nằm gần nhau">
+              <rect x="1" y="1" width="418" height="298" rx="14" fill="rgba(14,18,32,0.7)" stroke="rgba(155,130,255,0.4)" stroke-width="1.5"/>
+              <circle cx="130" cy="180" r="64" fill="rgba(43,234,208,0.10)" stroke="rgba(43,234,208,0.45)" stroke-dasharray="4 4"/>
+              <circle cx="115" cy="155" r="5" fill="#2BEAD0"/><text x="14" y="143" fill="#C5FFF5" font-size="13">Thủ tục phép năm</text>
+              <circle cx="97" cy="200" r="5" fill="#2BEAD0"/><text x="14" y="227" fill="#C5FFF5" font-size="13">Hướng dẫn ngày lễ</text>
+              <circle cx="162" cy="205" r="5" fill="#2BEAD0"/><text x="174" y="227" fill="#C5FFF5" font-size="13">Chính sách PTO</text>
+              <circle cx="205" cy="75" r="6" fill="#FFD46B" stroke="#fff" stroke-width="1.5"/><text x="219" y="70" fill="#FFEFC2" font-size="13" font-weight="700">Q. Quy định xin nghỉ?</text>
+              <circle cx="340" cy="135" r="5" fill="#FF7A95"/><text x="238" y="127" fill="#FFD0DA" font-size="13">Đặt lịch server GPU</text>
+              <circle cx="300" cy="242" r="5" fill="#FF7A95"/><text x="275" y="264" fill="#FFD0DA" font-size="13">Quy định trả thiết bị</text>
+              <line x1="198" y1="85" x2="143" y2="148" stroke="#FFD46B" stroke-width="1.5" marker-end="url(#karrow)"/>
+              <defs><marker id="karrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#FFD46B"/></marker></defs>
+              <text x="16" y="286" fill="#9BA6C0" font-size="11" font-family="monospace">Không gian ngữ nghĩa (hình dung 2D cho hàng nghìn chiều)</text>
+            </svg>
+          </div>
+          <div class="stack autoshow fade-left" style="gap:.7rem;">
+            <p><strong>Mô hình Embedding</strong> chuyển câu văn thành một danh sách số (vector) —
+            vài trăm đến vài nghìn giá trị tọa độ.</p>
+            <p><strong class="accent2">Ý nghĩa giống nhau thì tọa độ gần nhau.</strong><br/>
+            "Quy định xin nghỉ" và "Thủ tục phép năm" dù khác từ ngữ vẫn là hàng xóm.</p>
+            <p class="small muted">Tìm kiếm = trở thành bài toán hình học: "tìm đoạn tài liệu có tọa độ gần tọa độ câu hỏi nhất".</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Không cần công thức toán, chỉ cần phép ẩn dụ "bản đồ ngữ nghĩa" là đủ. Số chiều tùy thuộc từng mô hình (vài trăm đến vài nghìn).
+        Câu hỏi "Quy định xin nghỉ" và tài liệu "Thủ tục phép năm" không trùng từ nào nhưng tọa độ lại gần nhau — đây là việc tìm kiếm từ khóa không làm được.
+      </aside>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · RAG</div>
+        <h2>Vector DB là <span class="grad">nhà kho lưu sẵn</span> các đoạn và tọa độ</h2>
+        <div class="stack" style="margin-top:.4rem; gap:.7rem;">
+          <div class="autoshow fade-up">
+            <p class="tiny mono muted" style="margin-bottom:.3rem;">📥 Lúc lưu trữ (Indexing — làm sẵn một lần)</p>
+            <div class="step-flow" style="margin:0;">
+              <div class="sf-step"><b>Tài liệu</b><p>Các file .md trong Wiki</p></div>
+              <span class="sf-arrow">→</span>
+              <div class="sf-step"><b>Chunking</b><p>Cắt thành từng đoạn</p></div>
+              <span class="sf-arrow">→</span>
+              <div class="sf-step"><b>Embedding</b><p>Tính tọa độ từng đoạn</p></div>
+              <span class="sf-arrow">→</span>
+              <div class="sf-step hot"><b>Vector DB</b><p>Lưu tọa độ + nguyên văn + nguồn</p></div>
+            </div>
+          </div>
+          <div class="autoshow fade-up">
+            <p class="tiny mono muted" style="margin-bottom:.3rem;">📤 Lúc hỏi (Tìm kiếm — mỗi lần hỏi)</p>
+            <div class="step-flow" style="margin:0;">
+              <div class="sf-step"><b>Câu hỏi</b><p>"Quy định xin nghỉ?"</p></div>
+              <span class="sf-arrow">→</span>
+              <div class="sf-step"><b>Embedding</b><p>Đổi câu hỏi thành tọa độ</p></div>
+              <span class="sf-arrow">→</span>
+              <div class="sf-step hot"><b>Tìm Top-K</b><p>K đoạn gần nhất (theo điểm tương đồng)</p></div>
+              <span class="sf-arrow">→</span>
+              <div class="sf-step"><b>LLM</b><p>Trả lời dựa trên các đoạn đó</p></div>
+            </div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:.8rem;">
+          Tên một số công cụ — <span class="pill">Chroma</span> <span class="pill">FAISS</span> <span class="pill">pgvector</span> <span class="pill">Pinecone</span>
+          <span class="tiny muted">Bây giờ chỉ cần biết tên là đủ. Cosine similarity = điểm số đo xem "hai tọa độ có cùng hướng đến mức nào".</span>
+        </p>
+      </div>
+      <aside class="notes">
+        Indexing làm sẵn một lần (cập nhật khi tài liệu đổi), tìm kiếm chạy mỗi khi hỏi — sự bất đối xứng này khiến RAG vừa nhanh vừa rẻ.
+        Việc chọn Vector DB để tính sau: ở quy mô nội bộ, đa số chỉ cần pgvector (mở rộng trên PostgreSQL đang có sẵn) là đủ.
+      </aside>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · RAG</div>
+        <h2>Chunking — <span class="grad">cắt tài liệu ở đâu</span> quyết định chất lượng câu trả lời</h2>
+        <div class="grid-3" style="margin-top:.4rem; gap:1.1rem;">
+          <div class="card bad autoshow fade-up">
+            <h3>❌ Quá to</h3>
+            <p>Một đoạn ôm ba chủ đề —
+            kéo theo cả nội dung không liên quan làm mờ trọng tâm.</p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>❌ Quá vụn</h3>
+            <p>"Chính sách đó có hiệu lực ngay."<br/>
+            <span class="small muted">…Chính sách nào? Ai ban hành? — mất ngữ cảnh nên đoạn văn trở nên vô nghĩa.</span></p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>✅ Theo cấu trúc</h3>
+            <p>Cắt <strong>theo ranh giới tiêu đề (<span class="mono">##</span>)</strong> —
+            đơn vị ý nghĩa do con người thiết kế trở thành đoạn cắt tự nhiên.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem;">
+          Nguyên tắc ở CH 2 quay trở lại ở đây — <strong>tài liệu có tiêu đề rõ ràng và mỗi mục tự trọn nghĩa
+          sẽ <span class="accent2">tự nhiên</span> được cắt đẹp.</strong>
+        </div>
+        <p class="tiny muted" style="margin-top:.5rem;">Mẹo thực tế: lưu kèm nguồn (tên file · đường dẫn mục · ngày tháng) cho từng đoạn — làm căn cứ trích dẫn và đánh giá độ mới.</p>
+      </div>
+      <aside class="notes">
+        Giải thích vì sao cắt độ dài cố định (cứ 500 token cắt một nhát) tuy là mặc định nhưng có hạn chế — nó cắt ngang câu hoặc ngang chủ đề.
+        Dù có kỹ thuật overlap (cắt gối đầu), giải pháp gốc rễ vẫn là "tài liệu viết tốt" — thông điệp xuyên suốt của cả bộ slide.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.22">
+      <div class="vfill">
+        <div class="chip">CH 3 · RAG</div>
+        <h2>Tên riêng dùng từ khóa, ý nghĩa dùng vector — <span class="grad">thực tế dùng cả hai</span></h2>
+        <p class="small" style="margin:.1rem 0 .5rem;">Câu hỏi <em>"Cho tôi biết quy định xin nghỉ"</em> ↔ Tài liệu "Thủ tục phép năm" · "Chính sách PTO" — <strong class="accent3">không có từ nào trùng khớp.</strong></p>
+        <table class="gh-table" style="margin-top:.3rem;">
+          <tr><th>Cách tìm</th><th>Nguyên lý</th><th>Điểm mạnh</th><th>Điểm yếu</th></tr>
+          <tr class="autoshow fade-up">
+            <td><strong>Từ khóa</strong> <span class="tiny mono muted">grep · BM25</span></td>
+            <td>Tìm đúng nơi từ đó xuất hiện</td>
+            <td>Tên riêng · mã code · thông báo lỗi · định danh chính xác</td>
+            <td>Từ đồng nghĩa, cách diễn đạt khác</td>
+          </tr>
+          <tr class="autoshow fade-up">
+            <td><strong>Vector</strong> <span class="tiny mono muted">Embedding</span></td>
+            <td>Tìm nơi có ý nghĩa gần nhất</td>
+            <td>Từ đồng nghĩa · câu hỏi khái niệm · đa ngôn ngữ</td>
+            <td>Mã định danh chính xác như "P-100"</td>
+          </tr>
+          <tr class="autoshow fade-up">
+            <td><strong>Hybrid (Kết hợp)</strong></td>
+            <td>Chạy cả hai rồi gộp điểm (+xếp hạng lại)</td>
+            <td colspan="2">Lựa chọn mặc định thực tế — bù đắp lỗ hổng cho nhau</td>
+          </tr>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem;">
+          Lý do Agent rất chuộng <span class="mono">grep</span> (tìm đúng từng chữ) —
+          <strong>mã thiết bị, thông báo lỗi, mã dự án thì từ khóa luôn thắng.</strong> Vector (đổi ý nghĩa thành số để so sánh) không phải vạn năng.
+        </div>
+      </div>
+      <aside class="notes">
+        Slide chấn chỉnh hiểu lầm phổ biến rằng "cứ dùng Embedding là giải quyết xong bài toán tìm kiếm". Ví dụ ở trên (xin nghỉ vs phép năm) sẽ được kiểm chứng trực tiếp trong Thực hành 2.
+        Reranker (xếp hạng lại): bước 1 lấy dư ra nhiều ứng viên, bước 2 dùng mô hình chính xác hơn để sắp thứ tự lại — chỉ cần nhắc tên.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="chip">CH 3 · RAG</div>
+        <h2>4 chỗ RAG hay sai — <span class="accent2">kiểm tra tài liệu trước</span></h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.1rem;">
+          <div class="card bad autoshow fade-up">
+            <h3>1️⃣ Tìm trượt (Retrieval miss)</h3>
+            <p>Đáp án không nằm trong các đoạn tìm về.<br/>
+            <span class="small">→ Cách xử lý: kết hợp hai cách tìm, đổi từ khóa, lấy thêm nhiều đoạn hơn</span></p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>2️⃣ Đoạn bị mất ngữ cảnh</h3>
+            <p>Đoạn cắt ra không ghi rõ "ai · khi nào · dự án nào".<br/>
+            <span class="small">→ Cách xử lý: viết mục tự trọn nghĩa + gắn Metadata cho từng đoạn</span></p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>3️⃣ Tài liệu cũ thắng tài liệu mới</h3>
+            <p>Quy định 3 năm trước lại lên top 1 kết quả tìm kiếm.<br/>
+            <span class="small">→ Cách xử lý: ghi rõ ngày, đánh dấu tài liệu hủy bỏ (deprecated), ưu tiên bản mới</span></p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>4️⃣ "Hãy tổng hợp toàn bộ"</h3>
+            <p>"Liệt kê toàn bộ dự án đang chạy và người phụ trách" — chỉ 5 đoạn thì không thấy <strong>toàn cảnh</strong>.<br/>
+            <span class="small">→ Cách xử lý: Knowledge Graph ở chương tiếp theo</span></p>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:.8rem;">Lỗi 2 và 3 sửa bằng <strong>nguyên tắc CH 2 (Wiki)</strong>. Ngay cả lỗi 1, nhiều khi dọn lại tài liệu quan trọng hơn chỉnh cấu hình tìm kiếm.</p>
+      </div>
+      <aside class="notes">
+        Lỗi số 4 là cầu nối sang chương tiếp theo (Knowledge Graph) — đây là giới hạn cấu trúc của tìm kiếm theo đoạn Top-K, không thể chỉnh tham số để khắc phục.
+        Trong Thực hành 2 sẽ cố tình cho học viên trải nghiệm tìm trượt ("xin nghỉ" vs "phép năm").
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 3 · RAG</div>
+        <h2>Ngày nay <span class="grad">Agent tự biết</span> đổi từ khóa để tìm lại</h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.6rem; align-items:start;">
+          <div class="card autoshow fade-right">
+            <h3>RAG Pipeline cổ điển</h3>
+            <p>Câu hỏi → Tìm kiếm <strong>1 lần</strong> → Trả lời.<br/>
+            Đường ống cố định — tìm trượt là trả lời sai luôn.</p>
+          </div>
+          <div class="card good autoshow fade-left">
+            <h3>Agentic RAG</h3>
+            <p>Agent tự <strong>chia nhỏ</strong> câu hỏi, tìm kiếm, thấy thiếu thì <strong>tìm lại</strong>,
+            đọc nguyên văn để <strong>kiểm tra chéo</strong> rồi mới trả lời.</p>
+          </div>
+        </div>
+        <pre class="code autoshow fade-up" style="margin-top:.8rem; font-size:.92rem;"><span class="cm"># Nhật ký hành động thực tế của Agent (rút gọn)</span>
+<span class="kw">grep</span> "xin nghỉ"  → 0 kết quả. Thử đổi từ khóa tìm kiếm
+<span class="kw">grep</span> "phép năm"  → 3 kết quả. Tìm thấy <span class="st">policy/leave.md</span> → Đọc toàn bộ
+<span class="cm">Đầu tài liệu: "Bản sửa đổi 2026 là bản mới nhất" → Tìm và đọc lại bản mới</span>
+<span class="nm">→ Trích dẫn 2 căn cứ để trả lời</span></pre>
+        <p class="small muted" style="margin-top:.6rem;">
+          Nhưng nền tảng vẫn giữ nguyên — <strong class="accent2">kho càng gọn gàng, Agent tìm càng nhanh và chính xác.</strong>
+          Với vài trăm tài liệu đổ lại, nhiều trường hợp chỉ cần cách này mà chưa cần Vector DB. Ta sẽ thấy cảnh Agent tự đổi từ khóa ở Thực hành 2.
+        </p>
+      </div>
+      <aside class="notes">
+        "Vậy không cần Vector DB cũng được sao?" — Ở quy mô nhỏ (vài trăm file), thời đại nay chỉ cần Agent + grep là đủ. Khi quy mô lớn hơn mới cần lập chỉ mục (index) trở lại.
+        Dùng Claude Code hỏi trên thư mục Wiki bản thân nó đã là Agentic RAG — sẽ thấy rõ ở Thực hành 2.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · Knowledge Graph</div>
+        <h2>"Ai kết nối với cái gì" thì <span class="accent3">tìm kiếm không giải được</span></h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.6rem; align-items:center;">
+          <div class="autoshow fade-right">
+            <p><em>"Liệt kê toàn bộ dự án đang chạy ảnh hưởng đến ACME và người phụ trách"</em></p>
+            <p class="small" style="margin-top:.5rem;">Câu trả lời của RAG: 5 đoạn giống nhất…
+            <strong class="accent3">Không có đoạn tài liệu đơn lẻ nào chứa bức tranh toàn cảnh.</strong>
+            Vì các mối liên kết nằm rải rác ở nhiều tài liệu khác nhau.</p>
+            <p class="small" style="margin-top:.7rem;"><strong class="accent2">Knowledge Graph (Đồ thị tri thức)</strong> =
+            biểu diễn kiến thức bằng thực thể (điểm) và quan hệ (đường nối).
+            Những sự thật rời rạc trở thành <strong>con đường có thể lần theo</strong>.</p>
+          </div>
+          <div class="autoshow fade-left">
+            <svg viewBox="0 0 430 300" style="width:100%; max-width:450px;" role="img" aria-label="Ví dụ Knowledge Graph: người, dự án và khách hàng được nối bằng các mối quan hệ">
+              <defs><marker id="kga" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#B5A1FF"/></marker></defs>
+              <line x1="105" y1="80" x2="205" y2="145" stroke="#B5A1FF" stroke-width="1.6" marker-end="url(#kga)"/>
+              <text x="115" y="105" fill="#9BA6C0" font-size="11" font-family="monospace">là PM của</text>
+              <line x1="120" y1="240" x2="210" y2="170" stroke="#B5A1FF" stroke-width="1.6" marker-end="url(#kga)"/>
+              <text x="115" y="220" fill="#9BA6C0" font-size="11" font-family="monospace">phát triển</text>
+              <line x1="255" y1="150" x2="345" y2="95" stroke="#B5A1FF" stroke-width="1.6" marker-end="url(#kga)"/>
+              <text x="262" y="112" fill="#9BA6C0" font-size="11" font-family="monospace">bàn giao cho</text>
+              <line x1="255" y1="165" x2="345" y2="225" stroke="#B5A1FF" stroke-width="1.6" marker-end="url(#kga)"/>
+              <text x="268" y="210" fill="#9BA6C0" font-size="11" font-family="monospace">sử dụng</text>
+              <g><rect x="45" y="58" rx="14" width="110" height="30" fill="rgba(42,33,80,.9)" stroke="rgba(155,130,255,.85)" stroke-width="1.5"/><text x="100" y="78" fill="#E1D9FF" font-size="13" font-weight="700" text-anchor="middle">🧑 Minh Tuấn</text></g>
+              <g><rect x="60" y="225" rx="14" width="110" height="30" fill="rgba(42,33,80,.9)" stroke="rgba(155,130,255,.85)" stroke-width="1.5"/><text x="115" y="245" fill="#E1D9FF" font-size="13" font-weight="700" text-anchor="middle">🧑 Lan Anh</text></g>
+              <g><rect x="185" y="140" rx="14" width="115" height="30" fill="rgba(13,61,56,.9)" stroke="rgba(43,234,208,.85)" stroke-width="1.5"/><text x="242" y="160" fill="#C5FFF5" font-size="13" font-weight="700" text-anchor="middle">🚀 Apollo</text></g>
+              <g><rect x="330" y="70" rx="14" width="90" height="30" fill="rgba(70,56,23,.9)" stroke="rgba(255,212,107,.85)" stroke-width="1.5"/><text x="375" y="90" fill="#FFEFC2" font-size="13" font-weight="700" text-anchor="middle">🏢 ACME</text></g>
+              <g><rect x="320" y="212" rx="14" width="108" height="30" fill="rgba(74,26,38,.9)" stroke="rgba(255,122,149,.85)" stroke-width="1.5"/><text x="374" y="232" fill="#FFD0DA" font-size="13" font-weight="700" text-anchor="middle">⚙️ Thiết bị A</text></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Khung thông tin hiện bên cạnh khi gõ tên nhân vật trên công cụ tìm kiếm là ví dụ điển hình của Knowledge Graph.
+        Trọng tâm: đây là cách biểu diễn thứ ba — không phải bảng (DB), không phải văn bản (Wiki), mà là cấu trúc dữ liệu coi "mối quan hệ là công dân hạng nhất".
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · Knowledge Graph</div>
+        <h2>Tách câu văn thành <span class="accent2">Chủ thể · Quan hệ · Đối tượng</span> sẽ ra bản đồ</h2>
+        <p class="small" style="margin:.2rem 0 .8rem;">Graph là tập hợp các bộ ba <strong>Triple</strong> gồm 3 thành phần.</p>
+        <pre class="code autoshow fade-up" style="font-size:1.05rem;"><span class="cm"># Một câu trong biên bản họp</span>
+"Dự án Apollo do Minh Tuấn làm PM và sẽ bàn giao cho ACME."</pre>
+        <div class="stack autoshow fade-up" style="gap:.8rem; margin-top:1rem;">
+          <div class="trip-row">
+            <span class="kg-node person">🧑 Minh Tuấn</span>
+            <span class="kg-edge"><span class="lab">là PM của</span><span class="arr">─────▶</span></span>
+            <span class="kg-node proj">🚀 Apollo</span>
+          </div>
+          <div class="trip-row">
+            <span class="kg-node proj">🚀 Apollo</span>
+            <span class="kg-edge"><span class="lab">bàn giao cho</span><span class="arr">─────▶</span></span>
+            <span class="kg-node org">🏢 ACME</span>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.1rem;">
+          Sự thật vốn bị nhốt trong câu văn trở thành <strong>con đường máy tính có thể lần theo</strong> —
+          và <strong class="accent2">LLM làm việc chuyển đổi (câu văn → Triple) cực kỳ giỏi.</strong>
+        </div>
+      </div>
+      <aside class="notes">
+        Trước đây trích xuất Triple từ câu văn là bài toán rất khó, nhưng nay LLM làm rất tốt — mỗi dòng trong triples.csv của Thực hành 3 chính là 3 cột này. Có thể hỏi khán giả: "Lan Anh phát triển Apollo" sẽ tách thành gì?
+        (Chủ thể, Quan hệ, Đối tượng) tương ứng với (subject, predicate, object) trong chuẩn RDF.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · Knowledge Graph</div>
+        <h2>Graph trả lời không sót các câu hỏi <span class="grad">"bắc cầu"</span></h2>
+        <div class="grid-3" style="margin-top:.4rem; gap:1.1rem;">
+          <div class="card autoshow fade-up">
+            <h3>🔗 Tìm kết nối</h3>
+            <p>"Lan Anh và ACME có điểm chung gì?"<br/>
+            <span class="small mono muted">Lan Anh →(phát triển)→ Apollo →(bàn giao)→ ACME</span><br/>
+            <span class="small">Đi qua 2 nhịp cầu là có đáp án — câu hỏi <strong>multi-hop</strong>.</span></p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>💥 Phân tích ảnh hưởng</h3>
+            <p>"Nếu thay Thiết bị kiểm tra A thì những gì bị ảnh hưởng?"<br/>
+            <span class="small">Lần ngược từ nút thiết bị sẽ ra hàng loạt dự án, khách hàng và người phụ trách.</span></p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🧭 Bao quát toàn cảnh</h3>
+            <p>"Danh sách toàn bộ dự án đang chạy và người phụ trách"<br/>
+            <span class="small">Không phải tìm từng đoạn mà là <strong>duyệt đồ thị</strong> — không bỏ sót.</span></p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          RAG <strong>đọc từng đoạn</strong>, còn Graph <strong class="accent2">lần theo các mối quan hệ.</strong>
+          Tất nhiên chỉ không bỏ sót trong phạm vi <strong>những sự thật đã đưa vào Graph</strong>.
+        </div>
+      </div>
+      <aside class="notes">
+        Điểm khác biệt của Graph là "không bỏ sót" — tìm kiếm vector kiểu Top-K luôn có nguy cơ sót, còn duyệt đồ thị là quét toàn bộ.
+        Tất nhiên sự thật nào chưa đưa vào Graph thì sẽ không ra — chi phí xây dựng sẽ bàn ở slide "Đừng cố đưa tất cả vào Graph".
+      </aside>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · Knowledge Graph</div>
+        <h2>GraphRAG — dùng <span class="grad">kết hợp</span> cả tìm kiếm lẫn đồ thị</h2>
+        <div class="step-flow" style="margin-top:.5rem;">
+          <div class="sf-step autoshow fade-up"><span class="sf-no">1</span><b>📄 Tài liệu</b><p>Wiki nhóm (nguồn gốc luôn là tài liệu)</p></div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up"><span class="sf-no">2</span><b>🤖 LLM trích xuất</b><p>Tự động rút thực thể &amp; quan hệ (Triple)</p></div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up"><span class="sf-no">3</span><b>🕸️ Dựng đồ thị</b><p>+ Tạo sẵn bản tóm tắt theo từng cụm</p></div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step hot autoshow fade-up"><span class="sf-no">4</span><b>💬 Khi hỏi</b><p>Dùng <strong>cả</strong> duyệt đồ thị + tìm kiếm đoạn</p></div>
+        </div>
+        <div class="grid-2" style="margin-top:.9rem; gap:1.2rem;">
+          <div class="card good autoshow fade-up">
+            <h3>Cái được</h3>
+            <p>Giải được câu hỏi "tổng hợp toàn cảnh" — câu hỏi chi tiết dùng tìm đoạn, câu hỏi bao quát dùng đồ thị &amp; tóm tắt cụm.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>Cái phải trả</h3>
+            <p>Khi xây dựng phải gọi LLM trên toàn bộ tài liệu — <strong>tốn chi phí và thời gian</strong>.
+            Tài liệu đổi thì đồ thị cũng phải cập nhật theo.</p>
+          </div>
+        </div>
+        <p class="tiny muted" style="margin-top:.6rem;">GraphRAG do Microsoft công bố năm 2024 đã giúp cách kết hợp này trở nên phổ biến rộng rãi.</p>
+      </div>
+      <aside class="notes">
+        Tóm tắt cộng đồng (community summary): tìm các cụm liên kết chặt trong đồ thị (ví dụ một dự án và mọi thứ xung quanh) rồi tóm tắt sẵn — khi gặp câu hỏi bao quát sẽ đưa các bản tóm tắt đó vào.
+        Giữ góc nhìn cân bằng rằng không phải nhóm nào cũng cần → chuyển sang slide tiếp theo.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 4 · Knowledge Graph</div>
+        <h2>Cố đưa tất cả vào Graph thì <span class="accent3">cuối cùng chẳng làm được gì</span></h2>
+        <div class="stack" style="gap:.7rem; margin-top:.5rem;">
+          <div class="rx-item autoshow fade-up">
+            <span class="rx-q">1️⃣ Chỉ 5–10 loại thực thể</span>
+            <span style="font-size:1.05rem;">Người · Dự án · Khách hàng · Hệ thống/Thiết bị · Tài liệu — bắt đầu chừng đó thôi. Đừng biến vạn vật thành nút.</span>
+          </div>
+          <div class="rx-item autoshow fade-up">
+            <span class="rx-q">2️⃣ Tối đa 5 loại quan hệ</span>
+            <span style="font-size:1.05rem;">Phụ trách · Bàn giao · Sử dụng · Phụ thuộc · Quyết định — càng nhiều quan hệ, chất lượng trích xuất càng giảm.</span>
+          </div>
+          <div class="rx-item autoshow fade-up">
+            <span class="rx-q">3️⃣ LLM trích xuất, người duyệt</span>
+            <span style="font-size:1.05rem;">Agent rút ra, con người lướt qua lọc bỏ chỗ sai — ta sẽ làm thử ở Thực hành 3.</span>
+          </div>
+        </div>
+        <div class="warn-banner autoshow fade-up" style="margin-top:.9rem;">
+          <span class="wb-icon">⚖️</span>
+          <span>Lời khuyên thẳng thắn: dưới 100 tài liệu thì <strong>Wiki + tìm kiếm bằng Agent thường là đủ.</strong>
+          Chỉ triển khai Graph khi "câu hỏi về mối quan hệ thực sự xuất hiện thường xuyên".</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Thất bại kinh điển của các dự án Knowledge Graph: tham vọng mô hình hóa cả thế giới kiểu big-bang → 1 năm sau không ai dùng.
+        "Câu hỏi trước, đồ thị sau" — bí quyết thực tế là xem nhóm hay nhận loại câu hỏi nào rồi mới suy ngược ra thực thể/quan hệ cần thiết.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 5 · Ontology</div>
+        <h2>Gọi cùng một thứ bằng ba cái tên, AI sẽ hiểu thành <span class="accent3">ba thứ khác nhau</span></h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.6rem; align-items:start;">
+          <div class="autoshow fade-right">
+            <pre class="code" style="font-size:1.0rem;"><span class="cm"># Cùng công ty, cùng đối tượng, ba tài liệu</span>
+Biên bản họp:  "Yêu cầu của <span class="st">khách hàng</span> ACME…"
+Hợp đồng:      "Hợp đồng với <span class="nm">đối tác</span> ACME…"
+Báo cáo tuần:  "Phản hồi phía <span class="kw">client</span>…"
+
+<span class="cm"># Trạng thái cũng mỗi nơi một kiểu</span>
+"Hoàn thành" vs "Đóng" vs "Done" vs "✅"</pre>
+          </div>
+          <div class="stack autoshow fade-left" style="gap:.7rem;">
+            <p>Con người tự hiểu ngầm để quy về một mối.<br/>
+            <strong class="accent3">LLM có thể coi ba tên đó là ba khái niệm khác nhau.</strong></p>
+            <p class="small">Khi dựng Graph thì sao? — "Khách hàng ACME" và "Đối tác ACME"
+            <strong>bị tách thành 2 nút riêng</strong> làm đứt mạch liên kết.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem;">
+          <strong>Ontology</strong> = bản thỏa thuận chung về <strong class="accent2">trong thế giới của ta có những khái niệm nào, gọi là gì
+          và cho phép những mối quan hệ nào</strong> — bản thiết kế của kiến thức.
+        </div>
+      </div>
+      <aside class="notes">
+        Tuy bắt nguồn từ thuật ngữ triết học nghe to tát (bản thể học), trong thực tế chỉ cần hiểu là "thỏa thuận về thuật ngữ và lược đồ (schema)" là đủ.
+        Vấn đề nút bị tách đôi sẽ được cố tình dàn dựng từ Thực hành 3 → 4 rồi tự tay sửa — nhắc trước ở đây để học viên chú ý.
+      </aside>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 5 · Ontology</div>
+        <h2>Càng lên cao, <span class="grad">việc máy móc làm được</span> càng nhiều</h2>
+        <p class="small" style="margin:.2rem 0 .7rem;">Từ thư mục đến Ontology — bậc thang cấu trúc hóa. Không cần phải leo hết.</p>
+        <div class="ladder">
+          <div class="lrung autoshow fade-up">
+            <span class="ln">1 · Thư mục / Tên file</span>
+            <p>Xếp đồ vào ngăn kéo — <span class="mono">projects/apollo/bien-ban_0701.md</span>. Vị trí chính là ý nghĩa.</p>
+          </div>
+          <div class="lrung autoshow fade-up">
+            <span class="ln">2 · Thẻ (Tag)</span>
+            <p>Gắn nhiều nhãn cho một tài liệu — <span class="mono">#apollo #baomat #quyetdinh</span>. Nằm ở nhiều ngăn cùng lúc.</p>
+          </div>
+          <div class="lrung autoshow fade-up">
+            <span class="ln">3 · Taxonomy</span>
+            <p>Hệ thống phân loại có cấp bậc — Thiết bị &gt; Thiết bị kiểm tra &gt; Máy kiểm tra quang học. Xuất hiện "khái niệm cha".</p>
+          </div>
+          <div class="lrung top autoshow fade-up">
+            <span class="ln">4 · Ontology</span>
+            <p>Phân loại + <strong>Quan hệ</strong> + <strong>Ràng buộc</strong> — "Mỗi dự án bắt buộc có đúng 1 PM",
+            "Thiết bị được dùng trong dự án". Có thể kiểm tra quy tắc và suy luận tự động.</p>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:.8rem;">Phần lớn các nhóm đang ở bậc 1–2. Hôm nay ta chỉ nếm thử <strong>phiên bản mini</strong> của bậc 4 (Từ điển thuật ngữ + 2 dòng quy tắc).</p>
+      </div>
+      <aside class="notes">
+        Đến Taxonomy mới chỉ là "phân loại" (chỉ có 1 quan hệ is-a), từ Ontology trở đi mới có "quan hệ tùy ý và quy tắc" — một câu này phân định rõ sự khác biệt.
+        Bậc thang cũng khớp với ẩn dụ công cụ: Thư mục (hệ thống file) → Tag (Notion...) → Taxonomy (danh mục cổng nội bộ) → Ontology (Graph DB/schema).
+      </aside>
+    </section>
+
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 5 · Ontology</div>
+        <h2>Ontology gồm 5 thành phần — trong nội bộ chỉ cần <span class="grad">một trang YAML</span></h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.6rem; align-items:start;">
+          <table class="gh-table autoshow fade-right">
+            <tr><th>Thành phần</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+            <tr><td><strong>Class (Lớp)</strong></td><td>Loại khái niệm</td><td>Người, Dự án, Khách hàng</td></tr>
+            <tr><td><strong>Instance (Thực thể)</strong></td><td>Đối tượng cụ thể</td><td>Minh Tuấn, Apollo, ACME</td></tr>
+            <tr><td><strong>Property (Thuộc tính)</strong></td><td>Giá trị đối tượng mang</td><td>Mã NV, hạn chót, trạng thái</td></tr>
+            <tr><td><strong>Relation (Quan hệ)</strong></td><td>Liên kết giữa các đối tượng</td><td>Phụ trách, bàn giao</td></tr>
+            <tr><td><strong>Constraint (Ràng buộc)</strong></td><td>Quy tắc phải tuân thủ</td><td>PM có đúng 1 người</td></tr>
+          </table>
+          <div class="autoshow fade-left">
+            <pre class="code" style="font-size:.92rem;"><span class="cm"># ontology.yaml — Ontology mini (trích)</span>
+<span class="kw">classes:</span>
+  DuAn:
+    <span class="kw">thuoc_tinh:</span> [ten, trang_thai, han_chot]
+    <span class="kw">rang_buoc:</span>
+      - PM phu trach co <span class="nm">dung 1 nguoi</span>
+      - trang_thai thuoc <span class="st">[ChuanBi, DangChay, HoanThanh]</span>
+<span class="kw">relations:</span>
+  - Nguoi --(phu_trach)--&gt; DuAn
+  - DuAn --(ban_giao_cho)--&gt; KhachHang</pre>
+            <p class="tiny muted" style="margin-top:.5rem;">Định dạng tùy chọn — cốt lõi là <strong>một trang thỏa thuận cả người lẫn AI đều đọc hiểu</strong>. Các chuẩn như RDF·OWL·SPARQL chỉ cần dùng khi phải trao đổi dữ liệu với tổ chức bên ngoài.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Nếu có người hỏi khác gì DB schema: ý tưởng tương đồng nhưng Ontology là "thỏa thuận ở tầng khái niệm" không bị trói vào một loại cơ sở dữ liệu cụ thể, nhấn mạnh vào quan hệ, suy luận và thế giới mở (điều chưa biết là chưa rõ chứ không phải sai).
+        Các chuẩn (RDF·OWL·SPARQL·schema.org) chỉ nhắc tên: dùng khi kết nối ra bên ngoài như học thuật, dữ liệu mở, trao đổi liên tổ chức. Trong nội bộ cứ bắt đầu bằng Markdown + YAML là cùng một bản chất.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 5 · Ontology</div>
+        <h2>Ontology là <span class="grad">Style Guide</span> dành cho LLM</h2>
+        <div class="grid-3" style="margin-top:.4rem; gap:1.1rem;">
+          <div class="card autoshow fade-up">
+            <h3>🎯 Chuẩn để trích xuất</h3>
+            <p>Khi rút Triple từ tài liệu — <em>"Chỉ dùng các lớp và quan hệ này"</em>.
+            Kết quả trích xuất vốn lộn xộn nay trở nên <strong>nhất quán</strong>.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🔍 Chuẩn để kiểm chứng</h3>
+            <p>Tự động phát hiện vi phạm ràng buộc — <em>"Tìm dự án chưa có PM"</em>,
+            <em>"Tài liệu nào ghi trạng thái sai quy định?"</em></p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>💬 Chuẩn để hội thoại</h3>
+            <p>Đưa từ điển thuật ngữ vào Context giúp câu trả lời đồng nhất —
+            hỏi "đối tác" AI vẫn trả lời chuẩn theo "khách hàng".</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem;">
+          Khởi đầu chỉ cần <strong class="accent2">1 trang GLOSSARY.md (Từ điển thuật ngữ) + vài dòng quy tắc</strong>.
+          Việc trước đây chuyên gia làm mất vài tháng, nay <strong>làm cùng AI nửa ngày là có bản nháp</strong>.
+        </div>
+      </div>
+      <aside class="notes">
+        Điểm đảo chiều: trước đây xây Ontology tốn hàng tháng của chuyên gia → nay LLM tự rút ứng viên từ tài liệu rồi con người chỉnh sửa, rào cản gia nhập giảm mạnh.
+        Đồng thời giá trị lại tăng lên — vì ta có một "độc giả cực mạnh nhưng không biết đoán ý" là LLM, nên bản thỏa thuận thuật ngữ càng phát huy tác dụng.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 6 · Bức tranh lớn</div>
+        <h2>Bốn công cụ này không cạnh tranh nhau mà xếp thành <span class="grad">từng tầng</span></h2>
+        <table class="gh-table" style="margin-top:.5rem;">
+          <tr><th>Công cụ</th><th>Ẩn dụ</th><th>Loại câu hỏi trả lời tốt</th><th>Chi phí khởi đầu</th></tr>
+          <tr class="autoshow fade-up">
+            <td><strong>📚 LLM Wiki</strong></td><td>Kho chứa kiến thức</td>
+            <td>"~ là gì? Làm thế nào?" (nguồn gốc của mọi câu hỏi nội dung)</td>
+            <td><span class="pill green">Thấp</span> Bắt đầu ngay hôm nay</td>
+          </tr>
+          <tr class="autoshow fade-up">
+            <td><strong>🔍 RAG</strong></td><td>Thủ thư</td>
+            <td>"~ nằm ở đâu nhỉ? Trong đó ghi gì?"</td>
+            <td><span class="pill green">Thấp</span> Có Agent là dùng ngay</td>
+          </tr>
+          <tr class="autoshow fade-up">
+            <td><strong>🕸️ Knowledge Graph</strong></td><td>Bản đồ</td>
+            <td>"Quan hệ giữa ~ và ~ là gì? Toàn bộ danh sách? Phạm vi ảnh hưởng?"</td>
+            <td><span class="pill amber">Trung bình</span> Cần trích xuất + duyệt</td>
+          </tr>
+          <tr class="autoshow fade-up">
+            <td><strong>📐 Ontology</strong></td><td>Sách ngữ pháp</td>
+            <td>(Thay vì trả lời trực tiếp) <strong>Nâng cao chất lượng</strong> cả 3 tầng trên</td>
+            <td><span class="pill amber">Trung bình</span> Bắt đầu từ từ điển thuật ngữ</td>
+          </tr>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem;">
+          Tầng 1 (Wiki) lỏng lẻo thì mọi tầng trên đều lung lay. <strong class="accent2">Thứ tự đầu tư cũng đi theo đúng thứ tự này.</strong>
+        </div>
+      </div>
+      <aside class="notes">
+        Câu trả lời cho "Nhóm mình nên bắt đầu từ đâu?": không ngoại lệ, bắt đầu từ Wiki. RAG gần với cách dùng Agent hơn là mua công cụ mới, còn Graph/Ontology chỉ làm sau khi đã hình thành mẫu câu hỏi thực tế.
+        Rất nhiều người sẽ chụp ảnh bảng này — dừng lại một chút để khán giả xem.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 6 · Bắt đầu từ nhỏ</div>
+        <h2>Bắt đầu với <span class="grad">10 tài liệu</span> — chỉ nâng từng bậc khi thấy tín hiệu</h2>
+        <div class="step-flow" style="margin-top:.6rem;">
+          <div class="sf-step hot autoshow fade-up"><span class="sf-no">1</span><b>📚 Wiki</b><p>Chuyển 10 tài liệu quan trọng sang Markdown + INDEX.md + 3 dòng quy tắc trả lời</p></div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up"><span class="sf-no">2</span><b>🔍 Tìm bằng Agent</b><p>Hỏi đáp hàng ngày qua Agent — thế là đã có RAG</p></div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up"><span class="sf-no">3</span><b>🕸️ Bản đồ quan hệ</b><p>Chỉ đưa câu hỏi phụ trách · ảnh hưởng vào Graph</p></div>
+          <span class="sf-arrow">→</span>
+          <div class="sf-step autoshow fade-up"><span class="sf-no">4</span><b>📐 Thuật ngữ · Quy tắc</b><p>GLOSSARY.md + vài dòng quy tắc</p></div>
+        </div>
+        <table class="gh-table autoshow fade-up" style="margin-top:.8rem;">
+          <tr><th>Tín hiệu cần lên bậc tiếp theo</th><th>Việc cần làm lúc đó</th></tr>
+          <tr><td>Có hàng trăm tài liệu nên <strong>đưa nguyên bộ sẽ chậm và loãng</strong></td><td>Tìm kiếm bằng Agent → vẫn thiếu thì mới dựng chỉ mục tìm kiếm</td></tr>
+          <tr><td>Câu hỏi "ai · cái gì liên kết với nhau" xuất hiện <strong>hàng tuần</strong></td><td>Làm bản đồ quan hệ với 4–5 loại thực thể · 4–5 loại quan hệ</td></tr>
+          <tr><td>Cùng một đối tượng bị gọi khác tên làm <strong>câu trả lời mâu thuẫn</strong></td><td>Từ điển thuật ngữ — cái này làm sớm lúc nào cũng tốt</td></tr>
+        </table>
+        <p class="small muted" style="margin-top:.7rem;">Không có tín hiệu thì không cần leo lên. <strong>Phần thực hành hôm nay chính là phiên bản thu nhỏ của 4 bậc này.</strong></p>
+      </div>
+      <aside class="notes">
+        Kết luận của phần lý thuyết = "Bắt đầu từ nhỏ". Thất bại kinh điển của các dự án bot kiến thức nội bộ là ôm đồm làm hết từ đầu kiểu big-bang → 1 năm sau không ai dùng.
+        Nhấn mạnh bảng tín hiệu: mỗi bậc chỉ làm khi có "bằng chứng thực tế cho thấy cần". Riêng từ điển thuật ngữ chi phí thấp nên có thể làm sớm không cần đợi thứ tự.
+        Bước đi thực tế nhất là "tuần này thử chuyển 10 tài liệu quan trọng sang Markdown" — mỗi người sẽ tự viết kế hoạch ở Thực hành 5.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.12">
+      <div class="vfill">
+        <div class="chip live">🖐 Hướng dẫn thực hành · 50 phút</div>
+        <h2>Mỗi bài thực hành một món, để lại <span class="grad">5 sản phẩm thực tế</span></h2>
+        <div class="grid-2" style="margin-top:.4rem; gap:1.6rem; align-items:start;">
+          <pre class="code lab-tree"><span class="kw">knowledge-lab/</span>
+├─ <span class="out">wiki/INDEX.md</span>    <span class="cm">← 1 · Wiki (15 phút)</span>
+├─ <span class="out">CLAUDE.md</span>        <span class="cm">← 1 · 3 dòng quy tắc trả lời</span>
+├─ <span class="out">FAQ.md</span>           <span class="cm">← 2 · FAQ nhân viên mới có nguồn (10 phút)</span>
+├─ <span class="out">triples.csv</span>      <span class="cm">← 3 · Nguyên liệu bản đồ</span>
+├─ <span class="out">team-map.html</span>    <span class="cm">← 3 · Bản đồ phụ trách · quan hệ (10 phút)</span>
+├─ <span class="out">GLOSSARY.md</span>      <span class="cm">← 4 · Từ điển thuật ngữ + Kiểm tra (10 phút)</span>
+└─ <span class="out">NEXT-STEPS.md</span>    <span class="cm">← 5 · Kế hoạch cho nhóm mình (5 phút)</span></pre>
+          <div class="stack" style="gap:.75rem;">
+            <div class="card" style="padding:1rem 1.3rem;">
+              <h3 style="font-size:1.2rem;">🧰 Cần chuẩn bị</h3>
+              <p style="font-size:1.05rem;">Công cụ Agent (Claude Code, v.v.) + một thư mục trống. Không cần cài Embedding hay Vector DB. Ở Thực hành 1, AI sẽ tạo sẵn bộ tài liệu nhóm giả lập cho bạn.</p>
+            </div>
+            <div class="card bad" style="padding:1rem 1.3rem;">
+              <h3 style="font-size:1.2rem;">🔒 Nếu muốn làm với tài liệu thật của nhóm</h3>
+              <p style="font-size:1.0rem;">① Tài liệu mật và dữ liệu thật chỉ dùng trên công cụ được công ty phê duyệt — nghi ngờ thì không đưa vào. ② Không để lộ API key hay mật khẩu trong code, hội thoại hoặc Commit — nếu lỡ lộ phải cấp lại ngay. ③ Chính sách công ty luôn ưu tiên hơn tài liệu này. <a href="../security/">→ Deck Bảo mật</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Bản đồ tổng thể phần thực hành. Mỗi bài kế thừa sản phẩm của bài trước — ai chưa kịp xong bài 1 có thể chép thư mục từ người ngồi cạnh.
+        Mục tiêu là luyện tập trên tài liệu giả lập trước rồi mang đúng các Prompt này áp dụng cho tài liệu nhóm thật. 3 cam kết bảo mật là quy tắc chung của cả chuỗi bài giảng.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.12">
+      <div class="vfill">
+        <div class="chip live">🖐 Thực hành 1 · Tạo Wiki (15 phút)</div>
+        <h2>Biến 6 tài liệu rời rạc thành <span class="grad">Wiki + Mục lục</span></h2>
+        <p class="lab-learn"><b>Học được gì</b> — Việc dọn dẹp để AI làm, quy tắc do con người đặt. Đưa 4 nguyên tắc làm quy tắc là có ngay Wiki.</p>
+        <div class="prompt-card lab">
+          <div class="pc-label">💬 Hãy nói với Agent như thế này</div>
+          <pre class="code">Hãy tạo thư mục knowledge-lab và sinh 6 tài liệu giả lập của nhóm "Smart Factory TF":
+2 biên bản họp (có mục quyết định), giới thiệu dự án Apollo, hướng dẫn kiểm tra Thiết bị kiểm tra A, ghi chú onboarding nhân viên mới,
+và 1 quy định cũ từ 2 năm trước. Cố tình cài sẵn vài vấn đề — gọi khách hàng ACME lẫn lộn bằng 3 tên "khách hàng/đối tác/client",
+rải thông tin người phụ trách ở nhiều tài liệu, chỉ gọi ngày nghỉ là "phép năm" (không dùng từ "xin nghỉ"), thêm cả đại từ mơ hồ như "việc đó".
+Ghi việc Apollo dùng Thiết bị kiểm tra A và việc bàn giao cho ACME ở hai tài liệu khác nhau, và đừng nhắc gì đến tiền thưởng.
+Sau đó viết lại thành Wiki trong thư mục wiki/ — đầu trang có ngày · người phụ trách · trạng thái, mỗi file một chủ đề, thay đại từ bằng tên riêng,
+đánh dấu "Đã hủy bỏ" ở chỗ mâu thuẫn với quy định cũ, và tạo wiki/INDEX.md tóm tắt mỗi tài liệu 1 dòng.
+Lưu ý: 3 cách gọi ACME vẫn giữ nguyên chưa thống nhất vội.
+Cuối cùng ghi 3 dòng vào CLAUDE.md: Đọc INDEX.md trước · Mỗi câu trả lời ghi file nguồn · Không có căn cứ thì trả lời "Không có trong tài liệu".</pre>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-box"><p class="lb-t">✅ Tiêu chí hoàn thành — Tự kiểm tra</p><ul><li>Chỉ cần đọc 1 trang <span class="mono">wiki/INDEX.md</span> là thấy toàn bộ tài liệu</li><li>Cắt riêng bất kỳ mục nào ra đọc vẫn rõ ai · khi nào · việc gì</li><li>Quy định cũ đã được gắn nhãn "Đã hủy bỏ"</li></ul></div>
+          <div class="lab-box help"><p class="lb-t">🆘 Khi gặp vướng mắc</p><ul><li>Nếu gộp hết vào 1 file → "Tách ra mỗi tài liệu một chủ đề"</li><li>Nếu viết quá dài → "Giới hạn mỗi tài liệu trong 20 dòng"</li><li>Tài liệu nhóm thật chỉ dùng trên công cụ được công ty duyệt (Cam kết bảo mật ①)</li></ul></div>
+        </div>
+      </div>
+      <aside class="notes">
+        Bài học cốt lõi: "Việc sắp xếp để Agent làm, con người đặt quy tắc." Các quy tắc chính là 4 nguyên tắc ở CH 2.
+        Lý do cố tình cài lỗi: để các bài thực hành sau sửa dần từng cái — "phép năm" cho Thực hành 2 (tìm kiếm), người phụ trách và quan hệ thiết bị/khách hàng rải rác cho Thực hành 3 (bản đồ), thuật ngữ không đồng nhất cho Thực hành 4 (từ điển). Bỏ chuyện tiền thưởng để kiểm chứng "Không có trong tài liệu" ở Thực hành 2.
+        Nếu lỡ thống nhất cách gọi ACME trước thì Thực hành 4 sẽ mất màn so sánh trước/sau, nên kiểm tra xem cả 3 tên gọi còn nằm trong wiki/ không rồi mới đi tiếp.
+        Nếu thiếu thời gian, người hướng dẫn có thể phát sẵn thư mục đã tạo. Cách viết CLAUDE.md chi tiết thuộc về deck agent-skills — ở đây chỉ dùng 3 dòng.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip live">🖐 Thực hành 2 · Trả lời có căn cứ (10 phút)</div>
+        <h2>Hỏi trong phiên mới và nhận về <span class="grad">FAQ có trích nguồn</span></h2>
+        <p class="lab-learn"><b>Học được gì</b> — Một dòng "không có thì nói không có" chặn đứng việc tự bịa. Khác từ ngữ vẫn tìm ra chính là RAG.</p>
+        <div class="prompt-card lab">
+          <div class="pc-label">💬 Hãy nói với Agent như thế này</div>
+          <pre class="code">(Mở knowledge-lab trong một phiên mới và hỏi lần lượt từng câu)
+① Ai là PM của dự án Apollo?
+② Cho tôi biết quy định thưởng của nhóm mình.
+③ Cho tôi biết quy định xin nghỉ.
+④ Chỉ dựa vào wiki/, hãy tạo file FAQ.md gồm 10 câu hỏi nhân viên mới hay hỏi kèm câu trả lời.
+   Mỗi câu trả lời gắn nguồn [TênFile#TiêuĐề], bỏ qua các câu không có căn cứ.</pre>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-box"><p class="lb-t">✅ Tiêu chí hoàn thành — Tự kiểm tra</p><ul><li>① Trả lời kèm file nguồn chính xác</li><li>② Trả lời "Không có trong tài liệu" — không tự bịa</li><li>③ Tìm và trả lời đúng từ tài liệu phép năm dù không chứa từ "xin nghỉ"</li><li>Cả 10 câu trả lời trong FAQ.md đều có trích nguồn</li></ul></div>
+          <div class="lab-box help"><p class="lb-t">🆘 Khi gặp vướng mắc</p><ul><li>Nếu ② bịa ra → kiểm tra xem đã mở phiên mới đúng thư mục knowledge-lab chưa (CLAUDE.md có được đọc không)</li><li>Nếu ③ không tìm thấy → "Hãy thử đổi từ khóa tìm kiếm và tìm lại"</li></ul></div>
+        </div>
+      </div>
+      <aside class="notes">
+        Lý do phải mở phiên mới: phiên vừa tạo file vẫn còn nhớ nội dung trong Context nên kiểm tra sẽ không công bằng.
+        Câu ② là điểm nhấn — khoảnh khắc đơn thuốc chống Hallucination ở CH 1 ("không có thì nói không có") phát huy tác dụng thực sự. Câu ③ là trải nghiệm so sánh tìm từ khóa vs tìm theo nghĩa (Agent tự đổi từ khóa = Agentic RAG).
+        Chỉ ra rằng FAQ.md có thể dùng ngay làm tài liệu onboarding cho nhân viên mới — vì có trích nguồn nên con người rất dễ kiểm duyệt.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.18">
+      <div class="vfill">
+        <div class="chip live">🖐 Thực hành 3 · Bản đồ quan hệ (10 phút)</div>
+        <h2>Vẽ thông tin phụ trách rải rác thành <span class="grad">một tấm bản đồ</span></h2>
+        <p class="lab-learn"><b>Học được gì</b> — Nối điểm bằng đường giúp trả lời "thay cái này thì ai bị ảnh hưởng". Và khi thuật ngữ khác nhau, bản đồ sẽ bị đứt mạch.</p>
+        <div class="prompt-card lab">
+          <div class="pc-label">💬 Hãy nói với Agent như thế này</div>
+          <pre class="code">Hãy rút các bộ ba (Chủ thể, Quan hệ, Đối tượng) từ toàn bộ wiki/ và lưu vào triples.csv.
+Chỉ cho phép 4 loại thực thể: Người · Dự án · Khách hàng · Thiết bị (tên khách hàng giữ nguyên đúng cách gọi trong tài liệu),
+4 loại quan hệ: phụ trách · bàn giao · sử dụng · quyết định, và mỗi dòng ghi kèm tài liệu căn cứ.
+Tiếp theo hãy tạo file team-map.html vẽ bản đồ quan hệ này rồi mở lên —
+mỗi loại một màu riêng, gói gọn trong 1 file duy nhất mở được không cần Internet.
+Cuối cùng chỉ nhìn vào triples.csv để trả lời: Nếu thay Thiết bị kiểm tra A thì dự án, khách hàng và người phụ trách nào bị ảnh hưởng?</pre>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-box"><p class="lb-t">✅ Tiêu chí hoàn thành — Tự kiểm tra</p><ul><li>team-map.html mở lên và phân biệt màu cho Người · Dự án · Khách hàng · Thiết bị</li><li>Trả lời câu hỏi ảnh hưởng theo <strong>đường dẫn</strong> Thiết bị → Dự án → Khách hàng</li><li>Kiểm tra xem "khách hàng ACME" và "đối tác ACME" có đang tách rời nhau không — nguyên liệu cho bài sau</li></ul></div>
+          <div class="lab-box help"><p class="lb-t">🆘 Khi gặp vướng mắc</p><ul><li>Hình không hiện → "Vẽ lại bằng SVG thuần không dùng thư viện ngoài"</li><li>Quá nhiều nút → "Bỏ hết những thứ ngoài 4 loại đã cho phép"</li><li>ACME bị gộp thành 1 nút → "Tách riêng từng nút theo đúng tên gọi trong tài liệu"</li><li>Đường dẫn bị đứt → kiểm tra xem quan hệ thiết bị · khách hàng có trong wiki/ chưa</li></ul></div>
+        </div>
+      </div>
+      <aside class="notes">
+        Bản thân việc giới hạn đúng 4 loại thực thể và 4 loại quan hệ chính là thực hành lời khuyên "bắt đầu từ nhỏ" và là hạt giống của Ontology mini.
+        Sản phẩm team-map.html có thể chiếu ngay trong cuộc họp nhóm như bản đồ "ai đang phụ trách việc gì".
+        Nếu nút ACME bị tách làm đôi thì đó là "thất bại thành công" — ta sẽ sửa nó ở Thực hành 4.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip live">🖐 Thực hành 4 · Thống nhất thuật ngữ (10 phút)</div>
+        <h2>Một trang từ điển thuật ngữ để <span class="grad">nối lại bản đồ bị đứt</span></h2>
+        <p class="lab-learn"><b>Học được gì</b> — Khi gọi cùng một thứ bằng cùng một tên, cả tìm kiếm · bản đồ · câu trả lời đều tốt lên cùng lúc — phiên bản tối giản của Ontology.</p>
+        <div class="prompt-card lab">
+          <div class="pc-label">💬 Hãy nói với Agent như thế này</div>
+          <pre class="code">① Tìm trong wiki/ những từ gọi cùng một đối tượng bằng tên khác nhau và tạo GLOSSARY.md — gồm: Từ chuẩn · Từ đồng nghĩa · Định nghĩa 1 dòng.
+② Viết thêm 2 dòng quy tắc ở cuối GLOSSARY.md:
+   "Mỗi dự án có đúng 1 PM" · "Trạng thái chỉ được là một trong: Chuẩn bị / Đang triển khai / Hoàn thành".
+③ Dựa theo chuẩn này, tạo lại triples.csv và team-map.html rồi so sánh số nút (node) trước và sau.
+④ Tìm và liệt kê các tài liệu vi phạm quy tắc.
+⑤ Thêm 1 dòng vào CLAUDE.md: "Thuật ngữ tuân theo GLOSSARY.md".</pre>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-box"><p class="lb-t">✅ Tiêu chí hoàn thành — Tự kiểm tra</p><ul><li>ACME được gộp lại thành một nút duy nhất và tổng số nút giảm xuống</li><li>Ra được danh sách vi phạm quy tắc (vd: dự án thiếu PM, trạng thái không chuẩn như "Đóng")</li><li>Ở phiên mới, hỏi "lịch trình đối tác" AI vẫn trả lời bằng tài liệu khách hàng</li></ul></div>
+          <div class="lab-box help"><p class="lb-t">🆘 Khi gặp vướng mắc</p><ul><li>Nếu vi phạm ra 0 → "Cố tình thêm 1 lỗi vi phạm quy tắc vào một tài liệu" rồi chạy lại ④</li><li>Nếu gộp quá nhiều từ → "Chỉ gộp từ đồng nghĩa chắc chắn, chỗ mơ hồ chỉ đánh dấu"</li></ul></div>
+        </div>
+      </div>
+      <aside class="notes">
+        Điểm nhấn là so sánh trước/sau: số nút giảm (gộp từ đồng nghĩa) và con đường bị đứt được nối liền — yêu cầu AI báo cáo bằng con số sẽ rất trực quan.
+        Bước ④ kiểm tra quy tắc cho thấy từ điển thuật ngữ còn đóng vai trò "bảng kiểm tra chất lượng tài liệu". Ontology chính thức (như ontology.yaml) khi nào cần hãy làm — 2 dòng quy tắc này chính là hạt giống.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">🖐 Thực hành 5 · Áp dụng cho nhóm mình (5 phút)</div>
+        <h2>Ghi việc cần làm tuần này vào một trang <span class="grad">NEXT-STEPS.md</span></h2>
+        <p class="lab-learn"><b>Học được gì</b> — Quan trọng không phải hệ thống mà là thứ tự. Tuần này chỉ cần 10 tài liệu.</p>
+        <div class="prompt-card lab">
+          <div class="pc-label">💬 Hãy nói với Agent như thế này</div>
+          <pre class="code">Tôi muốn bắt đầu sắp xếp kiến thức cho nhóm mình. Trước tiên hãy hỏi tôi lần lượt 5 câu sau:
+Số lượng & vị trí tài liệu · 3 câu hỏi hay gặp nhất · Mức độ bảo mật · Công cụ được công ty phê duyệt · Người đồng hành.
+Dựa trên câu trả lời của tôi, hãy viết file NEXT-STEPS.md — gồm tiêu chí chọn 10 tài liệu chuyển đổi trong tuần này,
+bản nháp mục lục INDEX.md đầu tiên, và các "tín hiệu cho thấy cần đến tìm kiếm · bản đồ quan hệ · từ điển thuật ngữ" theo từng giai đoạn.</pre>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-box"><p class="lb-t">✅ Tiêu chí hoàn thành — Tự kiểm tra</p><ul><li>Đã trả lời đủ 5 câu hỏi</li><li>NEXT-STEPS.md có mục "Việc cần làm tuần này" gọn trong 3 dòng</li><li>Ghi rõ <strong>tín hiệu</strong> để chuyển sang giai đoạn tiếp theo</li></ul></div>
+          <div class="lab-box help"><p class="lb-t">🆘 Khi gặp vướng mắc</p><ul><li>Câu nào chưa rõ cứ trả lời "Chưa rõ" để đi tiếp</li><li>Đừng dán nội dung tài liệu thật vào, chỉ nêu danh sách và mô tả chung</li></ul></div>
+        </div>
+      </div>
+      <aside class="notes">
+        Điểm hay là câu "Trước tiên hãy hỏi tôi" — mẫu thiết kế để Agent tự phỏng vấn yêu cầu, nhờ đó mỗi người nhận được một bản kế hoạch riêng sát với thực tế.
+        Slide này biến buổi hội thảo thành hành động thực tế: "Tuần này hãy thử chuyển đúng 10 tài liệu quan trọng sang Markdown".
+      </aside>
+    </section>
+
+    <section style="--fit: 1.12">
+      <div class="vfill">
+        <div class="chip">Phụ lục · Bảng tóm tắt Prompt hôm nay</div>
+        <h2>Các Prompt hay dùng, gom gọn trong <span class="grad">một trang này</span></h2>
+        <div class="cheat-grid" style="margin-top:.4rem;">
+          <div class="cheat"><span class="ct">Chuyển đổi</span><span class="cp">Chuyển file Word/PPT/PDF này sang Markdown. Bảng giữ dạng bảng, ảnh đổi thành văn bản mô tả</span></div>
+          <div class="cheat"><span class="ct">Tạo Wiki</span><span class="cp">Tổ chức lại thư mục này thành Wiki — gồm Metadata · mỗi file 1 chủ đề · INDEX.md</span></div>
+          <div class="cheat"><span class="ct">Quy tắc đáp</span><span class="cp">Ghi 3 dòng vào CLAUDE.md: đọc INDEX.md trước · trích nguồn · không có căn cứ thì nói "Không có trong tài liệu"</span></div>
+          <div class="cheat"><span class="ct">Đáp có nguồn</span><span class="cp">Tìm căn cứ trong tài liệu rồi trả lời kèm nguồn. Không có thì nói không có</span></div>
+          <div class="cheat"><span class="ct">FAQ</span><span class="cp">Chỉ dựa vào thư mục này tạo 10 câu FAQ nhân viên mới — mỗi câu có nguồn, không có căn cứ thì bỏ</span></div>
+          <div class="cheat"><span class="ct">So tìm kiếm</span><span class="cp">Tìm câu hỏi này theo 2 cách (đúng từng chữ / theo ý nghĩa) rồi so sánh kết quả</span></div>
+          <div class="cheat"><span class="ct">Rút Graph</span><span class="cp">Trích xuất Triple từ tài liệu — chỉ cho phép 4 loại thực thể · 4 loại quan hệ, ghi kèm nguồn</span></div>
+          <div class="cheat"><span class="ct">Bản đồ</span><span class="cp">Vẽ các Triple thành 1 file HTML duy nhất — phân màu theo loại, mở được offline</span></div>
+          <div class="cheat"><span class="ct">Multi-hop</span><span class="cp">Tìm toàn bộ đường nối giữa X và Y trong đồ thị</span></div>
+          <div class="cheat"><span class="ct">Từ điển</span><span class="cp">Tìm các từ gọi cùng một đối tượng bằng tên khác nhau và tạo GLOSSARY.md</span></div>
+          <div class="cheat"><span class="ct">Quy tắc</span><span class="cp">Viết thêm 2–3 dòng quy tắc cần tuân thủ ở cuối từ điển thuật ngữ</span></div>
+          <div class="cheat"><span class="ct">Kiểm chất lượng</span><span class="cp">Tìm và liệt kê các tài liệu vi phạm quy tắc</span></div>
+          <div class="cheat"><span class="ct">Độ mới</span><span class="cp">Tìm các tài liệu quá 6 tháng và lập danh sách nhắc từng người phụ trách kiểm tra lại</span></div>
+          <div class="cheat"><span class="ct">Học ngược</span><span class="cp">Hãy giải thích lại quá trình bạn vừa làm như đang hướng dẫn cho người mới</span></div>
+        </div>
+        <p class="tiny muted" style="margin-top:.6rem;">Nội dung tương tự cũng được tổng hợp trong <span class="mono">knowledge/README.md</span> của kho lưu trữ — bạn có thể sao chép về dùng ngay.</p>
+      </div>
+      <aside class="notes">
+        Prompt "Học ngược" cuối cùng là meta-prompt chung của cả chuỗi bài — tạo thói quen vừa giao việc vừa học.
+        Prompt "Độ mới" là mẹo thực chiến khi vận hành Wiki: chạy mỗi quý một lần giúp Wiki không bị lỗi thời.
+      </aside>
+    </section>
+
+    <section style="--fit: 1.3">
+      <div class="vfill center">
+        <div class="chip">Tổng kết</div>
+        <h2>Chỉ cần nhớ <span class="grad">ba câu này</span></h2>
+        <div class="stack" style="gap:.8rem; max-width:900px; margin:0 auto; text-align:left;">
+          <div class="autoshow fade-up" style="padding:.7rem 1.2rem; border:1px solid rgba(155,130,255,.5); border-radius:12px; background:rgba(124,92,255,.18); font-size:1.32rem; font-weight:700;">
+            1️⃣ Thứ LLM thiếu không phải trí thông minh mà là <strong class="accent2">kiến thức của chúng ta</strong> — bắt đầu từ việc đưa ra thành file
+          </div>
+          <div class="autoshow fade-up" style="padding:.7rem 1.2rem; border:1px solid rgba(155,130,255,.5); border-radius:12px; background:rgba(124,92,255,.18); font-size:1.32rem; font-weight:700;">
+            2️⃣ Thay vì hệ thống đồ sộ, hãy làm <strong class="accent4">10 file Markdown thật chuẩn</strong> — Wiki là tầng 1 của mọi thứ
+          </div>
+          <div class="autoshow fade-up" style="padding:.7rem 1.2rem; border:1px solid rgba(155,130,255,.5); border-radius:12px; background:rgba(124,92,255,.18); font-size:1.32rem; font-weight:700;">
+            3️⃣ Đa số chỉ cần đến tìm kiếm (RAG) là đủ — <strong class="accent3">Quan hệ (Graph) và Quy tắc (Ontology)</strong> đợi có tín hiệu hãy làm
+          </div>
+        </div>
+        <p style="margin-top:1.6rem; font-size:1.5rem;">Gửi câu hỏi vào ô nhập bên dưới màn hình nhé 💬</p>
+        <p class="tiny muted" style="margin-top:1rem;">
+          Tiếp theo — <a href="../context/">Context — Bàn làm việc của AI Agent</a> ·
+          <a href="../agent-skills/">Truyền lại bí quyết cho AI — CLAUDE.md · Agent Skills</a> ·
+          <a href="../automation/">Để công cụ tự chạy — Kết nối · Lịch chạy · Chia sẻ nhóm</a> ·
+          <a href="../github/">Git &amp; GitHub tối thiểu cho Vibe Coding</a>
+        </p>
+      </div>
+      <aside class="notes">
+        Tổng kết + Q&A. Tính năng hỏi đáp trực tiếp chỉ hoạt động ở chế độ trình chiếu cục bộ (npm run dev).
+        Lời nhắn cuối: tối nay đừng vội đi tìm hiểu Graph DB, sáng mai hãy thử chuyển đúng 1 tài liệu của nhóm sang Markdown — thứ tự mới là tất cả.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chỉ xem phần cốt lõi: ẩn các slide data-depth="extra" + Tóm tắt 3 phút (đặt trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: Mục lục · Trang chủ chuỗi bài · Giao diện · Toàn màn hình (đặt trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+
+  // ===== Nút sao chép cho thẻ Prompt =====
+  // Cần gắn sau bước thay thế cấu hình để nội dung sao chép cũng phản ánh giá trị của công ty.
+  (function () {
+    document.querySelectorAll('.prompt-card').forEach((card) => {
+      const pre = card.querySelector('pre');
+      if (!pre) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Sao chép';
+      btn.setAttribute('aria-label', 'Sao chép Prompt');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.trim());
+          btn.textContent = 'Đã chép ✓';
+        } catch {
+          // Nếu không có quyền clipboard thì bôi đen sẵn nội dung
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = 'Nhấn Ctrl+C để chép';
+        }
+        setTimeout(() => { btn.textContent = 'Sao chép'; }, 1600);
+      });
+      card.appendChild(btn);
+    });
+  })();
+</script>
+
+
+<!-- Nền tảng trình chiếu hợp nhất: hỏi đáp · biểu cảm · đồng bộ slide do file assets/qa.js dùng chung cho mọi deck đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>

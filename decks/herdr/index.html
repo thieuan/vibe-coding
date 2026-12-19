@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DXE9T8VSVP');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>herdr — Điều khiển nhiều Agent cùng lúc | Seminar Vibe Coding</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Giới thiệu herdr — trình quản lý không gian làm việc Terminal giúp điều khiển nhiều AI coding Agent trên cùng một màn hình. Sắp xếp 2 cấp space → tab → pane, hiển thị trạng thái đang làm việc · chờ trả lời · hoàn thành, đến kiến trúc server chạy bền bỉ ngay cả khi đóng cửa sổ." />
+  <meta name="keywords" content="herdr, terminal multiplexer, AI coding agent, Claude Code, Codex, agent song song, tmux, Vibe Coding" />
+  <meta name="author" content="geniuskey" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/herdr/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Seminar Vibe Coding" />
+  <meta property="og:title" content="herdr — Điều khiển nhiều Agent cùng lúc" />
+  <meta property="og:description" content="Giới thiệu herdr — trình quản lý không gian làm việc Terminal giúp điều khiển nhiều AI coding Agent trên cùng một màn hình. Sắp xếp 2 cấp space → tab → pane, hiển thị trạng thái đang làm việc · chờ trả lời · hoàn thành, đến kiến trúc server chạy bền bỉ ngay cả khi đóng cửa sổ." />
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/herdr/" />
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/herdr.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="herdr — Điều khiển nhiều Agent cùng lúc" />
+  <meta name="twitter:description" content="Agent đã nhanh hơn nhưng nút thắt cổ chai lại là chính bạn — herdr, chiếc Terminal cho thấy ai đang chờ bạn." />
+  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/herdr.png?v=2" />
+
+  <meta name="theme-color" content="#06080F" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "herdr — Điều khiển nhiều Agent cùng lúc",
+    "headline": "herdr — Điều khiển nhiều Agent cùng lúc | Seminar Vibe Coding",
+    "description": "Giới thiệu herdr — trình quản lý không gian làm việc Terminal giúp điều khiển nhiều AI coding Agent trên cùng một màn hình. Sắp xếp 2 cấp space → tab → pane, hiển thị trạng thái đang làm việc · chờ trả lời · hoàn thành, đến kiến trúc server chạy bền bỉ ngay cả khi đóng cửa sổ.",
+    "url": "https://vibe-coding.euiyun.com/herdr/",
+    "image": "https://vibe-coding.euiyun.com/og/herdr.png?v=2",
+    "inLanguage": "vi",
+    "datePublished": "2026-11",
+    "dateModified": "2026-11",
+    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
+    "isPartOf": "https://vibe-coding.euiyun.com/",
+    "keywords": "herdr, terminal multiplexer, AI coding agent, Claude Code, Codex, agent song song, tmux, Vibe Coding"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
+  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+
+  <!-- CSS dùng chung (design token · nền · component) kế thừa nguyên bản từ deck context -->
+  <style>
+    :root {
+      --bg-0: #06080F;
+      --bg-1: #0E1220;
+      --bg-2: #161B30;
+      --fg: #FFFFFF;
+      --fg-dim: #E2E6F0;
+      --fg-soft: #B8BFD0;
+      --accent: #9B82FF;
+      --accent-2: #2BEAD0;
+      --accent-3: #FF7A95;
+      --accent-4: #FFD46B;
+      --danger: #FF4D5E;
+    }
+
+    html { color-scheme: dark; }
+    html, body { background: var(--bg-0) !important; }
+    /* gradient mesh background — cùng phong cách với deck gốc */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
+    }
+    .reveal { background: transparent; position: relative; z-index: 1; }
+
+    .reveal { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
+    .reveal .slides { text-align: left; }
+    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+
+    /* HARD RULE: every text descendant defaults to pure white. */
+    .reveal section,
+    .reveal section p,
+    .reveal section li,
+    .reveal section span,
+    .reveal section em,
+    .reveal section strong,
+    .reveal section h1,
+    .reveal section h2,
+    .reveal section h3,
+    .reveal section h4 {
+      color: #FFFFFF;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+      color: #FFFFFF !important;
+      text-shadow:
+        0 1px 0 rgba(0,0,0,0.85),
+        0 2px 4px rgba(0,0,0,0.55);
+    }
+    .reveal section p,
+    .reveal section li {
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+    }
+    .reveal .quote, .reveal .quote * {
+      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    }
+    .reveal .grad {
+      text-shadow: none !important; /* đổ bóng trên background-clip:text sẽ làm đục gradient */
+    }
+    .reveal h1 { font-size: 4.2rem; }
+    .reveal h2 { font-size: 2.9rem; }
+    .reveal h3 { font-size: 2.0rem; }
+    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+
+    .reveal a { color: #5BFFE0 !important; }
+
+
+    /* utility */
+    .reveal .accent  { color: #B5A1FF !important; }
+    .reveal .accent2 { color: #5BFFE0 !important; }
+    .reveal .accent3 { color: #FF94AC !important; }
+    .reveal .accent4 { color: #FFE08A !important; }
+    .reveal .muted   { color: #E6D9FF !important; }
+    .reveal .danger  { color: #FF8A96 !important; }
+    .reveal em       { color: #FFE08A !important; font-style: italic; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .center { text-align: center; }
+    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
+    .row { display: flex; gap: 2rem; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small { font-size: 1.18rem; }
+    .tiny  { font-size: 1.0rem; }
+    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+    /* tránh chip bị kéo giãn theo chiều ngang trong flex container */
+    .vfill > .chip { align-self: flex-start; }
+    .vfill.center > .chip { align-self: center; }
+
+    /* animated gradient text */
+    .reveal .grad, .reveal section .grad {
+      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
+      background-size: 100% 100% !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      font-weight: 800;
+      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
+    }
+
+    .chip {
+      display:inline-block; padding: .35em 1em;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: .95rem; color: #FFFFFF !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #2A2150;
+      border: 1px solid rgba(155, 130, 255, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35em 0.9em;
+      border-radius: 999px;
+      background: #2A2150;
+      border: 1px solid rgba(155,130,255,0.8);
+      color: #E1D9FF !important;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
+    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
+    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
+
+    /* card — glassmorphism */
+    .card {
+      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(155,130,255,0.45);
+      border-radius: 18px;
+      padding: 1.6rem 1.8rem;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.10);
+      transition: border-color .2s ease-out;
+    }
+    .card:hover { border-color: rgba(155,130,255,0.9); }
+    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
+    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
+    .card p + p { margin-top: 0.5rem; }
+    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
+    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
+
+    .quote {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid #2BEAD0;
+      background: #131829;
+      border-radius: 0 12px 12px 0;
+      color: #FFFFFF !important;
+      font-style: italic;
+    }
+    .quote * { color: #FFFFFF !important; }
+    .quote .grad { color: transparent !important; }
+
+    .big {
+      font-size: 7.5rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* code / chat block */
+    pre.code {
+      background: #131829;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #FFFFFF;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .code .kw { color: var(--accent); font-weight: 600; }
+    .code .st { color: var(--accent-2); }
+    .code .cm { color: #E6D9FF; font-style: italic; }
+    .code .nm { color: var(--accent-4); }
+    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
+    pre.code.good { border-color: rgba(43,234,208,0.6); }
+
+    kbd.key {
+      display: inline-block;
+      padding: 0.2em 0.65em;
+      margin: 0 0.1em;
+      border-radius: 7px;
+      background: #201A3D;
+      border: 1px solid rgba(155,130,255,0.6);
+      border-bottom: 3px solid rgba(155,130,255,0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #E1D9FF;
+    }
+
+    /* ========= Auto-sequential reveal — cùng quy ước với bản gốc ========= */
+    .autoshow { opacity: 0; }
+    section.present .autoshow { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
+    section.present .autoshow.fade-in    { animation-name: asFadeIn; }
+    section.present .autoshow.fade-left  { animation-name: asFadeLeft; }
+    section.present .autoshow.fade-right { animation-name: asFadeRight; }
+    @keyframes asFadeUp    { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-12px); } to { opacity:1; transform:none; } }
+    @keyframes asFadeRight { from { opacity:0; transform: translateX(12px); } to { opacity:1; transform:none; } }
+    /* độ trễ ngắn chỉ để hỗ trợ thứ tự giải thích — tối đa 0.4 giây */
+    section.present .autoshow:nth-child(2) { animation-delay: .06s; }
+    section.present .autoshow:nth-child(3) { animation-delay: .12s; }
+    section.present .autoshow:nth-child(4) { animation-delay: .18s; }
+    section.present .autoshow:nth-child(5) { animation-delay: .24s; }
+    section.present .autoshow:nth-child(6) { animation-delay: .3s; }
+    section.present .autoshow:nth-child(n+7) { animation-delay: .36s; }
+
+    /* ==================================================================
+       ctx-box — trực quan hóa cửa sổ Context kế thừa từ seminar Context.
+       Trong deck này chỉ dùng biến thể mini/slim để giữ mạch nối với phần "cô lập".
+       ================================================================== */
+    .ctx-box {
+      position: relative; margin: 0; flex: 0 0 auto;
+      width: 250px; height: 500px;
+      display: flex; flex-direction: column-reverse;
+      border: 2px solid rgba(155,130,255,0.55);
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 49px, rgba(255,255,255,0.05) 49px 50px),
+        rgba(14,18,32,0.65);
+      box-shadow: 0 0 34px rgba(155,130,255,0.14), inset 0 0 24px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    .ctx-seg {
+      flex: 0 0 auto; height: var(--h, 0%);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 700;
+      white-space: nowrap;
+      border-top: 2px solid rgba(6,8,15,0.7);
+      transition: height .8s cubic-bezier(.25,.8,.3,1);
+    }
+    .ctx-lab { padding: 0 8px; text-shadow: none !important; }
+    .seg-sys   { background: linear-gradient(90deg, rgba(155,130,255,.92), rgba(155,130,255,.68)); color: #0A0620 !important; }
+    .seg-mem   { background: rgba(255,212,107,.88); color: #241A00 !important; }
+    .seg-conv  { background: rgba(43,234,208,.82); color: #00261F !important; }
+    .seg-tool  { background: rgba(255,122,149,.85); color: #2B000B !important; }
+    .seg-plan  { background: repeating-linear-gradient(45deg, rgba(155,130,255,.55) 0 8px, rgba(155,130,255,.22) 8px 16px); color: #E6D9FF !important; }
+    .seg-danger { background: linear-gradient(90deg, rgba(255,77,94,.92), rgba(255,77,94,.6)); color: #FFF !important; }
+    .ctx-freelabel {
+      position: absolute; top: 12px; left: 0; right: 0; text-align: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 1.05rem;
+      color: #E6D9FF; opacity: .9; pointer-events: none;
+    }
+    .ctx-freelabel .sub { display: block; font-size: .78rem; color: #9BA6C0; margin-top: 3px; }
+    .ctx-caption {
+      text-align: center; font-size: 1.02rem; font-weight: 800;
+      color: #E6D9FF !important; white-space: nowrap; margin: .6rem 0 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .ctx-box.slim { width: 205px; height: 440px; }
+    .ctx-box.mini { width: 120px; height: 240px; border-radius: 10px; }
+    .ctx-box.mini .ctx-freelabel { font-size: .8rem; top: 7px; }
+    .ctx-box.mini .ctx-seg { font-size: .6rem; }
+    .ctx-box.danger-box { border-color: var(--danger); box-shadow: 0 0 34px rgba(255,77,94,0.35), inset 0 0 24px rgba(0,0,0,0.5); }
+    /* entry animation: các phân đoạn giãn ra khi vào slide */
+    @keyframes segFill { from { height: 0; } to { height: var(--h, 0%); } }
+    section.present .ctx-anim .ctx-seg {
+      animation: segFill .4s cubic-bezier(.2,.7,.3,1) forwards;
+      height: 0; transition: none;
+    }
+    section.present .ctx-anim .ctx-seg:nth-child(2) { animation-delay: .06s; }
+    section.present .ctx-anim .ctx-seg:nth-child(3) { animation-delay: .12s; }
+    section.present .ctx-anim .ctx-seg:nth-child(4) { animation-delay: .18s; }
+    section.present .ctx-anim .ctx-seg:nth-child(5) { animation-delay: .24s; }
+    section.present .ctx-anim .ctx-seg:nth-child(6) { animation-delay: .3s; }
+
+    /* ========= Danh sách dòng thời gian mô phỏng ========= */
+    .sim-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; margin: 0; padding: 0; }
+    .sim-list > li { margin: 0; }
+    .sim-line {
+      display: flex; align-items: center; gap: .8rem;
+      padding: .55rem 1.1rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,0.3);
+      background: rgba(230,236,249,0.05);
+      font-size: 1.14rem !important;
+    }
+    .sim-line .tok { margin-left: auto; font-weight: 800; font-size: 1.05rem; white-space: nowrap; padding-left: .8rem; }
+
+    /* ========= Tiện ích danh sách ========= */
+    .list-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
+    .list-clean li { font-size: 1.22rem !important; line-height: 1.5; }
+
+    /* ========= Danh sách vấn đề ========= */
+    .prob-list { display: flex; flex-direction: column; gap: .55rem; }
+    .prob-item {
+      display: flex; align-items: baseline; gap: 1.1rem;
+      padding: .65rem 1.2rem; border-radius: 12px;
+      border: 1px solid rgba(255,122,149,0.35);
+      background: rgba(80,25,45,0.25);
+    }
+    .prob-item .pname { font-weight: 800; font-size: 1.28rem; white-space: nowrap; min-width: 9.5em; }
+    .prob-item .pdesc { font-size: 1.12rem; color: #E8ECF5 !important; }
+
+    /* ========= Model orb (nút trọng tài, v.v.) ========= */
+    .model-orb {
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      padding: 1.1rem 1.4rem; border-radius: 18px; text-align: center;
+      border: 2px solid rgba(155,130,255,.8); background: rgba(124,92,255,.18);
+      font-size: 2rem;
+    }
+    .model-orb span { font-size: .95rem; font-weight: 800; line-height: 1.35; }
+
+    /* ========= Liên kết tham khảo cuối slide ========= */
+    .slide-refs {
+      position: absolute; left: 56px; bottom: 12px; z-index: 3;
+      display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap;
+      max-width: calc(50% - 120px);
+      font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+      opacity: .8;
+    }
+    .slide-refs .rl { color: #9BA6C0 !important; font-weight: 800; letter-spacing: .12em; }
+    .slide-refs a {
+      color: #8FF5E2 !important; text-decoration: none !important;
+      border-bottom: 1px dotted rgba(91,255,224,.45); white-space: nowrap;
+    }
+    .slide-refs a:hover { color: #5BFFE0 !important; border-bottom-color: #5BFFE0; }
+
+    /* ========= Slide tài liệu tham khảo ========= */
+    .ref-col h3 { font-size: 1.3rem; }
+    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
+    .ref-col li a { font-weight: 700; }
+    .ref-col li .rd { display: block; font-size: .88rem; color: #9BA6C0 !important; }
+
+    /* ========= Bố cục cô lập Subagent (kế thừa từ deck context) ========= */
+    .iso-wrap { display: flex; align-items: center; justify-content: center; gap: 1.4rem; }
+    .iso-side { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .iso-note { font-size: .92rem; color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; }
+    .iso-arrow { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+    .iso-arrow .a { font-size: 2rem; font-weight: 800; color: #5BFFE0 !important; }
+    .iso-arrow .t { font-size: .85rem; font-family: 'JetBrains Mono', monospace; color: #A9FFF0 !important; white-space: nowrap; }
+
+    /* ==================================================================
+       ▼▼ 4+1 component đặc trưng của deck này ▼▼
+       org(sơ đồ tổ chức) · lanes(làn fan-out) · sched(lịch Pipeline)
+       · jp(bảng trọng tài) · fq(lưu đồ quyết định)
+       Kích thước px cố định — an toàn vì Reveal.js scale toàn bộ canvas 1280x800.
+       ================================================================== */
+
+    /* ========= org — sơ đồ tổ chức Agent cha-con ========= */
+    .org { display: flex; flex-direction: column; align-items: center; }
+    .org-node {
+      display: flex; flex-direction: column; align-items: center; gap: .18rem;
+      padding: .7rem 1.15rem; border-radius: 14px; text-align: center;
+      border: 1px solid rgba(190,200,224,0.45); background: rgba(10,13,26,0.92);
+      font-size: 1.05rem; font-weight: 800;
+      box-shadow: 0 12px 28px -14px rgba(0,0,0,0.7);
+    }
+    .org-node .org-ico { font-size: 1.9rem; line-height: 1; }
+    .org-node .org-sub {
+      font-size: .74rem; font-weight: 700; color: #9BA6C0 !important;
+      font-family: 'JetBrains Mono', monospace; letter-spacing: .04em;
+    }
+    .org-node.boss {
+      border-color: rgba(155,130,255,.85); background: rgba(124,92,255,.18);
+      box-shadow: 0 0 30px rgba(124,92,255,.3);
+    }
+    .org-stem { width: 2px; height: 20px; background: rgba(155,130,255,.55); flex: 0 0 auto; }
+    .org-bar  { height: 2px; background: rgba(155,130,255,.55); flex: 0 0 auto; }
+    .org-kids { display: flex; gap: 20px; align-items: stretch; }
+    .org-kid  { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; }
+    .org-kid > .org-node { width: 100%; box-sizing: border-box; }
+    /* nhãn những gì trao đổi giữa cha↔con */
+    .org-flow {
+      display: flex; gap: 1.8rem; align-items: center; padding: .2rem 0;
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800;
+      white-space: nowrap;
+    }
+    /* thanh đo Context mini trong nút con — "chiếc hộp mới sạch sẽ" */
+    .org-ctx {
+      margin-top: .34rem; width: 92px; height: 9px; border-radius: 5px;
+      border: 1px solid rgba(43,234,208,.6); background: rgba(14,18,32,.9);
+      position: relative; overflow: hidden;
+    }
+    .org-ctx::after {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+      width: var(--fill, 10%); background: rgba(43,234,208,.75);
+    }
+    .org-ctx.full { border-color: rgba(255,122,149,.6); }
+    .org-ctx.full::after { background: rgba(255,122,149,.8); }
+    .org-ctx-lab {
+      font-size: .66rem; font-family: 'JetBrains Mono', monospace;
+      color: #A9FFF0 !important; letter-spacing: .04em;
+    }
+
+    /* ========= lanes — làn Fan-out song song ========= */
+    .lanes {
+      display: flex; flex-direction: column; gap: .45rem;
+      padding: .9rem 1.2rem; border-radius: 16px;
+      border: 1px solid rgba(155,130,255,0.3); background: rgba(10,13,26,0.6);
+    }
+    .lanes-title {
+      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
+      margin: 0 0 .15rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .lanes-title .lc { margin-left: auto; white-space: nowrap; }
+    .lane { display: flex; align-items: center; gap: .8rem; }
+    .lane-name {
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 800;
+      color: #B5A1FF !important; width: 7em; flex: 0 0 auto; white-space: nowrap;
+    }
+    .lane-track {
+      position: relative; flex: 1; height: 30px; border-radius: 8px;
+      background: rgba(230,236,249,.05); border: 1px solid rgba(190,200,224,.16);
+      overflow: hidden;
+    }
+    .lane-blk {
+      position: absolute; top: 3px; bottom: 3px; left: var(--x, 0%); width: var(--w, 19%);
+      border-radius: 6px; background: rgba(43,234,208,.68);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 800;
+      color: #00261F !important; text-shadow: none !important; white-space: nowrap;
+    }
+    .lane-blk.p { background: rgba(155,130,255,.72); color: #0A0620 !important; }
+    .lane-blk.y { background: rgba(255,212,107,.82); color: #241A00 !important; }
+    section.present .lanes-anim .lane-blk {
+      animation: laneGrow .4s cubic-bezier(.2,.7,.3,1) both;
+      animation-delay: var(--d, 0s);
+    }
+    @keyframes laneGrow { from { width: 0; } to { width: var(--w, 19%); } }
+
+    /* ========= sched — lịch băng chuyền Pipeline ========= */
+    .sched-wrap {
+      padding: .85rem 1.1rem; border-radius: 16px;
+      border: 1px solid rgba(155,130,255,0.3); background: rgba(10,13,26,0.6);
+    }
+    .sched-title {
+      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
+      margin: 0 0 .5rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .sched-title .lc { margin-left: auto; white-space: nowrap; }
+    .sched { display: grid; grid-template-columns: 4.6em repeat(9, 1fr); gap: 4px; align-items: center; }
+    .sched .sc-name {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800;
+      color: #9BA6C0 !important; white-space: nowrap;
+    }
+    .sched .sc { height: 24px; border-radius: 6px; background: rgba(230,236,249,.05); border: 1px dashed rgba(190,200,224,.14); box-sizing: border-box; }
+    .sched .sc.f1 { background: rgba(155,130,255,.75); border: none; }
+    .sched .sc.f2 { background: rgba(43,234,208,.7); border: none; }
+    .sched .sc.f3 { background: rgba(255,212,107,.82); border: none; }
+    .sched-legend {
+      display: flex; gap: 1.2rem; margin-top: .55rem; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 700;
+      color: #C9D0E2 !important;
+    }
+    .sched-legend .sw { width: 13px; height: 13px; border-radius: 4px; display: inline-block; flex: 0 0 auto; }
+    .sched-legend .sw.f1 { background: rgba(155,130,255,.75); }
+    .sched-legend .sw.f2 { background: rgba(43,234,208,.7); }
+    .sched-legend .sw.f3 { background: rgba(255,212,107,.82); }
+
+    /* ========= jp — bảng trọng tài ========= */
+    .jp { display: flex; align-items: center; justify-content: center; gap: .9rem; }
+    .jp-col { display: flex; flex-direction: column; gap: .55rem; }
+    .jp-try {
+      display: flex; align-items: center; gap: .7rem;
+      padding: .58rem 1rem; border-radius: 12px;
+      border: 1px solid rgba(190,200,224,.4); background: rgba(230,236,249,.06);
+      font-size: 1.02rem; font-weight: 800; white-space: nowrap;
+    }
+    .jp-try .jp-score {
+      margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 800;
+      font-size: .92rem; padding: .1em .55em; border-radius: 8px; text-shadow: none !important;
+    }
+    .jp-score.hi  { background: rgba(43,234,208,.2); color: #A9FFF0 !important; border: 1px solid rgba(43,234,208,.7); }
+    .jp-score.mid { background: rgba(255,212,107,.16); color: #FFE08A !important; border: 1px solid rgba(255,212,107,.6); }
+    .jp-score.lo  { background: rgba(255,122,149,.15); color: #FF94AC !important; border: 1px solid rgba(255,122,149,.55); }
+    .jp-arrow { font-size: 1.7rem; font-weight: 800; color: #8A93B2 !important; flex: 0 0 auto; }
+    .jp-side {
+      display: flex; flex-direction: column; gap: .2rem; align-items: center; text-align: center;
+      padding: .8rem 1.1rem; border-radius: 14px; font-weight: 800; font-size: 1.02rem;
+      border: 1px solid rgba(190,200,224,.4); background: rgba(10,13,26,.9);
+      white-space: nowrap;
+    }
+    .jp-side .jp-ico { font-size: 1.8rem; line-height: 1; }
+    .jp-side.final { border-color: rgba(43,234,208,.7); background: rgba(13,61,56,.5); box-shadow: 0 0 26px rgba(43,234,208,.18); }
+
+    /* ========= fq — lưu đồ quyết định ========= */
+    .fq { display: flex; flex-direction: column; align-items: center; gap: .18rem; }
+    .fq-row { display: flex; align-items: center; gap: .8rem; }
+    .fq-q {
+      padding: .5rem 1.15rem; border-radius: 12px; white-space: nowrap;
+      border: 1px solid rgba(255,212,107,.6); background: rgba(70,56,23,.3);
+      font-size: 1.12rem; font-weight: 800;
+    }
+    .fq-yes {
+      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800;
+      color: #A9FFF0 !important; white-space: nowrap;
+    }
+    .fq-res {
+      padding: .48rem 1rem; border-radius: 12px; white-space: nowrap;
+      font-size: 1.04rem; font-weight: 800;
+      border: 1px solid rgba(43,234,208,.6); background: rgba(13,61,56,.5);
+    }
+    .fq-res.solo { border-color: rgba(155,130,255,.7); background: rgba(124,92,255,.2); }
+    .fq-down {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800;
+      color: #8A93B2 !important; padding: .05rem 0;
+    }
+
+    /* ========= Bảng (tóm tắt một trang) ========= */
+    table.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1.06rem; }
+    .tbl th {
+      text-align: left; font-family: 'JetBrains Mono', monospace; font-size: .85rem;
+      letter-spacing: .08em; color: #B5A1FF !important;
+      padding: .4rem .9rem; border-bottom: 2px solid rgba(155,130,255,.5);
+      white-space: nowrap;
+    }
+    .tbl td { padding: .58rem .9rem; border-bottom: 1px solid rgba(190,200,224,.18); vertical-align: top; line-height: 1.5; }
+    .tbl td:first-child { font-weight: 800; white-space: nowrap; }
+    .tbl tr.hl td { background: rgba(124,92,255,.12); }
+    .tbl td.say { font-size: .98rem; color: #E8ECF5 !important; }
+
+    /* ========= fallbacks: overview / print / reduced-motion =========
+       Tất cả phần tử có độ hiển thị gắn với animation — ép về trạng thái hoàn thiện ở 3 chế độ */
+    .reveal.overview .autoshow {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    .reveal.overview .ctx-seg,
+    .reveal.overview .lane-blk {
+      animation: none !important;
+      transition: none !important;
+    }
+    .reveal.overview .ctx-seg { height: var(--h, 0%) !important; }
+    .reveal.overview .lane-blk { width: var(--w, 19%) !important; }
+    .reveal.overview .slides section {
+      display: block !important;
+      cursor: pointer;
+      outline: 1px solid rgba(181, 161, 255, 0.28);
+      outline-offset: -1px;
+      border-radius: 6px;
+    }
+    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
+    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
+    @media print {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .ctx-seg {
+        animation: none !important;
+        transition: none !important;
+        height: var(--h, 0%) !important;
+      }
+      .reveal .lane-blk { animation: none !important; width: var(--w, 19%) !important; }
+      .reveal .fragment.custom {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        max-height: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .autoshow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal .ctx-seg {
+        animation: none !important;
+        transition: none !important;
+        height: var(--h, 0%) !important;
+      }
+      .reveal .lane-blk { animation: none !important; width: var(--w, 19%) !important; }
+      .reveal .fragment { transition: none !important; }
+    }
+  </style>
+  <style>
+    /* ===== Riêng cho deck herdr — cửa sổ herdr giả lập · huy hiệu trạng thái · hộp lồng nhau ===== */
+    .hd-win { width: 100%; border-radius: 12px; border: 1px solid rgba(155,130,255,.55); background: #0A0E1A; overflow: hidden;
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; box-shadow: 0 18px 50px rgba(0,0,0,.45); text-align: left; }
+    .hd-top { display: flex; align-items: center; gap: .4rem; padding: .45rem .7rem; background: #141A2C; border-bottom: 1px solid rgba(190,200,224,.14); }
+    .hd-top i { width: 10px; height: 10px; border-radius: 50%; background: #3A425C; display: inline-block; }
+    .hd-top b { margin-left: .5rem; color: #C9D2E8 !important; font-weight: 700; }
+    .hd-body { display: grid; grid-template-columns: 176px 1fr; min-height: 300px; }
+    .hd-side { border-right: 1px solid rgba(190,200,224,.14); padding: .6rem .55rem; background: #0D1222; }
+    .hd-h { color: #8C97B4 !important; font-size: .7rem; letter-spacing: .14em; font-weight: 800; margin: .1rem 0 .35rem; }
+    .hd-h + .hd-h, .hd-item + .hd-h { margin-top: .8rem; }
+    .hd-item { display: flex; align-items: center; gap: .45rem; padding: .22rem .4rem; border-radius: 6px; color: #DCE3F3 !important; white-space: nowrap; }
+    .hd-item.on { background: rgba(124,92,255,.22); }
+    .hd-main { display: flex; flex-direction: column; }
+    .hd-tabs { display: flex; gap: .2rem; padding: .4rem .5rem 0; border-bottom: 1px solid rgba(190,200,224,.14); }
+    .hd-tab { padding: .25rem .7rem; border-radius: 6px 6px 0 0; color: #8C97B4 !important; }
+    .hd-tab.on { background: #1A2138; color: #FFFFFF !important; font-weight: 700; }
+    .hd-panes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(190,200,224,.14); }
+    .hd-pane { background: #0A0E1A; padding: .5rem .6rem; color: #C9D2E8 !important; line-height: 1.55; }
+    .hd-pane .pt { color: #8C97B4 !important; font-size: .7rem; display: block; margin-bottom: .25rem; }
+    .hd-pane .q { color: #FFE08A !important; }
+    .hd-pane .ok { color: #5BFFE0 !important; }
+
+    .sd { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+    .sd.working { background: #FFD46B; box-shadow: 0 0 8px #FFD46B; animation: hdPulse 1.2s ease-in-out infinite; }
+    .sd.blocked { background: #FF7A95; box-shadow: 0 0 10px #FF7A95; }
+    .sd.done    { background: #2BEAD0; box-shadow: 0 0 8px #2BEAD0; }
+    .sd.idle    { background: #6B7593; }
+    .sd.unknown { background: transparent; border: 1.5px dashed #8C97B4; }
+    @keyframes hdPulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .sd.working { animation: none; } }
+
+    /* hộp lồng nhau space → tab → pane */
+    .nest { border-radius: 14px; padding: .8rem 1rem 1rem; border: 1.5px solid; }
+    .nest > .nl { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1rem; display: block; margin-bottom: .55rem; }
+    .nest > .nl small { font-family: 'Be Vietnam Pro', 'Inter', 'Pretendard', sans-serif; font-weight: 500; color: #C9D2E8 !important; margin-left: .5rem; font-size: .95rem; }
+    .nest.space { border-color: rgba(155,130,255,.85); background: rgba(42,33,80,.35); }
+    .nest.space > .nl { color: #CDBFFF !important; }
+    .nest.tab { border-color: rgba(91,255,224,.7); background: rgba(13,61,56,.35); }
+    .nest.tab > .nl { color: #9FFFF0 !important; }
+    .nest-row { display: flex; gap: .7rem; }
+    .nest-pane { flex: 1; border-radius: 10px; border: 1.5px solid rgba(255,212,107,.75); background: rgba(70,56,23,.35); padding: .5rem .7rem; font-size: 1rem; color: #FFEFC2 !important; }
+    .nest-pane b { color: #FFD46B !important; font-family: 'JetBrains Mono', monospace; display: block; font-size: .85rem; }
+    .nest-dim { flex: 1; border-radius: 10px; border: 1.5px dashed rgba(190,200,224,.35); padding: .5rem .7rem; font-size: .95rem; color: #9BA6C0 !important; display: flex; align-items: center; }
+
+    /* Bảng trạng thái */
+    .tbl td .sd { margin-right: .5rem; vertical-align: middle; }
+    .kbd { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .9em; padding: .05em .45em; border-radius: 5px;
+      border: 1px solid rgba(190,200,224,.45); background: #1A2138; color: #FFFFFF !important; white-space: nowrap; }
+
+    /* Sơ đồ server ↔ client */
+    .sv { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+    .sv-box { border-radius: 14px; padding: .9rem 1rem; text-align: center; border: 1.5px solid rgba(155,130,255,.7); background: rgba(42,33,80,.35); }
+    .sv-box.srv { border-color: rgba(43,234,208,.7); background: rgba(13,61,56,.4); }
+    .sv-box h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+    .sv-box p { margin: 0; font-size: 1.02rem; color: #E8ECF5 !important; }
+    .sv-arrow { font-family: 'JetBrains Mono', monospace; color: #9BA6C0 !important; text-align: center; font-size: .95rem; line-height: 1.5; }
+  </style>
+  <link rel="stylesheet" href="../../assets/core.css">
+<link rel="stylesheet" href="../../assets/deck.css">
+<!-- Giao diện sáng đọc từ thẻ <style> ở trên — bắt buộc đặt sau thẻ <style> cuối cùng -->
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. Tiêu đề ============= -->
+    <section>
+      <div class="vfill">
+        <div class="grid-2" style="align-items:center; grid-template-columns: 1fr 1.15fr; gap:2rem;">
+          <div>
+            <div class="chip">SEMINAR · 2026.11 · 03 Tự tay thực hành · HERDR</div>
+            <h1 style="font-size:3.9rem;">
+              <span class="grad">herdr</span> 🐑<br/>Dẫn dắt cả bầy Agent
+            </h1>
+            <p style="font-size:1.5rem; margin-top:1.2rem; max-width:560px;">
+              Mở nhiều Agent cùng lúc, chỉ chăm sóc <em>đúng đứa đang cần bạn</em>.<br/>
+              <span class="muted small">Trình quản lý không gian làm việc Terminal dành cho AI coding Agent</span>
+            </p>
+            <p class="tiny muted" style="margin-top:2rem;">
+              <a href="../orchestration/">← Seminar nên xem trước: Subagent &amp; Orchestration</a>
+            </p>
+          </div>
+          <div class="hd-win" aria-label="Ví dụ màn hình herdr — thanh bên trái hiển thị space và trạng thái Agent, bên phải là hai pane của tab agents">
+            <div class="hd-top"><i></i><i></i><i></i><b>herdr</b></div>
+            <div class="hd-body">
+              <div class="hd-side">
+                <div class="hd-h">SPACES</div>
+                <div class="hd-item on"><span class="sd blocked"></span>vibe-coding</div>
+                <div class="hd-item"><span class="sd working"></span>fab-dashboard</div>
+                <div class="hd-item"><span class="sd idle"></span>notes</div>
+                <div class="hd-h">AGENTS</div>
+                <div class="hd-item"><span class="sd done"></span>claude · login</div>
+                <div class="hd-item"><span class="sd blocked"></span>claude · search</div>
+                <div class="hd-item"><span class="sd working"></span>codex · etl</div>
+              </div>
+              <div class="hd-main">
+                <div class="hd-tabs"><span class="hd-tab on">agents</span><span class="hd-tab">logs</span><span class="hd-tab">server</span></div>
+                <div class="hd-panes">
+                  <div class="hd-pane"><span class="pt">claude · login</span>● Hoàn thành form đăng nhập<br/><span class="ok">✓ 12 test đã pass</span><br/>&gt; _</div>
+                  <div class="hd-pane"><span class="pt">claude · search</span>Đổi API tìm kiếm nhé?<br/><span class="q">❯ 1. Có</span><br/>&nbsp;&nbsp;2. Không</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Deck thuộc track 03 Tự tay thực hành. Giới thiệu công cụ dành cho những bạn bắt đầu chạy từ hai Agent trở lên cùng lúc.
+        Trong tiếng Anh, herd nghĩa là "bầy/đàn" — hãy nhớ herdr là công cụ gom nhiều Agent thành một bầy để dẫn dắt.
+        Hình bên phải chính là tóm tắt hôm nay: bên trái là dự án (space) và chấm trạng thái Agent, bên phải là các tab và Terminal thật.
+      </aside>
+    </section>
+
+    <!-- ============= Tóm tắt 3 phút (chỉ dành cho chế độ cốt lõi — assets/core.js) ============= -->
+    <section class="tldr" data-depth="summary">
+      <div class="chip">Tóm tắt 3 phút · TL;DR</div>
+      <h2>Đi thẳng vào kết luận — chỉ cần ba dòng này</h2>
+      <p class="tldr-lede">Agent đã nhanh hơn nhưng nút thắt cổ chai lại là chính bạn khi phải đi tìm "ai đang chờ mình". herdr sẽ trông chừng giúp bạn.</p>
+      <ol class="tldr-points">
+        <li><span class="n">1</span><div><strong>Sắp xếp gọn theo 2 cấp: space → tab</strong><span class="sub">Dự án là space, màn hình theo mục đích là tab, bên trong là Terminal thật gọi là pane. Không cần lục tung 10 cửa sổ nữa.</span></div></li>
+        <li><span class="n">2</span><div><strong>Trạng thái Agent hiện ngay trên thanh bên — working · blocked · done, v.v.</strong><span class="sub">Công cụ đọc màn hình để nhận biết trạng thái và đẩy lên tận cấp space. Bạn chỉ cần tìm đến chỗ blocked (đang chờ bạn trả lời) trước.</span></div></li>
+        <li><span class="n">3</span><div><strong>Đóng cửa sổ thì Agent vẫn chạy tiếp</strong><span class="sub">Server nền giữ lấy các Terminal, còn màn hình giao diện chỉ là vị khách gắn vào rồi tách ra thôi.</span></div></li>
+      </ol>
+      <div class="tldr-bottom">
+        <div class="tldr-prompt">
+          <div class="tldr-label">Bắt đầu ngay</div>
+          <pre>brew install herdr        # hoặc curl -fsSL https://herdr.dev/install.sh | sh
+herdr integration install claude
+herdr</pre>
+        </div>
+        <div class="tldr-when">
+          <div class="tldr-label">Hãy mở lại deck này khi</div>
+          <ul>
+            <li>Bạn bắt đầu chạy từ hai Agent trở lên cùng lúc</li>
+            <li>30 phút sau mới phát hiện câu hỏi "Tiếp tục nhé?"</li>
+            <li>Bạn bị rối không biết cửa sổ Terminal nào thuộc dự án nào</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 2. Vấn đề ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">PROBLEM · Khi vượt quá hai Agent</div>
+        <h2>Agent đã nhanh hơn, nhưng <span class="grad">nút thắt cổ chai là bạn</span></h2>
+        <div class="grid-3" style="margin-top:.6rem; align-items:stretch;">
+          <div class="card bad autoshow zoom-in">
+            <h3>🪟 Tìm cửa sổ</h3>
+            <p>Mười cửa sổ và tab Terminal. Phải bấm mở từng cái mới biết <strong>cái nào thuộc dự án nào</strong>.</p>
+          </div>
+          <div class="card bad autoshow zoom-in">
+            <h3>😴 Agent ngồi chơi</h3>
+            <p>"Sửa file này được không?" — <strong>30 phút sau</strong> bạn mới thấy câu hỏi đó. Suốt thời gian ấy Agent đứng im.</p>
+          </div>
+          <div class="card bad autoshow zoom-in">
+            <h3>🔁 Chạy qua chạy lại kiểm tra</h3>
+            <p>Xong chưa? Mở cửa sổ xem, chưa xong lại đóng, rồi lại mở. <strong>Thời gian của bạn trôi hết</strong> vào việc đi kiểm tra.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.1rem; font-size:1.26rem;">
+          Thứ bạn cần không phải là Agent nhanh hơn — mà là màn hình cho thấy <strong class="accent2">"lúc này ai đang chờ mình"</strong>.
+        </div>
+        <aside class="notes">
+          Hỏi khán giả: Có ai từng chạy từ hai Agent trở lên cùng lúc chưa? Lúc đó điều gì gây phiền nhất?
+          Đa phần là "tìm xem nó đang ở đâu" và "kiểm tra xem đã xong chưa". Không phải tốc độ của Agent, mà sự chú ý của con người mới là nút thắt cổ chai.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 3. herdr là gì ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">WHAT · herdr là gì</div>
+        <h2>Giữ nguyên Terminal thật, chỉ <span class="grad">đặt thêm cấu trúc</span> lên trên</h2>
+        <div class="quote autoshow fade-up" style="margin-top:.3rem; font-size:1.2rem;">
+          "herdr là trình quản lý không gian làm việc Terminal. Nó giữ các tiến trình Terminal thật chạy liên tục và bổ sung cấu trúc xung quanh chúng."
+          <span class="tiny muted" style="display:block; margin-top:.4rem;">"Herdr is a terminal workspace manager. It keeps real terminal processes running and adds structure around them." — Tài liệu chính thức herdr · Concepts (bản dịch phía trên)</span>
+        </div>
+        <div class="grid-3" style="margin-top:1rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🦀 Gọn nhẹ</h3>
+            <p><strong>Một file thực thi duy nhất</strong> viết bằng Rust. Không Electron. Mã nguồn mở (Apache-2.0).</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>⌨️🖱 Dùng được cả hai</h3>
+            <p>Hỗ trợ cả phím tắt <span class="kbd">ctrl+b</span> kiểu tmux lẫn <strong>click chuột</strong>. Kéo đường viền panel để chỉnh kích thước luôn.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🤖 Nhận diện được Agent</h3>
+            <p>Claude Code · Codex · Copilot CLI · Cursor · OpenCode, v.v. — <strong>đọc được trạng thái của chúng.</strong></p>
+          </div>
+        </div>
+        <table class="tbl autoshow fade-up" style="margin-top:1rem;">
+          <thead><tr><th>Dùng công cụ nào</th><th>Ai chia việc và theo dõi</th><th>Phù hợp với việc gì</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../orchestration/">Subagent</a></td><td>Agent cha tự chia nhỏ và gom kết quả</td><td>Khi chia một việc lớn thành nhiều mảnh nhỏ</td></tr>
+            <tr class="hl"><td>herdr</td><td><strong>Chính bạn</strong> giao việc riêng cho từng Agent và theo dõi</td><td>Khi chạy nhiều việc khác nhau cùng lúc</td></tr>
+          </tbody>
+        </table>
+        <aside class="notes">
+          Đây là một terminal multiplexer giống tmux, điểm khác biệt là được thiết kế ngay từ đầu dành cho coding Agent.
+          Bảng bên dưới giúp phân biệt với seminar trước. Với Subagent, Agent là trưởng nhóm; còn trong herdr, bạn là trưởng nhóm. Có thể dùng kết hợp cả hai. Phần cài đặt sẽ ở chương 'Bắt đầu' cuối bài.
+          Hiện đã có cả ứng dụng desktop cùng tên (dựa trên herdr-core, macOS·Windows·Linux) và app di động, nhưng deck này lấy bản Terminal (Herdr TUI) làm chuẩn. Bản desktop và TUI không dùng chung Agent.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/" target="_blank" rel="noopener">herdr.dev</a>
+          <a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">GitHub · herdrdev/herdr</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 4. Cấu trúc ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">STRUCTURE · Phân loại hai cấp</div>
+        <h2>Phân cấp <span class="grad">space → tab</span> giúp bạn không bị lạc</h2>
+        <div class="nest space autoshow fade-up" style="margin-top:.5rem;">
+          <span class="nl">📁 space<small>Một dự án — mỗi repo · đầu việc · nhánh tìm hiểu một cái</small></span>
+          <div class="nest-row" style="gap:.9rem;">
+            <div class="nest tab" style="flex:2;">
+              <span class="nl">🗂 tab: agents<small>Màn hình theo mục đích</small></span>
+              <div class="nest-row">
+                <div class="nest-pane"><b>pane</b>claude · login</div>
+                <div class="nest-pane"><b>pane</b>claude · search</div>
+                <div class="nest-pane"><b>pane</b>codex · etl</div>
+              </div>
+            </div>
+            <div class="nest-dim">🗂 logs</div>
+            <div class="nest-dim">🗂 server</div>
+            <div class="nest-dim">🗂 review</div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:1rem;">
+          <p class="small autoshow fade-up" style="margin:0;"><strong class="accent">space</strong> — Ngăn kéo phân chia dự án. Xếp thành hàng ở thanh bên.</p>
+          <p class="small autoshow fade-up" style="margin:0;"><strong class="accent2">tab</strong> — Bố cục màn hình trong một dự án. Dành cho Agent · log · server.</p>
+          <p class="small autoshow fade-up" style="margin:0;"><strong class="accent4">pane</strong> — Một Terminal thật. Nơi Agent sinh sống.</p>
+        </div>
+        <aside class="notes">
+          Trong ngăn kéo (space) có các vách ngăn (tab), trong vách ngăn có món đồ thật (pane). Dù mở tới mười Agent, bạn chỉ cần chọn đúng hai bước: "dự án nào, màn hình nào".
+          Lưu ý thuật ngữ: Tài liệu chính thức của bản Terminal gọi cấp cao nhất là workspace, còn bản desktop gọi là space. Cả hai đều là một khái niệm.
+          Tên các tab (agents · logs · server · review) giữ nguyên theo ví dụ trong tài liệu chính thức.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/tui/docs/concepts/" target="_blank" rel="noopener">herdr · Concepts</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 5. Trạng thái ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">STATUS · Tính năng cốt lõi</div>
+        <h2>Trong năm trạng thái, hãy tìm đến <span class="grad">blocked trước tiên</span></h2>
+        <table class="tbl autoshow fade-up" style="margin-top:.4rem;">
+          <thead><tr><th>Trạng thái</th><th>Ý nghĩa</th><th>Việc bạn cần làm</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sd working"></span>working</td><td>Đang làm việc</td><td>Cứ để yên đó</td></tr>
+            <tr class="hl"><td><span class="sd blocked"></span>blocked</td><td>Đang chờ bạn nhập · duyệt · quyết định</td><td><strong>Qua xử lý ngay</strong> — thời gian đứng chờ là lãng phí</td></tr>
+            <tr><td><span class="sd done"></span>done</td><td>Đã xong nhưng bạn chưa xem</td><td>Kiểm tra kết quả → giao việc tiếp</td></tr>
+            <tr><td><span class="sd idle"></span>idle</td><td>Đã xong và bạn đã xem — đang rảnh</td><td>Chỗ trống sẵn sàng nhận việc mới</td></tr>
+            <tr><td><span class="sd unknown"></span>unknown</td><td>Không xác định được trạng thái</td><td>Mở vào xem trực tiếp</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-2" style="margin-top:1rem; gap:1.2rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>⬆️ Trạng thái dồn lên trên</h3>
+            <p>Trạng thái được gom từ pane → tab → space. Chỉ cần một Agent bị <strong class="danger">blocked</strong>, cả space đó sẽ báo đỏ.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🎯 Nhảy thẳng theo trạng thái</h3>
+            <p>Nhấn <span class="kbd">ctrl+b</span> <span class="kbd">g</span> mở cửa sổ Goto để lọc riêng blocked · done và <strong>nhảy tới ngay.</strong></p>
+          </div>
+        </div>
+        <aside class="notes">
+          Đây chính là điểm ăn tiền nhất của herdr. Đừng đọc hết cả bảng, chỉ cần nhấn mạnh dòng blocked (đang chờ bạn trả lời) và dòng done (bạn chưa xem). Trạng thái done không phải do Agent tự báo mà do herdr ghi nhớ "đã xong nhưng người dùng chưa mở xem" — nhờ vậy bạn không bỏ sót.
+          blocked được đánh giá rất chặt: chỉ bật lên khi thực sự cần con người nhập liệu.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/tui/docs/agents/" target="_blank" rel="noopener">herdr · Agents</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 6. Cách nhận biết trạng thái ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">STATUS · Cách nhận biết</div>
+        <h2>Hoặc <span class="grad">đọc màn hình</span>, hoặc Agent <span class="grad">tự báo</span></h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>👀 Đọc màn hình — mặc định</h3>
+            <p>Xem chương trình đang chạy trong pane là gì, rồi đối chiếu <strong>phần đáy màn hình</strong> với mẫu nhận diện của từng Agent.</p>
+            <p>Nếu thấy "❯ 1. Có / 2. Không" → chuyển ngay sang <strong class="danger">blocked</strong>.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🪝 Cài tích hợp — chính xác hơn</h3>
+            <pre class="code" style="font-size:.95rem; padding:.6rem .9rem; margin:.2rem 0 .5rem;">$ herdr integration install claude</pre>
+            <p>Hook của Agent sẽ <strong>báo cáo trực tiếp</strong> trạng thái. codex · cursor, v.v. cũng dùng cách tương tự.</p>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:1rem; gap:1.2rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🔍 Vì sao lại nhận diện như vậy?</h3>
+            <p><span class="mono">herdr agent explain &lt;pane&gt;</span> — hiển thị căn cứ vì sao công cụ kết luận trạng thái đó.</p>
+          </div>
+          <div class="card bad autoshow fade-up">
+            <h3>⚠️ Không lồng tmux trong pane</h3>
+            <p>Nếu mở thêm tmux bên trong pane, Agent sẽ bị <strong>che khuất</strong> nên không đọc được trạng thái.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Danh sách hỗ trợ ngày càng nhiều: Claude Code, Codex, GitHub Copilot CLI, Cursor Agent CLI, OpenCode, Pi, Droid, Devin CLI, v.v. hỗ trợ nhận diện qua màn hình;
+          Gemini CLI · Amp · Cline, v.v. chỉ hiện trạng thái cơ bản. Chương trình không có trong danh sách vẫn hoạt động như một Terminal bình thường.
+          Nếu nhận diện qua màn hình không đoán được thì sẽ rơi về idle — khi đó hãy cài integration.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/tui/docs/agents/" target="_blank" rel="noopener">herdr · Agents</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 7. Tắt cửa sổ vẫn chạy ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">PERSIST · Gắn vào rồi tách ra</div>
+        <h2>Đóng cửa sổ thì <span class="grad">Agent vẫn tiếp tục làm việc</span></h2>
+        <div class="sv autoshow fade-up" style="margin-top:.6rem;">
+          <div class="sv-box srv">
+            <h3>🖥 Server herdr</h3>
+            <p><strong>Giữ các Terminal</strong> chạy ngầm liên tục</p>
+          </div>
+          <div class="sv-arrow">⇄<br/>Gắn vào · Tách ra</div>
+          <div class="sv-box">
+            <h3>🪟 Màn hình (TUI)</h3>
+            <p>Chỉ là <strong>vị khách</strong> đến hiển thị</p>
+          </div>
+        </div>
+        <table class="tbl autoshow fade-up" style="margin-top:1.1rem;">
+          <tbody>
+            <tr><td><span class="kbd">ctrl+b</span> <span class="kbd">q</span></td><td>Chỉ tách màn hình (detach) — Agent vẫn chạy</td></tr>
+            <tr><td><span class="mono">herdr</span></td><td>Gắn lại — trở về đúng chỗ vừa rời đi</td></tr>
+            <tr><td><span class="mono">herdr session list · attach · stop</span></td><td>Quản lý nhiều session có đặt tên</td></tr>
+            <tr><td><span class="mono">herdr server stop</span></td><td>Tắt toàn bộ — mọi pane đều kết thúc</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.15rem;">
+          Tuy nhiên, nếu <strong>khởi động lại máy</strong> thì chỉ khôi phục bố cục và thư mục, còn chương trình sẽ mở mới lại — các Agent được hỗ trợ có thể tiếp tục từ session đã lưu.
+        </div>
+        <aside class="notes">
+          Kiến trúc quen thuộc với ai từng dùng tmux. Cuối ngày đóng cửa sổ Terminal đi, chỉ cần server còn sống thì Agent vẫn chạy tiếp.
+          Nếu khởi động lại laptop thì tiến trình không còn — chỉ khôi phục bố cục màn hình và thư mục làm việc. Tác vụ dài nên hoàn tất trước khi tắt máy.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/tui/docs/concepts/" target="_blank" rel="noopener">herdr · Concepts</a>
+          <a href="https://herdr.dev/tui/docs/cli-reference/" target="_blank" rel="noopener">CLI reference</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 8. Phím tắt (extra) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">CHEATSHEET · Chỉ cần nhớ chừng này</div>
+        <h2>Nhấn <span class="kbd" style="font-size:.8em;">ctrl+b</span>, rồi <span class="grad">một chữ cái</span></h2>
+        <div class="grid-3" style="margin-top:.5rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>📁 space · tab</h3>
+            <table class="tbl"><tbody>
+              <tr><td><span class="kbd">shift+n</span></td><td>Tạo space mới</td></tr>
+              <tr><td><span class="kbd">w</span></td><td>Chuyển space</td></tr>
+              <tr><td><span class="kbd">c</span></td><td>Tạo tab mới</td></tr>
+              <tr><td><span class="kbd">n</span> <span class="kbd">p</span></td><td>Tab sau · Tab trước</td></tr>
+              <tr><td><span class="kbd">1</span>…<span class="kbd">9</span></td><td>Tới tab theo số</td></tr>
+            </tbody></table>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🪟 pane</h3>
+            <table class="tbl"><tbody>
+              <tr><td><span class="kbd">v</span></td><td>Chia sang phải</td></tr>
+              <tr><td><span class="kbd">-</span></td><td>Chia xuống dưới</td></tr>
+              <tr><td><span class="kbd">h</span><span class="kbd">j</span><span class="kbd">k</span><span class="kbd">l</span></td><td>Di chuyển giữa các pane</td></tr>
+              <tr><td><span class="kbd">z</span></td><td>Phóng to xem</td></tr>
+              <tr><td><span class="kbd">x</span></td><td>Đóng pane</td></tr>
+            </tbody></table>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🎯 Phím hay dùng</h3>
+            <table class="tbl"><tbody>
+              <tr><td><span class="kbd">g</span></td><td>Tìm theo trạng thái</td></tr>
+              <tr><td><span class="kbd">b</span></td><td>Bật/tắt thanh bên</td></tr>
+              <tr><td><span class="kbd">[</span></td><td>Chế độ copy</td></tr>
+              <tr><td><span class="kbd">q</span></td><td>Tách màn hình</td></tr>
+              <tr><td><span class="kbd">?</span></td><td>Xem toàn bộ phím tắt</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <p class="small muted autoshow fade-up" style="margin-top:1rem;">Ngại nhớ phím tắt — cứ <strong>click bằng chuột</strong>. Từ space · tab · pane đến Agent đều bấm được hết.</p>
+        <aside class="notes">
+          Prefix mặc định là ctrl+b — giống tmux. Nếu quên chỉ cần nhớ mỗi ctrl+b ? là được.
+          Phím tắt có thể đổi trong file cấu hình. Nếu không thích dùng chuột thì đặt [ui] mouse_capture = false.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/tui/docs/keyboard/" target="_blank" rel="noopener">herdr · Keyboard</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 10. Lý do tôi dùng herdr ============= -->
+    <section style="--fit: 1.12">
+      <div class="vfill">
+        <div class="chip">MY PICK · Chia sẻ của diễn giả</div>
+        <h2>Lý do tôi sử dụng <span class="grad">herdr</span></h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🗂 spaces → tabs, sắp xếp gọn hai cấp</h3>
+            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;">📁 vibe-coding        <span class="cm"># space = dự án</span>
+   ├ agents  logs  server   <span class="cm"># tab = màn hình theo mục đích</span>
+📁 side-project
+   ├ agents  review</pre>
+            <p style="margin-top:.6rem;">Dự án chia theo space, việc bên trong chia theo tab — dù có nhiều Agent vẫn thấy <strong class="accent2">ở đâu đang làm gì chỉ trong nháy mắt.</strong></p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🚦 Tab agents — ai đã xong, ai đang chờ mình</h3>
+            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;"><span class="sd done"></span> feat-login     <span class="cm">done — kiểm tra kết quả</span>
+<span class="sd blocked"></span> feat-search    <span class="cm">blocked — đến lượt mình</span>
+<span class="sd working"></span> refactor-db    <span class="cm">working — cứ để yên</span></pre>
+            <p style="margin-top:.6rem;">Thấy ngay việc đã xong và việc đang chờ trả lời, nên có thể <strong>giao ngay việc mới cho Agent đang rảnh.</strong></p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.26rem;">
+          Một môi trường nơi Agent <strong class="accent2">làm việc không ngừng nghỉ</strong> — việc của bạn chỉ là đi theo các chấm <strong class="danger">blocked</strong>.
+        </div>
+        <aside class="notes">
+          Slide chia sẻ trải nghiệm cá nhân. Đừng giải thích lại cấu trúc và trạng thái đã nói ở trước, mà hãy mở màn hình thực tế lên và minh họa cảnh trả lời một Agent đang blocked. Chương tiếp theo sẽ cho mọi người làm thử ngay.
+          Phân loại hai cấp spaces (dự án) → tabs (màn hình theo mục đích) giúp mở nhiều Agent mà không bị rối.
+          Đặc biệt ở tab agents, nhìn thấy ngay việc nào đã xong, việc nào đang chờ người dùng trả lời — rất thích vì không để Agent nào phải ngồi chơi, cứ thế giao việc liên tục.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 11. Bắt đầu ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">START · Thử ngay hôm nay</div>
+        <h2>Lập <span class="grad">bầy Agent đầu tiên</span> với ba bước</h2>
+        <div class="card autoshow fade-up" style="margin-top:.4rem; padding:1.1rem 1.4rem;">
+          <h3 style="margin-bottom:.5rem;">① Cài đặt · Tích hợp · Khởi chạy</h3>
+          <pre class="code" style="font-size:.95rem; padding:.7rem 1rem; margin:0;">$ brew install herdr                                 <span class="cm"># macOS · dùng mise · Nix cũng được</span>
+$ curl -fsSL https://herdr.dev/install.sh | sh       <span class="cm"># hoặc cách này — Linux · macOS</span>
+$ herdr integration install claude                   <span class="cm"># nhận diện trạng thái Claude Code chính xác hơn</span>
+$ herdr                                              <span class="cm"># chạy — cập nhật bằng herdr update</span></pre>
+          <p class="small muted" style="margin-top:.6rem;">Nếu là máy công ty, hãy kiểm tra xem công cụ có được phép cài không trước đã → <a href="../security/">AI trong môi trường doanh nghiệp — Bảo mật &amp; Quản trị</a></p>
+        </div>
+        <div class="grid-2" style="margin-top:1rem; gap:1.2rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>② Mỗi dự án một space</h3>
+            <p>Nhấn <span class="kbd">ctrl+b</span> <span class="kbd">shift+n</span> để tạo space, rồi mở thử 2 Agent trong tab <strong>agents</strong>.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>③ Đi theo các chấm blocked trước</h3>
+            <p>Thấy <strong class="danger">chấm đỏ</strong> ở thanh bên thì vào trả lời, thấy <strong class="accent2">chấm xanh</strong> thì xem kết quả rồi giao việc tiếp.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.1rem; font-size:1.2rem;">
+          Nếu nhiều Agent sửa <strong>cùng một file</strong> sẽ bị xung đột — cách tách thư mục làm việc cho từng Agent có ở
+          <a href="../orchestration/?full#/worktree">phần git worktree trong seminar Subagent &amp; Orchestration</a>.
+        </div>
+        <aside class="notes">
+          Trên Windows có script cài đặt riêng cho PowerShell (irm https://herdr.dev/install.ps1 | iex).
+          Ban đầu chỉ nên bắt đầu với hai Agent. Từ ba trở lên, tốc độ bạn duyệt kết quả sẽ bị nghẽn trước cả Agent.
+          herdr chỉ giúp sắp xếp màn hình, chứ không ngăn được xung đột khi sửa chung một repo — hãy dùng kết hợp với worktree.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/tui/docs/install/" target="_blank" rel="noopener">Install</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 9. CLI · Script (extra) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">Nâng cao · Điều khiển bằng script</div>
+        <h2>Agent cũng có thể <span class="grad">tự điều khiển herdr</span></h2>
+        <pre class="code autoshow fade-up" style="margin-top:.4rem; font-size:1rem;">$ herdr workspace create --cwd ~/project --label api   <span class="cm"># tạo space</span>
+$ herdr pane run w1:p2 <span class="st">"npm test"</span>                      <span class="cm"># chạy lệnh trong một pane cụ thể</span>
+$ herdr agent wait w1:p1 --until done                  <span class="cm"># đợi đến khi Agent đó làm xong</span></pre>
+        <div class="grid-2" style="margin-top:1rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🔗 Nối chuỗi "xong việc này thì làm tiếp"</h3>
+            <p>Nối thêm lệnh sau <span class="mono">agent wait --until done</span> — <strong>chuyển tiếp việc mà không cần người can thiệp.</strong></p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>🔌 Socket API</h3>
+            <p>CLI chỉ là lớp bọc quanh JSON API qua socket cục bộ. Có thể <strong>subscribe</strong> sự kiện đổi trạng thái để làm thông báo hoặc dashboard.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          Toàn bộ CLI của herdr đều gọi JSON API theo từng dòng trên Unix socket cục bộ (~/.config/herdr/herdr.sock). Xem toàn bộ schema bằng lệnh herdr api schema.
+          Bạn thậm chí có thể bảo Claude Code "dùng herdr CLI tạo hai pane rồi chạy test giúp tôi" — tức là Agent tự dựng không gian làm việc cho chính mình.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/tui/docs/cli-reference/" target="_blank" rel="noopener">CLI reference</a>
+          <a href="https://herdr.dev/tui/docs/socket-api/" target="_blank" rel="noopener">Socket API</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 12. Tài liệu tham khảo ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">REFERENCES</div>
+        <h2>Tìm hiểu sâu hơn</h2>
+        <div class="grid-3" style="align-items:stretch; margin-top:.4rem;">
+          <div class="card ref-col autoshow fade-up">
+            <h3>📚 Tài liệu chính thức</h3>
+            <ul>
+              <li><a href="https://herdr.dev/" target="_blank" rel="noopener">herdr.dev</a><span class="rd">Trang chủ — bản Terminal · Desktop · Di động</span></li>
+              <li><a href="https://herdr.dev/tui/docs/concepts/" target="_blank" rel="noopener">Concepts</a><span class="rd">workspace · tab · pane · agent · session</span></li>
+              <li><a href="https://herdr.dev/tui/docs/agents/" target="_blank" rel="noopener">Agents</a><span class="rd">Năm trạng thái · Agent được hỗ trợ · Tích hợp</span></li>
+              <li><a href="https://herdr.dev/tui/docs/keyboard/" target="_blank" rel="noopener">Keyboard</a><span class="rd">Toàn bộ phím tắt mặc định</span></li>
+            </ul>
+          </div>
+          <div class="card ref-col autoshow fade-up">
+            <h3>🛠 Thực hành thêm</h3>
+            <ul>
+              <li><a href="https://herdr.dev/tui/docs/cli-reference/" target="_blank" rel="noopener">CLI reference</a><span class="rd">Điều khiển space · pane · Agent bằng script</span></li>
+              <li><a href="https://herdr.dev/tui/docs/socket-api/" target="_blank" rel="noopener">Socket API</a><span class="rd">Subscribe sự kiện trạng thái · Tự động hóa</span></li>
+              <li><a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">GitHub · herdrdev/herdr</a><span class="rd">Mã nguồn · Issue · Release</span></li>
+            </ul>
+          </div>
+          <div class="card ref-col autoshow fade-up">
+            <h3>🎓 Các seminar trong chuỗi bài</h3>
+            <ul>
+              <li><a href="../orchestration/">Subagent &amp; Orchestration</a><span class="rd">Cách chia việc cho nhiều Agent · worktree</span></li>
+              <li><a href="../context/">Context — Bàn làm việc của AI Agent</a><span class="rd">Nguyên lý vì sao nên chia nhỏ Agent để chạy</span></li>
+              <li><a href="../setup/">Tiết 0 — Cài đặt &amp; Thao tác cơ bản</a><span class="rd">Từ bước cài đặt Claude Code đầu tiên</span></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">
+          herdr là công cụ đang thay đổi rất nhanh. Trước khi thuyết trình, hãy kiểm tra lại phím tắt và câu lệnh trên tài liệu chính thức một lần nữa.
+        </aside>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<script src="../../vendor/reveal/reveal.js"></script>
+<!-- Chỉ xem phần cốt lõi: thu gọn các chương data-depth="extra" + tóm tắt 3 phút (trước Reveal.initialize) -->
+<script src="../../assets/core.js"></script>
+<!-- Thanh công cụ dùng chung: mục lục · trang chủ chuỗi bài · giao diện · toàn màn hình (trước Reveal.initialize) -->
+<script src="../../assets/deck.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+  });
+</script>
+
+
+<!-- Nền tảng thuyết trình hợp nhất: câu hỏi · emoji · đồng bộ slide do một file assets/qa.js dùng chung cho mọi deck đảm nhiệm. -->
+<link rel="stylesheet" href="../../assets/qa.css">
+<script src="../../assets/qa.js" defer></script>
+
+</body>
+</html>
