@@ -24,7 +24,7 @@
 (function () {
   // Cùng tiêu chí với assets/qa.js — đảo ngược cách chỉ kiểm tra dải IP riêng bằng cách
   // loại trừ các host tĩnh chắc chắn không có server. Giúp link Bảng điều khiển diễn giả hiện cả trên mạng nội bộ/tunnel.
-  const STATIC_HOSTS = /^vibe-coding\.euiyun\.com$|(^|\.)(github\.io|netlify\.app|vercel\.app|pages\.dev)$/i;
+  const STATIC_HOSTS = /^vibe-coding\.thieuan\.com$|(^|\.)(github\.io|netlify\.app|vercel\.app|pages\.dev)$/i;
   if (location.protocol === 'file:' || STATIC_HOSTS.test(location.hostname)) return;
   fetch('/qa/health', { signal: AbortSignal.timeout(1500) })
     .then((r) => (r.ok ? r.json() : null))

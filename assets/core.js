@@ -17,7 +17,7 @@
  */
 (function () {
   var params = new URLSearchParams(location.search);
-  var STATIC_HOSTS = /^vibe-coding\.euiyun\.com$|(^|\.)(github\.io|netlify\.app|vercel\.app|pages\.dev)$/i;
+  var STATIC_HOSTS = /^vibe-coding\.thieuan\.com$|(^|\.)(github\.io|netlify\.app|vercel\.app|pages\.dev)$/i;
   var readerHost = location.protocol === 'file:' || STATIC_HOSTS.test(location.hostname);
   var KEY = 'vibe-depth';
   var JUMP = 'vibe-depth-jump';

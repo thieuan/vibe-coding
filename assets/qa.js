@@ -35,7 +35,7 @@
   // hoặc mở qua ngrok·Cloudflare tunnel không hiện UI hỏi đáp/biểu cảm dù máy chủ vẫn chạy tốt.
   // Vì vậy đảo ngược quy tắc — dò tất cả trừ các host tĩnh chắc chắn không có máy chủ. (Cần lọc
   // host tĩnh để tránh /qa/health trả về 404 gây lỗi đỏ trên console không xóa được bằng .catch.)
-  const STATIC_HOSTS = /^vibe-coding\.euiyun\.com$|(^|\.)(github\.io|netlify\.app|vercel\.app|pages\.dev)$/i;
+  const STATIC_HOSTS = /^vibe-coding\.thieuan\.com$|(^|\.)(github\.io|netlify\.app|vercel\.app|pages\.dev)$/i;
   const qaMaybeLive = location.protocol !== 'file:' && !STATIC_HOSTS.test(location.hostname);
   if (qaMaybeLive) {
     fetch('/qa/health', { signal: AbortSignal.timeout(1500) })

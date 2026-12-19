@@ -104,7 +104,7 @@ Phần hero trình diễn trực tiếp "khoảnh khắc một dòng Prompt bi�
   python3 scripts/build-home-fonts.py
   ```
 
-Trang web công khai: **https://vibe-coding.euiyun.com/**
+Trang web công khai: **https://vibe-coding.thieuan.com/**
 
 Custom domain của GitHub Pages được ghi trong tệp `CNAME` ở thư mục gốc. Vì trang được phục vụ từ root của domain nên không thêm tiền tố `/vibe-coding/` vào URL.
 

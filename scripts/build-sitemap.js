@@ -10,7 +10,7 @@ const vm = require('vm');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
-const ORIGIN = 'https://vibe-coding.euiyun.com';
+const ORIGIN = 'https://vibe-coding.thieuan.com';
 
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/decks.js'), 'utf8'), ctx);
